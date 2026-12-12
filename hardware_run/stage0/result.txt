@@ -1,0 +1,99 @@
+SU(3) one-plaquette device test, round 1 -- Stage 0
+device test: every number is compared with the exact outcome of the circuit as built
+job dcemp4torb1c738u539g on ibm_marrakesh, lines A [108, 107, 97] B [7, 6, 5] (ranking), sampler qiskit_ibm_runtime.SamplerV2, sent 2026-12-12T15:47:31Z UTC
+VERDICT: FAIL (as pre-registered)
+calibration at submission: taken (calibration time 2026-12-12T07:28:02-08:00); the six qubits' numbers are in the job record under calibration_at_submission, beside those of lines.json
+
+SU(3) one-plaquette device test, round 1 -- Stage 0 analysis
+device test: every number is compared with the exact outcome of the circuit as built; nothing here bears on any property of the continuum theory
+layouts: A [108, 107, 97], B [7, 6, 5]
+
+VERDICT: FAIL
+  decoding ok: True; known-answer ok: True; final readout below 0.05: False
+  consequences: Stage 1 variant recorded; Stage 2 looked arms dropped; gate randomisation on
+  Stage 0 did not pass: Stages 1 and 2 are not sent; the consequences are shown for the record
+
+readout errors (raw, from the calibration circuits of this job):
+  layout     bit             e0       e1  below limit
+  A          fin0        0.0140   0.0110  True
+  A          fin1        0.0000   0.0080  True
+  A          rec0        0.0000   0.0090  True
+  A          mid0@q0     0.0130   0.0140  mid-run read: reported, not in the rule
+  A          mid0@q1     0.0000   0.0080  mid-run read: reported, not in the rule
+  B          fin0        0.0040   0.0080  True
+  B          fin1        0.0090   0.3050  False
+  B          rec0        0.0210   0.0220  True
+  B          mid0@q0     0.0040   0.0100  mid-run read: reported, not in the rule
+  B          mid0@q1     0.0100   0.2770  mid-run read: reported, not in the rule
+repeat agreement (raw): A: q0 0.9800, q1 0.9870; B: q0 0.9860, q1 0.7675
+
+decoding (most frequent raw outcome):
+  A        s0_all_zeros       fin=00 rec=0           expected fin=00 rec=0           ok
+  A        s0_cal_fin0        fin=00 rec=0           expected fin=00 rec=0           ok
+  A        s0_cal_fin1        fin=11 rec=1           expected fin=11 rec=1           ok
+  A        s0_known_a         mid=1 fin=11 rec=0     expected mid=1 fin=11 rec=0     ok
+  A        s0_known_b         mid=1 fin=10 rec=0     expected mid=1 fin=10 rec=0     ok
+  A        s0_mcm_flip_0      mid=1 fin=00 rec=0     expected mid=1 fin=00 rec=0     ok
+  A        s0_mcm_flip_1      mid=1 fin=00 rec=0     expected mid=1 fin=00 rec=0     ok
+  A        s0_mcm_prep0_0     mid=0 fin=00 rec=0     expected mid=0 fin=00 rec=0     ok
+  A        s0_mcm_prep0_1     mid=0 fin=00 rec=0     expected mid=0 fin=00 rec=0     ok
+  A        s0_mcm_prep1_0     mid=1 fin=01 rec=0     expected mid=1 fin=01 rec=0     ok
+  A        s0_mcm_prep1_1     mid=1 fin=10 rec=0     expected mid=1 fin=10 rec=0     ok
+  A        s0_spect_0         mid=0 fin=00 rec=0     expected mid=0 fin=00 rec=0     ok
+  A        s0_spect_1         mid=0 fin=00 rec=0     expected mid=0 fin=00 rec=0     ok
+  A        s0_walk_0          fin=01 rec=0           expected fin=01 rec=0           ok
+  A        s0_walk_1          fin=10 rec=0           expected fin=10 rec=0           ok
+  A        s0_walk_2          fin=00 rec=1           expected fin=00 rec=1           ok
+  B        s0_all_zeros       fin=00 rec=0           expected fin=00 rec=0           ok
+  B        s0_cal_fin0        fin=00 rec=0           expected fin=00 rec=0           ok
+  B        s0_cal_fin1        fin=11 rec=1           expected fin=11 rec=1           ok
+  B        s0_known_a         mid=1 fin=11 rec=0     expected mid=1 fin=11 rec=0     ok
+  B        s0_known_b         mid=1 fin=10 rec=0     expected mid=1 fin=10 rec=0     ok
+  B        s0_mcm_flip_0      mid=1 fin=00 rec=0     expected mid=1 fin=00 rec=0     ok
+  B        s0_mcm_flip_1      mid=1 fin=00 rec=0     expected mid=1 fin=00 rec=0     ok
+  B        s0_mcm_prep0_0     mid=0 fin=00 rec=0     expected mid=0 fin=00 rec=0     ok
+  B        s0_mcm_prep0_1     mid=0 fin=00 rec=0     expected mid=0 fin=00 rec=0     ok
+  B        s0_mcm_prep1_0     mid=1 fin=01 rec=0     expected mid=1 fin=01 rec=0     ok
+  B        s0_mcm_prep1_1     mid=1 fin=10 rec=0     expected mid=1 fin=10 rec=0     ok
+  B        s0_spect_0         mid=0 fin=00 rec=0     expected mid=0 fin=00 rec=0     ok
+  B        s0_spect_1         mid=0 fin=00 rec=0     expected mid=0 fin=00 rec=0     ok
+  B        s0_walk_0          fin=01 rec=0           expected fin=01 rec=0           ok
+  B        s0_walk_1          fin=10 rec=0           expected fin=10 rec=0           ok
+  B        s0_walk_2          fin=00 rec=1           expected fin=00 rec=1           ok
+
+number (raw)                         predicted         A         B   average      diff
+s0_all_zeros:p_expected                 1.0000    0.9800    0.9640    0.9720   -0.0280
+s0_walk_0:p_expected                    1.0000    0.9860    0.9590    0.9725   -0.0275
+s0_walk_1:p_expected                    1.0000    0.9730    0.6800    0.8265   -0.1735
+s0_walk_2:p_expected                    1.0000    0.9810    0.9720    0.9765   -0.0235
+s0_cal_fin0:p_expected                  1.0000    0.9860    0.9660    0.9760   -0.0240
+s0_cal_fin1:p_expected                  1.0000    0.9720    0.6750    0.8235   -0.1765
+s0_mcm_prep0_0:p_expected               1.0000    0.9670    0.5580    0.7625   -0.2375
+s0_mcm_prep0_0:repeat_agreement         1.0000    0.9890    0.9950    0.9920   -0.0080
+s0_mcm_prep0_0:mid_correct              1.0000    0.9870    0.9960    0.9915   -0.0085
+s0_mcm_prep1_0:p_expected               1.0000    0.9390    0.5740    0.7565   -0.2435
+s0_mcm_prep1_0:repeat_agreement         1.0000    0.9710    0.9770    0.9740   -0.0260
+s0_mcm_prep1_0:mid_correct              1.0000    0.9860    0.9900    0.9880   -0.0120
+s0_mcm_flip_0:p_expected                1.0000    0.9510    0.5560    0.7535   -0.2465
+s0_mcm_flip_0:mid_placement             1.0000    0.9870    0.9850    0.9860   -0.0140
+s0_mcm_flip_0:fin_restored              1.0000    0.9680    0.9550    0.9615   -0.0385
+s0_spect_0:p_expected                   1.0000    0.9530    0.5350    0.7440   -0.2560
+s0_spect_0:mid_correct                  1.0000    0.9860    0.9930    0.9895   -0.0105
+s0_spect_0:neighbour_coherence          1.0000    0.9760    0.1100    0.5430   -0.4570
+s0_mcm_prep0_1:p_expected               1.0000    0.9610    0.9270    0.9440   -0.0560
+s0_mcm_prep0_1:repeat_agreement         1.0000    1.0000    0.9890    0.9945   -0.0055
+s0_mcm_prep0_1:mid_correct              1.0000    1.0000    0.9900    0.9950   -0.0050
+s0_mcm_prep1_1:p_expected               1.0000    0.9200    0.3540    0.6370   -0.3630
+s0_mcm_prep1_1:repeat_agreement         1.0000    0.9740    0.5460    0.7600   -0.2400
+s0_mcm_prep1_1:mid_correct              1.0000    0.9920    0.7230    0.8575   -0.1425
+s0_mcm_flip_1:p_expected                1.0000    0.9390    0.3490    0.6440   -0.3560
+s0_mcm_flip_1:mid_placement             1.0000    0.9990    0.7130    0.8560   -0.1440
+s0_mcm_flip_1:fin_restored              1.0000    0.9810    0.4850    0.7330   -0.2670
+s0_spect_1:p_expected                   1.0000    0.9400    0.9180    0.9290   -0.0710
+s0_spect_1:mid_correct                  1.0000    1.0000    0.9890    0.9945   -0.0055
+s0_spect_1:neighbour_coherence          1.0000    0.9100    0.9300    0.9200   -0.0800
+s0_known_a:p_expected                   1.0000    0.9250    0.5300    0.7275   -0.2725
+s0_known_b:p_expected                   1.0000    0.9170    0.5360    0.7265   -0.2735
+
+error bars: multinomial over shots within each layout, every circuit (calibration included) resampled; 200 replicates, seed 20261202; no randomisation-to-randomisation variance
+problems: none

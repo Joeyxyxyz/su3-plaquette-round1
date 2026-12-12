@@ -1,0 +1,48 @@
+{
+ "at": "2026-12-12T15:48:25Z",
+ "backend": "ibm_marrakesh",
+ "code_sha256": {
+  "run_su3.py": "c9ff2bc32d1acf60c5bd08724554c8571473eab4b8f89fc5dd764e04dc847017",
+  "su3analysis.py": "8d4f4b2a27a0824287e4758c346ff50dd2d4aeb22a50478f1d578573482e0191",
+  "su3circuits.py": "70cbcbdaae9a7016bc06fe388dc65e0385e699cd7f73af78aade084b4b07af51",
+  "su3devicecheck.py": "fb3f42192f86d3cb86b35e5939634252528158eb304ac0c0abb65b7dc17b732e",
+  "su3isa.py": "00f674810c9cd63748fa9bba22a3af9209e3149f36fdcfa559500dfce4469f3f",
+  "su3manifest.py": "2c7e723cf3995747145721afab587f2029709cae3376f6dfc0a170f06abb06a4",
+  "su3models.py": "d1503caaf092cfb669a9a4988d6e1db53db43dcb62f6ed69355e78aa2104f96f",
+  "su3passrates.py": "c3c594a7a156e1c6aca41bff38cab3385219cc27bfa5824e31d7e15347308ca5",
+  "su3predict.py": "553c6083eb2baad16d73c4d720df54756e5fb3c4a39827f95c5d80b3169131d4",
+  "su3quantities.py": "109777083dbc619e98296a3173285cc0bd8b2e92fda05ca0eda0c3fb19443c81",
+  "su3rehearse.py": "427297ed01b43d3b1c5d6ca533ab9c8e1584a76de77600bde25a2f153f3a0108",
+  "su3z3.py": "7a3fe95613bfd27b65346eb3c00fd8f434e5429240896526f5e60965e9b02876"
+ },
+ "consequences": {
+  "gate_randomisation": "on",
+  "stage1_variant": "recorded",
+  "stage2_looked_arms": "dropped"
+ },
+ "deviation_records": [],
+ "deviations": [],
+ "final": true,
+ "job_id": "dcemp4torb1c738u539g",
+ "label": "FAIL (as pre-registered)",
+ "lines": {
+  "A": [
+   108,
+   107,
+   97
+  ],
+  "B": [
+   7,
+   6,
+   5
+  ]
+ },
+ "local": false,
+ "predictions_sha256": {
+  "circuit_list.json": "33c20f546a4812fa965c45a6ba1e19814b2ee039f36a0342053fa4b8f7147270",
+  "predictions_stage0.json": "1d6f0ac780db2718d8b1b7c26e553b4f0463ee9a82770ff4f6ac72d348def3fd",
+  "predictions_stage1.json": "1593c706ae6af2e181c864ef3affe7ed9aad6ac78f103029b905ba1c076d2d62",
+  "predictions_stage2.json": "8fffcaae69d08f99ad2efeadbdeea670b89ee41e05b1542833b56e9160b1a031"
+ },
+ "verdict": "FAIL"
+}

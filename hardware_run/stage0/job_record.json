@@ -1,0 +1,778 @@
+{
+ "age_at_submission": "0 day(s) after the adoption date 2026-12-12, both UTC dates (not more than 14 days)",
+ "backend": "ibm_marrakesh",
+ "calibration_at_submission": {
+  "backend": "ibm_marrakesh",
+  "calibration_time": "2026-12-12T07:28:02-08:00",
+  "couplers": {
+   "A": {
+    "x-y": {
+     "duration": 6.8e-08,
+     "error": 0.0024211809995321187,
+     "qubits": [
+      108,
+      107
+     ]
+    },
+    "y-z": {
+     "duration": 6.8e-08,
+     "error": 0.0019378432444016047,
+     "qubits": [
+      107,
+      97
+     ]
+    }
+   },
+   "B": {
+    "x-y": {
+     "duration": 6.8e-08,
+     "error": 0.001507251611300442,
+     "qubits": [
+      7,
+      6
+     ]
+    },
+    "y-z": {
+     "duration": 6.8e-08,
+     "error": 0.0011712088215385386,
+     "qubits": [
+      6,
+      5
+     ]
+    }
+   }
+  },
+  "dt": 4e-09,
+  "format": "su3devicecheck calibration snapshot 1",
+  "granularity": 1,
+  "instructions": {
+   "cz": {
+    "107,108": {
+     "duration": 6.8e-08,
+     "error": 0.0024211809995321187
+    },
+    "107,97": {
+     "duration": 6.8e-08,
+     "error": 0.0019378432444016047
+    },
+    "108,107": {
+     "duration": 6.8e-08,
+     "error": 0.0024211809995321187
+    },
+    "5,6": {
+     "duration": 6.8e-08,
+     "error": 0.0011712088215385386
+    },
+    "6,5": {
+     "duration": 6.8e-08,
+     "error": 0.0011712088215385386
+    },
+    "6,7": {
+     "duration": 6.8e-08,
+     "error": 0.001507251611300442
+    },
+    "7,6": {
+     "duration": 6.8e-08,
+     "error": 0.001507251611300442
+    },
+    "97,107": {
+     "duration": 6.8e-08,
+     "error": 0.0019378432444016047
+    }
+   },
+   "delay": {
+    "107": null,
+    "108": null,
+    "5": null,
+    "6": null,
+    "7": null,
+    "97": null
+   },
+   "id": {
+    "107": {
+     "duration": 3.6e-08,
+     "error": 0.00034595079154325323
+    },
+    "108": {
+     "duration": 3.6e-08,
+     "error": 0.0005923251613735312
+    },
+    "5": {
+     "duration": 3.6e-08,
+     "error": 0.00029081355715195
+    },
+    "6": {
+     "duration": 3.6e-08,
+     "error": 0.000346061835480563
+    },
+    "7": {
+     "duration": 3.6e-08,
+     "error": 0.00029770374936474806
+    },
+    "97": {
+     "duration": 3.6e-08,
+     "error": 0.0002675270779602711
+    }
+   },
+   "measure": {
+    "107": {
+     "duration": 2.684e-06,
+     "error": 0.0048828125
+    },
+    "108": {
+     "duration": 2.684e-06,
+     "error": 0.0047607421875
+    },
+    "5": {
+     "duration": 2.684e-06,
+     "error": 0.003173828125
+    },
+    "6": {
+     "duration": 2.684e-06,
+     "error": 0.001953125
+    },
+    "7": {
+     "duration": 2.684e-06,
+     "error": 0.019775390625
+    },
+    "97": {
+     "duration": 2.684e-06,
+     "error": 0.0068359375
+    }
+   },
+   "measure_2": {
+    "107": {
+     "duration": 1.884e-06,
+     "error": 0.0166015625
+    },
+    "108": {
+     "duration": 1.884e-06,
+     "error": 0.0447998046875
+    },
+    "5": {
+     "duration": 1.884e-06,
+     "error": 0.004150390625
+    },
+    "6": {
+     "duration": 1.884e-06,
+     "error": 0.010498046875
+    },
+    "7": {
+     "duration": 1.884e-06,
+     "error": 0.0191650390625
+    },
+    "97": {
+     "duration": 1.884e-06,
+     "error": 0.0142822265625
+    }
+   },
+   "measure_reset": {
+    "107": {
+     "duration": 2.72e-06,
+     "error": null
+    },
+    "108": {
+     "duration": 2.72e-06,
+     "error": null
+    },
+    "5": {
+     "duration": 2.72e-06,
+     "error": null
+    },
+    "6": {
+     "duration": 2.72e-06,
+     "error": null
+    },
+    "7": {
+     "duration": 2.72e-06,
+     "error": null
+    },
+    "97": {
+     "duration": 2.72e-06,
+     "error": null
+    }
+   },
+   "measure_reset_2": {
+    "107": {
+     "duration": 1.92e-06,
+     "error": null
+    },
+    "108": {
+     "duration": 1.92e-06,
+     "error": null
+    },
+    "5": {
+     "duration": 1.92e-06,
+     "error": null
+    },
+    "6": {
+     "duration": 1.92e-06,
+     "error": null
+    },
+    "7": {
+     "duration": 1.92e-06,
+     "error": null
+    },
+    "97": {
+     "duration": 1.92e-06,
+     "error": null
+    }
+   },
+   "reset": {
+    "107": {
+     "duration": 2.72e-06,
+     "error": null
+    },
+    "108": {
+     "duration": 2.72e-06,
+     "error": null
+    },
+    "5": {
+     "duration": 2.72e-06,
+     "error": null
+    },
+    "6": {
+     "duration": 2.72e-06,
+     "error": null
+    },
+    "7": {
+     "duration": 2.72e-06,
+     "error": null
+    },
+    "97": {
+     "duration": 2.72e-06,
+     "error": null
+    }
+   },
+   "reset_2": {
+    "107": {
+     "duration": 1.92e-06,
+     "error": null
+    },
+    "108": {
+     "duration": 1.92e-06,
+     "error": null
+    },
+    "5": {
+     "duration": 1.92e-06,
+     "error": null
+    },
+    "6": {
+     "duration": 1.92e-06,
+     "error": null
+    },
+    "7": {
+     "duration": 1.92e-06,
+     "error": null
+    },
+    "97": {
+     "duration": 1.92e-06,
+     "error": null
+    }
+   },
+   "rz": {
+    "107": {
+     "duration": 0.0,
+     "error": 0.0
+    },
+    "108": {
+     "duration": 0.0,
+     "error": 0.0
+    },
+    "5": {
+     "duration": 0.0,
+     "error": 0.0
+    },
+    "6": {
+     "duration": 0.0,
+     "error": 0.0
+    },
+    "7": {
+     "duration": 0.0,
+     "error": 0.0
+    },
+    "97": {
+     "duration": 0.0,
+     "error": 0.0
+    }
+   },
+   "sx": {
+    "107": {
+     "duration": 3.6e-08,
+     "error": 0.00034595079154325323
+    },
+    "108": {
+     "duration": 3.6e-08,
+     "error": 0.0005923251613735312
+    },
+    "5": {
+     "duration": 3.6e-08,
+     "error": 0.00029081355715195
+    },
+    "6": {
+     "duration": 3.6e-08,
+     "error": 0.000346061835480563
+    },
+    "7": {
+     "duration": 3.6e-08,
+     "error": 0.00029770374936474806
+    },
+    "97": {
+     "duration": 3.6e-08,
+     "error": 0.0002675270779602711
+    }
+   },
+   "x": {
+    "107": {
+     "duration": 3.6e-08,
+     "error": 0.00034595079154325323
+    },
+    "108": {
+     "duration": 3.6e-08,
+     "error": 0.0005923251613735312
+    },
+    "5": {
+     "duration": 3.6e-08,
+     "error": 0.00029081355715195
+    },
+    "6": {
+     "duration": 3.6e-08,
+     "error": 0.000346061835480563
+    },
+    "7": {
+     "duration": 3.6e-08,
+     "error": 0.00029770374936474806
+    },
+    "97": {
+     "duration": 3.6e-08,
+     "error": 0.0002675270779602711
+    }
+   },
+   "xslow": {
+    "107": {
+     "duration": 1e-06,
+     "error": 0.00034595079154325323
+    },
+    "108": {
+     "duration": 1e-06,
+     "error": 0.0005923251613735312
+    },
+    "5": {
+     "duration": 1e-06,
+     "error": 0.00029081355715195
+    },
+    "6": {
+     "duration": 1e-06,
+     "error": 0.000346061835480563
+    },
+    "7": {
+     "duration": 1e-06,
+     "error": 0.00029770374936474806
+    },
+    "97": {
+     "duration": 1e-06,
+     "error": 0.0002675270779602711
+    }
+   }
+  },
+  "lines": {
+   "A": [
+    108,
+    107,
+    97
+   ],
+   "B": [
+    7,
+    6,
+    5
+   ]
+  },
+  "missing": [],
+  "note": "calibration numbers of the six qubits of the two chosen lines and their couplers, as the backend object reported them; seconds for durations, T1 and T2; probabilities for errors; null = not given by the backend (never guessed)",
+  "num_qubits": 156,
+  "qubits": {
+   "107": {
+    "frequency": null,
+    "measure_duration": 2.684e-06,
+    "prob_meas0_prep1": 0.00732421875,
+    "prob_meas1_prep0": 0.00244140625,
+    "readout_date": "2026-12-12T06:11:55-08:00",
+    "readout_error": 0.0048828125,
+    "t1": 0.00028671964629796757,
+    "t2": 0.00020877906216634998
+   },
+   "108": {
+    "frequency": null,
+    "measure_duration": 2.684e-06,
+    "prob_meas0_prep1": 0.009033203125,
+    "prob_meas1_prep0": 0.00048828125,
+    "readout_date": "2026-12-12T06:11:55-08:00",
+    "readout_error": 0.0047607421875,
+    "t1": 0.0001260000382706291,
+    "t2": 0.0001100473602861198
+   },
+   "5": {
+    "frequency": null,
+    "measure_duration": 2.684e-06,
+    "prob_meas0_prep1": 0.0048828125,
+    "prob_meas1_prep0": 0.00146484375,
+    "readout_date": "2026-12-12T06:11:55-08:00",
+    "readout_error": 0.003173828125,
+    "t1": 0.0003062421124818443,
+    "t2": 0.00024636334065012365
+   },
+   "6": {
+    "frequency": null,
+    "measure_duration": 2.684e-06,
+    "prob_meas0_prep1": 0.00390625,
+    "prob_meas1_prep0": 0.0,
+    "readout_date": "2026-12-12T06:11:55-08:00",
+    "readout_error": 0.001953125,
+    "t1": 0.0001775794008538052,
+    "t2": 0.00021897195490470665
+   },
+   "7": {
+    "frequency": null,
+    "measure_duration": 2.684e-06,
+    "prob_meas0_prep1": 0.0224609375,
+    "prob_meas1_prep0": 0.01708984375,
+    "readout_date": "2026-12-12T06:11:55-08:00",
+    "readout_error": 0.019775390625,
+    "t1": 0.00019190517776762828,
+    "t2": 0.00014461847488877742
+   },
+   "97": {
+    "frequency": null,
+    "measure_duration": 2.684e-06,
+    "prob_meas0_prep1": 0.012451171875,
+    "prob_meas1_prep0": 0.001220703125,
+    "readout_date": "2026-12-12T06:11:55-08:00",
+    "readout_error": 0.0068359375,
+    "t1": 0.00019777411308232772,
+    "t2": 4.9002695957042e-05
+   }
+  },
+  "taken_utc": "2026-12-12T15:47:21Z",
+  "two_qubit_gate": "cz"
+ },
+ "calibration_at_submission_error": null,
+ "cleared_pending_before": [],
+ "clock_at_submission": {
+  "answer": "yes",
+  "asked_utc": "2026-12-12T15:47:22Z",
+  "synchronised": true
+ },
+ "code_sha256": {
+  "run_su3.py": "c9ff2bc32d1acf60c5bd08724554c8571473eab4b8f89fc5dd764e04dc847017",
+  "su3analysis.py": "8d4f4b2a27a0824287e4758c346ff50dd2d4aeb22a50478f1d578573482e0191",
+  "su3circuits.py": "70cbcbdaae9a7016bc06fe388dc65e0385e699cd7f73af78aade084b4b07af51",
+  "su3devicecheck.py": "fb3f42192f86d3cb86b35e5939634252528158eb304ac0c0abb65b7dc17b732e",
+  "su3isa.py": "00f674810c9cd63748fa9bba22a3af9209e3149f36fdcfa559500dfce4469f3f",
+  "su3manifest.py": "2c7e723cf3995747145721afab587f2029709cae3376f6dfc0a170f06abb06a4",
+  "su3models.py": "d1503caaf092cfb669a9a4988d6e1db53db43dcb62f6ed69355e78aa2104f96f",
+  "su3passrates.py": "c3c594a7a156e1c6aca41bff38cab3385219cc27bfa5824e31d7e15347308ca5",
+  "su3predict.py": "553c6083eb2baad16d73c4d720df54756e5fb3c4a39827f95c5d80b3169131d4",
+  "su3quantities.py": "109777083dbc619e98296a3173285cc0bd8b2e92fda05ca0eda0c3fb19443c81",
+  "su3rehearse.py": "427297ed01b43d3b1c5d6ca533ab9c8e1584a76de77600bde25a2f153f3a0108",
+  "su3z3.py": "7a3fe95613bfd27b65346eb3c00fd8f434e5429240896526f5e60965e9b02876"
+ },
+ "counts_file": "stage0/counts.json",
+ "counts_sha256": "4b9420d73a5595088fbb04d753f6c00bcae6c66a8b2887ed094681af4554bf25",
+ "dropped_arms": [],
+ "earlier_attempts": [],
+ "ended_before": [],
+ "export": {
+  "folder": "isa/ibm_marrakesh",
+  "index_file": "index_stage0.json",
+  "index_sha256": "8f28349982a69ff17adb0b6342f89c86d03c15e6ae4869151c1fc97bab52e452",
+  "lines_chosen_by": "ranking"
+ },
+ "fetched_utc": "2026-12-12T15:48:02Z",
+ "gate_randomisation": "on",
+ "id": "dcemp4torb1c738u539g",
+ "instance_check": "the service's active instance and the backend's instance equal the pinned one",
+ "launcher_sha256": "851d5bcd32eb8f2be3919b6fa14a7f11817b847e87f11bdad275bf1dd561463c",
+ "lines": {
+  "A": [
+   108,
+   107,
+   97
+  ],
+  "B": [
+   7,
+   6,
+   5
+  ]
+ },
+ "lines_chosen_by": "ranking",
+ "local": false,
+ "metrics": {
+  "caller": "qiskit_ibm_runtime~sampler.py",
+  "circuits_execution_time_ns": 8698572544,
+  "qiskit_version": "qiskit_ibm_runtime-0.51.0,qiskit-2.6.1*,qiskit_aer-0.18.2",
+  "timestamps": {
+   "created": "2026-12-12T15:47:31.141322Z",
+   "finished": "2026-12-12T15:47:50.082657Z",
+   "running": "2026-12-12T15:47:32.835511Z"
+  },
+  "usage": {
+   "details": [
+    {
+     "metric": {
+      "id": "caffe3ca-729c-5750-8777-df63bbf8bfd9",
+      "value": 12
+     },
+     "unit": "resource_units",
+     "value": 0.190381
+    }
+   ],
+   "qpu_charge_time_seconds": 12,
+   "status": "complete",
+   "unit": "resource_units",
+   "value": 0.190381
+  }
+ },
+ "n_logical": 16,
+ "n_pubs": 32,
+ "omitted_arms": [],
+ "omitted_reason": null,
+ "options": {
+  "dd_sequence": "XY4",
+  "default_shots": 1000,
+  "dynamical_decoupling": true,
+  "gate_twirling": true,
+  "kind": "primary",
+  "measure_twirling": false,
+  "sampler": "qiskit_ibm_runtime.SamplerV2"
+ },
+ "parameters_sha256": "6ee9369d725492c91cfdd5fbcd6b234faee0b9886af634131ea78f3949b1b11c",
+ "plan": {
+  "plan": "open",
+  "pricing_type": "free"
+ },
+ "predictions_sha256": {
+  "circuit_list.json": "33c20f546a4812fa965c45a6ba1e19814b2ee039f36a0342053fa4b8f7147270",
+  "predictions_stage0.json": "1d6f0ac780db2718d8b1b7c26e553b4f0463ee9a82770ff4f6ac72d348def3fd",
+  "predictions_stage1.json": "1593c706ae6af2e181c864ef3affe7ed9aad6ac78f103029b905ba1c076d2d62",
+  "predictions_stage2.json": "8fffcaae69d08f99ad2efeadbdeea670b89ee41e05b1542833b56e9160b1a031"
+ },
+ "preflight": {
+  "bytes": 18760,
+  "checks": [
+   "SamplerPub.coerce",
+   "validate_classical_registers",
+   "validate_no_dd_with_dynamic_circuits",
+   "validate_rzz_pubs",
+   "validate_isa_circuits",
+   "check_faulty",
+   "RuntimeEncoder (the request body as bytes)"
+  ],
+  "seconds": 0.0,
+  "simulator": false
+ },
+ "preregistration": {
+  "adopted_by": "Joey Messina",
+  "adopted_date": "2026-12-12",
+  "commit": "22cf4988ce797d46c5ef89f48e504d437738bc85",
+  "parameters_backend": "ibm_marrakesh",
+  "parameters_file": "preregistration/parameters_su3_round1.json",
+  "parameters_sha256": "6ee9369d725492c91cfdd5fbcd6b234faee0b9886af634131ea78f3949b1b11c",
+  "path": "preregistration/PREREGISTRATION_su3_round1.md",
+  "problems": [],
+  "sha256": "5ec710c2e3e013cf01ea7c54ac435cc994ffdbfc9afa341e9913d21cb0ad8d3b",
+  "status": "ADOPTED"
+ },
+ "pubs": [
+  [
+   "s0_all_zeros",
+   "A",
+   "211ff19ff4e74d65a4831119e0ff5394cccf4255f92ae28ab7881c87c7502dfa"
+  ],
+  [
+   "s0_all_zeros",
+   "B",
+   "0f270bdc1eeeec00f4a7c99f5512e130a3791cb83ddfe2bd16e9e87b2ab235b0"
+  ],
+  [
+   "s0_walk_0",
+   "A",
+   "a0dab795f49806044078dd1745acb6821342089e182fd31cd57c0be3061fdfb7"
+  ],
+  [
+   "s0_walk_0",
+   "B",
+   "357e682fd4675ad850a42082f0f264256e683eeba3af054cecd9d47055e5ddb3"
+  ],
+  [
+   "s0_walk_1",
+   "A",
+   "9f8ea046a56fe1f272c37194fc1699124196e59b8218ca90393303e817474d28"
+  ],
+  [
+   "s0_walk_1",
+   "B",
+   "47db76ddb49496acb1c92bd9959d9bcf27e5906c8852198f7621c88a44e9df55"
+  ],
+  [
+   "s0_walk_2",
+   "A",
+   "0a96faa7ecf0264b278a7ba855131b67123a0a84b41bb618fc692f3e60b403cb"
+  ],
+  [
+   "s0_walk_2",
+   "B",
+   "20a657a54c11668f8d22df06c1f3033b82d527757bd9b665c0950bd12c0a44da"
+  ],
+  [
+   "s0_cal_fin0",
+   "A",
+   "211ff19ff4e74d65a4831119e0ff5394cccf4255f92ae28ab7881c87c7502dfa"
+  ],
+  [
+   "s0_cal_fin0",
+   "B",
+   "0f270bdc1eeeec00f4a7c99f5512e130a3791cb83ddfe2bd16e9e87b2ab235b0"
+  ],
+  [
+   "s0_cal_fin1",
+   "A",
+   "ac3ef39b7c99cd4d64849d2cb73683ff879018b14e48c1606bcf55114caf10a9"
+  ],
+  [
+   "s0_cal_fin1",
+   "B",
+   "16f88ca2eba41d5eb3f705925dd7b2f3045cc2d7710138df0f91ad922daff0d4"
+  ],
+  [
+   "s0_mcm_prep0_0",
+   "A",
+   "a6fa17061dbeb53f9877ace9b452ccb8a784e813401005dd5d8ca30bf8daccbc"
+  ],
+  [
+   "s0_mcm_prep0_0",
+   "B",
+   "cad1d19cb7897a62e8a43e4d6c00c8db9eb4a13575d3c2bc6fe89c3f511775b8"
+  ],
+  [
+   "s0_mcm_prep1_0",
+   "A",
+   "dcfd328b83767bdd4c8dd0f0c6c09b13a5361806d48131ad033fc27c17813618"
+  ],
+  [
+   "s0_mcm_prep1_0",
+   "B",
+   "fe322f518eda1f750a7f3f16db3a366bd1638f4f225cb38dd02da063d77fa14e"
+  ],
+  [
+   "s0_mcm_flip_0",
+   "A",
+   "9474d47eb6bb6a1b116f66aea00cec714ed24d192954fd51be582de86346bc98"
+  ],
+  [
+   "s0_mcm_flip_0",
+   "B",
+   "6b0c98b10cfcf7047bb4084cee788e56e90570645edc5410a6bf5b08a2ebdf60"
+  ],
+  [
+   "s0_spect_0",
+   "A",
+   "071fb9e6eb189fc6fc3e1db853c6194c35d259d1e180e7dc1e0ce092c68fb1fe"
+  ],
+  [
+   "s0_spect_0",
+   "B",
+   "299f737a8234a4f81c1bc1c897699f85047efff28a89012f22ee80b4a3b9d841"
+  ],
+  [
+   "s0_mcm_prep0_1",
+   "A",
+   "5a2bf13dca23180c45791370b8401a01351026bc70a444bddba04661a407ce5e"
+  ],
+  [
+   "s0_mcm_prep0_1",
+   "B",
+   "a8913c5e2beb162c1f245d348dac35988fd188a05a61ace037e9205c54dcb6f3"
+  ],
+  [
+   "s0_mcm_prep1_1",
+   "A",
+   "b828c435d3c24a4cf067f4723939475379fef30e00aad479dbbeecd52778ac50"
+  ],
+  [
+   "s0_mcm_prep1_1",
+   "B",
+   "5138d0cf568a300243dbabf87fc4bada117bc738a1e9c17012f8e8102362cf45"
+  ],
+  [
+   "s0_mcm_flip_1",
+   "A",
+   "88cb0b259dbe46402c54935153ec19ae140c446119160f3f57a53f8e0e53146e"
+  ],
+  [
+   "s0_mcm_flip_1",
+   "B",
+   "97dbff7d9393bdd9119be6c24c0b500bab20f7e0d6a33d2c12f6688dd1129f3a"
+  ],
+  [
+   "s0_spect_1",
+   "A",
+   "29fe62cfe7aafd9387298a2f67f0a3cb7a3e565a9ef5d34639f0e2fc6ca64f9c"
+  ],
+  [
+   "s0_spect_1",
+   "B",
+   "ce15ae85c4f3040596738225ce06cff4a306502faa25c935427cba0324f390ce"
+  ],
+  [
+   "s0_known_a",
+   "A",
+   "63dc1296d114077dc63165c90b12ce735ce1021e7f2e6b35cc99b91b160a8885"
+  ],
+  [
+   "s0_known_a",
+   "B",
+   "373a0537d3b09e5cffca5038b97f1179c97149ff506b1a208fdd2f5174480651"
+  ],
+  [
+   "s0_known_b",
+   "A",
+   "d897ff59fbcdf96630fa637b7d831dc7272730a6aac3eb3d3d1d99d42f1b7f1c"
+  ],
+  [
+   "s0_known_b",
+   "B",
+   "eca9a9907a8b2735faa80c4ca3d8cca225e2e1c8b7ee52bb69c4e72094532bdd"
+  ]
+ ],
+ "raw_result_bytes": 38273,
+ "raw_result_file": "stage0/raw_result.json",
+ "raw_result_masked": false,
+ "raw_result_sha256": "a4993510350c72870ff7da3f52e35a24c56d11008f21239032c0c0f8189ae3d9",
+ "raw_result_unencoded": [],
+ "raw_result_utc": "2026-12-12T15:48:02Z",
+ "raw_results_before": [],
+ "refused_before": [],
+ "repo_commit": "22cf4988ce797d46c5ef89f48e504d437738bc85",
+ "sent_utc": "2026-12-12T15:47:31Z",
+ "shots_per_layout": 1000,
+ "software": {
+  "numpy": "2.5.4",
+  "qiskit": "2.6.1",
+  "qiskit-aer": "0.18.2",
+  "qiskit-ibm-runtime": "0.51.0",
+  "scipy": "1.18.1"
+ },
+ "stage": 0,
+ "stage2_after_stage1_not_passed": false,
+ "started_utc": "2026-12-12T15:47:30Z",
+ "submit_seconds": 0.8,
+ "usage": 12,
+ "usage_before": {
+  "consumed_s": 138.0,
+  "error": null,
+  "limit_s": 600.0,
+  "read": true,
+  "remaining_s": 462.0
+ },
+ "variant": "look"
+}
