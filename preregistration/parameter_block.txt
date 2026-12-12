@@ -1,8 +1,8 @@
 BEGIN PARAMETER BLOCK
-backend: none (draft)
-line A (x, y, z): none (draft)
-line B (x, y, z): none (draft)
-lines chosen by: none (draft)
+backend: ibm_marrakesh
+line A (x, y, z): 108, 107, 97
+line B (x, y, z): 7, 6, 5
+lines chosen by: ranking
 tau1: 0.050
 tau2: 0.040
 shots per line, Stage 0: 1000

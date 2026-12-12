@@ -1,6 +1,6 @@
 # Pre-registration, round 1: one SU(3) plaquette on an IBM Heron device (a device test)
 
-Status: DRAFT
+Status: ADOPTED 2026-12-12 by Joey Messina
 
 Drafted 2026-12-02 from `SPEC.md` (sections 1 to 18, the last of 11 and 12 December) and `DECISIONS.md`.
 A draft has no force. It takes effect when it is adopted before any data of this round exist: line 3 above is replaced with
@@ -561,7 +561,7 @@ The parameter file holds every parameter above, the sha256 of every file of the 
 prediction file and of the stored study files this text quotes and, for the named backend, the
 lines and the sha256 of every exported circuit.
 
-parameters_su3_round1.json sha256: f54121b66256f7c71394955d6c5064342a31141f225cbd0e9b1bf4f21f26b801
+parameters_su3_round1.json sha256: 6ee9369d725492c91cfdd5fbcd6b234faee0b9886af634131ea78f3949b1b11c
 
 The block below is written by the runner (`params`) and read back by its gate: a submission is
 refused unless the block here equals the one the code writes for the parameter file quoted above.
@@ -577,10 +577,10 @@ into line with it.
 
 ```
 BEGIN PARAMETER BLOCK
-backend: none (draft)
-line A (x, y, z): none (draft)
-line B (x, y, z): none (draft)
-lines chosen by: none (draft)
+backend: ibm_marrakesh
+line A (x, y, z): 108, 107, 97
+line B (x, y, z): 7, 6, 5
+lines chosen by: ranking
 tau1: 0.050
 tau2: 0.040
 shots per line, Stage 0: 1000
@@ -615,12 +615,24 @@ software: qiskit 2.6.1, qiskit-aer 0.18.2, qiskit-ibm-runtime 0.51.0, numpy 2.5.
 END PARAMETER BLOCK
 ```
 
-Backend: none yet. The file quoted above is the draft's: it names no backend and pins no
-exported circuit, so it cannot pass the runner's gate. After the export for the real backend
-(`README_RUN.md`, steps 5 to 7) the parameter file is written again, and the sha256 line, the
-block, this paragraph and the backend's name are replaced before adoption.
+Backend: `ibm_marrakesh`. Line A is the qubits 108, 107, 97 and line B the qubits 7, 6, 5 (x, y, z in
+that order): the two best separate lines by the ranking rule of `README_RUN.md`, step 5, on the
+calibration of 2026-12-12T06:48:40-08:00. The file quoted above pins this backend, these lines and
+the sha256 of every exported circuit (`isa/ibm_marrakesh`, 382 files).
 
-Predicted pass rates for the real lines (`README_RUN.md`, step 6): not yet computed.
+A first look, before this one: on the evening of 11 December (calibration of
+2026-12-11T21:00:51-08:00) the same rule had chosen the lines 107, 97, 87 and 53, 54, 55, and the
+predicted pass rates for them were 0.877 and 0.890 for Stage 1 in its looked form, 0.867 and 0.869
+in its recorded form, and 0.966 and 0.967 for Stage 2. Joey chose to look again the next morning
+and to go on with what that look showed; the tolerances were not changed. No job had been sent
+and no data existed at either time. The first export is kept outside the package and is not used.
+
+Predicted pass rates for the real lines (`README_RUN.md`, step 6), for a simulated device with exactly
+the calibration numbers of 2026-12-12T06:48:40-08:00 (10,000 trials for each figure; two ways of
+modelling the readout errors; a real device has errors this simulation leaves out): Stage 1 in its
+looked form 0.9324 and 0.9358, in its recorded form 0.9126 and 0.9169; Stage 2 0.9687 and 0.9683.
+The sampling error of each figure is about 0.003. The smallest Stage 1 tolerance on the 0.005 grid
+that passes 95 times in a hundred is 0.055; tau1 stays 0.050 (`DECISIONS.md`, B3).
 They are computed from `hardware_run/lines.json` as committed with this text; the runner leaves
 that file unchanged once the text is adopted.
 

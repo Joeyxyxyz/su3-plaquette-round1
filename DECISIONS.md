@@ -314,10 +314,12 @@ pre-registration stays a draft, and nothing was sent, committed or published.*
 
 *Joey, 11 December 2026: "Yes, un-park it." The run is planned. His answers to B2 to B9 of the same day are recorded below. Nothing was sent, committed or published on that day.*
 
+*Adopted on 2026-12-12 (UTC). Asked "Adopt the plan today? (Only if no job went to ibm_marrakesh from your account since 4pm yesterday.)", Joey answered "Adopt it". On that word the session wrote the status line of the pre-registration and made the adoption commit. From 00:00 UTC of that date B9 is in force, and Stage 0 is due within 14 days.*
+
 **B2. The backend.** The draft names none. The parameter file must be regenerated for the backend
 chosen (`README_RUN.md`, steps 5 to 7), so the choice comes before adoption.
 
-*Joey, 11 December 2026: `ibm_marrakesh` if his account offers it; otherwise the choice is made at step 5, before adoption.*
+*Joey, 11 December 2026: `ibm_marrakesh` if his account offers it; otherwise the choice is made at step 5, before adoption. 12 December 2026: his account offers it. The lines are A 108, 107, 97 and B 7, 6, 5, ranked on the calibration of 2026-12-12T06:48:40-08:00; a first look the evening before (lines 107, 97, 87 and 53, 54, 55) was set aside before adoption, as the pre-registration's Section 11 says.*
 
 **B3. The Stage 1 tolerance.** As drafted, τ1 = 0.050: a simulated faithful device passes about
 96 times in a hundred, one whose errors are all 1.5 times the snapshot's 86 to 93 times, and one
@@ -332,7 +334,7 @@ decide on. Either choice is defensible; it must be fixed before any data exist, 
 means changing the code, writing the parameter file again and rewriting Sections 6, 8 and 9 of
 the pre-registration.
 
-*Joey, 11 December 2026: keep τ1 = 0.050.*
+*Joey, 11 December 2026: keep τ1 = 0.050. 12 December 2026: `predict-passrate` gave 0.877 (lower figure) for Stage 1 on the first look and 0.932 on the second, against about 0.96 on the stored snapshots; asked whether to go on, to look again or to loosen, Joey looked again the next morning and went on ("so we can look right now this morning and go on"). τ1 stays 0.050.*
 
 **B4. Shots.** 4,000 per circuit costs about 220 s by the formula (330 s with a margin). 8,000
 would allow τ1 = 0.040 and τ2 = 0.030 and cost about 423 s (635 s with the margin), more than the
