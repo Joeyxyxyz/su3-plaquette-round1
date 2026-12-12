@@ -1,0 +1,18 @@
+# SU(3) one-plaquette device test, round 1 -- files that are never committed
+
+# the runner's session file (and its temporary copies) holds the pinned instance identifier
+hardware_run/**/session.json*
+# a copy of a run folder kept anywhere else in the package would carry its session file along (SPEC 17.7)
+session.json*
+
+# Python byte code (every command runs with -B; these catch a run without it)
+__pycache__/
+*.pyc
+
+# scratch folders of the builders, and local rehearsals made by run_su3.py rehearse
+notes/scratch-*/
+rehearsal/runner-*/
+
+# an IBM Cloud SDK settings file never belongs in the package (the runner refuses to contact the service while one
+# lies in the working folder or the home folder; SPEC 11.5)
+ibm-credentials.env

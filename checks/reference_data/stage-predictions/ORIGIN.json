@@ -1,0 +1,22 @@
+{
+ "purpose": "byte-for-byte copies of three reference outputs of the design work, read by tests/test_models.py (test_reference_scripts) so that the package verifies from any location; the test also compares each copy with its original when the design work is present beside the package",
+ "copied": "2026-12-02",
+ "sources": {
+  "stage1_predictions.json": {
+   "file": "yang-mills/qpu-2026-12-01/work/stage-predictions/stage1_predictions.json",
+   "made_by": "yang-mills/qpu-2026-12-01/work/stage-predictions/stage1_predictions.py",
+   "sha256": "97d45560e8f33cb1017b296e09a870dabffe03fcdf01f0fc385057e288854096"
+  },
+  "stage1_extra.json": {
+   "file": "yang-mills/qpu-2026-12-01/work/stage-predictions/stage1_extra.json",
+   "made_by": "yang-mills/qpu-2026-12-01/work/stage-predictions/stage1_extra.py",
+   "sha256": "d82c1e9829ffcc3f427f3039f8658d51ca0cd8d25e1991bb8589688673e073eb"
+  },
+  "stage2_predictions.json": {
+   "file": "yang-mills/qpu-2026-12-01/work/stage-predictions/stage2_predictions.json",
+   "made_by": "yang-mills/qpu-2026-12-01/work/stage-predictions/stage2_predictions.py",
+   "sha256": "9c8def326d2dc6030c69f64fa136006613f6837b190c217f5781b75d7fcbf4a6"
+  }
+ },
+ "paths_relative_to": "the math/ folder that holds quantum/su3_plaquette_round1/ (two folders above the package)"
+}

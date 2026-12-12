@@ -1,0 +1,387 @@
+{
+ "framing": "device test: the numbers of Z3 theories of the same form (one link cost e, one plaquette coupling x, the same with and without the fixed charges), compared with the exact numbers of the SU(3) circuits",
+ "candidates": [
+  {
+   "label": "previous Stage 2 times (3.5, 7, 10.5, 14)",
+   "t1": [
+    0.5,
+    1.0,
+    1.25,
+    2.0,
+    3.0
+   ],
+   "t2": [
+    3.5,
+    7.0,
+    10.5,
+    14.0
+   ],
+   "extra_t2": [],
+   "n_numbers": 23,
+   "ranges": [
+    {
+     "range": "near: e <= 3, |x| <= 1.5",
+     "margin": 0.06227485240878461,
+     "e": 2.8095797474215765,
+     "x": 0.897302024599958,
+     "worst": "s1_g150_L_t02000:correlation",
+     "search": {
+      "e_range": [
+       0.0005,
+       3.0
+      ],
+      "x_range": [
+       -1.5,
+       1.5
+      ],
+      "grid": [
+       601,
+       1501
+      ],
+      "n_starts": 600,
+      "n_polish": 12,
+      "method": "grid, batched pattern search, Nelder-Mead polish",
+      "note": "best theory found: an upper bound on the minimum over the scanned range"
+     }
+    },
+    {
+     "range": "middle: e <= 10, |x| <= 5",
+     "margin": 0.062274852408742754,
+     "e": 2.8095797474212736,
+     "x": 0.8973020246000033,
+     "worst": "s1_g150_Lstep_n02:correlation",
+     "search": {
+      "e_range": [
+       0.001,
+       10.0
+      ],
+      "x_range": [
+       -5.0,
+       5.0
+      ],
+      "grid": [
+       1001,
+       5001
+      ],
+      "n_starts": 600,
+      "n_polish": 12,
+      "method": "grid, batched pattern search, Nelder-Mead polish",
+      "note": "best theory found: an upper bound on the minimum over the scanned range"
+     }
+    },
+    {
+     "range": "wide: e <= 40, |x| <= 15",
+     "margin": 0.034474652102123304,
+     "e": 28.883320372384894,
+     "x": 10.30229916108772,
+     "worst": "s2_g150_Nstepx_n04:X",
+     "search": {
+      "e_range": [
+       0.0025,
+       40.0
+      ],
+      "x_range": [
+       -15.0,
+       15.0
+      ],
+      "grid": [
+       1601,
+       15001
+      ],
+      "n_starts": 600,
+      "n_polish": 12,
+      "method": "grid, batched pattern search, Nelder-Mead polish",
+      "note": "best theory found: an upper bound on the minimum over the scanned range"
+     }
+    }
+   ]
+  },
+  {
+   "label": "adopted Stage 2 times (amendment 5)",
+   "t1": [
+    0.5,
+    1.0,
+    1.25,
+    2.0,
+    3.0
+   ],
+   "t2": [
+    6.7,
+    10.3,
+    11.8,
+    18.1
+   ],
+   "extra_t2": [],
+   "n_numbers": 23,
+   "ranges": [
+    {
+     "range": "near: e <= 3, |x| <= 1.5",
+     "margin": 0.09793074966223758,
+     "e": 0.31469452986360835,
+     "x": 0.11604805795467685,
+     "worst": "s1_g150_Lstep_n04:correlation",
+     "search": {
+      "e_range": [
+       0.0005,
+       3.0
+      ],
+      "x_range": [
+       -1.5,
+       1.5
+      ],
+      "grid": [
+       601,
+       1501
+      ],
+      "n_starts": 600,
+      "n_polish": 12,
+      "method": "grid, batched pattern search, Nelder-Mead polish",
+      "note": "best theory found: an upper bound on the minimum over the scanned range"
+     }
+    },
+    {
+     "range": "middle: e <= 10, |x| <= 5",
+     "margin": 0.09793074966223358,
+     "e": 0.3146945298630377,
+     "x": 0.11604805795466983,
+     "worst": "s1_g150_Lstep_n04:correlation",
+     "search": {
+      "e_range": [
+       0.001,
+       10.0
+      ],
+      "x_range": [
+       -5.0,
+       5.0
+      ],
+      "grid": [
+       1001,
+       5001
+      ],
+      "n_starts": 600,
+      "n_polish": 12,
+      "method": "grid, batched pattern search, Nelder-Mead polish",
+      "note": "best theory found: an upper bound on the minimum over the scanned range"
+     }
+    },
+    {
+     "range": "wide: e <= 40, |x| <= 15",
+     "margin": 0.0979307496622639,
+     "e": 0.31469452986582963,
+     "x": 0.11604805795468935,
+     "worst": "s1_g150_Lstep_n04:correlation",
+     "search": {
+      "e_range": [
+       0.0025,
+       40.0
+      ],
+      "x_range": [
+       -15.0,
+       15.0
+      ],
+      "grid": [
+       1601,
+       15001
+      ],
+      "n_starts": 600,
+      "n_polish": 12,
+      "method": "grid, batched pattern search, Nelder-Mead polish",
+      "note": "best theory found: an upper bound on the minimum over the scanned range"
+     }
+    }
+   ]
+  },
+  {
+   "label": "best set found",
+   "t1": [
+    0.6,
+    2.05,
+    3.1,
+    4.4,
+    6.1
+   ],
+   "t2": [
+    14.0,
+    17.2,
+    19.9,
+    28.1
+   ],
+   "extra_t2": [],
+   "n_numbers": 23,
+   "ranges": [
+    {
+     "range": "near: e <= 3, |x| <= 1.5",
+     "margin": 0.09831445019951168,
+     "e": 0.32452371001384084,
+     "x": 0.1156210260331959,
+     "worst": "s1_g150_Lstep_n04:correlation",
+     "search": {
+      "e_range": [
+       0.0005,
+       3.0
+      ],
+      "x_range": [
+       -1.5,
+       1.5
+      ],
+      "grid": [
+       601,
+       1501
+      ],
+      "n_starts": 600,
+      "n_polish": 12,
+      "method": "grid, batched pattern search, Nelder-Mead polish",
+      "note": "best theory found: an upper bound on the minimum over the scanned range"
+     }
+    },
+    {
+     "range": "middle: e <= 10, |x| <= 5",
+     "margin": 0.09831445019950513,
+     "e": 0.3245237100132484,
+     "x": 0.11562102603318974,
+     "worst": "s1_g150_Lstep_n04:correlation",
+     "search": {
+      "e_range": [
+       0.001,
+       10.0
+      ],
+      "x_range": [
+       -5.0,
+       5.0
+      ],
+      "grid": [
+       1001,
+       5001
+      ],
+      "n_starts": 600,
+      "n_polish": 12,
+      "method": "grid, batched pattern search, Nelder-Mead polish",
+      "note": "best theory found: an upper bound on the minimum over the scanned range"
+     }
+    },
+    {
+     "range": "wide: e <= 40, |x| <= 15",
+     "margin": 0.09831445019954188,
+     "e": 0.3245237100159022,
+     "x": 0.11562102603319757,
+     "worst": "s1_g150_Lstep_n04:correlation",
+     "search": {
+      "e_range": [
+       0.0025,
+       40.0
+      ],
+      "x_range": [
+       -15.0,
+       15.0
+      ],
+      "grid": [
+       1601,
+       15001
+      ],
+      "n_starts": 600,
+      "n_polish": 12,
+      "method": "grid, batched pattern search, Nelder-Mead polish",
+      "note": "best theory found: an upper bound on the minimum over the scanned range"
+     }
+    }
+   ]
+  },
+  {
+   "label": "previous Stage 2 times plus one T reading at 6.0",
+   "t1": [
+    0.5,
+    1.0,
+    1.25,
+    2.0,
+    3.0
+   ],
+   "t2": [
+    3.5,
+    7.0,
+    10.5,
+    14.0
+   ],
+   "extra_t2": [
+    6.0
+   ],
+   "n_numbers": 24,
+   "ranges": [
+    {
+     "range": "near: e <= 3, |x| <= 1.5",
+     "margin": 0.09460853756838061,
+     "e": 0.3864563893184343,
+     "x": 0.12420350674185213,
+     "worst": "s1_g150_Lstep_n04:correlation",
+     "search": {
+      "e_range": [
+       0.0005,
+       3.0
+      ],
+      "x_range": [
+       -1.5,
+       1.5
+      ],
+      "grid": [
+       601,
+       1501
+      ],
+      "n_starts": 600,
+      "n_polish": 12,
+      "method": "grid, batched pattern search, Nelder-Mead polish",
+      "note": "best theory found: an upper bound on the minimum over the scanned range"
+     }
+    },
+    {
+     "range": "middle: e <= 10, |x| <= 5",
+     "margin": 0.09460853756838417,
+     "e": 0.3864563893183361,
+     "x": 0.1242035067418448,
+     "worst": "s1_g150_Lstep_n04:correlation",
+     "search": {
+      "e_range": [
+       0.001,
+       10.0
+      ],
+      "x_range": [
+       -5.0,
+       5.0
+      ],
+      "grid": [
+       1001,
+       5001
+      ],
+      "n_starts": 600,
+      "n_polish": 12,
+      "method": "grid, batched pattern search, Nelder-Mead polish",
+      "note": "best theory found: an upper bound on the minimum over the scanned range"
+     }
+    },
+    {
+     "range": "wide: e <= 40, |x| <= 15",
+     "margin": 0.07620923198061769,
+     "e": 33.98702037504907,
+     "x": 10.959867110190652,
+     "worst": "s1_g150_Lstep_n04:correlation",
+     "search": {
+      "e_range": [
+       0.0025,
+       40.0
+      ],
+      "x_range": [
+       -15.0,
+       15.0
+      ],
+      "grid": [
+       1601,
+       15001
+      ],
+      "n_starts": 600,
+      "n_polish": 12,
+      "method": "grid, batched pattern search, Nelder-Mead polish",
+      "note": "best theory found: an upper bound on the minimum over the scanned range"
+     }
+    }
+   ]
+  }
+ ]
+}

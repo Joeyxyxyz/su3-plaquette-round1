@@ -1,0 +1,5228 @@
+{
+ "stage": 1,
+ "n_circuits": 131,
+ "scored_names": [
+  "s1_g100_L_t00500:second_reading",
+  "s1_g100_L_t00500:correlation",
+  "s1_g100_L_t01000:second_reading",
+  "s1_g100_L_t01000:correlation",
+  "s1_g100_L_t01250:second_reading",
+  "s1_g100_L_t01250:correlation",
+  "s1_g100_L_t02000:second_reading",
+  "s1_g100_L_t02000:correlation",
+  "s1_g100_L_t03000:second_reading",
+  "s1_g100_L_t03000:correlation",
+  "s1_g100_Ustep_n02:A",
+  "s1_g100_Ustep_n04:A",
+  "s1_g100_Lstep_n02:second_reading",
+  "s1_g100_Lstep_n02:correlation",
+  "s1_g100_Lstep_n04:second_reading",
+  "s1_g100_Lstep_n04:correlation",
+  "s1_g150_L_t00500:second_reading",
+  "s1_g150_L_t00500:correlation",
+  "s1_g150_L_t01000:second_reading",
+  "s1_g150_L_t01000:correlation",
+  "s1_g150_L_t01250:second_reading",
+  "s1_g150_L_t01250:correlation",
+  "s1_g150_L_t02000:second_reading",
+  "s1_g150_L_t02000:correlation",
+  "s1_g150_L_t03000:second_reading",
+  "s1_g150_L_t03000:correlation",
+  "s1_g150_Ustep_n02:A",
+  "s1_g150_Ustep_n04:A",
+  "s1_g150_Lstep_n02:second_reading",
+  "s1_g150_Lstep_n02:correlation",
+  "s1_g150_Lstep_n04:second_reading",
+  "s1_g150_Lstep_n04:correlation"
+ ],
+ "key_format": "'mid=<bits> fin=<bits> rec=<bits>': registers present only, in the order mid, fin, rec; each register most significant bit first (fin=10 means fin[1]=q1=1, fin[0]=q0=0)",
+ "json_floor": 1e-15,
+ "software": {
+  "qiskit": "2.6.1",
+  "qiskit-aer": "0.18.2",
+  "qiskit-ibm-runtime": "0.51.0",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1"
+ },
+ "parameter_sha256": "4e0443f037e76d73ba5fcadc3396bab0fc7bdce047f83f0a9431d83e8766c86d",
+ "code_sha256": {
+  "su3models.py": "d1503caaf092cfb669a9a4988d6e1db53db43dcb62f6ed69355e78aa2104f96f",
+  "su3circuits.py": "70cbcbdaae9a7016bc06fe388dc65e0385e699cd7f73af78aade084b4b07af51",
+  "su3predict.py": "553c6083eb2baad16d73c4d720df54756e5fb3c4a39827f95c5d80b3169131d4",
+  "su3manifest.py": "2c7e723cf3995747145721afab587f2029709cae3376f6dfc0a170f06abb06a4",
+  "su3quantities.py": "109777083dbc619e98296a3173285cc0bd8b2e92fda05ca0eda0c3fb19443c81"
+ },
+ "framing": "device test: exact outcome distributions of the circuits as built",
+ "logical_hash_delay_ns": 2584,
+ "logical_hash_note": "qpy_sha256 is the sha256 of the logical circuit (QPY, this qiskit version) built with the default idle delay of 2584 ns; only the idle arms (I) depend on the delay, and their logical hashes differ for another delay while no prediction changes.  A pre-registration pins the hashes of the exported circuits for the named backend (isa/<backend>/index_stage<k>.json, built with that backend's own delay; see su3manifest.pinned_hashes).",
+ "circuits": {
+  "s1_cal_fin0": {
+   "qpy_sha256": "4e6c426df2d5b7752f1e8cfa081886e1d8290ae527bb13743419ff2c1cba0695",
+   "arm": "cal_fin0",
+   "g2": null,
+   "param": null,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": true,
+    "twin": false,
+    "variant": null,
+    "expected": "fin=00"
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 1.0
+   },
+   "quantities": {
+    "bit1_fin0": 0.0,
+    "bit1_fin1": 0.0,
+    "p_expected": 1.0,
+    "A": 1.0,
+    "P_fin_00": 1.0,
+    "P_fin_01": 0.0,
+    "P_fin_10": 0.0,
+    "P_fin_11": 0.0
+   }
+  },
+  "s1_cal_fin1": {
+   "qpy_sha256": "8a28d597dbc58f363e5cdb86d5086459e7a215be667f22ff9a2eaea6465bbdbd",
+   "arm": "cal_fin1",
+   "g2": null,
+   "param": null,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": true,
+    "twin": false,
+    "variant": null,
+    "expected": "fin=11"
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=11": 1.0
+   },
+   "quantities": {
+    "bit1_fin0": 1.0,
+    "bit1_fin1": 1.0,
+    "p_expected": 1.0,
+    "A": -1.0,
+    "P_fin_00": 0.0,
+    "P_fin_01": 0.0,
+    "P_fin_10": 0.0,
+    "P_fin_11": 1.0
+   }
+  },
+  "s1_cal_mid0": {
+   "qpy_sha256": "ff0e81f225bc7009158f42bce959be4c491f4778b36a536f8404ecec838f82fe",
+   "arm": "cal_mid0",
+   "g2": null,
+   "param": null,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "mid": 1,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": true,
+    "twin": false,
+    "variant": null,
+    "expected": "mid=0 fin=00"
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=0 fin=00": 1.0
+   },
+   "quantities": {
+    "bit1_mid0": 0.0,
+    "bit1_fin0": 0.0,
+    "bit1_fin1": 0.0,
+    "p_expected": 1.0,
+    "A": 1.0,
+    "P_fin_00": 1.0,
+    "P_fin_01": 0.0,
+    "P_fin_10": 0.0,
+    "P_fin_11": 0.0
+   }
+  },
+  "s1_cal_mid1": {
+   "qpy_sha256": "1f3f7fb929bca3241625c298bbbc55299933f0c1470e4b18a07d17397de6a701",
+   "arm": "cal_mid1",
+   "g2": null,
+   "param": null,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "mid": 1,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": true,
+    "twin": false,
+    "variant": null,
+    "expected": "mid=1 fin=10"
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=1 fin=10": 1.0
+   },
+   "quantities": {
+    "bit1_mid0": 1.0,
+    "bit1_fin0": 0.0,
+    "bit1_fin1": 1.0,
+    "p_expected": 1.0,
+    "A": -1.0,
+    "P_fin_00": 0.0,
+    "P_fin_01": 0.0,
+    "P_fin_10": 1.0,
+    "P_fin_11": 0.0
+   }
+  },
+  "s1_cal_rec0": {
+   "qpy_sha256": "b5b65be502590d0a213823acaef51db45828eaa6573fe06a6474ecf3c6d827ae",
+   "arm": "cal_rec0",
+   "g2": null,
+   "param": null,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2,
+    "rec": 1
+   },
+   "meta": {
+    "calibration": true,
+    "twin": false,
+    "variant": null,
+    "expected": "fin=00 rec=0"
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00 rec=0": 1.0
+   },
+   "quantities": {
+    "bit1_fin0": 0.0,
+    "bit1_fin1": 0.0,
+    "bit1_rec0": 0.0,
+    "p_expected": 1.0,
+    "A": 1.0,
+    "P_fin_00": 1.0,
+    "P_fin_01": 0.0,
+    "P_fin_10": 0.0,
+    "P_fin_11": 0.0
+   }
+  },
+  "s1_cal_rec1": {
+   "qpy_sha256": "0014a200429143890707e313d3f51aff9b164c2cd29b3f807f2208c25d847757",
+   "arm": "cal_rec1",
+   "g2": null,
+   "param": null,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2,
+    "rec": 1
+   },
+   "meta": {
+    "calibration": true,
+    "twin": false,
+    "variant": null,
+    "expected": "fin=00 rec=1"
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00 rec=1": 1.0
+   },
+   "quantities": {
+    "bit1_fin0": 0.0,
+    "bit1_fin1": 0.0,
+    "bit1_rec0": 1.0,
+    "p_expected": 1.0,
+    "A": 1.0,
+    "P_fin_00": 1.0,
+    "P_fin_01": 0.0,
+    "P_fin_10": 0.0,
+    "P_fin_11": 0.0
+   }
+  },
+  "s1_g100_U": {
+   "qpy_sha256": "45fe13ea57de5a0988b3e75e657e0fa6829b70adbfb3484c13997ffb5fb43ffa",
+   "arm": "U",
+   "g2": 1.0,
+   "param": null,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9088836685105877,
+    "fin=01": 0.0013557929373111783,
+    "fin=10": 0.08911288224980769,
+    "fin=11": 0.0006476563022932589
+   },
+   "quantities": {
+    "bit1_fin0": 0.0020034492396044374,
+    "bit1_fin1": 0.08976053855210096,
+    "A": 0.8204789228957982,
+    "P_fin_00": 0.9088836685105879,
+    "P_fin_01": 0.0013557929373111785,
+    "P_fin_10": 0.0891128822498077,
+    "P_fin_11": 0.000647656302293259
+   }
+  },
+  "s1_g100_L_t00500": {
+   "qpy_sha256": "c8d2f21c09a399df090377b84a6719eadcb5b7c4663449a82babc3bf411ce6b4",
+   "arm": "L",
+   "g2": 1.0,
+   "param": 0.5,
+   "basis": "z",
+   "scored": true,
+   "scored_quantities": [
+    "second_reading",
+    "correlation"
+   ],
+   "registers": {
+    "mid": 1,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=0 fin=00": 0.8101352413287197,
+    "mid=0 fin=01": 0.004167381513323304,
+    "mid=0 fin=10": 0.09539500146985132,
+    "mid=0 fin=11": 0.0005418371360041452,
+    "mid=1 fin=00": 0.009358929925276531,
+    "mid=1 fin=01": 0.008644266265452042,
+    "mid=1 fin=10": 0.07024343697209626,
+    "mid=1 fin=11": 0.001513905389276032
+   },
+   "quantities": {
+    "bit1_mid0": 0.08976053855210092,
+    "bit1_fin0": 0.014867390304055534,
+    "bit1_fin1": 0.16769418096722785,
+    "A": 0.6646116380655442,
+    "P_fin_00": 0.8194941712539968,
+    "P_fin_01": 0.012811647778775354,
+    "P_fin_10": 0.1656384384419477,
+    "P_fin_11": 0.0020557425252801785,
+    "first_reading": 0.8204789228957982,
+    "second_reading": 0.6646116380655442,
+    "correlation": 0.7721199304068318,
+    "second_given_first_plus": 0.789205274723531,
+    "second_given_first_minus": -0.5988616717071333
+   }
+  },
+  "s1_g100_L_t01000": {
+   "qpy_sha256": "c56bcd03f57db51395b72342069209c6ff17f0e9a1bbef35c664f6b65e2d075f",
+   "arm": "L",
+   "g2": 1.0,
+   "param": 1.0,
+   "basis": "z",
+   "scored": true,
+   "scored_quantities": [
+    "second_reading",
+    "correlation"
+   ],
+   "registers": {
+    "mid": 1,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=0 fin=00": 0.655675424024109,
+    "mid=0 fin=01": 0.017283579262517633,
+    "mid=0 fin=10": 0.22990265758018522,
+    "mid=0 fin=11": 0.007377800581086797,
+    "mid=1 fin=00": 0.024373376881059557,
+    "mid=1 fin=01": 0.009477645208650914,
+    "mid=1 fin=10": 0.051517260817285845,
+    "mid=1 fin=11": 0.004392255645104547
+   },
+   "quantities": {
+    "bit1_mid0": 0.08976053855210091,
+    "bit1_fin0": 0.03853128069735991,
+    "bit1_fin1": 0.29318997462366253,
+    "A": 0.41362005075267494,
+    "P_fin_00": 0.680048800905169,
+    "P_fin_01": 0.02676122447116856,
+    "P_fin_10": 0.28141991839747116,
+    "P_fin_11": 0.01177005622619135,
+    "first_reading": 0.8204789228957982,
+    "second_reading": 0.41362005075267494,
+    "correlation": 0.4577370394980348,
+    "second_given_first_plus": 0.4786416801050682,
+    "second_given_first_minus": -0.24574824002282722
+   }
+  },
+  "s1_g100_L_t01250": {
+   "qpy_sha256": "0f041561d103ca2d5f459c989eb0b7fc05cfd21fadb580aeeaa891b78d9fc287",
+   "arm": "L",
+   "g2": 1.0,
+   "param": 1.25,
+   "basis": "z",
+   "scored": true,
+   "scored_quantities": [
+    "second_reading",
+    "correlation"
+   ],
+   "registers": {
+    "mid": 1,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=0 fin=00": 0.617096792844743,
+    "mid=0 fin=01": 0.010637443813642022,
+    "mid=0 fin=10": 0.2747343478624352,
+    "mid=0 fin=11": 0.007770876927078776,
+    "mid=1 fin=00": 0.02838864040338449,
+    "mid=1 fin=01": 0.004969293942235653,
+    "mid=1 fin=10": 0.05237129660269395,
+    "mid=1 fin=11": 0.004031307603786748
+   },
+   "quantities": {
+    "bit1_mid0": 0.08976053855210085,
+    "bit1_fin0": 0.027408922286743204,
+    "bit1_fin1": 0.33890782899599475,
+    "A": 0.3221843420080105,
+    "P_fin_00": 0.6454854332481276,
+    "P_fin_01": 0.015606737755877679,
+    "P_fin_10": 0.32710564446512924,
+    "P_fin_11": 0.011802184530865527,
+    "first_reading": 0.8204789228957984,
+    "second_reading": 0.3221843420080105,
+    "correlation": 0.3682736817297316,
+    "second_given_first_plus": 0.37927273700013214,
+    "second_given_first_minus": -0.25673497767044307
+   }
+  },
+  "s1_g100_L_t02000": {
+   "qpy_sha256": "a51f604d61f9080109d7e7ec97c45ccca1f5c75ba3276a82b4fbb5a083642ded",
+   "arm": "L",
+   "g2": 1.0,
+   "param": 2.0,
+   "basis": "z",
+   "scored": true,
+   "scored_quantities": [
+    "second_reading",
+    "correlation"
+   ],
+   "registers": {
+    "mid": 1,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=0 fin=00": 0.7743381420746573,
+    "mid=0 fin=01": 0.005379023651643973,
+    "mid=0 fin=10": 0.12766207076822014,
+    "mid=0 fin=11": 0.0028602249533770012,
+    "mid=1 fin=00": 0.013156019354729648,
+    "mid=1 fin=01": 0.0020297959462532806,
+    "mid=1 fin=10": 0.07376627812018072,
+    "mid=1 fin=11": 0.0008084451309371952
+   },
+   "quantities": {
+    "bit1_mid0": 0.0897605385521009,
+    "bit1_fin0": 0.011077489682211457,
+    "bit1_fin1": 0.2050970189727152,
+    "A": 0.5898059620545696,
+    "P_fin_00": 0.7874941614293876,
+    "P_fin_01": 0.007408819597897259,
+    "P_fin_10": 0.201428348888401,
+    "P_fin_11": 0.003668670084314199,
+    "first_reading": 0.8204789228957982,
+    "second_reading": 0.5898059620545696,
+    "correlation": 0.7085837779548396,
+    "second_given_first_plus": 0.7132132779346259,
+    "second_given_first_minus": -0.6616371615870278
+   }
+  },
+  "s1_g100_L_t03000": {
+   "qpy_sha256": "bb07e10aa1de7236c015c06a025cb4d0a4061a6de0d281d7e7582bdabaff8d0e",
+   "arm": "L",
+   "g2": 1.0,
+   "param": 3.0,
+   "basis": "z",
+   "scored": true,
+   "scored_quantities": [
+    "second_reading",
+    "correlation"
+   ],
+   "registers": {
+    "mid": 1,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=0 fin=00": 0.8518331705368927,
+    "mid=0 fin=01": 0.0068797158639255646,
+    "mid=0 fin=10": 0.04758805877569639,
+    "mid=0 fin=11": 0.003938516271383726,
+    "mid=1 fin=00": 0.005246080690676994,
+    "mid=1 fin=01": 0.006756491640829547,
+    "mid=1 fin=10": 0.07493686539296342,
+    "mid=1 fin=11": 0.0028211008276308918
+   },
+   "quantities": {
+    "bit1_mid0": 0.08976053855210092,
+    "bit1_fin0": 0.020395824603769746,
+    "bit1_fin1": 0.12928454126767452,
+    "A": 0.741430917464651,
+    "P_fin_00": 0.8570792512275703,
+    "P_fin_01": 0.013636207504755122,
+    "P_fin_10": 0.12252492416865991,
+    "P_fin_11": 0.006759617099014623,
+    "first_reading": 0.8204789228957982,
+    "second_reading": 0.741430917464651,
+    "correlation": 0.8729417052428265,
+    "second_given_first_plus": 0.8867845721276071,
+    "second_given_first_minus": -0.7325646096800158
+   }
+  },
+  "s1_g100_L_t07000": {
+   "qpy_sha256": "80de1937b0fcd03eacb05057dd91c00e9bf35b3f3db6520fc6ac90186677d746",
+   "arm": "L",
+   "g2": 1.0,
+   "param": 7.0,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "mid": 1,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=0 fin=00": 0.6883240972585344,
+    "mid=0 fin=01": 0.0019027805443510262,
+    "mid=0 fin=10": 0.21957984030408118,
+    "mid=0 fin=11": 0.00043274334093195983,
+    "mid=1 fin=00": 0.021756706172787424,
+    "mid=1 fin=01": 0.0002315539908563165,
+    "mid=1 fin=10": 0.0676797685069306,
+    "mid=1 fin=11": 9.250988152653984e-05
+   },
+   "quantities": {
+    "bit1_mid0": 0.08976053855210094,
+    "bit1_fin0": 0.002659587757665844,
+    "bit1_fin1": 0.2877848620334704,
+    "A": 0.4244302759330591,
+    "P_fin_00": 0.7100808034313223,
+    "P_fin_01": 0.002134334535207344,
+    "P_fin_10": 0.2872596088110119,
+    "P_fin_11": 0.0005252532224585,
+    "first_reading": 0.8204789228957982,
+    "second_reading": 0.4244302759330591,
+    "correlation": 0.515998312382686,
+    "second_given_first_plus": 0.5165830686025328,
+    "second_given_first_minus": -0.5100684439213606
+   }
+  },
+  "s1_g100_Ustep_n02": {
+   "qpy_sha256": "b2dbc05ed1d8b089ea00506d1c0600f9f30e54527e8f0e0e70e194cdb106b025",
+   "arm": "Ustep",
+   "g2": 1.0,
+   "param": 2,
+   "basis": "z",
+   "scored": true,
+   "scored_quantities": [
+    "A"
+   ],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9086539596197794,
+    "fin=01": 0.0014775112807598795,
+    "fin=10": 0.08912849011232514,
+    "fin=11": 0.0007400389871251612
+   },
+   "quantities": {
+    "bit1_fin0": 0.0022175502678850635,
+    "bit1_fin1": 0.08986852909945124,
+    "A": 0.8202629418010975,
+    "P_fin_00": 0.9086539596197888,
+    "P_fin_01": 0.0014775112807598949,
+    "P_fin_10": 0.08912849011232607,
+    "P_fin_11": 0.0007400389871251689
+   }
+  },
+  "s1_g100_Ustep_n04": {
+   "qpy_sha256": "6e5ee908a1aeee6bdd2b50b0327f384cd49cac911996b69b67a7f9f7a8659477",
+   "arm": "Ustep",
+   "g2": 1.0,
+   "param": 4,
+   "basis": "z",
+   "scored": true,
+   "scored_quantities": [
+    "A"
+   ],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9078297341947198,
+    "fin=01": 0.0014579771061681893,
+    "fin=10": 0.09001727062232161,
+    "fin=11": 0.0006950180767697782
+   },
+   "quantities": {
+    "bit1_fin0": 0.002152995182938012,
+    "bit1_fin1": 0.09071228869909326,
+    "A": 0.8185754226018135,
+    "P_fin_00": 0.9078297341947386,
+    "P_fin_01": 0.0014579771061682195,
+    "P_fin_10": 0.09001727062232347,
+    "P_fin_11": 0.0006950180767697925
+   }
+  },
+  "s1_g100_Ustep_n08": {
+   "qpy_sha256": "56545c0e06c3605d4d14f53405194e108100029cb3f93622d76e44b1bb88e82d",
+   "arm": "Ustep",
+   "g2": 1.0,
+   "param": 8,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9075503666517787,
+    "fin=01": 0.0015497387550683426,
+    "fin=10": 0.09015978019882061,
+    "fin=11": 0.0007401143942899321
+   },
+   "quantities": {
+    "bit1_fin0": 0.0022898531493583717,
+    "bit1_fin1": 0.0908998945931144,
+    "A": 0.8182002108137713,
+    "P_fin_00": 0.9075503666518172,
+    "P_fin_01": 0.0015497387550684083,
+    "P_fin_10": 0.09015978019882444,
+    "P_fin_11": 0.0007401143942899636
+   }
+  },
+  "s1_g100_Ustep_n12": {
+   "qpy_sha256": "a16a673087a9644e94735c1bca6e32ba3946f130355decf4dc4bad14524f7601",
+   "arm": "Ustep",
+   "g2": 1.0,
+   "param": 12,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9088575642163673,
+    "fin=01": 0.0014445464609763948,
+    "fin=10": 0.08899855955628118,
+    "fin=11": 0.0006993297663144624
+   },
+   "quantities": {
+    "bit1_fin0": 0.002143876227290987,
+    "bit1_fin1": 0.08969788932260109,
+    "A": 0.8206042213547978,
+    "P_fin_00": 0.9088575642164224,
+    "P_fin_01": 0.0014445464609764824,
+    "P_fin_10": 0.08899855955628658,
+    "P_fin_11": 0.0006993297663145047
+   }
+  },
+  "s1_g100_Lstep_n02": {
+   "qpy_sha256": "a338718f38a10d3ec8414ada0e458e278d6d02f926c8792c4c40c032ba270f46",
+   "arm": "Lstep",
+   "g2": 1.0,
+   "param": 2,
+   "basis": "z",
+   "scored": true,
+   "scored_quantities": [
+    "second_reading",
+    "correlation"
+   ],
+   "registers": {
+    "mid": 1,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=0 fin=00": 0.8409902551546481,
+    "mid=0 fin=01": 0.0019117120166978136,
+    "mid=0 fin=10": 0.06711484757946871,
+    "mid=0 fin=11": 0.00022264669707471269,
+    "mid=1 fin=00": 0.0064235318699454435,
+    "mid=1 fin=01": 0.006626656971800286,
+    "mid=1 fin=10": 0.07551985251300854,
+    "mid=1 fin=11": 0.0011904971973457855
+   },
+   "quantities": {
+    "bit1_mid0": 0.089760538552101,
+    "bit1_fin0": 0.009951512882918704,
+    "bit1_fin1": 0.14404784398689927,
+    "A": 0.7119043120262014,
+    "P_fin_00": 0.8474137870246026,
+    "P_fin_01": 0.00853836898849819,
+    "P_fin_10": 0.14263470009247878,
+    "P_fin_11": 0.001413143894420513,
+    "first_reading": 0.820478922895798,
+    "second_reading": 0.7119043120262014,
+    "correlation": 0.83922463376342,
+    "second_given_first_plus": 0.8520444407685164,
+    "second_given_first_minus": -0.7092221358682924
+   }
+  },
+  "s1_g100_Lstep_n04": {
+   "qpy_sha256": "1ca1a5c8e90017382b80198bf6b749633fafc3831ccfc7005c0c423ad62cf9a9",
+   "arm": "Lstep",
+   "g2": 1.0,
+   "param": 4,
+   "basis": "z",
+   "scored": true,
+   "scored_quantities": [
+    "second_reading",
+    "correlation"
+   ],
+   "registers": {
+    "mid": 1,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=0 fin=00": 0.7088548434774214,
+    "mid=0 fin=01": 0.015283622071860195,
+    "mid=0 fin=10": 0.1818859147130032,
+    "mid=0 fin=11": 0.004215081185594318,
+    "mid=1 fin=00": 0.019070651053645447,
+    "mid=1 fin=01": 0.011861476253096963,
+    "mid=1 fin=10": 0.05515820191381529,
+    "mid=1 fin=11": 0.003670209331541436
+   },
+   "quantities": {
+    "bit1_mid0": 0.08976053855210109,
+    "bit1_fin0": 0.035030388842093675,
+    "bit1_fin1": 0.24492940714395958,
+    "A": 0.5101411857120809,
+    "P_fin_00": 0.7279254945310828,
+    "P_fin_01": 0.027145098324957748,
+    "P_fin_10": 0.23704411662682365,
+    "P_fin_11": 0.007885290517135926,
+    "first_reading": 0.8204789228957979,
+    "second_reading": 0.5101411857120809,
+    "correlation": 0.5659337535893108,
+    "second_given_first_plus": 0.5910944234332038,
+    "second_given_first_minus": -0.31078561234815516
+   }
+  },
+  "s1_g100_Lstep_n08": {
+   "qpy_sha256": "f2754ab77da6ccbd2452268ea63e06a6f6b43b610d2e422845a72eca4f8a7a2e",
+   "arm": "Lstep",
+   "g2": 1.0,
+   "param": 8,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "mid": 1,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=0 fin=00": 0.6437904395046805,
+    "mid=0 fin=01": 0.0018182027510509023,
+    "mid=0 fin=10": 0.26338847782730224,
+    "mid=0 fin=11": 0.0012423413648278074,
+    "mid=1 fin=00": 0.026080262197076085,
+    "mid=1 fin=01": 0.000496277617680732,
+    "mid=1 fin=10": 0.06194773395114638,
+    "mid=1 fin=11": 0.001236264786194186
+   },
+   "quantities": {
+    "bit1_mid0": 0.08976053855210107,
+    "bit1_fin0": 0.004793086519753825,
+    "bit1_fin1": 0.3278148179294841,
+    "A": 0.34437036414103184,
+    "P_fin_00": 0.6698707017017842,
+    "P_fin_01": 0.00231448036873173,
+    "P_fin_10": 0.325336211778462,
+    "P_fin_11": 0.0024786061510220954,
+    "first_reading": 0.8204789228957978,
+    "second_reading": 0.34437036414103184,
+    "correlation": 0.4175852819862023,
+    "second_given_first_plus": 0.41854681015213685,
+    "second_given_first_minus": -0.40783466223675374
+   }
+  },
+  "s1_g100_Lstep_n12": {
+   "qpy_sha256": "06387032bc3f4b25ce4caf83cc8c0228397f99e4d96fbdc9f1e7a26f598acc52",
+   "arm": "Lstep",
+   "g2": 1.0,
+   "param": 12,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "mid": 1,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=0 fin=00": 0.8850007264347807,
+    "mid=0 fin=01": 0.004723004726158843,
+    "mid=0 fin=10": 0.01601447853233406,
+    "mid=0 fin=11": 0.004501251754567795,
+    "mid=1 fin=00": 0.0018167177293962758,
+    "mid=1 fin=01": 0.007815306355505034,
+    "mid=1 fin=10": 0.07384221007665284,
+    "mid=1 fin=11": 0.0062863043905415665
+   },
+   "quantities": {
+    "bit1_mid0": 0.08976053855210137,
+    "bit1_fin0": 0.023325867226774707,
+    "bit1_fin1": 0.10064424475410261,
+    "A": 0.7987115104917949,
+    "P_fin_00": 0.8868174441642328,
+    "P_fin_01": 0.012538311081664666,
+    "P_fin_10": 0.08985668860899257,
+    "P_fin_11": 0.01078755614511004,
+    "first_reading": 0.8204789228957973,
+    "second_reading": 0.7987115104917949,
+    "correlation": 0.9397044912563899,
+    "second_given_first_plus": 0.9549223448206273,
+    "second_given_first_minus": -0.7853839952328043
+   }
+  },
+  "s1_g100_refU_n02": {
+   "qpy_sha256": "4d58452c1a7385e8da4e036515bb07dc1f3698e9f86d35b63b555065e2530e8a",
+   "arm": "refU",
+   "g2": 1.0,
+   "param": 2,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9088836685105782,
+    "fin=01": 0.0013557929373111792,
+    "fin=10": 0.08911288224980679,
+    "fin=11": 0.0006476563022932571
+   },
+   "quantities": {
+    "bit1_fin0": 0.0020034492396044574,
+    "bit1_fin1": 0.08976053855210099,
+    "A": 0.820478922895798,
+    "P_fin_00": 0.9088836685105878,
+    "P_fin_01": 0.0013557929373111935,
+    "P_fin_10": 0.08911288224980773,
+    "P_fin_11": 0.0006476563022932639
+   }
+  },
+  "s1_g100_refU_n04": {
+   "qpy_sha256": "6701df6472fdb5147c32fdae41dab4635dbaa80e996c06be35ef8c03cf0154bd",
+   "arm": "refU",
+   "g2": 1.0,
+   "param": 4,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9088836685105699,
+    "fin=01": 0.0013557929373111983,
+    "fin=10": 0.0891128822498059,
+    "fin=11": 0.000647656302293254
+   },
+   "quantities": {
+    "bit1_fin0": 0.0020034492396044917,
+    "bit1_fin1": 0.08976053855210094,
+    "A": 0.8204789228957982,
+    "P_fin_00": 0.9088836685105879,
+    "P_fin_01": 0.0013557929373112251,
+    "P_fin_10": 0.08911288224980767,
+    "P_fin_11": 0.0006476563022932668
+   }
+  },
+  "s1_g100_refU_n08": {
+   "qpy_sha256": "608393332ac3a4c629bcd1e2b77ab1db44287fd2c4c71284dc2c90c5e781ebb8",
+   "arm": "refU",
+   "g2": 1.0,
+   "param": 8,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.908883668510551,
+    "fin=01": 0.001355792937311146,
+    "fin=10": 0.08911288224980425,
+    "fin=11": 0.0006476563022932436
+   },
+   "quantities": {
+    "bit1_fin0": 0.0020034492396044704,
+    "bit1_fin1": 0.08976053855210112,
+    "A": 0.8204789228957977,
+    "P_fin_00": 0.9088836685105877,
+    "P_fin_01": 0.0013557929373112006,
+    "P_fin_10": 0.08911288224980785,
+    "P_fin_11": 0.0006476563022932698
+   }
+  },
+  "s1_g100_refU_n12": {
+   "qpy_sha256": "8a0ed5bea829d6e3a4388b376bae3c6db43e528291bd3a1df486dc950b264847",
+   "arm": "refU",
+   "g2": 1.0,
+   "param": 12,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9088836685105302,
+    "fin=01": 0.0013557929373111343,
+    "fin=10": 0.08911288224980209,
+    "fin=11": 0.0006476563022932381
+   },
+   "quantities": {
+    "bit1_fin0": 0.0020034492396044995,
+    "bit1_fin1": 0.08976053855210102,
+    "A": 0.8204789228957979,
+    "P_fin_00": 0.9088836685105878,
+    "P_fin_01": 0.0013557929373112202,
+    "P_fin_10": 0.08911288224980773,
+    "P_fin_11": 0.0006476563022932792
+   }
+  },
+  "s1_g100_refL_n02": {
+   "qpy_sha256": "9aefd9327ac518ab518dc686ee4c9b484fa7df59ccfe52555cbc0dcbe91862c8",
+   "arm": "refL",
+   "g2": 1.0,
+   "param": 2,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "mid": 1,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=0 fin=00": 0.9088836685105788,
+    "mid=0 fin=01": 0.0013557929373111685,
+    "mid=1 fin=10": 0.08911288224980683,
+    "mid=1 fin=11": 0.0006476563022932499
+   },
+   "quantities": {
+    "bit1_mid0": 0.08976053855210099,
+    "bit1_fin0": 0.0020034492396044383,
+    "bit1_fin1": 0.08976053855210099,
+    "A": 0.820478922895798,
+    "P_fin_00": 0.9088836685105879,
+    "P_fin_01": 0.001355792937311182,
+    "P_fin_10": 0.08911288224980772,
+    "P_fin_11": 0.0006476563022932564,
+    "first_reading": 0.820478922895798,
+    "second_reading": 0.820478922895798,
+    "correlation": 1.0,
+    "second_given_first_plus": 1.0,
+    "second_given_first_minus": -1.0
+   }
+  },
+  "s1_g100_refL_n04": {
+   "qpy_sha256": "153de689c013f7f6a0e2f42432f0cb7ad151dc3143fc4c2774530b8f70f2b13a",
+   "arm": "refL",
+   "g2": 1.0,
+   "param": 4,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "mid": 1,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=0 fin=00": 0.9088836685105685,
+    "mid=0 fin=01": 0.0013557929373111618,
+    "mid=1 fin=10": 0.0891128822498058,
+    "mid=1 fin=11": 0.0006476563022932433
+   },
+   "quantities": {
+    "bit1_mid0": 0.08976053855210096,
+    "bit1_fin0": 0.0020034492396044474,
+    "bit1_fin1": 0.08976053855210096,
+    "A": 0.8204789228957982,
+    "P_fin_00": 0.9088836685105879,
+    "P_fin_01": 0.0013557929373111907,
+    "P_fin_10": 0.0891128822498077,
+    "P_fin_11": 0.0006476563022932571,
+    "first_reading": 0.8204789228957982,
+    "second_reading": 0.8204789228957982,
+    "correlation": 1.0,
+    "second_given_first_plus": 1.0,
+    "second_given_first_minus": -1.0
+   }
+  },
+  "s1_g100_refL_n08": {
+   "qpy_sha256": "c5b4be75b7d000331974aac0d9dd79ac6831ad6cf436d26f002fe5ffaa42f634",
+   "arm": "refL",
+   "g2": 1.0,
+   "param": 8,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "mid": 1,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=0 fin=00": 0.9088836685105496,
+    "mid=0 fin=01": 0.0013557929373111705,
+    "mid=1 fin=10": 0.08911288224980388,
+    "mid=1 fin=11": 0.0006476563022932344
+   },
+   "quantities": {
+    "bit1_mid0": 0.0897605385521009,
+    "bit1_fin0": 0.0020034492396044895,
+    "bit1_fin1": 0.0897605385521009,
+    "A": 0.8204789228957983,
+    "P_fin_00": 0.9088836685105879,
+    "P_fin_01": 0.0013557929373112277,
+    "P_fin_10": 0.08911288224980764,
+    "P_fin_11": 0.0006476563022932617,
+    "first_reading": 0.8204789228957983,
+    "second_reading": 0.8204789228957983,
+    "correlation": 1.0,
+    "second_given_first_plus": 1.0,
+    "second_given_first_minus": -1.0
+   }
+  },
+  "s1_g100_refL_n12": {
+   "qpy_sha256": "187659f8df27d8a294e6955099fc12b1c5a5bf7202e8055de94b3be9dca0d251",
+   "arm": "refL",
+   "g2": 1.0,
+   "param": 12,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "mid": 1,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=0 fin=00": 0.9088836685105302,
+    "mid=0 fin=01": 0.0013557929373111425,
+    "mid=1 fin=10": 0.08911288224980192,
+    "mid=1 fin=11": 0.0006476563022932204
+   },
+   "quantities": {
+    "bit1_mid0": 0.08976053855210084,
+    "bit1_fin0": 0.0020034492396044904,
+    "bit1_fin1": 0.08976053855210084,
+    "A": 0.8204789228957984,
+    "P_fin_00": 0.908883668510588,
+    "P_fin_01": 0.0013557929373112288,
+    "P_fin_10": 0.08911288224980758,
+    "P_fin_11": 0.0006476563022932616,
+    "first_reading": 0.8204789228957984,
+    "second_reading": 0.8204789228957984,
+    "correlation": 1.0,
+    "second_given_first_plus": 1.0,
+    "second_given_first_minus": -1.0
+   }
+  },
+  "s1_g100_Kp_t00500": {
+   "qpy_sha256": "9886bb62c888eac9d7b55edf920fb19bb0b13806c72bf20f76a44345eb2d580d",
+   "arm": "Kp",
+   "g2": 1.0,
+   "param": 0.5,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.6700367739978421,
+    "fin=01": 0.016397622064078996,
+    "fin=10": 0.3103703642298875,
+    "fin=11": 0.003195239708190567
+   },
+   "quantities": {
+    "bit1_fin0": 0.019592861772269578,
+    "bit1_fin1": 0.3135656039380783,
+    "A": 0.37286879212384333,
+    "P_fin_00": 0.6700367739978427,
+    "P_fin_01": 0.01639762206407901,
+    "P_fin_10": 0.31037036422988773,
+    "P_fin_11": 0.0031952397081905694
+   }
+  },
+  "s1_g100_Kp_t01000": {
+   "qpy_sha256": "98ece9bd75cee255dccf6b6348782c8e4bda431a53bb9d652ceddd5d40e0604a",
+   "arm": "Kp",
+   "g2": 1.0,
+   "param": 1.0,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.5725374049810017,
+    "fin=01": 0.02989085341426068,
+    "fin=10": 0.38337002649296825,
+    "fin=11": 0.014201715111768891
+   },
+   "quantities": {
+    "bit1_fin0": 0.044092568526029594,
+    "bit1_fin1": 0.3975717416047373,
+    "A": 0.20485651679052533,
+    "P_fin_00": 0.5725374049810019,
+    "P_fin_01": 0.029890853414260694,
+    "P_fin_10": 0.3833700264929684,
+    "P_fin_11": 0.014201715111768898
+   }
+  },
+  "s1_g100_Kp_t01250": {
+   "qpy_sha256": "06c0591dc3a49128d8ecaca52aac610583412ebe486523c23c0bbf83e3757c79",
+   "arm": "Kp",
+   "g2": 1.0,
+   "param": 1.25,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.6191126168413295,
+    "fin=01": 0.012716597241268269,
+    "fin=10": 0.35730864445729393,
+    "fin=11": 0.01086214146010802
+   },
+   "quantities": {
+    "bit1_fin0": 0.023578738701376296,
+    "bit1_fin1": 0.36817078591740204,
+    "A": 0.26365842816519586,
+    "P_fin_00": 0.6191126168413297,
+    "P_fin_01": 0.012716597241268272,
+    "P_fin_10": 0.35730864445729404,
+    "P_fin_11": 0.010862141460108023
+   }
+  },
+  "s1_g100_Kp_t02000": {
+   "qpy_sha256": "33af91022608b31c961c4392457626af231b7c5cb66e01b0cee530110b4d9ff2",
+   "arm": "Kp",
+   "g2": 1.0,
+   "param": 2.0,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9487809181936719,
+    "fin=01": 0.004756622422372013,
+    "fin=10": 0.043144239690724485,
+    "fin=11": 0.0033182196932310106
+   },
+   "quantities": {
+    "bit1_fin0": 0.008074842115603028,
+    "bit1_fin1": 0.046462459383955525,
+    "A": 0.907075081232089,
+    "P_fin_00": 0.9487809181936725,
+    "P_fin_01": 0.004756622422372015,
+    "P_fin_10": 0.043144239690724506,
+    "P_fin_11": 0.0033182196932310124
+   }
+  },
+  "s1_g100_Kp_t03000": {
+   "qpy_sha256": "05da88bf1ee72d67e14bd9052243a57e8bb21ab469ed05704e18d2e95fc78643",
+   "arm": "Kp",
+   "g2": 1.0,
+   "param": 3.0,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.7338256730219289,
+    "fin=01": 0.01956262201567932,
+    "fin=10": 0.2371898066478218,
+    "fin=11": 0.00942189831456917
+   },
+   "quantities": {
+    "bit1_fin0": 0.028984520330248512,
+    "bit1_fin1": 0.24661170496239115,
+    "A": 0.5067765900752177,
+    "P_fin_00": 0.7338256730219295,
+    "P_fin_01": 0.019562622015679335,
+    "P_fin_10": 0.237189806647822,
+    "P_fin_11": 0.009421898314569178
+   }
+  },
+  "s1_g100_Km_t00500": {
+   "qpy_sha256": "5e7577a3740125ed1a6369efd5c7bb24430a9275142b69d0a14b0ae0fa7b82ea",
+   "arm": "Km",
+   "g2": 1.0,
+   "param": 0.5,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9689515685101504,
+    "fin=01": 0.0092256734934717,
+    "fin=10": 0.020906512654007635,
+    "fin=11": 0.000916245342369788
+   },
+   "quantities": {
+    "bit1_fin0": 0.010141918835841493,
+    "bit1_fin1": 0.021822757996377434,
+    "A": 0.9563544840072451,
+    "P_fin_00": 0.9689515685101509,
+    "P_fin_01": 0.009225673493471703,
+    "P_fin_10": 0.020906512654007645,
+    "P_fin_11": 0.0009162453423697884
+   }
+  },
+  "s1_g100_Km_t01000": {
+   "qpy_sha256": "89adab81ecb4ffdba89cbddc780f3432d004e1715a7f079c9567ac97b58859f7",
+   "arm": "Km",
+   "g2": 1.0,
+   "param": 1.0,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.7875601968293354,
+    "fin=01": 0.023631595528076407,
+    "fin=10": 0.17946981030197384,
+    "fin=11": 0.009338397340613796
+   },
+   "quantities": {
+    "bit1_fin0": 0.03296999286869023,
+    "bit1_fin1": 0.18880820764258774,
+    "A": 0.6223835847148246,
+    "P_fin_00": 0.7875601968293359,
+    "P_fin_01": 0.02363159552807642,
+    "P_fin_10": 0.17946981030197395,
+    "P_fin_11": 0.009338397340613801
+   }
+  },
+  "s1_g100_Km_t01250": {
+   "qpy_sha256": "df652d635866aa76779140481b0ed35c00dd404bf752c77e0881db59e112d99c",
+   "arm": "Km",
+   "g2": 1.0,
+   "param": 1.25,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.671858249654925,
+    "fin=01": 0.018496878270487085,
+    "fin=10": 0.2969026444729643,
+    "fin=11": 0.012742227601623028
+   },
+   "quantities": {
+    "bit1_fin0": 0.03123910587211013,
+    "bit1_fin1": 0.3096448720745875,
+    "A": 0.38071025585082496,
+    "P_fin_00": 0.6718582496549254,
+    "P_fin_01": 0.018496878270487096,
+    "P_fin_10": 0.2969026444729645,
+    "P_fin_11": 0.012742227601623034
+   }
+  },
+  "s1_g100_Km_t02000": {
+   "qpy_sha256": "f233fe63104e97890f395b01f00d9d060b4e75376c68d07464101796c109f06b",
+   "arm": "Km",
+   "g2": 1.0,
+   "param": 2.0,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.6262074046651023,
+    "fin=01": 0.010061016773422492,
+    "fin=10": 0.3597124580860774,
+    "fin=11": 0.004019120475397382
+   },
+   "quantities": {
+    "bit1_fin0": 0.014080137248819881,
+    "bit1_fin1": 0.3637315785614749,
+    "A": 0.2725368428770501,
+    "P_fin_00": 0.6262074046651026,
+    "P_fin_01": 0.010061016773422497,
+    "P_fin_10": 0.35971245808607755,
+    "P_fin_11": 0.004019120475397384
+   }
+  },
+  "s1_g100_Km_t03000": {
+   "qpy_sha256": "d09474beb758b255ae28628793d7d4278fd0b96a7d411eca8c1c559cfd6952f3",
+   "arm": "Km",
+   "g2": 1.0,
+   "param": 3.0,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9803328294332105,
+    "fin=01": 0.007709792993830908,
+    "fin=10": 0.0078600416894978,
+    "fin=11": 0.004097335883460063
+   },
+   "quantities": {
+    "bit1_fin0": 0.01180712887729098,
+    "bit1_fin1": 0.011957377572957872,
+    "A": 0.9760852448540842,
+    "P_fin_00": 0.9803328294332112,
+    "P_fin_01": 0.007709792993830913,
+    "P_fin_10": 0.007860041689497806,
+    "P_fin_11": 0.004097335883460065
+   }
+  },
+  "s1_g100_Q_t00500": {
+   "qpy_sha256": "6249caef76fe227e806cbc39855266b408374bec3588e00d4eb371de2bfedd19",
+   "arm": "Q",
+   "g2": 1.0,
+   "param": 0.5,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.8923848592573589,
+    "fin=01": 0.002681023263584347,
+    "fin=10": 0.10363290494452448,
+    "fin=11": 0.0013012125345318833
+   },
+   "quantities": {
+    "bit1_fin0": 0.003982235798116232,
+    "bit1_fin1": 0.10493411747905641,
+    "A": 0.7901317650418872,
+    "P_fin_00": 0.8923848592573593,
+    "P_fin_01": 0.002681023263584348,
+    "P_fin_10": 0.10363290494452453,
+    "P_fin_11": 0.001301212534531884
+   }
+  },
+  "s1_g100_Q_t01000": {
+   "qpy_sha256": "81478aa78879508a723617ab6145ef1b6ec0da6676084ae2cb8ea72443c53698",
+   "arm": "Q",
+   "g2": 1.0,
+   "param": 1.0,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.7150263136176008,
+    "fin=01": 0.012462000435144215,
+    "fin=10": 0.2668564578905088,
+    "fin=11": 0.005655228056745967
+   },
+   "quantities": {
+    "bit1_fin0": 0.018117228491890184,
+    "bit1_fin1": 0.27251168594725483,
+    "A": 0.45497662810549033,
+    "P_fin_00": 0.7150263136176009,
+    "P_fin_01": 0.012462000435144217,
+    "P_fin_10": 0.2668564578905089,
+    "P_fin_11": 0.005655228056745968
+   }
+  },
+  "s1_g100_Q_t01250": {
+   "qpy_sha256": "82b50f106fff3f81f61dc1aefcb933dd2caa27bfcc109e59df0a12a4e76eff85",
+   "arm": "Q",
+   "g2": 1.0,
+   "param": 1.25,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.6724401734921588,
+    "fin=01": 0.010691799422133278,
+    "fin=10": 0.31208809676403737,
+    "fin=11": 0.004779930321670389
+   },
+   "quantities": {
+    "bit1_fin0": 0.015471729743803671,
+    "bit1_fin1": 0.3168680270857078,
+    "A": 0.36626394582858435,
+    "P_fin_00": 0.6724401734921589,
+    "P_fin_01": 0.01069179942213328,
+    "P_fin_10": 0.3120880967640374,
+    "P_fin_11": 0.00477993032167039
+   }
+  },
+  "s1_g100_Q_t02000": {
+   "qpy_sha256": "dda3bc2d46bf9eb47af5c970e173c8ec635f20b3c361451f5f174dd16f1d7ead",
+   "arm": "Q",
+   "g2": 1.0,
+   "param": 2.0,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.8486805093202707,
+    "fin=01": 0.004556778608410706,
+    "fin=10": 0.14462334599474505,
+    "fin=11": 0.002139366076573241
+   },
+   "quantities": {
+    "bit1_fin0": 0.006696144684983949,
+    "bit1_fin1": 0.14676271207131833,
+    "A": 0.7064745758573633,
+    "P_fin_00": 0.848680509320271,
+    "P_fin_01": 0.004556778608410707,
+    "P_fin_10": 0.14462334599474508,
+    "P_fin_11": 0.0021393660765732414
+   }
+  },
+  "s1_g100_Q_t03000": {
+   "qpy_sha256": "f23be874670f0e14c8c7436a9e79d6a7b51aa46e5641e18009daf294080fcb2b",
+   "arm": "Q",
+   "g2": 1.0,
+   "param": 3.0,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9364937549477539,
+    "fin=01": 0.004431739550315349,
+    "fin=10": 0.057134807197566743,
+    "fin=11": 0.001939698304363675
+   },
+   "quantities": {
+    "bit1_fin0": 0.006371437854679026,
+    "bit1_fin1": 0.05907450550193044,
+    "A": 0.8818509889961391,
+    "P_fin_00": 0.9364937549477542,
+    "P_fin_01": 0.004431739550315351,
+    "P_fin_10": 0.057134807197566764,
+    "P_fin_11": 0.0019396983043636757
+   }
+  },
+  "s1_g100_F_t00500": {
+   "qpy_sha256": "2c8eeb445e470853f788f29cf064eb6cc1ffb3a21cffb60533aff52c6fa69a69",
+   "arm": "F",
+   "g2": 1.0,
+   "param": 0.5,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.7301046739974053,
+    "fin=01": 0.024267502620239488,
+    "fin=10": 0.24216399463408755,
+    "fin=11": 0.003463828748267091
+   },
+   "quantities": {
+    "bit1_fin0": 0.02773133136850659,
+    "bit1_fin1": 0.24562782338235478,
+    "A": 0.5087443532352904,
+    "P_fin_00": 0.7301046739974058,
+    "P_fin_01": 0.024267502620239502,
+    "P_fin_10": 0.2421639946340877,
+    "P_fin_11": 0.0034638287482670928
+   }
+  },
+  "s1_g100_F_t01000": {
+   "qpy_sha256": "67ca90ec3fe1ed6c6aedb0338496270c99510405727c3ad7a2ba3babd152c074",
+   "arm": "F",
+   "g2": 1.0,
+   "param": 1.0,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.4512139332997498,
+    "fin=01": 0.052166656005025916,
+    "fin=10": 0.47372695454513425,
+    "fin=11": 0.022892456150089432
+   },
+   "quantities": {
+    "bit1_fin0": 0.0750591121551154,
+    "bit1_fin1": 0.49661941069522403,
+    "A": 0.006761178609552031,
+    "P_fin_00": 0.45121393329975007,
+    "P_fin_01": 0.05216665600502595,
+    "P_fin_10": 0.4737269545451346,
+    "P_fin_11": 0.022892456150089446
+   }
+  },
+  "s1_g100_F_t01250": {
+   "qpy_sha256": "05be2de6e99ae966daf38f230d0d8e093559737e128f5d0537df86d094d2c9a5",
+   "arm": "F",
+   "g2": 1.0,
+   "param": 1.25,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.3820871979856669,
+    "fin=01": 0.029857682574444166,
+    "fin=10": 0.5650984066804504,
+    "fin=11": 0.022956712759437788
+   },
+   "quantities": {
+    "bit1_fin0": 0.052814395333881985,
+    "bit1_fin1": 0.5880551194398886,
+    "A": -0.17611023887977723,
+    "P_fin_00": 0.3820871979856672,
+    "P_fin_01": 0.029857682574444187,
+    "P_fin_10": 0.5650984066804507,
+    "P_fin_11": 0.0229567127594378
+   }
+  },
+  "s1_g100_F_t02000": {
+   "qpy_sha256": "df4dd745c91dd900886288dad65c2fe857fa2060a335741a315379cf65ba3a17",
+   "arm": "F",
+   "g2": 1.0,
+   "param": 2.0,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.6661046543481869,
+    "fin=01": 0.013461846258483326,
+    "fin=10": 0.3137438155269941,
+    "fin=11": 0.006689683866335135
+   },
+   "quantities": {
+    "bit1_fin0": 0.020151530124818472,
+    "bit1_fin1": 0.3204334993933294,
+    "A": 0.3591330012133412,
+    "P_fin_00": 0.6661046543481872,
+    "P_fin_01": 0.013461846258483333,
+    "P_fin_10": 0.31374381552699426,
+    "P_fin_11": 0.006689683866335138
+   }
+  },
+  "s1_g100_F_t03000": {
+   "qpy_sha256": "779140bf946e9f9634636a84c3de34a560af93eb5858cda0e57683b6faa2a111",
+   "arm": "F",
+   "g2": 1.0,
+   "param": 3.0,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.8052748339445522,
+    "fin=01": 0.025916622072199046,
+    "fin=10": 0.15593696608751195,
+    "fin=11": 0.012871577895735979
+   },
+   "quantities": {
+    "bit1_fin0": 0.038788199967935054,
+    "bit1_fin1": 0.16880854398324807,
+    "A": 0.6623829120335039,
+    "P_fin_00": 0.8052748339445529,
+    "P_fin_01": 0.025916622072199066,
+    "P_fin_10": 0.15593696608751206,
+    "P_fin_11": 0.01287157789573599
+   }
+  },
+  "s1_g100_I_t01000": {
+   "qpy_sha256": "aed246830e22ad76ade8331ac7686de700bc03ea5b453847be40a64e7b29bc87",
+   "arm": "I",
+   "g2": 1.0,
+   "param": 1.0,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": 2584,
+   "distribution": {
+    "fin=00": 0.9088836685105874,
+    "fin=01": 0.0013557929373111824,
+    "fin=10": 0.08911288224980779,
+    "fin=11": 0.0006476563022932591
+   },
+   "quantities": {
+    "bit1_fin0": 0.0020034492396044422,
+    "bit1_fin1": 0.08976053855210107,
+    "A": 0.8204789228957978,
+    "P_fin_00": 0.9088836685105878,
+    "P_fin_01": 0.0013557929373111829,
+    "P_fin_10": 0.08911288224980782,
+    "P_fin_11": 0.0006476563022932594
+   }
+  },
+  "s1_g100_I_t02000": {
+   "qpy_sha256": "58ee1865632ca9d55cb09398d24d380c9614f92d90cbc36fab16524ad145d97b",
+   "arm": "I",
+   "g2": 1.0,
+   "param": 2.0,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": 2584,
+   "distribution": {
+    "fin=00": 0.9088836685105873,
+    "fin=01": 0.0013557929373111829,
+    "fin=10": 0.08911288224980772,
+    "fin=11": 0.000647656302293258
+   },
+   "quantities": {
+    "bit1_fin0": 0.0020034492396044422,
+    "bit1_fin1": 0.08976053855210103,
+    "A": 0.8204789228957979,
+    "P_fin_00": 0.9088836685105879,
+    "P_fin_01": 0.0013557929373111835,
+    "P_fin_10": 0.08911288224980778,
+    "P_fin_11": 0.0006476563022932583
+   }
+  },
+  "s1_g150_U": {
+   "qpy_sha256": "95297a5e063906e10aaa0c8832a75d360cb3cb75955f345a457823bcfd339a73",
+   "arm": "U",
+   "g2": 1.5,
+   "param": null,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9838721956129066,
+    "fin=01": 4.6634597440386925e-05,
+    "fin=10": 0.016060747807001546,
+    "fin=11": 2.042198265129452e-05
+   },
+   "quantities": {
+    "bit1_fin0": 6.705658009168145e-05,
+    "bit1_fin1": 0.016081169789652842,
+    "A": 0.9678376604206943,
+    "P_fin_00": 0.9838721956129067,
+    "P_fin_01": 4.663459744038693e-05,
+    "P_fin_10": 0.01606074780700155,
+    "P_fin_11": 2.0421982651294522e-05
+   }
+  },
+  "s1_g150_L_t00500": {
+   "qpy_sha256": "49aa89cbd9ed08a4f3314bb5e1d8ae40659d26ae16c543d6e81b9721d14dcf8b",
+   "arm": "L",
+   "g2": 1.5,
+   "param": 0.5,
+   "basis": "z",
+   "scored": true,
+   "scored_quantities": [
+    "second_reading",
+    "correlation"
+   ],
+   "registers": {
+    "mid": 1,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=0 fin=00": 0.9438046575228377,
+    "mid=0 fin=01": 0.0005564570041269035,
+    "mid=0 fin=10": 0.03943431215751126,
+    "mid=0 fin=11": 0.00012340352587155622,
+    "mid=1 fin=00": 0.0006508507720765322,
+    "mid=1 fin=01": 0.000500108583138085,
+    "mid=1 fin=10": 0.014831270032274498,
+    "mid=1 fin=11": 9.89404021637191e-05
+   },
+   "quantities": {
+    "bit1_mid0": 0.016081169789652832,
+    "bit1_fin0": 0.0012789095153002636,
+    "bit1_fin1": 0.05448792611782102,
+    "A": 0.891024147764358,
+    "P_fin_00": 0.944455508294914,
+    "P_fin_01": 0.0010565655872649884,
+    "P_fin_10": 0.05426558218978574,
+    "P_fin_11": 0.00022234392803527526,
+    "first_reading": 0.9678376604206944,
+    "second_reading": 0.891024147764358,
+    "correlation": 0.9185826499228051,
+    "second_given_first_plus": 0.9195915059885053,
+    "second_given_first_minus": -0.8568562647780531
+   }
+  },
+  "s1_g150_L_t01000": {
+   "qpy_sha256": "51b9d55bc460d07871c962cc456f6cdad628c63b373f07684416da5d7f7d4f84",
+   "arm": "L",
+   "g2": 1.5,
+   "param": 1.0,
+   "basis": "z",
+   "scored": true,
+   "scored_quantities": [
+    "second_reading",
+    "correlation"
+   ],
+   "registers": {
+    "mid": 1,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=0 fin=00": 0.9267205359935332,
+    "mid=0 fin=01": 0.00016405377967499844,
+    "mid=0 fin=10": 0.05692429554142474,
+    "mid=0 fin=11": 0.0001099448957141476,
+    "mid=1 fin=00": 0.0009329337789129528,
+    "mid=1 fin=01": 0.00012609238979685277,
+    "mid=1 fin=10": 0.014961792071743175,
+    "mid=1 fin=11": 6.0351549199847335e-05
+   },
+   "quantities": {
+    "bit1_mid0": 0.016081169789652832,
+    "bit1_fin0": 0.0004604426143858462,
+    "bit1_fin1": 0.07205638405808193,
+    "A": 0.8558872318838362,
+    "P_fin_00": 0.9276534697724462,
+    "P_fin_01": 0.00029014616947185124,
+    "P_fin_10": 0.07188608761316793,
+    "P_fin_11": 0.00017029644491399495,
+    "first_reading": 0.9678376604206944,
+    "second_reading": 0.8558872318838362,
+    "correlation": 0.8838134667883026,
+    "second_given_first_plus": 0.8840671838246132,
+    "second_given_first_minus": -0.8682899089354533
+   }
+  },
+  "s1_g150_L_t01250": {
+   "qpy_sha256": "28ab5e46d0ef035403ab59354eca6e6eef788cc4dd98c2256a36dbbb390e9e9e",
+   "arm": "L",
+   "g2": 1.5,
+   "param": 1.25,
+   "basis": "z",
+   "scored": true,
+   "scored_quantities": [
+    "second_reading",
+    "correlation"
+   ],
+   "registers": {
+    "mid": 1,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=0 fin=00": 0.9509628712854193,
+    "mid=0 fin=01": 9.655934846856578e-05,
+    "mid=0 fin=10": 0.032833353711863245,
+    "mid=0 fin=11": 2.6045864596311373e-05,
+    "mid=1 fin=00": 0.0005378741471066388,
+    "mid=1 fin=01": 9.320137700166869e-06,
+    "mid=1 fin=10": 0.01552612303188937,
+    "mid=1 fin=11": 7.852472956651274e-06
+   },
+   "quantities": {
+    "bit1_mid0": 0.016081169789652825,
+    "bit1_fin0": 0.00013977782372169526,
+    "bit1_fin1": 0.04839337508130556,
+    "A": 0.9032132498373889,
+    "P_fin_00": 0.9515007454325257,
+    "P_fin_01": 0.00010587948616873263,
+    "P_fin_10": 0.0483594767437526,
+    "P_fin_11": 3.389833755296264e-05,
+    "first_reading": 0.9678376604206944,
+    "second_reading": 0.9032132498373889,
+    "correlation": 0.9331868122774674,
+    "second_given_first_plus": 0.9332070927650918,
+    "second_given_first_minus": -0.9319459601553503
+   }
+  },
+  "s1_g150_L_t02000": {
+   "qpy_sha256": "d69528c58585e3ef5bc1c00a50374362112174cde683a3fd0cd329977624a4d1",
+   "arm": "L",
+   "g2": 1.5,
+   "param": 2.0,
+   "basis": "z",
+   "scored": true,
+   "scored_quantities": [
+    "second_reading",
+    "correlation"
+   ],
+   "registers": {
+    "mid": 1,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=0 fin=00": 0.9650765327891795,
+    "mid=0 fin=01": 0.00044272077825518216,
+    "mid=0 fin=10": 0.018247060104088546,
+    "mid=0 fin=11": 0.0001525165388237319,
+    "mid=1 fin=00": 0.00030379086524460065,
+    "mid=1 fin=01": 0.00037619599284549203,
+    "mid=1 fin=10": 0.015264591105413438,
+    "mid=1 fin=11": 0.0001365918261492973
+   },
+   "quantities": {
+    "bit1_mid0": 0.016081169789652832,
+    "bit1_fin0": 0.0011080251360737036,
+    "bit1_fin1": 0.03380075957447502,
+    "A": 0.9323984808510499,
+    "P_fin_00": 0.9653803236544243,
+    "P_fin_01": 0.0008189167711006745,
+    "P_fin_10": 0.03351165120950199,
+    "P_fin_11": 0.0002891083649730292,
+    "first_reading": 0.9678376604206943,
+    "second_reading": 0.9323984808510499,
+    "correlation": 0.9618408729979953,
+    "second_given_first_plus": 0.9625994013368384,
+    "second_given_first_minus": -0.9154306723970267
+   }
+  },
+  "s1_g150_L_t03000": {
+   "qpy_sha256": "bc7f9b6337e84932ce6bc4e95fd685404e3bf9060ef7dc0524aa50b78d3abf53",
+   "arm": "L",
+   "g2": 1.5,
+   "param": 3.0,
+   "basis": "z",
+   "scored": true,
+   "scored_quantities": [
+    "second_reading",
+    "correlation"
+   ],
+   "registers": {
+    "mid": 1,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=0 fin=00": 0.9581209738025924,
+    "mid=0 fin=01": 0.0005060115926142728,
+    "mid=0 fin=10": 0.02513670765643781,
+    "mid=0 fin=11": 0.0001551371587027203,
+    "mid=1 fin=00": 0.00041647884163810347,
+    "mid=1 fin=01": 0.0004974617117971475,
+    "mid=1 fin=10": 0.015006765422885465,
+    "mid=1 fin=11": 0.0001604638133321111
+   },
+   "quantities": {
+    "bit1_mid0": 0.016081169789652825,
+    "bit1_fin0": 0.0013190742764462517,
+    "bit1_fin1": 0.04045907405135811,
+    "A": 0.9190818518972839,
+    "P_fin_00": 0.9585374526442305,
+    "P_fin_01": 0.0010034733044114203,
+    "P_fin_10": 0.040143473079323276,
+    "P_fin_11": 0.0003156009720348314,
+    "first_reading": 0.9678376604206944,
+    "second_reading": 0.9190818518972839,
+    "correlation": 0.9475884292628485,
+    "second_given_first_plus": 0.9485895705243622,
+    "second_given_first_minus": -0.8863340707933685
+   }
+  },
+  "s1_g150_L_t07000": {
+   "qpy_sha256": "206ef2063b953013516bb39c554c06d7c73c059cd51bff3cce8f9166d7d88b5e",
+   "arm": "L",
+   "g2": 1.5,
+   "param": 7.0,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "mid": 1,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=0 fin=00": 0.9713439071680993,
+    "mid=0 fin=01": 0.0002509282976944871,
+    "mid=0 fin=10": 0.012234233127965502,
+    "mid=0 fin=11": 8.976161658800534e-05,
+    "mid=1 fin=00": 0.0002033487448448949,
+    "mid=1 fin=01": 0.0001607547023457977,
+    "mid=1 fin=10": 0.015655286080385137,
+    "mid=1 fin=11": 6.178026207699919e-05
+   },
+   "quantities": {
+    "bit1_mid0": 0.01608116978965283,
+    "bit1_fin0": 0.0005632248787052893,
+    "bit1_fin1": 0.028041061087015644,
+    "A": 0.9439178778259688,
+    "P_fin_00": 0.9715472559129441,
+    "P_fin_01": 0.00041168300004028476,
+    "P_fin_10": 0.027889519208350637,
+    "P_fin_11": 0.00015154187866500452,
+    "first_reading": 0.9678376604206944,
+    "second_reading": 0.9439178778259688,
+    "correlation": 0.9746238036165117,
+    "second_given_first_plus": 0.9749491637599439,
+    "second_given_first_minus": -0.9547167958608372
+   }
+  },
+  "s1_g150_Ustep_n02": {
+   "qpy_sha256": "c1ce428932d05825e592f4f85e678e23eec9a7723cd97e5cc9ad4d62fea5df11",
+   "arm": "Ustep",
+   "g2": 1.5,
+   "param": 2,
+   "basis": "z",
+   "scored": true,
+   "scored_quantities": [
+    "A"
+   ],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9832304059104731,
+    "fin=01": 5.891291237884512e-05,
+    "fin=10": 0.016683002619537143,
+    "fin=11": 2.767855760143098e-05
+   },
+   "quantities": {
+    "bit1_fin0": 8.659146998027692e-05,
+    "bit1_fin1": 0.016710681177138732,
+    "A": 0.9665786376457225,
+    "P_fin_00": 0.9832304059104825,
+    "P_fin_01": 5.891291237884568e-05,
+    "P_fin_10": 0.016683002619537302,
+    "P_fin_11": 2.7678557601431243e-05
+   }
+  },
+  "s1_g150_Ustep_n04": {
+   "qpy_sha256": "ca98db2e7b92cdbfae3a71ae908575a9ef1892cda3ce1a99e8a6d99cf7b1dbfb",
+   "arm": "Ustep",
+   "g2": 1.5,
+   "param": 4,
+   "basis": "z",
+   "scored": true,
+   "scored_quantities": [
+    "A"
+   ],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9824661127775004,
+    "fin=01": 5.460967969620195e-05,
+    "fin=10": 0.017452452057368582,
+    "fin=11": 2.68254854155244e-05
+   },
+   "quantities": {
+    "bit1_fin0": 8.143516511172793e-05,
+    "bit1_fin1": 0.017479277542784444,
+    "A": 0.9650414449144311,
+    "P_fin_00": 0.9824661127775194,
+    "P_fin_01": 5.4609679696203006e-05,
+    "P_fin_10": 0.01745245205736892,
+    "P_fin_11": 2.682548541552492e-05
+   }
+  },
+  "s1_g150_Ustep_n08": {
+   "qpy_sha256": "9ac5ca29885bad851f922d5aeb22596f5fc4c038a437cf281209efc4a12ab058",
+   "arm": "Ustep",
+   "g2": 1.5,
+   "param": 8,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9838417865245731,
+    "fin=01": 5.108459770175796e-05,
+    "fin=10": 0.01608174572630401,
+    "fin=11": 2.5383151383376403e-05
+   },
+   "quantities": {
+    "bit1_fin0": 7.646774908513725e-05,
+    "bit1_fin1": 0.016107128877687994,
+    "A": 0.967785742244624,
+    "P_fin_00": 0.9838417865246103,
+    "P_fin_01": 5.108459770175989e-05,
+    "P_fin_10": 0.01608174572630462,
+    "P_fin_11": 2.538315138337736e-05
+   }
+  },
+  "s1_g150_Ustep_n12": {
+   "qpy_sha256": "9fae88f0e702446c3868a4ed2c9e619231bb05bdce1399ece3d9509cdc714930",
+   "arm": "Ustep",
+   "g2": 1.5,
+   "param": 12,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.982545090274709,
+    "fin=01": 6.433165422705062e-05,
+    "fin=10": 0.017364156912882775,
+    "fin=11": 2.6421158125387814e-05
+   },
+   "quantities": {
+    "bit1_fin0": 9.075281235244348e-05,
+    "bit1_fin1": 0.01739057807100913,
+    "A": 0.9652188438579817,
+    "P_fin_00": 0.9825450902747638,
+    "P_fin_01": 6.433165422705421e-05,
+    "P_fin_10": 0.017364156912883743,
+    "P_fin_11": 2.6421158125389288e-05
+   }
+  },
+  "s1_g150_Lstep_n02": {
+   "qpy_sha256": "3ed6956f483262da71674b9d3f086241acce3ead308492a1f2d6e53ca91a99e3",
+   "arm": "Lstep",
+   "g2": 1.5,
+   "param": 2,
+   "basis": "z",
+   "scored": true,
+   "scored_quantities": [
+    "second_reading",
+    "correlation"
+   ],
+   "registers": {
+    "mid": 1,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=0 fin=00": 0.9538956166795967,
+    "mid=0 fin=01": 0.00032130128404782456,
+    "mid=0 fin=10": 0.029625918990203073,
+    "mid=0 fin=11": 7.599325649035383e-05,
+    "mid=1 fin=00": 0.00048634586542627514,
+    "mid=1 fin=01": 0.00044062079223150454,
+    "mid=1 fin=10": 0.01506132560710401,
+    "mid=1 fin=11": 9.28775248909048e-05
+   },
+   "quantities": {
+    "bit1_mid0": 0.016081169789652846,
+    "bit1_fin0": 0.0009307928576605965,
+    "bit1_fin1": 0.04485611537868876,
+    "A": 0.9102877692426224,
+    "P_fin_00": 0.9543819625450319,
+    "P_fin_01": 0.0007619220762793363,
+    "P_fin_10": 0.0446872445973075,
+    "P_fin_11": 0.00016887078138126023,
+    "first_reading": 0.9678376604206943,
+    "second_reading": 0.9102877692426224,
+    "correlation": 0.9387422421912971,
+    "second_given_first_plus": 0.9396252793732104,
+    "second_given_first_minus": -0.8847140264318049
+   }
+  },
+  "s1_g150_Lstep_n04": {
+   "qpy_sha256": "0f4b364c3a1c6d918e3d18d2b70738f94a4eaa3d571d33bd2d23dbb85fbf522f",
+   "arm": "Lstep",
+   "g2": 1.5,
+   "param": 4,
+   "basis": "z",
+   "scored": true,
+   "scored_quantities": [
+    "second_reading",
+    "correlation"
+   ],
+   "registers": {
+    "mid": 1,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=0 fin=00": 0.919617052273022,
+    "mid=0 fin=01": 0.000759999536348465,
+    "mid=0 fin=10": 0.06328070809231874,
+    "mid=0 fin=11": 0.0002610703086408354,
+    "mid=1 fin=00": 0.0010459500259334268,
+    "mid=1 fin=01": 0.00042470231739738333,
+    "mid=1 fin=10": 0.014489015735518787,
+    "mid=1 fin=11": 0.00012150171080295618
+   },
+   "quantities": {
+    "bit1_mid0": 0.016081169789652832,
+    "bit1_fin0": 0.001567273873189667,
+    "bit1_fin1": 0.07815229584728269,
+    "A": 0.8436954083054347,
+    "P_fin_00": 0.9206630022989715,
+    "P_fin_01": 0.001184701853745869,
+    "P_fin_10": 0.07776972382783888,
+    "P_fin_11": 0.0003825720194437982,
+    "first_reading": 0.9678376604206943,
+    "second_reading": 0.8436954083054347,
+    "correlation": 0.869975138511417,
+    "second_given_first_plus": 0.8708393894903375,
+    "second_given_first_minus": -0.8170963477697869
+   }
+  },
+  "s1_g150_Lstep_n08": {
+   "qpy_sha256": "874882fc66b3c1096cd2c25b261d030cc98c7a0b3314c33061982f63e38c377d",
+   "arm": "Lstep",
+   "g2": 1.5,
+   "param": 8,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "mid": 1,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=0 fin=00": 0.9820420950205804,
+    "mid=0 fin=01": 0.0002592793257780899,
+    "mid=0 fin=10": 0.0015529383189252237,
+    "mid=0 fin=11": 6.451754502741707e-05,
+    "mid=1 fin=00": 2.6541290491500475e-05,
+    "mid=1 fin=01": 0.0004119312636905158,
+    "mid=1 fin=10": 0.01553136967594042,
+    "mid=1 fin=11": 0.00011132755952982635
+   },
+   "quantities": {
+    "bit1_mid0": 0.016081169789652853,
+    "bit1_fin0": 0.0008470556940258802,
+    "bit1_fin1": 0.01726015309942352,
+    "A": 0.9654796938011531,
+    "P_fin_00": 0.9820686363111079,
+    "P_fin_01": 0.0006712105894686303,
+    "P_fin_10": 0.01708430799486627,
+    "P_fin_11": 0.00017584510455724987,
+    "first_reading": 0.9678376604206943,
+    "second_reading": 0.9654796938011531,
+    "correlation": 0.9958881431637305,
+    "second_given_first_plus": 0.9967122168734042,
+    "second_given_first_minus": -0.9454675797945793
+   }
+  },
+  "s1_g150_Lstep_n12": {
+   "qpy_sha256": "66ce15bd8d1adf7c76bcca8ea907c453948db759816133763b3beb1408e4e673",
+   "arm": "Lstep",
+   "g2": 1.5,
+   "param": 12,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "mid": 1,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=0 fin=00": 0.9227026058032635,
+    "mid=0 fin=01": 8.257774377946353e-05,
+    "mid=0 fin=10": 0.06108227270588517,
+    "mid=0 fin=11": 5.137395736577058e-05,
+    "mid=1 fin=00": 0.00099955124002192,
+    "mid=1 fin=01": 1.3812026103614035e-06,
+    "mid=1 fin=10": 0.015075906142188842,
+    "mid=1 fin=11": 4.331204830881669e-06
+   },
+   "quantities": {
+    "bit1_mid0": 0.016081169789652877,
+    "bit1_fin0": 0.00013966410858648476,
+    "bit1_fin1": 0.0762138840102748,
+    "A": 0.8475722319794505,
+    "P_fin_00": 0.9237021570433355,
+    "P_fin_01": 8.39589463898295e-05,
+    "P_fin_10": 0.07615817884807813,
+    "P_fin_11": 5.5705162196655266e-05,
+    "first_reading": 0.9678376604206943,
+    "second_reading": 0.8475722319794505,
+    "correlation": 0.8757308417882268,
+    "second_given_first_plus": 0.875734369978091,
+    "second_given_first_minus": -0.8755149711463942
+   }
+  },
+  "s1_g150_refU_n02": {
+   "qpy_sha256": "25e48ab84b1207e56459e0fe3c721404a2fd728c2127862b1dea75aa4d97a256",
+   "arm": "refU",
+   "g2": 1.5,
+   "param": 2,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9838721956128961,
+    "fin=01": 4.6634597440386653e-05,
+    "fin=10": 0.01606074780700136,
+    "fin=11": 2.042198265129425e-05
+   },
+   "quantities": {
+    "bit1_fin0": 6.705658009168163e-05,
+    "bit1_fin1": 0.016081169789652825,
+    "A": 0.9678376604206943,
+    "P_fin_00": 0.9838721956129067,
+    "P_fin_01": 4.663459744038716e-05,
+    "P_fin_10": 0.016060747807001532,
+    "P_fin_11": 2.0421982651294475e-05
+   }
+  },
+  "s1_g150_refU_n04": {
+   "qpy_sha256": "9cb3d2b592197e533d2a35e3d0efe0ea70c23f08d92705e2fe4bcdafc1469f22",
+   "arm": "refU",
+   "g2": 1.5,
+   "param": 4,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.983872195612889,
+    "fin=01": 4.663459744038428e-05,
+    "fin=10": 0.01606074780700118,
+    "fin=11": 2.0421982651296e-05
+   },
+   "quantities": {
+    "bit1_fin0": 6.70565800916815e-05,
+    "bit1_fin1": 0.01608116978965277,
+    "A": 0.9678376604206945,
+    "P_fin_00": 0.9838721956129068,
+    "P_fin_01": 4.663459744038513e-05,
+    "P_fin_10": 0.016060747807001473,
+    "P_fin_11": 2.0421982651296372e-05
+   }
+  },
+  "s1_g150_refU_n08": {
+   "qpy_sha256": "2f49dec0e7b661a94fd63646082e4843dd616eaabddfb01886f6f68bb61b398f",
+   "arm": "refU",
+   "g2": 1.5,
+   "param": 8,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9838721956128708,
+    "fin=01": 4.6634597440380656e-05,
+    "fin=10": 0.01606074780700099,
+    "fin=11": 2.0421982651294353e-05
+   },
+   "quantities": {
+    "bit1_fin0": 6.705658009167747e-05,
+    "bit1_fin1": 0.01608116978965287,
+    "A": 0.9678376604206942,
+    "P_fin_00": 0.9838721956129067,
+    "P_fin_01": 4.663459744038236e-05,
+    "P_fin_10": 0.016060747807001577,
+    "P_fin_11": 2.0421982651295098e-05
+   }
+  },
+  "s1_g150_refU_n12": {
+   "qpy_sha256": "b8d1e5e7d88b8cadd785980b5075b3a1c10ffa5c3e5242edb0c96555c74fbf5d",
+   "arm": "refU",
+   "g2": 1.5,
+   "param": 12,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.983872195612854,
+    "fin=01": 4.663459744038125e-05,
+    "fin=10": 0.016060747807000654,
+    "fin=11": 2.0421982651294864e-05
+   },
+   "quantities": {
+    "bit1_fin0": 6.70565800916797e-05,
+    "bit1_fin1": 0.01608116978965281,
+    "A": 0.9678376604206943,
+    "P_fin_00": 0.9838721956129067,
+    "P_fin_01": 4.663459744038375e-05,
+    "P_fin_10": 0.016060747807001514,
+    "P_fin_11": 2.042198265129596e-05
+   }
+  },
+  "s1_g150_refL_n02": {
+   "qpy_sha256": "64e11efd9ecdcf652a264907c327b62fc69b7b9e3dd35ab8b177ea4c4e0a11ed",
+   "arm": "refL",
+   "g2": 1.5,
+   "param": 2,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "mid": 1,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=0 fin=00": 0.9838721956128982,
+    "mid=0 fin=01": 4.6634597440383835e-05,
+    "mid=1 fin=10": 0.0160607478070014,
+    "mid=1 fin=11": 2.0421982651294227e-05
+   },
+   "quantities": {
+    "bit1_mid0": 0.016081169789652836,
+    "bit1_fin0": 6.705658009167865e-05,
+    "bit1_fin1": 0.016081169789652836,
+    "A": 0.9678376604206943,
+    "P_fin_00": 0.9838721956129068,
+    "P_fin_01": 4.663459744038424e-05,
+    "P_fin_10": 0.016060747807001542,
+    "P_fin_11": 2.0421982651294407e-05,
+    "first_reading": 0.9678376604206943,
+    "second_reading": 0.9678376604206943,
+    "correlation": 1.0,
+    "second_given_first_plus": 1.0,
+    "second_given_first_minus": -1.0
+   }
+  },
+  "s1_g150_refL_n04": {
+   "qpy_sha256": "6a9e49a30631102202c2ed1b17acf1a274d670909eb60d13e0117df4e42b0b30",
+   "arm": "refL",
+   "g2": 1.5,
+   "param": 4,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "mid": 1,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=0 fin=00": 0.9838721956128887,
+    "mid=0 fin=01": 4.663459744038189e-05,
+    "mid=1 fin=10": 0.01606074780700128,
+    "mid=1 fin=11": 2.042198265129426e-05
+   },
+   "quantities": {
+    "bit1_mid0": 0.016081169789652867,
+    "bit1_fin0": 6.705658009167739e-05,
+    "bit1_fin1": 0.016081169789652867,
+    "A": 0.9678376604206943,
+    "P_fin_00": 0.9838721956129067,
+    "P_fin_01": 4.6634597440382744e-05,
+    "P_fin_10": 0.016060747807001573,
+    "P_fin_11": 2.0421982651294634e-05,
+    "first_reading": 0.9678376604206943,
+    "second_reading": 0.9678376604206943,
+    "correlation": 1.0,
+    "second_given_first_plus": 1.0,
+    "second_given_first_minus": -1.0
+   }
+  },
+  "s1_g150_refL_n08": {
+   "qpy_sha256": "51ffcb5bb3d0a90a4ca72f6b2e4706ce5aa3a99acdb3eeedefc74918abc370df",
+   "arm": "refL",
+   "g2": 1.5,
+   "param": 8,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "mid": 1,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=0 fin=00": 0.9838721956128722,
+    "mid=0 fin=01": 4.6634597440383015e-05,
+    "mid=1 fin=10": 0.016060747807000984,
+    "mid=1 fin=11": 2.0421982651293807e-05
+   },
+   "quantities": {
+    "bit1_mid0": 0.016081169789652842,
+    "bit1_fin0": 6.705658009167918e-05,
+    "bit1_fin1": 0.016081169789652842,
+    "A": 0.9678376604206943,
+    "P_fin_00": 0.9838721956129067,
+    "P_fin_01": 4.663459744038465e-05,
+    "P_fin_10": 0.016060747807001546,
+    "P_fin_11": 2.0421982651294522e-05,
+    "first_reading": 0.9678376604206943,
+    "second_reading": 0.9678376604206943,
+    "correlation": 1.0,
+    "second_given_first_plus": 1.0,
+    "second_given_first_minus": -1.0
+   }
+  },
+  "s1_g150_refL_n12": {
+   "qpy_sha256": "c6ed8de9c52ef86801412721b5cb50dfff20c2bd04529eab8cd1800ccb9d6859",
+   "arm": "refL",
+   "g2": 1.5,
+   "param": 12,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "mid": 1,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=0 fin=00": 0.9838721956128536,
+    "mid=0 fin=01": 4.663459744038145e-05,
+    "mid=1 fin=10": 0.01606074780700071,
+    "mid=1 fin=11": 2.0421982651293617e-05
+   },
+   "quantities": {
+    "bit1_mid0": 0.016081169789652874,
+    "bit1_fin0": 6.70565800916787e-05,
+    "bit1_fin1": 0.016081169789652874,
+    "A": 0.9678376604206942,
+    "P_fin_00": 0.9838721956129067,
+    "P_fin_01": 4.663459744038397e-05,
+    "P_fin_10": 0.016060747807001577,
+    "P_fin_11": 2.0421982651294722e-05,
+    "first_reading": 0.9678376604206942,
+    "second_reading": 0.9678376604206942,
+    "correlation": 1.0,
+    "second_given_first_plus": 1.0,
+    "second_given_first_minus": -1.0
+   }
+  },
+  "s1_g150_Kp_t00500": {
+   "qpy_sha256": "b63b0233ab05c544398683132546c74c6fea068bde0891c1ae560d672ced496a",
+   "arm": "Kp",
+   "g2": 1.5,
+   "param": 0.5,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9143984172675333,
+    "fin=01": 0.0013618442983415729,
+    "fin=10": 0.08392758411757639,
+    "fin=11": 0.0003121543165488519
+   },
+   "quantities": {
+    "bit1_fin0": 0.0016739986148904243,
+    "bit1_fin1": 0.08423973843412523,
+    "A": 0.8315205231317494,
+    "P_fin_00": 0.9143984172675331,
+    "P_fin_01": 0.0013618442983415727,
+    "P_fin_10": 0.08392758411757638,
+    "P_fin_11": 0.00031215431654885183
+   }
+  },
+  "s1_g150_Kp_t01000": {
+   "qpy_sha256": "6e6f667bf144bc28477aaa91aeef69e61402d4a9bc920260dbf537d825daeea2",
+   "arm": "Kp",
+   "g2": 1.5,
+   "param": 1.0,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9449083366637868,
+    "fin=01": 0.00013702580235998112,
+    "fin=10": 0.05484820833166438,
+    "fin=11": 0.00010642920218875799
+   },
+   "quantities": {
+    "bit1_fin0": 0.00024345500454873913,
+    "bit1_fin1": 0.05495463753385314,
+    "A": 0.8900907249322938,
+    "P_fin_00": 0.9449083366637869,
+    "P_fin_01": 0.00013702580235998115,
+    "P_fin_10": 0.054848208331664386,
+    "P_fin_11": 0.000106429202188758
+   }
+  },
+  "s1_g150_Kp_t01250": {
+   "qpy_sha256": "b48cabdd5e7188a29d6555b6a48ec2160569788e86bb31527a69626c42d5f08d",
+   "arm": "Kp",
+   "g2": 1.5,
+   "param": 1.25,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9830931905184956,
+    "fin=01": 9.640167759144059e-05,
+    "fin=10": 0.01680173813354792,
+    "fin=11": 8.669670365319963e-06
+   },
+   "quantities": {
+    "bit1_fin0": 0.00010507134795676052,
+    "bit1_fin1": 0.016810407803913237,
+    "A": 0.9663791843921736,
+    "P_fin_00": 0.9830931905184954,
+    "P_fin_01": 9.640167759144056e-05,
+    "P_fin_10": 0.016801738133547916,
+    "P_fin_11": 8.669670365319961e-06
+   }
+  },
+  "s1_g150_Kp_t02000": {
+   "qpy_sha256": "dfda6bcca6643eac7a4d1b7057bc4b2094fe927b2899f44f966b3ee4aecff8c1",
+   "arm": "Kp",
+   "g2": 1.5,
+   "param": 2.0,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9365571314099097,
+    "fin=01": 0.0010830746314090356,
+    "fin=10": 0.061965150394942395,
+    "fin=11": 0.00039464356373852897
+   },
+   "quantities": {
+    "bit1_fin0": 0.001477718195147565,
+    "bit1_fin1": 0.062359793958680944,
+    "A": 0.8752804120826382,
+    "P_fin_00": 0.93655713140991,
+    "P_fin_01": 0.001083074631409036,
+    "P_fin_10": 0.061965150394942416,
+    "P_fin_11": 0.0003946435637385291
+   }
+  },
+  "s1_g150_Kp_t03000": {
+   "qpy_sha256": "22775188a0886591ff3628e82a52c570286cabed5aa2f1e99e926b7bc6a454d8",
+   "arm": "Kp",
+   "g2": 1.5,
+   "param": 3.0,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9894291870077302,
+    "fin=01": 0.0007012395189962366,
+    "fin=10": 0.009665529502481939,
+    "fin=11": 0.00020404397079195274
+   },
+   "quantities": {
+    "bit1_fin0": 0.0009052834897881892,
+    "bit1_fin1": 0.00986957347327389,
+    "A": 0.9802608530534523,
+    "P_fin_00": 0.98942918700773,
+    "P_fin_01": 0.0007012395189962365,
+    "P_fin_10": 0.009665529502481937,
+    "P_fin_11": 0.00020404397079195268
+   }
+  },
+  "s1_g150_Km_t00500": {
+   "qpy_sha256": "13edf3e876e15139c7ac96a47801c62e1dc0f07f5485afe75172fbb978da7d16",
+   "arm": "Km",
+   "g2": 1.5,
+   "param": 0.5,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.974512599322295,
+    "fin=01": 0.0007512868761884038,
+    "fin=10": 0.024603580261995137,
+    "fin=11": 0.00013253353952169877
+   },
+   "quantities": {
+    "bit1_fin0": 0.0008838204157101024,
+    "bit1_fin1": 0.02473611380151683,
+    "A": 0.9505277723969663,
+    "P_fin_00": 0.9745125993222947,
+    "P_fin_01": 0.0007512868761884036,
+    "P_fin_10": 0.02460358026199513,
+    "P_fin_11": 0.00013253353952169875
+   }
+  },
+  "s1_g150_Km_t01000": {
+   "qpy_sha256": "5bdfb3142e91fc30ff278a6a26a0c9d3968c34a5d54a5bbe4b75f3214ff31b7d",
+   "arm": "Km",
+   "g2": 1.5,
+   "param": 1.0,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9103986028811055,
+    "fin=01": 0.00044326653658372135,
+    "fin=10": 0.08892396689467147,
+    "fin=11": 0.00023416368763923184
+   },
+   "quantities": {
+    "bit1_fin0": 0.0006774302242229532,
+    "bit1_fin1": 0.0891581305823107,
+    "A": 0.8216837388353786,
+    "P_fin_00": 0.9103986028811055,
+    "P_fin_01": 0.00044326653658372135,
+    "P_fin_10": 0.08892396689467147,
+    "P_fin_11": 0.00023416368763923184
+   }
+  },
+  "s1_g150_Km_t01250": {
+   "qpy_sha256": "dda11ed7c6d5619bd38d1814e6bcbe0953dcbf733249d1c99b7ea9afe7302df3",
+   "arm": "Km",
+   "g2": 1.5,
+   "param": 1.25,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9199083003465564,
+    "fin=01": 0.0001153572947460247,
+    "fin=10": 0.0799172153539573,
+    "fin=11": 5.912700474060535e-05
+   },
+   "quantities": {
+    "bit1_fin0": 0.00017448429948663003,
+    "bit1_fin1": 0.07997634235869788,
+    "A": 0.8400473152826042,
+    "P_fin_00": 0.9199083003465561,
+    "P_fin_01": 0.00011535729474602468,
+    "P_fin_10": 0.07991721535395728,
+    "P_fin_11": 5.9127004740605334e-05
+   }
+  },
+  "s1_g150_Km_t02000": {
+   "qpy_sha256": "ef00bf0a60750ef121f02741a69441316fdcc5c813e717722b1d975565e9617a",
+   "arm": "Km",
+   "g2": 1.5,
+   "param": 2.0,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9942035158989384,
+    "fin=01": 0.0005547589107923129,
+    "fin=10": 0.005058152024061583,
+    "fin=11": 0.00018357316620752943
+   },
+   "quantities": {
+    "bit1_fin0": 0.0007383320769998426,
+    "bit1_fin1": 0.005241725190269114,
+    "A": 0.9895165496194618,
+    "P_fin_00": 0.9942035158989386,
+    "P_fin_01": 0.000554758910792313,
+    "P_fin_10": 0.005058152024061584,
+    "P_fin_11": 0.00018357316620752948
+   }
+  },
+  "s1_g150_Km_t03000": {
+   "qpy_sha256": "0e77b4dbfe8fad850238365dff5707c3efcfb59eb24e424d766e2f110d58a770",
+   "arm": "Km",
+   "g2": 1.5,
+   "param": 3.0,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9276457182807312,
+    "fin=01": 0.0013057070898266042,
+    "fin=10": 0.0706214166561646,
+    "fin=11": 0.0004271579732777101
+   },
+   "quantities": {
+    "bit1_fin0": 0.0017328650631043144,
+    "bit1_fin1": 0.07104857462944231,
+    "A": 0.8579028507411155,
+    "P_fin_00": 0.9276457182807312,
+    "P_fin_01": 0.0013057070898266042,
+    "P_fin_10": 0.0706214166561646,
+    "P_fin_11": 0.0004271579732777101
+   }
+  },
+  "s1_g150_Q_t00500": {
+   "qpy_sha256": "ff269f2066b8c1734d54834e5155d8f790bc70fa5d5fccbf4781a058569e3fa6",
+   "arm": "Q",
+   "g2": 1.5,
+   "param": 0.5,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9591617331529766,
+    "fin=01": 0.00033226561698821816,
+    "fin=10": 0.040364448304768694,
+    "fin=11": 0.00014155292526698223
+   },
+   "quantities": {
+    "bit1_fin0": 0.00047381854225520014,
+    "bit1_fin1": 0.04050600123003566,
+    "A": 0.9189879975399287,
+    "P_fin_00": 0.9591617331529761,
+    "P_fin_01": 0.000332265616988218,
+    "P_fin_10": 0.04036444830476867,
+    "P_fin_11": 0.00014155292526698218
+   }
+  },
+  "s1_g150_Q_t01000": {
+   "qpy_sha256": "a65f67b6f8afe54900034717592dbed25c07fbb10db922f5d7517737bf9aa00a",
+   "arm": "Q",
+   "g2": 1.5,
+   "param": 1.0,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.941750534638316,
+    "fin=01": 0.00023170710408593404,
+    "fin=10": 0.05793012882528498,
+    "fin=11": 8.762943231317127e-05
+   },
+   "quantities": {
+    "bit1_fin0": 0.00031933653639910523,
+    "bit1_fin1": 0.05801775825759813,
+    "A": 0.8839644834848036,
+    "P_fin_00": 0.9417505346383158,
+    "P_fin_01": 0.000231707104085934,
+    "P_fin_10": 0.05793012882528496,
+    "P_fin_11": 8.762943231317126e-05
+   }
+  },
+  "s1_g150_Q_t01250": {
+   "qpy_sha256": "246741f33ea687031f2458f8e3d79bbae92121a2fdcdc7e3f454e4491ec6756a",
+   "arm": "Q",
+   "g2": 1.5,
+   "param": 1.25,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9664442961887674,
+    "fin=01": 0.00010480062578626081,
+    "fin=10": 0.03338082786453421,
+    "fin=11": 7.00753209125331e-05
+   },
+   "quantities": {
+    "bit1_fin0": 0.00017487594669879383,
+    "bit1_fin1": 0.03345090318544673,
+    "A": 0.9330981936291064,
+    "P_fin_00": 0.9664442961887669,
+    "P_fin_01": 0.00010480062578626077,
+    "P_fin_10": 0.033380827864534196,
+    "P_fin_11": 7.007532091253307e-05
+   }
+  },
+  "s1_g150_Q_t02000": {
+   "qpy_sha256": "fb7494b33f3949cc80745f3f7f43001a5bd729b635d0802ba30c6175bcdaeaca",
+   "arm": "Q",
+   "g2": 1.5,
+   "param": 2.0,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9808297064137265,
+    "fin=01": 0.00026678124040237423,
+    "fin=10": 0.0188390061346948,
+    "fin=11": 6.450621117630799e-05
+   },
+   "quantities": {
+    "bit1_fin0": 0.0003312874515786822,
+    "bit1_fin1": 0.018903512345871107,
+    "A": 0.9621929753082578,
+    "P_fin_00": 0.9808297064137265,
+    "P_fin_01": 0.00026678124040237423,
+    "P_fin_10": 0.0188390061346948,
+    "P_fin_11": 6.450621117630799e-05
+   }
+  },
+  "s1_g150_Q_t03000": {
+   "qpy_sha256": "bf5ee206c00edae88202141016f35d0cf431885f257bd0ab6c96f063b01367e2",
+   "arm": "Q",
+   "g2": 1.5,
+   "param": 3.0,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9737768978685668,
+    "fin=01": 0.0003051031918175381,
+    "fin=10": 0.025826989191877966,
+    "fin=11": 9.100974773793623e-05
+   },
+   "quantities": {
+    "bit1_fin0": 0.0003961129395554742,
+    "bit1_fin1": 0.025917998939615897,
+    "A": 0.9481640021207682,
+    "P_fin_00": 0.9737768978685666,
+    "P_fin_01": 0.00030510319181753807,
+    "P_fin_10": 0.02582698919187796,
+    "P_fin_11": 9.100974773793622e-05
+   }
+  },
+  "s1_g150_F_t00500": {
+   "qpy_sha256": "fd04961918c6b495c53cdcb15259dd29607b46a367d6205f507681652fdcde97",
+   "arm": "F",
+   "g2": 1.5,
+   "param": 0.5,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9050388209769213,
+    "fin=01": 0.002066496577089588,
+    "fin=10": 0.09247041657256988,
+    "fin=11": 0.00042426587341925576
+   },
+   "quantities": {
+    "bit1_fin0": 0.002490762450508844,
+    "bit1_fin1": 0.09289468244598914,
+    "A": 0.8142106351080218,
+    "P_fin_00": 0.9050388209769213,
+    "P_fin_01": 0.002066496577089588,
+    "P_fin_10": 0.09247041657256988,
+    "P_fin_11": 0.00042426587341925576
+   }
+  },
+  "s1_g150_F_t01000": {
+   "qpy_sha256": "eef10dee07d2648ebe616c4409c7b0ec69b8a77805135df6cedcb98a4db2fdfe",
+   "arm": "F",
+   "g2": 1.5,
+   "param": 1.0,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.8714347439319857,
+    "fin=01": 0.0005336577415033127,
+    "fin=10": 0.12771142741933417,
+    "fin=11": 0.0003201709071766951
+   },
+   "quantities": {
+    "bit1_fin0": 0.0008538286486800079,
+    "bit1_fin1": 0.1280315983265109,
+    "A": 0.7439368033469783,
+    "P_fin_00": 0.8714347439319858,
+    "P_fin_01": 0.0005336577415033128,
+    "P_fin_10": 0.1277114274193342,
+    "P_fin_11": 0.00032017090717669514
+   }
+  },
+  "s1_g150_F_t01250": {
+   "qpy_sha256": "9c9b3b1d49e60885751436525fe318b38a04e0054903e90079630714477d2bce",
+   "arm": "F",
+   "g2": 1.5,
+   "param": 1.25,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.919129295252145,
+    "fin=01": 0.0001651243748970772,
+    "fin=10": 0.08065820568050361,
+    "fin=11": 4.737469245463041e-05
+   },
+   "quantities": {
+    "bit1_fin0": 0.00021249906735170752,
+    "bit1_fin1": 0.08070558037295819,
+    "A": 0.8385888392540836,
+    "P_fin_00": 0.9191292952521446,
+    "P_fin_01": 0.00016512437489707711,
+    "P_fin_10": 0.08065820568050357,
+    "P_fin_11": 4.737469245463039e-05
+   }
+  },
+  "s1_g150_F_t02000": {
+   "qpy_sha256": "eb5c143a7147ec1e8ebd8f36fc7a22bde9fdfec6e98199daa53051c0827dae66",
+   "arm": "F",
+   "g2": 1.5,
+   "param": 2.0,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9468884516959416,
+    "fin=01": 0.0015911989447609605,
+    "fin=10": 0.050962554612002386,
+    "fin=11": 0.0005577947472947641
+   },
+   "quantities": {
+    "bit1_fin0": 0.0021489936920557253,
+    "bit1_fin1": 0.05152034935929716,
+    "A": 0.8969593012814058,
+    "P_fin_00": 0.9468884516959419,
+    "P_fin_01": 0.001591198944760961,
+    "P_fin_10": 0.0509625546120024,
+    "P_fin_11": 0.0005577947472947643
+   }
+  },
+  "s1_g150_F_t03000": {
+   "qpy_sha256": "11b86f55b4e98d3378566385abc174e4d13b65c4cd2be99c51363608e4117f4b",
+   "arm": "F",
+   "g2": 1.5,
+   "param": 3.0,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9332027096755543,
+    "fin=01": 0.001960312011382452,
+    "fin=10": 0.06422619835164495,
+    "fin=11": 0.000610779961418368
+   },
+   "quantities": {
+    "bit1_fin0": 0.00257109197280082,
+    "bit1_fin1": 0.06483697831306331,
+    "A": 0.8703260433738734,
+    "P_fin_00": 0.9332027096755543,
+    "P_fin_01": 0.001960312011382452,
+    "P_fin_10": 0.06422619835164495,
+    "P_fin_11": 0.000610779961418368
+   }
+  },
+  "s1_g150_I_t01000": {
+   "qpy_sha256": "98ec59787c468ea43565143b56253136a7589fc00de14ec8b99e359b3e2011e9",
+   "arm": "I",
+   "g2": 1.5,
+   "param": 1.0,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": 2584,
+   "distribution": {
+    "fin=00": 0.9838721956129066,
+    "fin=01": 4.663459744038951e-05,
+    "fin=10": 0.01606074780700168,
+    "fin=11": 2.0421982651294807e-05
+   },
+   "quantities": {
+    "bit1_fin0": 6.705658009168431e-05,
+    "bit1_fin1": 0.016081169789652974,
+    "A": 0.9678376604206941,
+    "P_fin_00": 0.9838721956129066,
+    "P_fin_01": 4.663459744038951e-05,
+    "P_fin_10": 0.01606074780700168,
+    "P_fin_11": 2.0421982651294807e-05
+   }
+  },
+  "s1_g150_I_t02000": {
+   "qpy_sha256": "84427857bb79b2402faf8b86e9b3b4e4354c1470ada5cc66bf51f6c468fa8d3f",
+   "arm": "I",
+   "g2": 1.5,
+   "param": 2.0,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": 2584,
+   "distribution": {
+    "fin=00": 0.9838721956129064,
+    "fin=01": 4.663459744038769e-05,
+    "fin=10": 0.016060747807001584,
+    "fin=11": 2.0421982651294458e-05
+   },
+   "quantities": {
+    "bit1_fin0": 6.705658009168217e-05,
+    "bit1_fin1": 0.016081169789652884,
+    "A": 0.9678376604206942,
+    "P_fin_00": 0.9838721956129067,
+    "P_fin_01": 4.6634597440387704e-05,
+    "P_fin_10": 0.01606074780700159,
+    "P_fin_11": 2.0421982651294464e-05
+   }
+  },
+  "s1_g100_Z3U": {
+   "qpy_sha256": "b07fb63529155f44f2a5f4d76504cf6c8e8d9684dab227e554e1d4018088f34f",
+   "arm": "Z3U",
+   "g2": 1.0,
+   "param": null,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": true,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9187018071605401,
+    "fin=10": 0.08129819283945995
+   },
+   "quantities": {
+    "bit1_fin0": 0.0,
+    "bit1_fin1": 0.08129819283945995,
+    "A": 0.8374036143210801,
+    "P_fin_00": 0.9187018071605401,
+    "P_fin_01": 0.0,
+    "P_fin_10": 0.08129819283945995,
+    "P_fin_11": 0.0
+   }
+  },
+  "s1_g100_Z3L_t00500": {
+   "qpy_sha256": "d375abca6e9f4ccfcc77779488231066ec7404bbc2d2834d79c7bf1cee28a1f7",
+   "arm": "Z3L",
+   "g2": 1.0,
+   "param": 0.5,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "mid": 1,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": true,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=0 fin=00": 0.819012941910432,
+    "mid=0 fin=10": 0.09968886525010787,
+    "mid=1 fin=00": 0.008821713996731007,
+    "mid=1 fin=10": 0.07247647884272891
+   },
+   "quantities": {
+    "bit1_mid0": 0.08129819283945994,
+    "bit1_fin0": 0.0,
+    "bit1_fin1": 0.17216534409283682,
+    "A": 0.6556693118143263,
+    "P_fin_00": 0.8278346559071632,
+    "P_fin_01": 0.0,
+    "P_fin_10": 0.17216534409283682,
+    "P_fin_11": 0.0,
+    "first_reading": 0.8374036143210801,
+    "second_reading": 0.6556693118143263,
+    "correlation": 0.7829788415063222,
+    "second_given_first_plus": 0.7829788415063221,
+    "second_given_first_minus": -0.782978841506322
+   }
+  },
+  "s1_g100_Z3L_t01000": {
+   "qpy_sha256": "f279f17c5ec0aadb793fb015576093090383e284f10747b5a573f5e7a94f3080",
+   "arm": "Z3L",
+   "g2": 1.0,
+   "param": 1.0,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "mid": 1,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": true,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=0 fin=00": 0.6647779272474738,
+    "mid=0 fin=10": 0.2539238799130662,
+    "mid=1 fin=00": 0.022470351527357928,
+    "mid=1 fin=10": 0.058827841312102
+   },
+   "quantities": {
+    "bit1_mid0": 0.08129819283945995,
+    "bit1_fin0": 0.0,
+    "bit1_fin1": 0.31275172122516826,
+    "A": 0.37449655754966354,
+    "P_fin_00": 0.6872482787748317,
+    "P_fin_01": 0.0,
+    "P_fin_10": 0.31275172122516826,
+    "P_fin_11": 0.0,
+    "first_reading": 0.8374036143210801,
+    "second_reading": 0.37449655754966354,
+    "correlation": 0.4472115371191517,
+    "second_given_first_plus": 0.4472115371191517,
+    "second_given_first_minus": -0.4472115371191515
+   }
+  },
+  "s1_g100_Z3L_t01250": {
+   "qpy_sha256": "5d30dfbcd73b16515afb3b0006e542565ced5249e5cda03ff7bf88c868d611ad",
+   "arm": "Z3L",
+   "g2": 1.0,
+   "param": 1.25,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "mid": 1,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": true,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=0 fin=00": 0.644822961007692,
+    "mid=0 fin=10": 0.2738788461528477,
+    "mid=1 fin=00": 0.024236215794546833,
+    "mid=1 fin=10": 0.0570619770449131
+   },
+   "quantities": {
+    "bit1_mid0": 0.08129819283945998,
+    "bit1_fin0": 0.0,
+    "bit1_fin1": 0.33094082319776097,
+    "A": 0.3381183536044782,
+    "P_fin_00": 0.6690591768022391,
+    "P_fin_01": 0.0,
+    "P_fin_10": 0.33094082319776097,
+    "P_fin_11": 0.0,
+    "first_reading": 0.8374036143210801,
+    "second_reading": 0.3381183536044782,
+    "correlation": 0.40376987610521076,
+    "second_given_first_plus": 0.4037698761052107,
+    "second_given_first_minus": -0.40376987610521065
+   }
+  },
+  "s1_g100_Z3L_t02000": {
+   "qpy_sha256": "ad2fa46ead9fbf63c3ca23170e22d1cc24826180960a18a592abe9f4d55e57c4",
+   "arm": "Z3L",
+   "g2": 1.0,
+   "param": 2.0,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "mid": 1,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": true,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=0 fin=00": 0.8426799568160048,
+    "mid=0 fin=10": 0.07602185034453485,
+    "mid=1 fin=00": 0.006727361371394962,
+    "mid=1 fin=10": 0.07457083146806494
+   },
+   "quantities": {
+    "bit1_mid0": 0.08129819283945994,
+    "bit1_fin0": 0.0,
+    "bit1_fin1": 0.15059268181259983,
+    "A": 0.6988146363748003,
+    "P_fin_00": 0.8494073181874001,
+    "P_fin_01": 0.0,
+    "P_fin_10": 0.15059268181259983,
+    "P_fin_11": 0.0,
+    "first_reading": 0.8374036143210801,
+    "second_reading": 0.6988146363748003,
+    "correlation": 0.8345015765681403,
+    "second_given_first_plus": 0.8345015765681402,
+    "second_given_first_minus": -0.8345015765681404
+   }
+  },
+  "s1_g100_Z3L_t03000": {
+   "qpy_sha256": "f05df85dfa262e9ed62a5f1602aa522618197aacc4267301ccd5dfd7d11eb7da",
+   "arm": "Z3L",
+   "g2": 1.0,
+   "param": 3.0,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "mid": 1,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": true,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=0 fin=00": 0.7940615719237516,
+    "mid=0 fin=10": 0.12464023523678848,
+    "mid=1 fin=00": 0.011029722376572368,
+    "mid=1 fin=10": 0.07026847046288756
+   },
+   "quantities": {
+    "bit1_mid0": 0.08129819283945992,
+    "bit1_fin0": 0.0,
+    "bit1_fin1": 0.19490870569967605,
+    "A": 0.6101825886006479,
+    "P_fin_00": 0.805091294300324,
+    "P_fin_01": 0.0,
+    "P_fin_10": 0.19490870569967605,
+    "P_fin_11": 0.0,
+    "first_reading": 0.8374036143210801,
+    "second_reading": 0.6101825886006479,
+    "correlation": 0.7286600847732783,
+    "second_given_first_plus": 0.7286600847732784,
+    "second_given_first_minus": -0.7286600847732783
+   }
+  },
+  "s1_g100_Z3L_t07000": {
+   "qpy_sha256": "2ec7dd562386229a22f3db23112217b50808294cb644cc83e8a52bb6e4b75c1a",
+   "arm": "Z3L",
+   "g2": 1.0,
+   "param": 7.0,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "mid": 1,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": true,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=0 fin=00": 0.8829940745664652,
+    "mid=0 fin=10": 0.03570773259407457,
+    "mid=1 fin=00": 0.0031598654837365074,
+    "mid=1 fin=10": 0.0781383273557234
+   },
+   "quantities": {
+    "bit1_mid0": 0.08129819283945994,
+    "bit1_fin0": 0.0,
+    "bit1_fin1": 0.11384605994979802,
+    "A": 0.772307880100404,
+    "P_fin_00": 0.886153940050202,
+    "P_fin_01": 0.0,
+    "P_fin_10": 0.11384605994979802,
+    "P_fin_11": 0.0,
+    "first_reading": 0.8374036143210801,
+    "second_reading": 0.772307880100404,
+    "correlation": 0.9222648038443778,
+    "second_given_first_plus": 0.9222648038443778,
+    "second_given_first_minus": -0.9222648038443778
+   }
+  },
+  "s1_g100_Lrec_t00500": {
+   "qpy_sha256": "b7020950f80457b86b62c75ba51faf9bbfca958cf90a0d53e8b265db715d70b3",
+   "arm": "Lrec",
+   "g2": 1.0,
+   "param": 0.5,
+   "basis": "z",
+   "scored": true,
+   "scored_quantities": [
+    "second_reading",
+    "correlation"
+   ],
+   "registers": {
+    "fin": 2,
+    "rec": 1
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "recorded",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00 rec=0": 0.8101352413287197,
+    "fin=00 rec=1": 0.009358929925276531,
+    "fin=01 rec=0": 0.004167381513323304,
+    "fin=01 rec=1": 0.008644266265452042,
+    "fin=10 rec=0": 0.09539500146985132,
+    "fin=10 rec=1": 0.07024343697209626,
+    "fin=11 rec=0": 0.0005418371360041452,
+    "fin=11 rec=1": 0.001513905389276032
+   },
+   "quantities": {
+    "bit1_fin0": 0.014867390304055534,
+    "bit1_fin1": 0.16769418096722785,
+    "bit1_rec0": 0.08976053855210092,
+    "A": 0.6646116380655442,
+    "P_fin_00": 0.8194941712539968,
+    "P_fin_01": 0.012811647778775354,
+    "P_fin_10": 0.1656384384419477,
+    "P_fin_11": 0.0020557425252801785,
+    "first_reading": 0.8204789228957982,
+    "second_reading": 0.6646116380655442,
+    "correlation": 0.7721199304068318,
+    "second_given_first_plus": 0.789205274723531,
+    "second_given_first_minus": -0.5988616717071333
+   }
+  },
+  "s1_g100_Lrec_t01000": {
+   "qpy_sha256": "d6711822c17ed090f8f3b15fa61c5d665e22758d2b9c52d6f676ec6498edec27",
+   "arm": "Lrec",
+   "g2": 1.0,
+   "param": 1.0,
+   "basis": "z",
+   "scored": true,
+   "scored_quantities": [
+    "second_reading",
+    "correlation"
+   ],
+   "registers": {
+    "fin": 2,
+    "rec": 1
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "recorded",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00 rec=0": 0.655675424024109,
+    "fin=00 rec=1": 0.024373376881059557,
+    "fin=01 rec=0": 0.017283579262517633,
+    "fin=01 rec=1": 0.009477645208650914,
+    "fin=10 rec=0": 0.22990265758018522,
+    "fin=10 rec=1": 0.051517260817285845,
+    "fin=11 rec=0": 0.007377800581086797,
+    "fin=11 rec=1": 0.004392255645104547
+   },
+   "quantities": {
+    "bit1_fin0": 0.03853128069735991,
+    "bit1_fin1": 0.29318997462366253,
+    "bit1_rec0": 0.08976053855210091,
+    "A": 0.41362005075267494,
+    "P_fin_00": 0.680048800905169,
+    "P_fin_01": 0.02676122447116856,
+    "P_fin_10": 0.28141991839747116,
+    "P_fin_11": 0.01177005622619135,
+    "first_reading": 0.8204789228957982,
+    "second_reading": 0.41362005075267494,
+    "correlation": 0.4577370394980348,
+    "second_given_first_plus": 0.4786416801050682,
+    "second_given_first_minus": -0.24574824002282722
+   }
+  },
+  "s1_g100_Lrec_t01250": {
+   "qpy_sha256": "cfa4702206d1cb33b4c29a6f0616d862c5c88ef57077ee4afd5e81233d04736b",
+   "arm": "Lrec",
+   "g2": 1.0,
+   "param": 1.25,
+   "basis": "z",
+   "scored": true,
+   "scored_quantities": [
+    "second_reading",
+    "correlation"
+   ],
+   "registers": {
+    "fin": 2,
+    "rec": 1
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "recorded",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00 rec=0": 0.617096792844743,
+    "fin=00 rec=1": 0.02838864040338449,
+    "fin=01 rec=0": 0.010637443813642022,
+    "fin=01 rec=1": 0.004969293942235653,
+    "fin=10 rec=0": 0.2747343478624352,
+    "fin=10 rec=1": 0.05237129660269395,
+    "fin=11 rec=0": 0.007770876927078776,
+    "fin=11 rec=1": 0.004031307603786749
+   },
+   "quantities": {
+    "bit1_fin0": 0.027408922286743208,
+    "bit1_fin1": 0.33890782899599475,
+    "bit1_rec0": 0.08976053855210085,
+    "A": 0.3221843420080105,
+    "P_fin_00": 0.6454854332481276,
+    "P_fin_01": 0.015606737755877679,
+    "P_fin_10": 0.32710564446512924,
+    "P_fin_11": 0.011802184530865529,
+    "first_reading": 0.8204789228957984,
+    "second_reading": 0.3221843420080105,
+    "correlation": 0.3682736817297316,
+    "second_given_first_plus": 0.37927273700013214,
+    "second_given_first_minus": -0.2567349776704431
+   }
+  },
+  "s1_g100_Lrec_t02000": {
+   "qpy_sha256": "200075fbb9c5775f579d3f4610bd9f5e6d4c32f7324410db5526cdfbc6d9c1b3",
+   "arm": "Lrec",
+   "g2": 1.0,
+   "param": 2.0,
+   "basis": "z",
+   "scored": true,
+   "scored_quantities": [
+    "second_reading",
+    "correlation"
+   ],
+   "registers": {
+    "fin": 2,
+    "rec": 1
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "recorded",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00 rec=0": 0.7743381420746573,
+    "fin=00 rec=1": 0.013156019354729648,
+    "fin=01 rec=0": 0.005379023651643973,
+    "fin=01 rec=1": 0.0020297959462532806,
+    "fin=10 rec=0": 0.12766207076822014,
+    "fin=10 rec=1": 0.07376627812018072,
+    "fin=11 rec=0": 0.0028602249533770012,
+    "fin=11 rec=1": 0.0008084451309371952
+   },
+   "quantities": {
+    "bit1_fin0": 0.011077489682211457,
+    "bit1_fin1": 0.2050970189727152,
+    "bit1_rec0": 0.0897605385521009,
+    "A": 0.5898059620545696,
+    "P_fin_00": 0.7874941614293876,
+    "P_fin_01": 0.007408819597897259,
+    "P_fin_10": 0.201428348888401,
+    "P_fin_11": 0.003668670084314199,
+    "first_reading": 0.8204789228957982,
+    "second_reading": 0.5898059620545696,
+    "correlation": 0.7085837779548396,
+    "second_given_first_plus": 0.7132132779346259,
+    "second_given_first_minus": -0.6616371615870278
+   }
+  },
+  "s1_g100_Lrec_t03000": {
+   "qpy_sha256": "13d1f7a637fe9501afb2842b42068f1c9aed04213f858275ff7d0e7be7a5af5c",
+   "arm": "Lrec",
+   "g2": 1.0,
+   "param": 3.0,
+   "basis": "z",
+   "scored": true,
+   "scored_quantities": [
+    "second_reading",
+    "correlation"
+   ],
+   "registers": {
+    "fin": 2,
+    "rec": 1
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "recorded",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00 rec=0": 0.8518331705368927,
+    "fin=00 rec=1": 0.005246080690676994,
+    "fin=01 rec=0": 0.0068797158639255646,
+    "fin=01 rec=1": 0.006756491640829547,
+    "fin=10 rec=0": 0.04758805877569639,
+    "fin=10 rec=1": 0.07493686539296342,
+    "fin=11 rec=0": 0.003938516271383726,
+    "fin=11 rec=1": 0.0028211008276308918
+   },
+   "quantities": {
+    "bit1_fin0": 0.020395824603769746,
+    "bit1_fin1": 0.12928454126767452,
+    "bit1_rec0": 0.08976053855210092,
+    "A": 0.741430917464651,
+    "P_fin_00": 0.8570792512275703,
+    "P_fin_01": 0.013636207504755122,
+    "P_fin_10": 0.12252492416865991,
+    "P_fin_11": 0.006759617099014623,
+    "first_reading": 0.8204789228957982,
+    "second_reading": 0.741430917464651,
+    "correlation": 0.8729417052428265,
+    "second_given_first_plus": 0.8867845721276071,
+    "second_given_first_minus": -0.7325646096800158
+   }
+  },
+  "s1_g100_Lrec_t07000": {
+   "qpy_sha256": "bb439e3312da847c8608fcb9842333b8bff13e1fd4d205ee2f58129a1392c07f",
+   "arm": "Lrec",
+   "g2": 1.0,
+   "param": 7.0,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2,
+    "rec": 1
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "recorded",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00 rec=0": 0.6883240972585344,
+    "fin=00 rec=1": 0.021756706172787424,
+    "fin=01 rec=0": 0.0019027805443510262,
+    "fin=01 rec=1": 0.00023155399085631655,
+    "fin=10 rec=0": 0.21957984030408118,
+    "fin=10 rec=1": 0.0676797685069306,
+    "fin=11 rec=0": 0.00043274334093195983,
+    "fin=11 rec=1": 9.250988152653984e-05
+   },
+   "quantities": {
+    "bit1_fin0": 0.002659587757665844,
+    "bit1_fin1": 0.2877848620334704,
+    "bit1_rec0": 0.08976053855210094,
+    "A": 0.4244302759330591,
+    "P_fin_00": 0.7100808034313223,
+    "P_fin_01": 0.002134334535207344,
+    "P_fin_10": 0.2872596088110119,
+    "P_fin_11": 0.0005252532224585,
+    "first_reading": 0.8204789228957982,
+    "second_reading": 0.4244302759330591,
+    "correlation": 0.515998312382686,
+    "second_given_first_plus": 0.5165830686025328,
+    "second_given_first_minus": -0.5100684439213606
+   }
+  },
+  "s1_g100_Lsteprec_n02": {
+   "qpy_sha256": "17d2109357ed6786b1d7cf67d56e90e2e39ba12a9932f0122375f56696b46cc6",
+   "arm": "Lsteprec",
+   "g2": 1.0,
+   "param": 2,
+   "basis": "z",
+   "scored": true,
+   "scored_quantities": [
+    "second_reading",
+    "correlation"
+   ],
+   "registers": {
+    "fin": 2,
+    "rec": 1
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "recorded",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00 rec=0": 0.8409902551546481,
+    "fin=00 rec=1": 0.0064235318699454435,
+    "fin=01 rec=0": 0.0019117120166978136,
+    "fin=01 rec=1": 0.006626656971800286,
+    "fin=10 rec=0": 0.06711484757946871,
+    "fin=10 rec=1": 0.07551985251300854,
+    "fin=11 rec=0": 0.00022264669707471269,
+    "fin=11 rec=1": 0.0011904971973457855
+   },
+   "quantities": {
+    "bit1_fin0": 0.009951512882918704,
+    "bit1_fin1": 0.14404784398689927,
+    "bit1_rec0": 0.089760538552101,
+    "A": 0.7119043120262014,
+    "P_fin_00": 0.8474137870246026,
+    "P_fin_01": 0.00853836898849819,
+    "P_fin_10": 0.14263470009247878,
+    "P_fin_11": 0.001413143894420513,
+    "first_reading": 0.820478922895798,
+    "second_reading": 0.7119043120262014,
+    "correlation": 0.83922463376342,
+    "second_given_first_plus": 0.8520444407685164,
+    "second_given_first_minus": -0.7092221358682924
+   }
+  },
+  "s1_g100_Lsteprec_n04": {
+   "qpy_sha256": "758e7cd0d20c335f8212398f625094decdcb7bbbfda5f977698e13ab91986677",
+   "arm": "Lsteprec",
+   "g2": 1.0,
+   "param": 4,
+   "basis": "z",
+   "scored": true,
+   "scored_quantities": [
+    "second_reading",
+    "correlation"
+   ],
+   "registers": {
+    "fin": 2,
+    "rec": 1
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "recorded",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00 rec=0": 0.7088548434774214,
+    "fin=00 rec=1": 0.019070651053645447,
+    "fin=01 rec=0": 0.015283622071860195,
+    "fin=01 rec=1": 0.011861476253096963,
+    "fin=10 rec=0": 0.1818859147130032,
+    "fin=10 rec=1": 0.05515820191381529,
+    "fin=11 rec=0": 0.004215081185594318,
+    "fin=11 rec=1": 0.003670209331541436
+   },
+   "quantities": {
+    "bit1_fin0": 0.035030388842093675,
+    "bit1_fin1": 0.24492940714395958,
+    "bit1_rec0": 0.08976053855210109,
+    "A": 0.5101411857120809,
+    "P_fin_00": 0.7279254945310828,
+    "P_fin_01": 0.027145098324957748,
+    "P_fin_10": 0.23704411662682365,
+    "P_fin_11": 0.007885290517135926,
+    "first_reading": 0.8204789228957979,
+    "second_reading": 0.5101411857120809,
+    "correlation": 0.5659337535893108,
+    "second_given_first_plus": 0.5910944234332038,
+    "second_given_first_minus": -0.31078561234815516
+   }
+  },
+  "s1_g100_Lsteprec_n08": {
+   "qpy_sha256": "a8b76273993771115afe171a494a7b3199065dba346067a38c9d40cfae8c9f82",
+   "arm": "Lsteprec",
+   "g2": 1.0,
+   "param": 8,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2,
+    "rec": 1
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "recorded",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00 rec=0": 0.6437904395046805,
+    "fin=00 rec=1": 0.026080262197076085,
+    "fin=01 rec=0": 0.0018182027510509023,
+    "fin=01 rec=1": 0.000496277617680732,
+    "fin=10 rec=0": 0.26338847782730224,
+    "fin=10 rec=1": 0.06194773395114638,
+    "fin=11 rec=0": 0.0012423413648278074,
+    "fin=11 rec=1": 0.001236264786194186
+   },
+   "quantities": {
+    "bit1_fin0": 0.004793086519753825,
+    "bit1_fin1": 0.3278148179294841,
+    "bit1_rec0": 0.08976053855210107,
+    "A": 0.34437036414103184,
+    "P_fin_00": 0.6698707017017842,
+    "P_fin_01": 0.00231448036873173,
+    "P_fin_10": 0.325336211778462,
+    "P_fin_11": 0.0024786061510220954,
+    "first_reading": 0.8204789228957978,
+    "second_reading": 0.34437036414103184,
+    "correlation": 0.4175852819862023,
+    "second_given_first_plus": 0.41854681015213685,
+    "second_given_first_minus": -0.40783466223675374
+   }
+  },
+  "s1_g100_Lsteprec_n12": {
+   "qpy_sha256": "b11a39a01a7cf501dfb767a66e7b2ac99037f081ef6e9c12815f89876d06bcbe",
+   "arm": "Lsteprec",
+   "g2": 1.0,
+   "param": 12,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2,
+    "rec": 1
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "recorded",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00 rec=0": 0.8850007264347807,
+    "fin=00 rec=1": 0.0018167177293962758,
+    "fin=01 rec=0": 0.004723004726158843,
+    "fin=01 rec=1": 0.007815306355505034,
+    "fin=10 rec=0": 0.01601447853233406,
+    "fin=10 rec=1": 0.07384221007665284,
+    "fin=11 rec=0": 0.004501251754567795,
+    "fin=11 rec=1": 0.0062863043905415665
+   },
+   "quantities": {
+    "bit1_fin0": 0.023325867226774707,
+    "bit1_fin1": 0.10064424475410261,
+    "bit1_rec0": 0.08976053855210137,
+    "A": 0.7987115104917949,
+    "P_fin_00": 0.8868174441642328,
+    "P_fin_01": 0.012538311081664666,
+    "P_fin_10": 0.08985668860899257,
+    "P_fin_11": 0.01078755614511004,
+    "first_reading": 0.8204789228957973,
+    "second_reading": 0.7987115104917949,
+    "correlation": 0.9397044912563899,
+    "second_given_first_plus": 0.9549223448206273,
+    "second_given_first_minus": -0.7853839952328043
+   }
+  },
+  "s1_g100_refLrec_n02": {
+   "qpy_sha256": "5983f0431c44fff4a06695bdb9c70f73f88379149b0b83cd7aece1653b69a170",
+   "arm": "refLrec",
+   "g2": 1.0,
+   "param": 2,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2,
+    "rec": 1
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "recorded",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00 rec=0": 0.9088836685105788,
+    "fin=01 rec=0": 0.0013557929373111685,
+    "fin=10 rec=1": 0.08911288224980683,
+    "fin=11 rec=1": 0.0006476563022932499
+   },
+   "quantities": {
+    "bit1_fin0": 0.0020034492396044383,
+    "bit1_fin1": 0.08976053855210099,
+    "bit1_rec0": 0.08976053855210099,
+    "A": 0.820478922895798,
+    "P_fin_00": 0.9088836685105879,
+    "P_fin_01": 0.001355792937311182,
+    "P_fin_10": 0.08911288224980772,
+    "P_fin_11": 0.0006476563022932564,
+    "first_reading": 0.820478922895798,
+    "second_reading": 0.820478922895798,
+    "correlation": 1.0,
+    "second_given_first_plus": 1.0,
+    "second_given_first_minus": -1.0
+   }
+  },
+  "s1_g100_refLrec_n04": {
+   "qpy_sha256": "18f707032a508320dd35f28a499bf3fc5f866cfadf22f4d05e847b82bcc1c6f2",
+   "arm": "refLrec",
+   "g2": 1.0,
+   "param": 4,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2,
+    "rec": 1
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "recorded",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00 rec=0": 0.9088836685105685,
+    "fin=01 rec=0": 0.0013557929373111618,
+    "fin=10 rec=1": 0.0891128822498058,
+    "fin=11 rec=1": 0.0006476563022932433
+   },
+   "quantities": {
+    "bit1_fin0": 0.0020034492396044474,
+    "bit1_fin1": 0.08976053855210096,
+    "bit1_rec0": 0.08976053855210096,
+    "A": 0.8204789228957982,
+    "P_fin_00": 0.9088836685105879,
+    "P_fin_01": 0.0013557929373111907,
+    "P_fin_10": 0.0891128822498077,
+    "P_fin_11": 0.0006476563022932571,
+    "first_reading": 0.8204789228957982,
+    "second_reading": 0.8204789228957982,
+    "correlation": 1.0,
+    "second_given_first_plus": 1.0,
+    "second_given_first_minus": -1.0
+   }
+  },
+  "s1_g100_refLrec_n08": {
+   "qpy_sha256": "398f8bfa1131d0ef28d5e9851f7fa0b7a692ba135fad5be3aea0704b1746db5c",
+   "arm": "refLrec",
+   "g2": 1.0,
+   "param": 8,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2,
+    "rec": 1
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "recorded",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00 rec=0": 0.9088836685105496,
+    "fin=01 rec=0": 0.0013557929373111705,
+    "fin=10 rec=1": 0.08911288224980388,
+    "fin=11 rec=1": 0.0006476563022932344
+   },
+   "quantities": {
+    "bit1_fin0": 0.0020034492396044895,
+    "bit1_fin1": 0.0897605385521009,
+    "bit1_rec0": 0.0897605385521009,
+    "A": 0.8204789228957983,
+    "P_fin_00": 0.9088836685105879,
+    "P_fin_01": 0.0013557929373112277,
+    "P_fin_10": 0.08911288224980764,
+    "P_fin_11": 0.0006476563022932617,
+    "first_reading": 0.8204789228957983,
+    "second_reading": 0.8204789228957983,
+    "correlation": 1.0,
+    "second_given_first_plus": 1.0,
+    "second_given_first_minus": -1.0
+   }
+  },
+  "s1_g100_refLrec_n12": {
+   "qpy_sha256": "70c567b073f3272e87a4bc761ef7cabda39e37975691cb32cff0b46ce85918ba",
+   "arm": "refLrec",
+   "g2": 1.0,
+   "param": 12,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2,
+    "rec": 1
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "recorded",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00 rec=0": 0.9088836685105302,
+    "fin=01 rec=0": 0.0013557929373111425,
+    "fin=10 rec=1": 0.08911288224980192,
+    "fin=11 rec=1": 0.0006476563022932204
+   },
+   "quantities": {
+    "bit1_fin0": 0.0020034492396044904,
+    "bit1_fin1": 0.08976053855210084,
+    "bit1_rec0": 0.08976053855210084,
+    "A": 0.8204789228957984,
+    "P_fin_00": 0.908883668510588,
+    "P_fin_01": 0.0013557929373112288,
+    "P_fin_10": 0.08911288224980758,
+    "P_fin_11": 0.0006476563022932616,
+    "first_reading": 0.8204789228957984,
+    "second_reading": 0.8204789228957984,
+    "correlation": 1.0,
+    "second_given_first_plus": 1.0,
+    "second_given_first_minus": -1.0
+   }
+  },
+  "s1_g150_Lrec_t00500": {
+   "qpy_sha256": "5fb6836ed9206f04fc0f15b4a30f15fe3da470d6296240d32f1915da2a109d20",
+   "arm": "Lrec",
+   "g2": 1.5,
+   "param": 0.5,
+   "basis": "z",
+   "scored": true,
+   "scored_quantities": [
+    "second_reading",
+    "correlation"
+   ],
+   "registers": {
+    "fin": 2,
+    "rec": 1
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "recorded",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00 rec=0": 0.9438046575228377,
+    "fin=00 rec=1": 0.0006508507720765322,
+    "fin=01 rec=0": 0.0005564570041269035,
+    "fin=01 rec=1": 0.000500108583138085,
+    "fin=10 rec=0": 0.03943431215751126,
+    "fin=10 rec=1": 0.014831270032274498,
+    "fin=11 rec=0": 0.00012340352587155622,
+    "fin=11 rec=1": 9.89404021637191e-05
+   },
+   "quantities": {
+    "bit1_fin0": 0.0012789095153002636,
+    "bit1_fin1": 0.05448792611782102,
+    "bit1_rec0": 0.016081169789652832,
+    "A": 0.891024147764358,
+    "P_fin_00": 0.944455508294914,
+    "P_fin_01": 0.0010565655872649884,
+    "P_fin_10": 0.05426558218978574,
+    "P_fin_11": 0.00022234392803527526,
+    "first_reading": 0.9678376604206944,
+    "second_reading": 0.891024147764358,
+    "correlation": 0.9185826499228051,
+    "second_given_first_plus": 0.9195915059885053,
+    "second_given_first_minus": -0.8568562647780531
+   }
+  },
+  "s1_g150_Lrec_t01000": {
+   "qpy_sha256": "168b31d91cb142d2d4df9a749d161f48e9ec2077453608e9750e1d066b41d5ac",
+   "arm": "Lrec",
+   "g2": 1.5,
+   "param": 1.0,
+   "basis": "z",
+   "scored": true,
+   "scored_quantities": [
+    "second_reading",
+    "correlation"
+   ],
+   "registers": {
+    "fin": 2,
+    "rec": 1
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "recorded",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00 rec=0": 0.9267205359935332,
+    "fin=00 rec=1": 0.0009329337789129528,
+    "fin=01 rec=0": 0.00016405377967499844,
+    "fin=01 rec=1": 0.0001260923897968528,
+    "fin=10 rec=0": 0.05692429554142474,
+    "fin=10 rec=1": 0.014961792071743175,
+    "fin=11 rec=0": 0.0001099448957141476,
+    "fin=11 rec=1": 6.0351549199847335e-05
+   },
+   "quantities": {
+    "bit1_fin0": 0.0004604426143858462,
+    "bit1_fin1": 0.07205638405808193,
+    "bit1_rec0": 0.016081169789652832,
+    "A": 0.8558872318838362,
+    "P_fin_00": 0.9276534697724462,
+    "P_fin_01": 0.0002901461694718513,
+    "P_fin_10": 0.07188608761316793,
+    "P_fin_11": 0.00017029644491399495,
+    "first_reading": 0.9678376604206944,
+    "second_reading": 0.8558872318838362,
+    "correlation": 0.8838134667883026,
+    "second_given_first_plus": 0.8840671838246132,
+    "second_given_first_minus": -0.8682899089354533
+   }
+  },
+  "s1_g150_Lrec_t01250": {
+   "qpy_sha256": "3934471ee45d4d39c1ea825d05f0f45b0df43c052e9512b5ebc11abd423dc725",
+   "arm": "Lrec",
+   "g2": 1.5,
+   "param": 1.25,
+   "basis": "z",
+   "scored": true,
+   "scored_quantities": [
+    "second_reading",
+    "correlation"
+   ],
+   "registers": {
+    "fin": 2,
+    "rec": 1
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "recorded",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00 rec=0": 0.9509628712854193,
+    "fin=00 rec=1": 0.0005378741471066388,
+    "fin=01 rec=0": 9.655934846856578e-05,
+    "fin=01 rec=1": 9.32013770016687e-06,
+    "fin=10 rec=0": 0.032833353711863245,
+    "fin=10 rec=1": 0.01552612303188937,
+    "fin=11 rec=0": 2.6045864596311373e-05,
+    "fin=11 rec=1": 7.852472956651274e-06
+   },
+   "quantities": {
+    "bit1_fin0": 0.00013977782372169526,
+    "bit1_fin1": 0.04839337508130556,
+    "bit1_rec0": 0.016081169789652825,
+    "A": 0.9032132498373889,
+    "P_fin_00": 0.9515007454325257,
+    "P_fin_01": 0.00010587948616873263,
+    "P_fin_10": 0.0483594767437526,
+    "P_fin_11": 3.389833755296264e-05,
+    "first_reading": 0.9678376604206944,
+    "second_reading": 0.9032132498373889,
+    "correlation": 0.9331868122774674,
+    "second_given_first_plus": 0.9332070927650918,
+    "second_given_first_minus": -0.9319459601553503
+   }
+  },
+  "s1_g150_Lrec_t02000": {
+   "qpy_sha256": "3ce69245186e31b07de4027a3c47ba7381df04e8414583d6f46ae49b81de439f",
+   "arm": "Lrec",
+   "g2": 1.5,
+   "param": 2.0,
+   "basis": "z",
+   "scored": true,
+   "scored_quantities": [
+    "second_reading",
+    "correlation"
+   ],
+   "registers": {
+    "fin": 2,
+    "rec": 1
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "recorded",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00 rec=0": 0.9650765327891795,
+    "fin=00 rec=1": 0.00030379086524460065,
+    "fin=01 rec=0": 0.00044272077825518216,
+    "fin=01 rec=1": 0.00037619599284549203,
+    "fin=10 rec=0": 0.018247060104088546,
+    "fin=10 rec=1": 0.015264591105413438,
+    "fin=11 rec=0": 0.00015251653882373192,
+    "fin=11 rec=1": 0.00013659182614929736
+   },
+   "quantities": {
+    "bit1_fin0": 0.0011080251360737036,
+    "bit1_fin1": 0.03380075957447502,
+    "bit1_rec0": 0.016081169789652832,
+    "A": 0.9323984808510499,
+    "P_fin_00": 0.9653803236544243,
+    "P_fin_01": 0.0008189167711006745,
+    "P_fin_10": 0.03351165120950199,
+    "P_fin_11": 0.00028910836497302934,
+    "first_reading": 0.9678376604206943,
+    "second_reading": 0.9323984808510499,
+    "correlation": 0.9618408729979953,
+    "second_given_first_plus": 0.9625994013368384,
+    "second_given_first_minus": -0.9154306723970267
+   }
+  },
+  "s1_g150_Lrec_t03000": {
+   "qpy_sha256": "6dc79ec4fa895dcf002156d28fa9a45d2d25f2a8d136ea2e89deb44ad4581698",
+   "arm": "Lrec",
+   "g2": 1.5,
+   "param": 3.0,
+   "basis": "z",
+   "scored": true,
+   "scored_quantities": [
+    "second_reading",
+    "correlation"
+   ],
+   "registers": {
+    "fin": 2,
+    "rec": 1
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "recorded",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00 rec=0": 0.9581209738025924,
+    "fin=00 rec=1": 0.00041647884163810347,
+    "fin=01 rec=0": 0.0005060115926142725,
+    "fin=01 rec=1": 0.0004974617117971475,
+    "fin=10 rec=0": 0.02513670765643781,
+    "fin=10 rec=1": 0.015006765422885465,
+    "fin=11 rec=0": 0.0001551371587027203,
+    "fin=11 rec=1": 0.0001604638133321111
+   },
+   "quantities": {
+    "bit1_fin0": 0.0013190742764462515,
+    "bit1_fin1": 0.04045907405135811,
+    "bit1_rec0": 0.016081169789652825,
+    "A": 0.9190818518972839,
+    "P_fin_00": 0.9585374526442305,
+    "P_fin_01": 0.00100347330441142,
+    "P_fin_10": 0.040143473079323276,
+    "P_fin_11": 0.0003156009720348314,
+    "first_reading": 0.9678376604206944,
+    "second_reading": 0.9190818518972839,
+    "correlation": 0.9475884292628485,
+    "second_given_first_plus": 0.9485895705243622,
+    "second_given_first_minus": -0.8863340707933685
+   }
+  },
+  "s1_g150_Lrec_t07000": {
+   "qpy_sha256": "283c6e29404dc038c1e4eed1fb176861b96261c47a69faa948383e85906fa707",
+   "arm": "Lrec",
+   "g2": 1.5,
+   "param": 7.0,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2,
+    "rec": 1
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "recorded",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00 rec=0": 0.9713439071680993,
+    "fin=00 rec=1": 0.0002033487448448949,
+    "fin=01 rec=0": 0.0002509282976944871,
+    "fin=01 rec=1": 0.0001607547023457977,
+    "fin=10 rec=0": 0.012234233127965502,
+    "fin=10 rec=1": 0.015655286080385137,
+    "fin=11 rec=0": 8.976161658800534e-05,
+    "fin=11 rec=1": 6.17802620769992e-05
+   },
+   "quantities": {
+    "bit1_fin0": 0.0005632248787052893,
+    "bit1_fin1": 0.028041061087015644,
+    "bit1_rec0": 0.01608116978965283,
+    "A": 0.9439178778259688,
+    "P_fin_00": 0.9715472559129441,
+    "P_fin_01": 0.00041168300004028476,
+    "P_fin_10": 0.027889519208350637,
+    "P_fin_11": 0.00015154187866500454,
+    "first_reading": 0.9678376604206944,
+    "second_reading": 0.9439178778259688,
+    "correlation": 0.9746238036165117,
+    "second_given_first_plus": 0.9749491637599439,
+    "second_given_first_minus": -0.9547167958608372
+   }
+  },
+  "s1_g150_Lsteprec_n02": {
+   "qpy_sha256": "dc6b19d93ed536461e5bf3b8bb3a7ea9da154c3fbb1ec8363c4901830f472ce8",
+   "arm": "Lsteprec",
+   "g2": 1.5,
+   "param": 2,
+   "basis": "z",
+   "scored": true,
+   "scored_quantities": [
+    "second_reading",
+    "correlation"
+   ],
+   "registers": {
+    "fin": 2,
+    "rec": 1
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "recorded",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00 rec=0": 0.9538956166795967,
+    "fin=00 rec=1": 0.00048634586542627514,
+    "fin=01 rec=0": 0.00032130128404782456,
+    "fin=01 rec=1": 0.00044062079223150454,
+    "fin=10 rec=0": 0.029625918990203073,
+    "fin=10 rec=1": 0.01506132560710401,
+    "fin=11 rec=0": 7.599325649035383e-05,
+    "fin=11 rec=1": 9.28775248909048e-05
+   },
+   "quantities": {
+    "bit1_fin0": 0.0009307928576605965,
+    "bit1_fin1": 0.04485611537868876,
+    "bit1_rec0": 0.016081169789652846,
+    "A": 0.9102877692426224,
+    "P_fin_00": 0.9543819625450319,
+    "P_fin_01": 0.0007619220762793363,
+    "P_fin_10": 0.0446872445973075,
+    "P_fin_11": 0.00016887078138126023,
+    "first_reading": 0.9678376604206943,
+    "second_reading": 0.9102877692426224,
+    "correlation": 0.9387422421912971,
+    "second_given_first_plus": 0.9396252793732104,
+    "second_given_first_minus": -0.8847140264318049
+   }
+  },
+  "s1_g150_Lsteprec_n04": {
+   "qpy_sha256": "dc32a321f5ec12d6bc7d1f3c80c247a0d93881c3df6cabf9f535d3555efb6a2c",
+   "arm": "Lsteprec",
+   "g2": 1.5,
+   "param": 4,
+   "basis": "z",
+   "scored": true,
+   "scored_quantities": [
+    "second_reading",
+    "correlation"
+   ],
+   "registers": {
+    "fin": 2,
+    "rec": 1
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "recorded",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00 rec=0": 0.919617052273022,
+    "fin=00 rec=1": 0.0010459500259334268,
+    "fin=01 rec=0": 0.000759999536348465,
+    "fin=01 rec=1": 0.00042470231739738333,
+    "fin=10 rec=0": 0.06328070809231874,
+    "fin=10 rec=1": 0.014489015735518787,
+    "fin=11 rec=0": 0.0002610703086408354,
+    "fin=11 rec=1": 0.00012150171080295618
+   },
+   "quantities": {
+    "bit1_fin0": 0.001567273873189667,
+    "bit1_fin1": 0.07815229584728269,
+    "bit1_rec0": 0.016081169789652832,
+    "A": 0.8436954083054347,
+    "P_fin_00": 0.9206630022989715,
+    "P_fin_01": 0.001184701853745869,
+    "P_fin_10": 0.07776972382783888,
+    "P_fin_11": 0.0003825720194437982,
+    "first_reading": 0.9678376604206943,
+    "second_reading": 0.8436954083054347,
+    "correlation": 0.869975138511417,
+    "second_given_first_plus": 0.8708393894903375,
+    "second_given_first_minus": -0.8170963477697869
+   }
+  },
+  "s1_g150_Lsteprec_n08": {
+   "qpy_sha256": "7d64f5278c0cc3161015b7853b0d8d60ff086ecdadee27d049b0765fe55223cf",
+   "arm": "Lsteprec",
+   "g2": 1.5,
+   "param": 8,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2,
+    "rec": 1
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "recorded",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00 rec=0": 0.9820420950205804,
+    "fin=00 rec=1": 2.6541290491500475e-05,
+    "fin=01 rec=0": 0.0002592793257780899,
+    "fin=01 rec=1": 0.0004119312636905158,
+    "fin=10 rec=0": 0.0015529383189252237,
+    "fin=10 rec=1": 0.01553136967594042,
+    "fin=11 rec=0": 6.451754502741707e-05,
+    "fin=11 rec=1": 0.00011132755952982635
+   },
+   "quantities": {
+    "bit1_fin0": 0.0008470556940258802,
+    "bit1_fin1": 0.01726015309942352,
+    "bit1_rec0": 0.016081169789652853,
+    "A": 0.9654796938011531,
+    "P_fin_00": 0.9820686363111079,
+    "P_fin_01": 0.0006712105894686303,
+    "P_fin_10": 0.01708430799486627,
+    "P_fin_11": 0.00017584510455724987,
+    "first_reading": 0.9678376604206943,
+    "second_reading": 0.9654796938011531,
+    "correlation": 0.9958881431637305,
+    "second_given_first_plus": 0.9967122168734042,
+    "second_given_first_minus": -0.9454675797945793
+   }
+  },
+  "s1_g150_Lsteprec_n12": {
+   "qpy_sha256": "1f47ea558a88ec582920eefb88508340ad9766ec76c85dfdb0b04973164ae498",
+   "arm": "Lsteprec",
+   "g2": 1.5,
+   "param": 12,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2,
+    "rec": 1
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "recorded",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00 rec=0": 0.9227026058032635,
+    "fin=00 rec=1": 0.00099955124002192,
+    "fin=01 rec=0": 8.257774377946353e-05,
+    "fin=01 rec=1": 1.3812026103614035e-06,
+    "fin=10 rec=0": 0.06108227270588517,
+    "fin=10 rec=1": 0.015075906142188842,
+    "fin=11 rec=0": 5.137395736577058e-05,
+    "fin=11 rec=1": 4.331204830881669e-06
+   },
+   "quantities": {
+    "bit1_fin0": 0.00013966410858648476,
+    "bit1_fin1": 0.0762138840102748,
+    "bit1_rec0": 0.016081169789652877,
+    "A": 0.8475722319794505,
+    "P_fin_00": 0.9237021570433355,
+    "P_fin_01": 8.39589463898295e-05,
+    "P_fin_10": 0.07615817884807813,
+    "P_fin_11": 5.5705162196655266e-05,
+    "first_reading": 0.9678376604206943,
+    "second_reading": 0.8475722319794505,
+    "correlation": 0.8757308417882268,
+    "second_given_first_plus": 0.875734369978091,
+    "second_given_first_minus": -0.8755149711463942
+   }
+  },
+  "s1_g150_refLrec_n02": {
+   "qpy_sha256": "583fa06542b0e8009d40008922131c52c02163160c9bf2ddd95e79d463e95743",
+   "arm": "refLrec",
+   "g2": 1.5,
+   "param": 2,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2,
+    "rec": 1
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "recorded",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00 rec=0": 0.9838721956128982,
+    "fin=01 rec=0": 4.6634597440383835e-05,
+    "fin=10 rec=1": 0.0160607478070014,
+    "fin=11 rec=1": 2.0421982651294227e-05
+   },
+   "quantities": {
+    "bit1_fin0": 6.705658009167865e-05,
+    "bit1_fin1": 0.016081169789652836,
+    "bit1_rec0": 0.016081169789652836,
+    "A": 0.9678376604206943,
+    "P_fin_00": 0.9838721956129068,
+    "P_fin_01": 4.663459744038424e-05,
+    "P_fin_10": 0.016060747807001542,
+    "P_fin_11": 2.0421982651294407e-05,
+    "first_reading": 0.9678376604206943,
+    "second_reading": 0.9678376604206943,
+    "correlation": 1.0,
+    "second_given_first_plus": 1.0,
+    "second_given_first_minus": -1.0
+   }
+  },
+  "s1_g150_refLrec_n04": {
+   "qpy_sha256": "49380475783dd190bb7671d52ab4e215624f276fa0103794334306e32cd2a787",
+   "arm": "refLrec",
+   "g2": 1.5,
+   "param": 4,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2,
+    "rec": 1
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "recorded",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00 rec=0": 0.9838721956128887,
+    "fin=01 rec=0": 4.663459744038189e-05,
+    "fin=10 rec=1": 0.01606074780700128,
+    "fin=11 rec=1": 2.042198265129426e-05
+   },
+   "quantities": {
+    "bit1_fin0": 6.705658009167739e-05,
+    "bit1_fin1": 0.016081169789652867,
+    "bit1_rec0": 0.016081169789652867,
+    "A": 0.9678376604206943,
+    "P_fin_00": 0.9838721956129067,
+    "P_fin_01": 4.6634597440382744e-05,
+    "P_fin_10": 0.016060747807001573,
+    "P_fin_11": 2.0421982651294634e-05,
+    "first_reading": 0.9678376604206943,
+    "second_reading": 0.9678376604206943,
+    "correlation": 1.0,
+    "second_given_first_plus": 1.0,
+    "second_given_first_minus": -1.0
+   }
+  },
+  "s1_g150_refLrec_n08": {
+   "qpy_sha256": "9904d6f64eeb75dfea6036f732364c46f73148c0d7180cab4478e86e3dce1962",
+   "arm": "refLrec",
+   "g2": 1.5,
+   "param": 8,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2,
+    "rec": 1
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "recorded",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00 rec=0": 0.9838721956128722,
+    "fin=01 rec=0": 4.6634597440383015e-05,
+    "fin=10 rec=1": 0.016060747807000984,
+    "fin=11 rec=1": 2.0421982651293807e-05
+   },
+   "quantities": {
+    "bit1_fin0": 6.705658009167918e-05,
+    "bit1_fin1": 0.016081169789652842,
+    "bit1_rec0": 0.016081169789652842,
+    "A": 0.9678376604206943,
+    "P_fin_00": 0.9838721956129067,
+    "P_fin_01": 4.663459744038465e-05,
+    "P_fin_10": 0.016060747807001546,
+    "P_fin_11": 2.0421982651294522e-05,
+    "first_reading": 0.9678376604206943,
+    "second_reading": 0.9678376604206943,
+    "correlation": 1.0,
+    "second_given_first_plus": 1.0,
+    "second_given_first_minus": -1.0
+   }
+  },
+  "s1_g150_refLrec_n12": {
+   "qpy_sha256": "30f737b72a20d6368872b45829b6b12adfab7ea390474521965da4d1149da966",
+   "arm": "refLrec",
+   "g2": 1.5,
+   "param": 12,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2,
+    "rec": 1
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "recorded",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00 rec=0": 0.9838721956128536,
+    "fin=01 rec=0": 4.663459744038145e-05,
+    "fin=10 rec=1": 0.01606074780700071,
+    "fin=11 rec=1": 2.0421982651293617e-05
+   },
+   "quantities": {
+    "bit1_fin0": 6.70565800916787e-05,
+    "bit1_fin1": 0.016081169789652874,
+    "bit1_rec0": 0.016081169789652874,
+    "A": 0.9678376604206942,
+    "P_fin_00": 0.9838721956129067,
+    "P_fin_01": 4.663459744038397e-05,
+    "P_fin_10": 0.016060747807001577,
+    "P_fin_11": 2.0421982651294722e-05,
+    "first_reading": 0.9678376604206942,
+    "second_reading": 0.9678376604206942,
+    "correlation": 1.0,
+    "second_given_first_plus": 1.0,
+    "second_given_first_minus": -1.0
+   }
+  }
+ },
+ "scored_names_recorded": [
+  "s1_g100_Lrec_t00500:second_reading",
+  "s1_g100_Lrec_t00500:correlation",
+  "s1_g100_Lrec_t01000:second_reading",
+  "s1_g100_Lrec_t01000:correlation",
+  "s1_g100_Lrec_t01250:second_reading",
+  "s1_g100_Lrec_t01250:correlation",
+  "s1_g100_Lrec_t02000:second_reading",
+  "s1_g100_Lrec_t02000:correlation",
+  "s1_g100_Lrec_t03000:second_reading",
+  "s1_g100_Lrec_t03000:correlation",
+  "s1_g100_Ustep_n02:A",
+  "s1_g100_Ustep_n04:A",
+  "s1_g100_Lsteprec_n02:second_reading",
+  "s1_g100_Lsteprec_n02:correlation",
+  "s1_g100_Lsteprec_n04:second_reading",
+  "s1_g100_Lsteprec_n04:correlation",
+  "s1_g150_Lrec_t00500:second_reading",
+  "s1_g150_Lrec_t00500:correlation",
+  "s1_g150_Lrec_t01000:second_reading",
+  "s1_g150_Lrec_t01000:correlation",
+  "s1_g150_Lrec_t01250:second_reading",
+  "s1_g150_Lrec_t01250:correlation",
+  "s1_g150_Lrec_t02000:second_reading",
+  "s1_g150_Lrec_t02000:correlation",
+  "s1_g150_Lrec_t03000:second_reading",
+  "s1_g150_Lrec_t03000:correlation",
+  "s1_g150_Ustep_n02:A",
+  "s1_g150_Ustep_n04:A",
+  "s1_g150_Lsteprec_n02:second_reading",
+  "s1_g150_Lsteprec_n02:correlation",
+  "s1_g150_Lsteprec_n04:second_reading",
+  "s1_g150_Lsteprec_n04:correlation"
+ ]
+}

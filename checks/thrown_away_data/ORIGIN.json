@@ -1,0 +1,30 @@
+{
+ "purpose": "copies of matrices from the design work used by checks/thrown_away.py; real parts only (every imaginary part checked below 1e-12); ladder matrices stored sparse",
+ "sources": {
+  "charges_case2.npz": {
+   "files": {
+    "yang-mills/qpu-2026-12-01/work/model-charges-one-plaquette/buildA_results.npz": "f2fb690f904d4075dbdea0107a0ca2cd378a57ac39fc72b203dcd9c4172ee14b",
+    "yang-mills/qpu-2026-12-01/work/model-charges-one-plaquette/buildA_L3_results.npz": "c5c51af33ea76841dd82e00e5f19601c68223253cadc6082e28f891aa7fd937e"
+   },
+   "content": "case 2 (fixed 3 at corner A, 3bar at the opposite corner C) of buildA.py / buildA_L3.py: L1 (3 states) and L2 (9) from buildA_results.npz, L3 (18) from buildA_L3_results.npz; M = rephased tr U_p (real), E = sum over the four links of C2, labels = link irreps (AB, BC, CD, DA order as in su3core); H = (g2/2) diag(E) - (M + M^T)/(2 g2)",
+   "sha256_of_copy": "313c2737afc027c52e3f6be347f347d8f4b043828ad0e0c548e5b68603c799e4"
+  },
+  "ladder_vac.npz": {
+   "files": {
+    "yang-mills/qpu-2026-12-01/work/model-chain-lambda2/build_L1_vac.npz": "3e51c498bc8ef19bd6ce09ff9fae58011048999c2b2feba402ba6dedef9e5448",
+    "yang-mills/qpu-2026-12-01/work/model-chain-lambda2/build_L2_vac.npz": "c9626d43bf7f23f2a7bca77152682e4a1ed107ba1f3f18befaefe558c4515090",
+    "yang-mills/qpu-2026-12-01/work/model-chain-lambda2/build_L3_vac.npz": "e4f7549831a4a0af2995681b634808c3e1581f2e35a7b63e11c26b5396afff61",
+    "yang-mills/qpu-2026-12-01/work/model-chain-lambda2/build_L4_vac.npz": "31362a4d031abac1eecfd110cf1ce6f08bcf3cf1166ad9fe49a5fe73bcd2092a"
+   },
+   "content": "two-plaquette ladder, zero charge, Lambda = 1, 2, 3, 4 (9, 54, 226, 773 states) of model-chain-lambda2/build.py and build_L4.py: T_p = tr U_p (p = 0: plaquette 1 with outer rung r0; p = 1: plaquette 2 with outer rung r2), stored sparse (idx, val); E = sum of C2 over the seven links; R = link irreps (p, q) in the order of links; C, Refl = charge conjugation and reflection (Lambda <= 3 only); H = (g2/2) diag(E) - sum_p (T_p + T_p^T)/(2 g2)",
+   "sha256_of_copy": "47050c739691a7c98a4cb2be822d98d8c128fdb8f895e936632b69699fa3ced3"
+  },
+  "octet_charge.npz": {
+   "files": {
+    "yang-mills/qpu-2026-12-01/work/model-octet-charge/buildA_results.npz": "75817b01393861135e921e0684c87b288e84eb2ca6e159c1619b598da13c0433"
+   },
+   "content": "fixed octet charge at corner A, method R of model-octet-charge/buildA.py, Lambda = 2 (6 states) and 5 (30 states): W = tr U + tr U^dag, E = sum of C2 over the four links, irreps = loop irrep (p, q), C and P symmetry matrices, sector_m1m1 = basis of the (C, P) = (-1, -1) sector (the sector of the lowest state; three states at Lambda = 2); H = (g2/2) diag(E) - W/(2 g2)",
+   "sha256_of_copy": "a196340815c3da7eec87d4e855c2cefc93556931ee19f11f97f5dc49d0c958a1"
+  }
+ }
+}

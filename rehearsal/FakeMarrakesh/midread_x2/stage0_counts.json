@@ -1,0 +1,262 @@
+{
+ "framing": "device test rehearsal: exact noisy outcome probabilities of the circuits as exported, under the error model of a stored device snapshot (not today's device), analysed by su3analysis as real data would be",
+ "stage": 0,
+ "snapshot": "FakeMarrakesh",
+ "variant": {
+  "noise": true,
+  "scale": 1.0,
+  "angle_factor": 1.0,
+  "mid_readout_factor": 2.0,
+  "mid_extra_dephasing": 1.0,
+  "spectator_dephasing": 0.0,
+  "twin": false,
+  "name": "midread_x2"
+ },
+ "shots_per_layout": 1000,
+ "seed": 20261202,
+ "data": {
+  "format": "su3-counts-1",
+  "stage": 0,
+  "layouts": {
+   "A": {
+    "counts": {
+     "s0_all_zeros": {
+      "fin=00 rec=0": 985,
+      "fin=00 rec=1": 2,
+      "fin=01 rec=0": 5,
+      "fin=10 rec=0": 8
+     },
+     "s0_walk_0": {
+      "fin=00 rec=0": 2,
+      "fin=01 rec=0": 989,
+      "fin=01 rec=1": 4,
+      "fin=11 rec=0": 5
+     },
+     "s0_walk_1": {
+      "fin=00 rec=0": 5,
+      "fin=10 rec=0": 988,
+      "fin=10 rec=1": 4,
+      "fin=11 rec=0": 3
+     },
+     "s0_walk_2": {
+      "fin=00 rec=0": 3,
+      "fin=00 rec=1": 984,
+      "fin=01 rec=1": 4,
+      "fin=10 rec=1": 9
+     },
+     "s0_cal_fin0": {
+      "fin=00 rec=0": 984,
+      "fin=00 rec=1": 5,
+      "fin=01 rec=0": 3,
+      "fin=10 rec=0": 8
+     },
+     "s0_cal_fin1": {
+      "fin=01 rec=1": 5,
+      "fin=10 rec=1": 2,
+      "fin=11 rec=0": 3,
+      "fin=11 rec=1": 990
+     },
+     "s0_mcm_prep0_0": {
+      "mid=0 fin=00 rec=0": 980,
+      "mid=0 fin=00 rec=1": 6,
+      "mid=0 fin=01 rec=0": 4,
+      "mid=0 fin=10 rec=0": 4,
+      "mid=1 fin=00 rec=0": 6
+     },
+     "s0_mcm_prep1_0": {
+      "mid=0 fin=01 rec=0": 10,
+      "mid=1 fin=01 rec=0": 983,
+      "mid=1 fin=01 rec=1": 1,
+      "mid=1 fin=11 rec=0": 6
+     },
+     "s0_mcm_flip_0": {
+      "mid=0 fin=00 rec=0": 3,
+      "mid=1 fin=00 rec=0": 974,
+      "mid=1 fin=00 rec=1": 5,
+      "mid=1 fin=01 rec=0": 6,
+      "mid=1 fin=10 rec=0": 12
+     },
+     "s0_spect_0": {
+      "mid=0 fin=00 rec=0": 969,
+      "mid=0 fin=01 rec=0": 3,
+      "mid=0 fin=10 rec=0": 18,
+      "mid=0 fin=10 rec=1": 1,
+      "mid=1 fin=00 rec=0": 8,
+      "mid=1 fin=10 rec=0": 1
+     },
+     "s0_mcm_prep0_1": {
+      "mid=0 fin=00 rec=0": 980,
+      "mid=0 fin=00 rec=1": 4,
+      "mid=0 fin=01 rec=0": 3,
+      "mid=0 fin=10 rec=0": 3,
+      "mid=1 fin=00 rec=0": 9,
+      "mid=1 fin=01 rec=0": 1
+     },
+     "s0_mcm_prep1_1": {
+      "mid=0 fin=00 rec=0": 1,
+      "mid=0 fin=10 rec=0": 16,
+      "mid=1 fin=00 rec=0": 2,
+      "mid=1 fin=10 rec=0": 976,
+      "mid=1 fin=10 rec=1": 4,
+      "mid=1 fin=11 rec=0": 1
+     },
+     "s0_mcm_flip_1": {
+      "mid=0 fin=00 rec=0": 12,
+      "mid=0 fin=01 rec=0": 1,
+      "mid=1 fin=00 rec=0": 974,
+      "mid=1 fin=00 rec=1": 4,
+      "mid=1 fin=01 rec=0": 5,
+      "mid=1 fin=10 rec=0": 4
+     },
+     "s0_spect_1": {
+      "mid=0 fin=00 rec=0": 956,
+      "mid=0 fin=00 rec=1": 3,
+      "mid=0 fin=01 rec=0": 28,
+      "mid=0 fin=10 rec=0": 6,
+      "mid=1 fin=00 rec=0": 7
+     },
+     "s0_known_a": {
+      "mid=0 fin=00 rec=0": 2,
+      "mid=0 fin=10 rec=0": 3,
+      "mid=0 fin=11 rec=0": 7,
+      "mid=1 fin=01 rec=0": 14,
+      "mid=1 fin=01 rec=1": 1,
+      "mid=1 fin=10 rec=0": 4,
+      "mid=1 fin=11 rec=0": 966,
+      "mid=1 fin=11 rec=1": 3
+     },
+     "s0_known_b": {
+      "mid=0 fin=10 rec=0": 7,
+      "mid=1 fin=00 rec=0": 5,
+      "mid=1 fin=01 rec=0": 1,
+      "mid=1 fin=10 rec=0": 972,
+      "mid=1 fin=10 rec=1": 5,
+      "mid=1 fin=11 rec=0": 10
+     }
+    },
+    "physical_qubits": [
+     12,
+     13,
+     14
+    ]
+   },
+   "B": {
+    "counts": {
+     "s0_all_zeros": {
+      "fin=00 rec=0": 985,
+      "fin=00 rec=1": 2,
+      "fin=01 rec=0": 5,
+      "fin=10 rec=0": 8
+     },
+     "s0_walk_0": {
+      "fin=00 rec=0": 5,
+      "fin=01 rec=0": 986,
+      "fin=01 rec=1": 2,
+      "fin=11 rec=0": 7
+     },
+     "s0_walk_1": {
+      "fin=00 rec=0": 7,
+      "fin=10 rec=0": 987,
+      "fin=10 rec=1": 3,
+      "fin=11 rec=0": 3
+     },
+     "s0_walk_2": {
+      "fin=00 rec=0": 4,
+      "fin=00 rec=1": 984,
+      "fin=01 rec=1": 2,
+      "fin=10 rec=1": 10
+     },
+     "s0_cal_fin0": {
+      "fin=00 rec=0": 988,
+      "fin=00 rec=1": 2,
+      "fin=01 rec=0": 4,
+      "fin=10 rec=0": 6
+     },
+     "s0_cal_fin1": {
+      "fin=01 rec=1": 7,
+      "fin=10 rec=1": 5,
+      "fin=11 rec=0": 3,
+      "fin=11 rec=1": 985
+     },
+     "s0_mcm_prep0_0": {
+      "mid=0 fin=00 rec=0": 983,
+      "mid=0 fin=01 rec=0": 3,
+      "mid=0 fin=10 rec=0": 6,
+      "mid=1 fin=00 rec=0": 8
+     },
+     "s0_mcm_prep1_0": {
+      "mid=0 fin=01 rec=0": 8,
+      "mid=1 fin=00 rec=0": 8,
+      "mid=1 fin=01 rec=0": 978,
+      "mid=1 fin=11 rec=0": 6
+     },
+     "s0_mcm_flip_0": {
+      "mid=0 fin=00 rec=0": 9,
+      "mid=1 fin=00 rec=0": 977,
+      "mid=1 fin=00 rec=1": 3,
+      "mid=1 fin=01 rec=0": 6,
+      "mid=1 fin=10 rec=0": 5
+     },
+     "s0_spect_0": {
+      "mid=0 fin=00 rec=0": 950,
+      "mid=0 fin=00 rec=1": 4,
+      "mid=0 fin=01 rec=0": 6,
+      "mid=0 fin=10 rec=0": 35,
+      "mid=1 fin=00 rec=0": 5
+     },
+     "s0_mcm_prep0_1": {
+      "mid=0 fin=00 rec=0": 971,
+      "mid=0 fin=00 rec=1": 5,
+      "mid=0 fin=01 rec=0": 4,
+      "mid=0 fin=10 rec=0": 6,
+      "mid=1 fin=00 rec=0": 14
+     },
+     "s0_mcm_prep1_1": {
+      "mid=0 fin=00 rec=0": 1,
+      "mid=0 fin=10 rec=0": 12,
+      "mid=0 fin=11 rec=0": 1,
+      "mid=1 fin=00 rec=0": 3,
+      "mid=1 fin=10 rec=0": 978,
+      "mid=1 fin=10 rec=1": 2,
+      "mid=1 fin=11 rec=0": 3
+     },
+     "s0_mcm_flip_1": {
+      "mid=0 fin=00 rec=0": 19,
+      "mid=1 fin=00 rec=0": 968,
+      "mid=1 fin=00 rec=1": 5,
+      "mid=1 fin=01 rec=0": 3,
+      "mid=1 fin=10 rec=0": 5
+     },
+     "s0_spect_1": {
+      "mid=0 fin=00 rec=0": 933,
+      "mid=0 fin=00 rec=1": 2,
+      "mid=0 fin=01 rec=0": 48,
+      "mid=0 fin=10 rec=0": 7,
+      "mid=1 fin=00 rec=0": 8,
+      "mid=1 fin=01 rec=0": 2
+     },
+     "s0_known_a": {
+      "mid=0 fin=11 rec=0": 3,
+      "mid=1 fin=01 rec=0": 25,
+      "mid=1 fin=01 rec=1": 1,
+      "mid=1 fin=10 rec=0": 6,
+      "mid=1 fin=11 rec=0": 962,
+      "mid=1 fin=11 rec=1": 3
+     },
+     "s0_known_b": {
+      "mid=0 fin=10 rec=0": 5,
+      "mid=1 fin=00 rec=0": 13,
+      "mid=1 fin=10 rec=0": 979,
+      "mid=1 fin=10 rec=1": 1,
+      "mid=1 fin=11 rec=0": 2
+     }
+    },
+    "physical_qubits": [
+     112,
+     111,
+     98
+    ]
+   }
+  }
+ }
+}

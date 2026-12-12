@@ -1,0 +1,191 @@
+thrown_away.py: what each cut-down model discards (SPEC amendment 10; reported only).
+rho = ||Q H psi||; W = Weinstein limit (rho, when the level is identified); KT = Kato-Temple limit rho^2/(beta - eta) with beta a guaranteed lower bound of the next level; "-" = condition not met.
+
+First version reproduced (one plaquette, all representations up to 30 boxes):
+ g^2   kept              rho        rho^2/level spacing(1st)  true error   share outside
+ 2.0   1,3,3bar             0.02990     0.000175     0.000074     0.000006
+ 1.5   1,3,3bar             0.07246     0.001410     0.000595     0.000068
+ 1.0   1,3,3bar             0.24693     0.025631     0.011230     0.002080
+ 0.75  1,3,3bar             0.53082     0.152167     0.076101     0.020593
+ 0.5   1,3,3bar             1.15084     0.878969     0.546086     0.198405
+ 2.0   1,3,3bar,6,6bar,8    0.00112     0.000000     0.000000     0.000000
+ 1.5   1,3,3bar,6,6bar,8    0.00496     0.000007     0.000002     0.000000
+ 1.0   1,3,3bar,6,6bar,8    0.04080     0.000696     0.000165     0.000017
+ 0.75  1,3,3bar,6,6bar,8    0.16435     0.014038     0.003772     0.000533
+ 0.5   1,3,3bar,6,6bar,8    0.65996     0.222845     0.098426     0.022871
+
+Lowest states (all cases):
+ case  g^2   kept / larger                                  eta          rho        safe dist  W limit    KT limit   true error  DK share limit  true share outside
+ (a)   1.0   1,8,3s,6s (Stage 1, 4 states) / char. L=30     -0.221412    0.04080    1.4390   4.08e-02   1.16e-03  1.65e-04    8.04e-04       1.65e-05
+ (a)   1.0   1,3s (= 1,3,3bar, 3 states) / char. L=30       -0.210348    0.24693    1.4611   2.47e-01   4.17e-02  1.12e-02    2.86e-02       2.08e-03
+ (a)   1.5   1,8,3s,6s (Stage 1, 4 states) / char. L=30     -0.060229    0.00496    3.0892   4.96e-03   7.96e-06  1.57e-06    2.58e-06       1.00e-07
+ (a)   1.5   1,3s (= 1,3,3bar, 3 states) / char. L=30       -0.059636    0.07246    3.1071   7.25e-02   1.69e-03  5.95e-04    5.44e-04       6.75e-05
+ (b)   2.0   P1,P2,J (3 states) / 18                        +2.568264    0.31986    2.3242   3.20e-01   4.40e-02  1.68e-02    1.89e-02       2.75e-03
+ (b)   1.5   P1,P2,J (3 states) / 18                        +1.854366    0.43408    1.5548   4.34e-01   1.21e-01  4.19e-02    7.80e-02       9.26e-03
+ (b)   2.0   P1,P2,J (3 states) / 9                         +2.568264    0.31986    2.3242   3.20e-01   4.40e-02  1.67e-02    1.89e-02       2.74e-03
+ (b)   1.5   P1,P2,J (3 states) / 9                         +1.854366    0.43408    1.5548   4.34e-01   1.21e-01  4.16e-02    7.80e-02       9.13e-03
+ (c)   2.0   links in 1,3,3bar (9 states) / 54              -0.048773    0.06025    4.3564   6.03e-02   8.33e-04  3.21e-04    1.91e-04       2.85e-05
+ (c)   2.0   links in 1,3,3bar (9 states) / 226             -0.048773    0.06025    4.3564   6.03e-02   8.33e-04  3.22e-04    1.91e-04       2.87e-05
+ (c)   2.0   links in 1,3,3bar (9 states) / 773             -0.048773    0.06025    4.3564   6.03e-02   8.33e-04  3.22e-04    1.91e-04       2.87e-05
+ (c)   1.5   links in 1,3,3bar (9 states) / 54              -0.117911    0.14464    2.7215   1.45e-01   7.69e-03  2.55e-03    2.82e-03       3.13e-04
+ (c)   1.5   links in 1,3,3bar (9 states) / 226             -0.117911    0.14464    2.7215   1.45e-01   7.69e-03  2.57e-03    2.82e-03       3.19e-04
+ (c)   1.5   links in 1,3,3bar (9 states) / 773             -0.117911    0.14464    2.7215   1.45e-01   7.69e-03  2.57e-03    2.82e-03       3.19e-04
+ (c)   1.0   links in 1,3,3bar (9 states) / 54              -0.397890    0.46564    0.8606   4.66e-01   2.52e-01  4.38e-02    2.93e-01       8.82e-03
+ (c)   1.0   links in 1,3,3bar (9 states) / 226             -0.397890    0.46564    0.8606   4.66e-01   2.52e-01  4.57e-02    2.93e-01       9.84e-03
+ (c)   1.0   links in 1,3,3bar (9 states) / 773             -0.397890    0.46564    0.8606   4.66e-01   2.52e-01  4.57e-02    2.93e-01       9.87e-03
+ (d)   2.0   3s,6s,8 of the (C,P) = (-1,-1) sector (3 state +5.192655    0.01883    6.3118   1.88e-02   5.62e-05  2.22e-05    8.90e-06       1.39e-06
+ (d)   1.5   3s,6s,8 of the (C,P) = (-1,-1) sector (3 state +3.795809    0.04501    4.4940   4.50e-02   4.51e-04  1.71e-04    1.00e-04       1.44e-05
+
+(a) Stage 1, state right after a look (kept model vs the character model), at the reading times:
+ g^2=1.0  1,8,3s,6s (Stage 1, 4  A = +1  chance 0.9102  rho_out(0) 0.0273  max 0.1516
+    t                0.50     1.00     1.25     2.00     3.00     7.00
+    limit 2D(t)    0.0468   0.1772   0.2575   0.3906   0.6074   1.4043
+    |dA| true      0.0005   0.0010   0.0048   0.0094   0.0029   0.0102
+    outside wt    0.00018  0.00067  0.00022  0.00024  0.00026  0.00006
+ g^2=1.0  1,8,3s,6s (Stage 1, 4  A = -1  chance 0.0898  rho_out(0) 0.0601  max 0.3946
+    t                0.50     1.00     1.25     2.00     3.00     7.00
+    limit 2D(t)    0.1882   0.5497   0.7213   0.9547   1.6450   2.0000
+    |dA| true      0.0029   0.0084   0.0166   0.0159   0.0647   0.1021
+    outside wt    0.00269  0.00443  0.00234  0.00095  0.00347  0.00112
+ g^2=1.0  1,3s (= 1,3,3bar, 3 st A = +1  chance 0.9187  rho_out(0) 0.0000  max 0.4734
+    t                0.50     1.00     1.25     2.00     3.00     7.00
+    limit 2D(t)    0.1537   0.5430   0.7799   1.3767   1.6885   2.0000
+    |dA| true      0.0071   0.0096   0.0344   0.1347   0.1570   0.4191
+    outside wt    0.00398  0.01948  0.01792  0.00557  0.00756  0.00736
+ g^2=1.0  1,3s (= 1,3,3bar, 3 st A = -1  chance 0.0813  rho_out(0) 0.8660  max 0.8660
+    t                0.50     1.00     1.25     2.00     3.00     7.00
+    limit 2D(t)    0.8550   1.6350   2.0000   2.0000   2.0000   2.0000
+    |dA| true      0.1648   0.2486   0.2225   0.1492   0.0852   0.5119
+    outside wt    0.13266  0.20172  0.14510  0.01505  0.18350  0.07224
+ g^2=1.5  1,8,3s,6s (Stage 1, 4  A = +1  chance 0.9839  rho_out(0) 0.0032  max 0.0199
+    t                0.50     1.00     1.25     2.00     3.00     7.00
+    limit 2D(t)    0.0228   0.0554   0.0664   0.1062   0.1635   0.3743
+    |dA| true      0.0000   0.0000   0.0001   0.0000   0.0000   0.0002
+    outside wt    0.00000  0.00000  0.00000  0.00000  0.00000  0.00000
+ g^2=1.5  1,8,3s,6s (Stage 1, 4  A = -1  chance 0.0161  rho_out(0) 0.0168  max 0.1215
+    t                0.50     1.00     1.25     2.00     3.00     7.00
+    limit 2D(t)    0.0846   0.2027   0.2271   0.3863   0.5579   1.3201
+    |dA| true      0.0000   0.0012   0.0003   0.0022   0.0007   0.0100
+    outside wt    0.00022  0.00006  0.00002  0.00016  0.00018  0.00012
+ g^2=1.5  1,3s (= 1,3,3bar, 3 st A = +1  chance 0.9842  rho_out(0) 0.0000  max 0.1438
+    t                0.50     1.00     1.25     2.00     3.00     7.00
+    limit 2D(t)    0.0688   0.2111   0.2743   0.3563   0.6137   1.3262
+    |dA| true      0.0006   0.0044   0.0062   0.0070   0.0118   0.0244
+    outside wt    0.00048  0.00033  0.00017  0.00034  0.00041  0.00023
+ g^2=1.5  1,3s (= 1,3,3bar, 3 st A = -1  chance 0.0158  rho_out(0) 0.5774  max 0.5774
+    t                0.50     1.00     1.25     2.00     3.00     7.00
+    limit 2D(t)    0.5785   1.1448   1.4298   2.0000   2.0000   2.0000
+    |dA| true      0.0614   0.0272   0.0064   0.0575   0.0881   0.0147
+    outside wt    0.04401  0.01301  0.00140  0.03733  0.04562  0.02362
+
+(b) Stage 2, kept 3 x 3 block vs su3models.h2 (max abs diff): g^2=2.0: 1.1e-16, g^2=1.5: 1.7e-16
+    splitting of the two lowest levels (sets the path hopping): kept, larger, guaranteed interval
+    g^2=2.0  larger 18 states: kept 0.181736  larger 0.182353  interval [0.164036, 0.225756]  rho sym/anti 0.3199/0.3118
+    g^2=1.5  larger 18 states: kept 0.256745  larger 0.259135  interval [0.211297, 0.377940]  rho sym/anti 0.4341/0.4157
+    g^2=2.0  larger  9 states: kept 0.181736  larger 0.182352  interval [0.164036, 0.225756]  rho sym/anti 0.3199/0.3118
+    g^2=1.5  larger  9 states: kept 0.256745  larger 0.259124  interval [0.211297, 0.377940]  rho sym/anti 0.4341/0.4157
+    after a look that finds P1: chance of P2 at the reading times
+    g^2=2.0  larger 18: rho_out(0) 0.3118 max 0.3199; t [5.0, 10.0, 15.0, 20.0]
+      P2 kept       0.1897   0.6145   0.9497   0.9373
+      P2 larger     0.1897   0.6125   0.9460   0.9314
+      limit 2D(t)   1.0000   1.0000   1.0000   1.0000
+      outside wt   0.00579  0.00927  0.00483  0.00339
+    g^2=1.5  larger 18: rho_out(0) 0.4157 max 0.4341; t [6.7, 10.3, 11.8, 18.1]
+      P2 kept       0.5544   0.9132   0.9937   0.5305
+      P2 larger     0.5477   0.9000   0.9766   0.4981
+      limit 2D(t)   1.0000   1.0000   1.0000   1.0000
+      outside wt   0.02118  0.01720  0.01865  0.01831
+    g^2=2.0  larger  9: rho_out(0) 0.3118 max 0.3199; t [5.0, 10.0, 15.0, 20.0]
+      P2 kept       0.1897   0.6145   0.9497   0.9373
+      P2 larger     0.1897   0.6125   0.9457   0.9315
+      limit 2D(t)   1.0000   1.0000   1.0000   1.0000
+      outside wt   0.00546  0.00917  0.00544  0.00337
+    g^2=1.5  larger  9: rho_out(0) 0.4157 max 0.4341; t [6.7, 10.3, 11.8, 18.1]
+      P2 kept       0.5544   0.9132   0.9937   0.5305
+      P2 larger     0.5489   0.8974   0.9733   0.5039
+      limit 2D(t)   1.0000   1.0000   1.0000   1.0000
+      outside wt   0.01727  0.02160  0.02192  0.01848
+
+(c) two plaquettes, after a look at plaquette 1 (kept 9 states vs Lambda = 4, 773 states):
+ g^2=2.0  plaquette 1 reads A1 = +1  chance 0.9953  rho_out(0) 0.0367  max 0.0926
+    t                1.00     2.00     5.00    10.00    20.00
+    limit D(t)     0.0881   0.1700   0.4111   0.8239   1.6563
+    true |dpsi|    0.0073   0.0125   0.0174   0.0326   0.0629
+    outside wt    0.00004  0.00010  0.00004  0.00002  0.00007
+ g^2=2.0  plaquette 1 reads A1 = -1  chance 0.0047  rho_out(0) 0.5364  max 0.5370
+    t                1.00     2.00     5.00    10.00    20.00
+    limit D(t)     0.5483   1.0968   2.7432   5.4860  10.9706
+    true |dpsi|    0.0759   0.1361   0.2864   0.4748   0.9069
+    outside wt    0.00333  0.00903  0.02681  0.00279  0.00806
+ g^2=1.5  plaquette 1 reads A1 = +1  chance 0.9848  rho_out(0) 0.0883  max 0.2208
+    t                1.00     2.00     5.00    10.00    20.00
+    limit D(t)     0.1879   0.3382   0.8783   1.7588   3.5307
+    true |dpsi|    0.0396   0.0363   0.0717   0.1349   0.2116
+    outside wt    0.00123  0.00062  0.00006  0.00021  0.00061
+ g^2=1.5  plaquette 1 reads A1 = -1  chance 0.0152  rho_out(0) 0.7181  max 0.7190
+    t                1.00     2.00     5.00    10.00    20.00
+    limit D(t)     0.7174   1.4435   3.6007   7.2002  14.3979
+    true |dpsi|    0.2482   0.3391   0.5680   1.0524   1.6088
+    outside wt    0.04261  0.06444  0.03448  0.04504  0.07337
+ g^2=1.0  plaquette 1 reads A1 = +1  chance 0.9301  rho_out(0) 0.2890  max 0.6828
+    t                1.00     2.00     5.00    10.00    20.00
+    limit D(t)     0.5051   1.0918   2.5538   5.2394  10.4936
+    true |dpsi|    0.2345   0.2950   0.4867   0.6130   1.0036
+    outside wt    0.03982  0.01802  0.01047  0.02299  0.03905
+ g^2=1.0  plaquette 1 reads A1 = -1  chance 0.0699  rho_out(0) 1.0885  max 1.0885
+    t                1.00     2.00     5.00    10.00    20.00
+    limit D(t)     1.0226   2.0042   5.0926  10.1187  20.2299
+    true |dpsi|    0.6927   0.7417   1.4533   1.4766   1.6577
+    outside wt    0.32198  0.05675  0.16530  0.19876  0.09413
+  readings after a non-selective look at plaquette 1 (dA = change of <A>), t in [0, 20]:
+   g^2  reading  kept max|dA|  larger max|dA|  max true error  limit at t=0.5,1,2,5,20         first t with limit >= kept signal
+   2.0  dA1          0.03719        0.03788        0.01726    0.166  0.276  0.474  1.153  4.000   0.05
+   2.0  dA2          0.00780        0.00047        0.00811    0.166  0.276  0.474  1.153  4.000   0.05
+   1.5  dA1          0.11606        0.12281        0.11959    0.511  0.805  1.261  3.324  4.000   0.05
+   1.5  dA2          0.06644        0.00397        0.06356    0.511  0.805  1.261  3.324  4.000   0.05
+   1.0  dA1          0.43753        0.54269        0.59784    4.000  4.000  4.000  4.000  4.000   0.05
+   1.0  dA2          0.44581        0.07450        0.41161    4.000  4.000  4.000  4.000  4.000   0.05
+
+(c) what the plaquette operators produce from single kept states (weights of (T_p + T_p^dag) psi):
+   loop 3 on plaquette 1 (plaquette 2 empty)        pl.1: kept share 0.500  pl.2: kept share 0.222  rho at g^2=2,1.5,1: 0.471 0.629 0.943
+   loop 3 on plaquette 2 (plaquette 1 empty)        pl.1: kept share 0.222  pl.2: kept share 0.500  rho at g^2=2,1.5,1: 0.471 0.629 0.943
+   both plaquettes, shared rung empty (outer loop)  pl.1: kept share 0.222  pl.2: kept share 0.222  rho at g^2=2,1.5,1: 0.441 0.588 0.882
+   both plaquettes, shared rung 3bar                pl.1: kept share 0.267  pl.2: kept share 0.267  rho at g^2=2,1.5,1: 0.479 0.638 0.957
+   one plaquette, loop 3, kept up to 1 boxes         kept share 0.500  rho at g^2=2,1.5,1: 0.354 0.471 0.707
+   one plaquette, loop 3, kept up to 2 boxes         kept share 1.000  rho at g^2=2,1.5,1: 0.000 0.000 0.000
+   second-order passing plaquette 1 -> plaquette 2 (rows: loops 3, 3bar on 2; cols: on 1; multiply by 1/(2 g2^3)):
+     through kept states      [[0.14583, 0.10417], [0.10417, 0.14583]]
+     through discarded states [[-0.15686, -0.11111], [-0.11111, -0.15686]]
+     total                    [[-0.01103, -0.00694], [-0.00694, -0.01103]]
+   flux-reversal-even hop plaquette 1 -> 2 in energy units (E(reflection-odd) - E(reflection-even) = -2 x hop):
+     g^2=2.0  through kept +0.015625  through discarded -0.016748  total -0.001123  kept/total -13.91
+     g^2=1.5  through kept +0.037037  through discarded -0.039700  total -0.002663  kept/total -13.91
+     g^2=1.0  through kept +0.125000  through discarded -0.133987  total -0.008987  kept/total -13.91
+   charge-conjugation-odd hop plaquette 1 -> 2 in energy units (E(reflection-odd) - E(reflection-even) = +1 x 2 x hop here: the reflection maps the odd combination on plaquette 1 to -1 times the one on 2):
+     g^2=2.0  through kept +0.002604  through discarded -0.002859  total -0.000255  kept/total -10.20
+     g^2=1.5  through kept +0.006173  through discarded -0.006778  total -0.000605  kept/total -10.20
+     g^2=1.0  through kept +0.020833  through discarded -0.022876  total -0.002042  kept/total -10.20
+   for comparison, Stage 2 path hop P1 <-> P2 with the same bookkeeping (energy units):
+     g^2=2.0  first order -0.083333  via J (kept) -0.007813  via discarded +0.000000  discarded/kept -0.0000  splitting kept 0.18229 with discarded 0.18229
+     g^2=1.5  first order -0.111111  via J (kept) -0.018519  via discarded +0.000000  discarded/kept -0.0000  splitting kept 0.25926 with discarded 0.25926
+   splitting of the two single-loop levels (sets the passing rate; reflection-odd minus reflection-even): kept, Lambda = 2, Lambda = 3, guaranteed interval; passing time pi/|splitting| kept and Lambda = 3
+    charge-conjugation-even:
+     g^2=2.0  kept -0.032916  Lambda=2 +0.002178  Lambda=3 +0.002445  rho even/odd 0.6203/0.4330  KT even/odd 1.87e-01/2.99e-02  interval [-0.06278, +0.15453]  time 95/1285
+     g^2=1.5  kept -0.079636  Lambda=2 +0.004059  Lambda=3 +0.006133  rho even/odd 0.8229/0.5774  KT even/odd 6.34e-01/7.69e-02  interval [-0.15649, +0.55413]  time 39/512
+     g^2=1.0  kept -0.256961  Lambda=2 -0.010055  Lambda=3 +0.021746  rho even/odd 1.1783/0.8660  KT even/odd -/-  interval -  time 12/144
+    charge-conjugation-odd:
+     g^2=2.0  kept +0.005345  Lambda=2 -0.000623  Lambda=3 -0.000650  rho even/odd 0.3821/0.4167  KT even/odd 4.62e-02/9.57e-02  interval [-0.09040, +0.05157]  time 588/4836
+     g^2=1.5  kept +0.012809  Lambda=2 -0.001636  Lambda=3 -0.001847  rho even/odd 0.5103/0.5558  KT even/odd 1.39e-01/3.66e-01  interval [-0.35290, +0.15195]  time 245/1701
+     g^2=1.0  kept +0.041866  Lambda=2 -0.006110  Lambda=3 -0.009677  rho even/odd 0.7737/0.8366  KT even/odd -/-  interval -  time 75/325
+
+Would watching the thrown-away part have warned us? (numbers from the tables above)
+- For a single loop next to an empty neighbour, the 9 kept states hold only 0.222 (2/9) of the weight (squared size) of what the neighbour's plaquette term produces from that state; 0.778 falls on discarded states (shared rung in 8 or 6). For its own plaquette term it keeps 0.500; the one-plaquette 3-state model keeps 0.500 for the loop 3, Stage 1's 4-state model 1.000. This share alone does not tell a good cut-down from a bad one: the plaquette's own term keeps 1/2 here and also in the one-plaquette 3-state model, whose lowest level is right to 7e-05 at g^2 = 2.
+- rho of that single-loop state is 0.471 at g^2 = 2 and 0.629 at 1.5. rho alone does not separate the bad case from a good one either: Stage 2's states have rho 0.320 at g^2 = 2 and its path hopping is predicted within 0.3%.
+- What separates them is the size of the discarded part's effect on the quantity that carries the process, set against the size of that quantity. Passing of a loop to the neighbour is a second-order process (no direct coupling): through kept states the hop is +0.01562, through the discarded shell -0.01675 (g^2 = 2), total -0.00112. The discarded states cancel almost all of what the kept states contribute, so the cut-down alone makes a loop pass to the neighbouring plaquette about 14 times too fast at this order, at every coupling, and puts the two single-loop levels in the wrong order. (The sign of a hop depends on the phase chosen for the basis states; the order of the two levels does not.) This test is cheap, since it needs only the kept states and the matrix elements into one more shell, but it is an estimate, not a guarantee. For Stage 2's path hop the discarded shell contributes +0.0e+00 at second order against a first-order hop of -0.0833.
+- The exact levels say the same. The passing rate is set by the splitting of the two single-loop levels: kept -0.0329, Lambda = 3 +0.0024 (g^2 = 2). The cut-down passes a loop to the neighbouring plaquette in about 95 time units instead of about 1,300 (pi / |splitting|; a factor of 13.5 from the levels, 13.9 at second order), with the two levels in the wrong order. Kato-Temple on each level (rho 0.620 and 0.433) guarantees the splitting only in [-0.0628, +0.1545], an interval that contains zero and is 7 times wider than the kept value: neither the kept model's rate nor the order of its levels is protected. A rule "the limit on the levels that set the effect must be small against the effect" would have flagged it. For Stage 2 the same limits give [0.1640, 0.2258] around 0.1817: protected.
+- A loop of one orientation (3) is half charge-conjugation-even, the half above, and half charge-conjugation-odd. For the odd half the cut-down is about 8 times too fast (splitting kept +0.00534, Lambda = 3 -0.00065 at g^2 = 2: about 590 against about 4,800 time units), with the levels again in the wrong order (second-order hop through kept states +0.002604, through the discarded shell -0.002859), and its guaranteed interval [-0.0904, +0.0516] also contains zero.
+- What the guaranteed warning cost: the guaranteed lower bounds on the next levels, which make those intervals guaranteed, come from the levels of the next larger model (Lambda = 2, 54 states) and the size of its coupling to the states beyond it. That model by itself already gives the right answer: its splittings at g^2 = 2 are +0.00218 (charge-conjugation-even) and -0.00062 (odd), against +0.00245 and -0.00065 at Lambda = 3. So watching the discarded part would have warned us, but only if it was watched for the process that matters and set against the size of that process; the cheap warning is an estimate, and the guaranteed one needed the next larger model.
+- The simple energy bound on the lowest state would NOT have flagged it: for the two-plaquette vacuum the Kato-Temple limit is 8.3e-04 at g^2 = 2 and 7.7e-03 at 1.5 (true errors 3.2e-04, 2.6e-03), tiny against the level spacing (safe distance 4.36); the vacuum's discarded share is 2.9e-05.
+- The time-domain limit 2 D(t) does not discriminate either: it exceeds every predicted change of a reading within the first steps in good and bad cases alike (it grows linearly with rho_out).
+
+Kept blocks against the package: (a) vs su3models.h1 g^2=1.0: 8.9e-16, g^2=1.5: 1.8e-15

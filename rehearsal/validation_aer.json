@@ -1,0 +1,583 @@
+{
+ "framing": "device test rehearsal: exact noisy outcome probabilities of the circuits as exported, under the error model of a stored device snapshot (not today's device), analysed by su3analysis as real data would be",
+ "scheduler": "qiskit_ibm_runtime.transpiler.passes.scheduling ALAPScheduleAnalysis + PadDelay with the backend target durations",
+ "method": "AerSimulator.from_backend(method=density_matrix)",
+ "rows": [
+  {
+   "id": "s0_spect_0",
+   "stage": 0,
+   "layout": "A",
+   "line": [
+    12,
+    13,
+    14
+   ],
+   "shots": 200000,
+   "max_abs_diff": 0.0002067772661320127,
+   "max_abs_z": 1.6091725241291364,
+   "chi2": 7.597126311913181,
+   "dof": 7,
+   "n_outcomes": 16,
+   "seconds": 5.619258880615234,
+   "snapshot": "FakeMarrakesh"
+  },
+  {
+   "id": "s0_spect_1",
+   "stage": 0,
+   "layout": "A",
+   "line": [
+    12,
+    13,
+    14
+   ],
+   "shots": 200000,
+   "max_abs_diff": 0.00019751229981113116,
+   "max_abs_z": 1.5188487009600231,
+   "chi2": 8.001972224847032,
+   "dof": 8,
+   "n_outcomes": 16,
+   "seconds": 5.044165372848511,
+   "snapshot": "FakeMarrakesh"
+  },
+  {
+   "id": "s0_mcm_prep1_1",
+   "stage": 0,
+   "layout": "A",
+   "line": [
+    12,
+    13,
+    14
+   ],
+   "shots": 200000,
+   "max_abs_diff": 0.0001841036579982025,
+   "max_abs_z": 1.1602870481815373,
+   "chi2": 2.885870561599334,
+   "dof": 5,
+   "n_outcomes": 16,
+   "seconds": 3.9278013706207275,
+   "snapshot": "FakeMarrakesh"
+  },
+  {
+   "id": "s0_mcm_flip_0",
+   "stage": 0,
+   "layout": "A",
+   "line": [
+    12,
+    13,
+    14
+   ],
+   "shots": 200000,
+   "max_abs_diff": 0.00020117404447792062,
+   "max_abs_z": 1.3335332817289838,
+   "chi2": 5.194748976873056,
+   "dof": 5,
+   "n_outcomes": 16,
+   "seconds": 6.344496011734009,
+   "snapshot": "FakeMarrakesh"
+  },
+  {
+   "id": "s0_known_b",
+   "stage": 0,
+   "layout": "A",
+   "line": [
+    12,
+    13,
+    14
+   ],
+   "shots": 200000,
+   "max_abs_diff": 0.0007295577491468475,
+   "max_abs_z": 2.4806803649182827,
+   "chi2": 10.159960275235013,
+   "dof": 6,
+   "n_outcomes": 16,
+   "seconds": 9.785382747650146,
+   "snapshot": "FakeMarrakesh"
+  },
+  {
+   "id": "s0_cal_fin1",
+   "stage": 0,
+   "layout": "A",
+   "line": [
+    12,
+    13,
+    14
+   ],
+   "shots": 200000,
+   "max_abs_diff": 0.00010848084324965868,
+   "max_abs_z": 0.5163090715865692,
+   "chi2": 0.580261936712765,
+   "dof": 3,
+   "n_outcomes": 8,
+   "seconds": 3.5745389461517334,
+   "snapshot": "FakeMarrakesh"
+  },
+  {
+   "id": "s1_g100_L_t01250",
+   "stage": 1,
+   "layout": "A",
+   "line": [
+    12,
+    13,
+    14
+   ],
+   "shots": 200000,
+   "max_abs_diff": 0.0014094935293426092,
+   "max_abs_z": 1.412980364469864,
+   "chi2": 5.539869101372613,
+   "dof": 7,
+   "n_outcomes": 8,
+   "seconds": 9.460421562194824,
+   "snapshot": "FakeMarrakesh"
+  },
+  {
+   "id": "s1_g100_Lstep_n04",
+   "stage": 1,
+   "layout": "A",
+   "line": [
+    12,
+    13,
+    14
+   ],
+   "shots": 200000,
+   "max_abs_diff": 0.0005498691094576597,
+   "max_abs_z": 1.196342778997543,
+   "chi2": 2.8492878881055113,
+   "dof": 7,
+   "n_outcomes": 8,
+   "seconds": 45.94362735748291,
+   "snapshot": "FakeMarrakesh"
+  },
+  {
+   "id": "s1_g100_I_t01000",
+   "stage": 1,
+   "layout": "A",
+   "line": [
+    12,
+    13,
+    14
+   ],
+   "shots": 200000,
+   "max_abs_diff": 0.0007343471391742379,
+   "max_abs_z": 1.116434586995733,
+   "chi2": 1.8422422265077973,
+   "dof": 3,
+   "n_outcomes": 4,
+   "seconds": 7.275710344314575,
+   "snapshot": "FakeMarrakesh"
+  },
+  {
+   "id": "s1_g150_refL_n04",
+   "stage": 1,
+   "layout": "A",
+   "line": [
+    12,
+    13,
+    14
+   ],
+   "shots": 200000,
+   "max_abs_diff": 0.00046809765292549904,
+   "max_abs_z": 1.5729755177925004,
+   "chi2": 4.849904429189339,
+   "dof": 7,
+   "n_outcomes": 8,
+   "seconds": 49.0294976234436,
+   "snapshot": "FakeMarrakesh"
+  },
+  {
+   "id": "s1_g100_Lrec_t02000",
+   "stage": 1,
+   "layout": "A",
+   "line": [
+    12,
+    13,
+    14
+   ],
+   "shots": 200000,
+   "max_abs_diff": 0.000677246003809584,
+   "max_abs_z": 1.097315692565014,
+   "chi2": 3.5227831569858927,
+   "dof": 7,
+   "n_outcomes": 8,
+   "seconds": 7.93295955657959,
+   "snapshot": "FakeMarrakesh"
+  },
+  {
+   "id": "s2_g200_T_t10000",
+   "stage": 2,
+   "layout": "A",
+   "line": [
+    12,
+    13,
+    14
+   ],
+   "shots": 200000,
+   "max_abs_diff": 0.001386392843300166,
+   "max_abs_z": 1.9433287373863444,
+   "chi2": 11.40430707222951,
+   "dof": 15,
+   "n_outcomes": 16,
+   "seconds": 12.836626529693604,
+   "snapshot": "FakeMarrakesh"
+  },
+  {
+   "id": "s2_g200_M",
+   "stage": 2,
+   "layout": "A",
+   "line": [
+    12,
+    13,
+    14
+   ],
+   "shots": 200000,
+   "max_abs_diff": 0.0019054465564950773,
+   "max_abs_z": 2.7264584907076688,
+   "chi2": 20.08825894562178,
+   "dof": 15,
+   "n_outcomes": 16,
+   "seconds": 10.573364734649658,
+   "snapshot": "FakeMarrakesh"
+  },
+  {
+   "id": "s2_g200_Nstepx_n04",
+   "stage": 2,
+   "layout": "A",
+   "line": [
+    12,
+    13,
+    14
+   ],
+   "shots": 200000,
+   "max_abs_diff": 0.0005602644236171184,
+   "max_abs_z": 0.9574937794877637,
+   "chi2": 1.6122867394413025,
+   "dof": 3,
+   "n_outcomes": 4,
+   "seconds": 8.727809190750122,
+   "snapshot": "FakeMarrakesh"
+  },
+  {
+   "id": "s2_g200_I",
+   "stage": 2,
+   "layout": "A",
+   "line": [
+    12,
+    13,
+    14
+   ],
+   "shots": 200000,
+   "max_abs_diff": 8.097143960580921e-05,
+   "max_abs_z": 0.3174120935373836,
+   "chi2": 0.167849568072385,
+   "dof": 3,
+   "n_outcomes": 4,
+   "seconds": 7.712406158447266,
+   "snapshot": "FakeMarrakesh"
+  },
+  {
+   "id": "s2_g150_refNz_n04",
+   "stage": 2,
+   "layout": "A",
+   "line": [
+    12,
+    13,
+    14
+   ],
+   "shots": 200000,
+   "max_abs_diff": 0.0022117517713068358,
+   "max_abs_z": 1.9821442931293936,
+   "chi2": 4.10543426045403,
+   "dof": 3,
+   "n_outcomes": 4,
+   "seconds": 9.173784255981445,
+   "snapshot": "FakeMarrakesh"
+  },
+  {
+   "id": "s0_spect_0",
+   "stage": 0,
+   "layout": "A",
+   "line": [
+    104,
+    105,
+    117
+   ],
+   "shots": 200000,
+   "max_abs_diff": 0.0002528704568359333,
+   "max_abs_z": 1.6592200606007135,
+   "chi2": 7.474418595467098,
+   "dof": 7,
+   "n_outcomes": 16,
+   "seconds": 11.510430335998535,
+   "snapshot": "FakeKingston"
+  },
+  {
+   "id": "s0_spect_1",
+   "stage": 0,
+   "layout": "A",
+   "line": [
+    104,
+    105,
+    117
+   ],
+   "shots": 200000,
+   "max_abs_diff": 0.0002541138694597631,
+   "max_abs_z": 1.6711686452364365,
+   "chi2": 6.828540610821921,
+   "dof": 10,
+   "n_outcomes": 16,
+   "seconds": 10.615510702133179,
+   "snapshot": "FakeKingston"
+  },
+  {
+   "id": "s0_mcm_prep1_1",
+   "stage": 0,
+   "layout": "A",
+   "line": [
+    104,
+    105,
+    117
+   ],
+   "shots": 200000,
+   "max_abs_diff": 0.00020602315635564247,
+   "max_abs_z": 1.4452217898745903,
+   "chi2": 5.417289942649322,
+   "dof": 7,
+   "n_outcomes": 16,
+   "seconds": 6.738577365875244,
+   "snapshot": "FakeKingston"
+  },
+  {
+   "id": "s0_mcm_flip_0",
+   "stage": 0,
+   "layout": "A",
+   "line": [
+    104,
+    105,
+    117
+   ],
+   "shots": 200000,
+   "max_abs_diff": 0.00023563372145939555,
+   "max_abs_z": 1.5424675636447416,
+   "chi2": 6.716337240053411,
+   "dof": 7,
+   "n_outcomes": 16,
+   "seconds": 9.339335918426514,
+   "snapshot": "FakeKingston"
+  },
+  {
+   "id": "s0_known_b",
+   "stage": 0,
+   "layout": "A",
+   "line": [
+    104,
+    105,
+    117
+   ],
+   "shots": 200000,
+   "max_abs_diff": 0.0006742787944615802,
+   "max_abs_z": 2.080150789442879,
+   "chi2": 8.215043995104462,
+   "dof": 8,
+   "n_outcomes": 16,
+   "seconds": 12.521292209625244,
+   "snapshot": "FakeKingston"
+  },
+  {
+   "id": "s0_cal_fin1",
+   "stage": 0,
+   "layout": "A",
+   "line": [
+    104,
+    105,
+    117
+   ],
+   "shots": 200000,
+   "max_abs_diff": 0.00013808439346862933,
+   "max_abs_z": 1.4431878473289985,
+   "chi2": 2.700456361032613,
+   "dof": 5,
+   "n_outcomes": 8,
+   "seconds": 3.5370614528656006,
+   "snapshot": "FakeKingston"
+  },
+  {
+   "id": "s1_g100_L_t01250",
+   "stage": 1,
+   "layout": "A",
+   "line": [
+    104,
+    105,
+    117
+   ],
+   "shots": 200000,
+   "max_abs_diff": 0.001338520263466203,
+   "max_abs_z": 1.343215715476084,
+   "chi2": 4.530842514637944,
+   "dof": 7,
+   "n_outcomes": 8,
+   "seconds": 11.192671298980713,
+   "snapshot": "FakeKingston"
+  },
+  {
+   "id": "s1_g100_Lstep_n04",
+   "stage": 1,
+   "layout": "A",
+   "line": [
+    104,
+    105,
+    117
+   ],
+   "shots": 200000,
+   "max_abs_diff": 0.0004721008747447242,
+   "max_abs_z": 0.7936164416200251,
+   "chi2": 1.9326199005618534,
+   "dof": 7,
+   "n_outcomes": 8,
+   "seconds": 47.10056686401367,
+   "snapshot": "FakeKingston"
+  },
+  {
+   "id": "s1_g100_I_t01000",
+   "stage": 1,
+   "layout": "A",
+   "line": [
+    104,
+    105,
+    117
+   ],
+   "shots": 200000,
+   "max_abs_diff": 0.0005720342804558104,
+   "max_abs_z": 0.8624325013612857,
+   "chi2": 0.8167287556818669,
+   "dof": 3,
+   "n_outcomes": 4,
+   "seconds": 7.966719150543213,
+   "snapshot": "FakeKingston"
+  },
+  {
+   "id": "s1_g150_refL_n04",
+   "stage": 1,
+   "layout": "A",
+   "line": [
+    104,
+    105,
+    117
+   ],
+   "shots": 200000,
+   "max_abs_diff": 0.0006026202007435311,
+   "max_abs_z": 1.3047359341417786,
+   "chi2": 3.998575971588314,
+   "dof": 7,
+   "n_outcomes": 8,
+   "seconds": 49.881038427352905,
+   "snapshot": "FakeKingston"
+  },
+  {
+   "id": "s1_g100_Lrec_t02000",
+   "stage": 1,
+   "layout": "A",
+   "line": [
+    104,
+    105,
+    117
+   ],
+   "shots": 200000,
+   "max_abs_diff": 0.0007202608572416391,
+   "max_abs_z": 0.7485295951314546,
+   "chi2": 1.7709129898679,
+   "dof": 7,
+   "n_outcomes": 8,
+   "seconds": 6.471089601516724,
+   "snapshot": "FakeKingston"
+  },
+  {
+   "id": "s2_g200_T_t10000",
+   "stage": 2,
+   "layout": "A",
+   "line": [
+    104,
+    105,
+    117
+   ],
+   "shots": 200000,
+   "max_abs_diff": 0.0014107904671415428,
+   "max_abs_z": 2.13504651716494,
+   "chi2": 13.24479988743519,
+   "dof": 15,
+   "n_outcomes": 16,
+   "seconds": 12.528352499008179,
+   "snapshot": "FakeKingston"
+  },
+  {
+   "id": "s2_g200_M",
+   "stage": 2,
+   "layout": "A",
+   "line": [
+    104,
+    105,
+    117
+   ],
+   "shots": 200000,
+   "max_abs_diff": 0.0018258409261998898,
+   "max_abs_z": 2.6075556043651194,
+   "chi2": 17.1977457058133,
+   "dof": 15,
+   "n_outcomes": 16,
+   "seconds": 10.85121774673462,
+   "snapshot": "FakeKingston"
+  },
+  {
+   "id": "s2_g200_Nstepx_n04",
+   "stage": 2,
+   "layout": "A",
+   "line": [
+    104,
+    105,
+    117
+   ],
+   "shots": 200000,
+   "max_abs_diff": 0.0005788106791751874,
+   "max_abs_z": 1.394671486889248,
+   "chi2": 4.010523589910897,
+   "dof": 3,
+   "n_outcomes": 4,
+   "seconds": 14.40968370437622,
+   "snapshot": "FakeKingston"
+  },
+  {
+   "id": "s2_g200_I",
+   "stage": 2,
+   "layout": "A",
+   "line": [
+    104,
+    105,
+    117
+   ],
+   "shots": 200000,
+   "max_abs_diff": 0.00010555835519698159,
+   "max_abs_z": 0.47398246298841396,
+   "chi2": 0.4254401779489517,
+   "dof": 3,
+   "n_outcomes": 4,
+   "seconds": 10.165044069290161,
+   "snapshot": "FakeKingston"
+  },
+  {
+   "id": "s2_g150_refNz_n04",
+   "stage": 2,
+   "layout": "A",
+   "line": [
+    104,
+    105,
+    117
+   ],
+   "shots": 200000,
+   "max_abs_diff": 0.002415352574959617,
+   "max_abs_z": 2.1656070427254748,
+   "chi2": 5.6778410106187245,
+   "dof": 3,
+   "n_outcomes": 4,
+   "seconds": 12.470166206359863,
+   "snapshot": "FakeKingston"
+  }
+ ]
+}

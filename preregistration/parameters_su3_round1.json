@@ -1,0 +1,405 @@
+{
+ "backend": null,
+ "code_sha256": {
+  "run_su3.py": "c9ff2bc32d1acf60c5bd08724554c8571473eab4b8f89fc5dd764e04dc847017",
+  "su3analysis.py": "8d4f4b2a27a0824287e4758c346ff50dd2d4aeb22a50478f1d578573482e0191",
+  "su3circuits.py": "70cbcbdaae9a7016bc06fe388dc65e0385e699cd7f73af78aade084b4b07af51",
+  "su3devicecheck.py": "fb3f42192f86d3cb86b35e5939634252528158eb304ac0c0abb65b7dc17b732e",
+  "su3isa.py": "00f674810c9cd63748fa9bba22a3af9209e3149f36fdcfa559500dfce4469f3f",
+  "su3manifest.py": "2c7e723cf3995747145721afab587f2029709cae3376f6dfc0a170f06abb06a4",
+  "su3models.py": "d1503caaf092cfb669a9a4988d6e1db53db43dcb62f6ed69355e78aa2104f96f",
+  "su3passrates.py": "c3c594a7a156e1c6aca41bff38cab3385219cc27bfa5824e31d7e15347308ca5",
+  "su3predict.py": "553c6083eb2baad16d73c4d720df54756e5fb3c4a39827f95c5d80b3169131d4",
+  "su3quantities.py": "109777083dbc619e98296a3173285cc0bd8b2e92fda05ca0eda0c3fb19443c81",
+  "su3rehearse.py": "427297ed01b43d3b1c5d6ca533ab9c8e1584a76de77600bde25a2f153f3a0108",
+  "su3z3.py": "7a3fe95613bfd27b65346eb3c00fd8f434e5429240896526f5e60965e9b02876"
+ },
+ "evidence_sha256": {
+  "checks/predictions_independent_output.json": "6d933918b25bbd7cbde13c4c24a807ddd0d8bf697e305d5ad8333a1866764596",
+  "checks/thrown_away_output.json": "0d3f2954209772b7301b7cc81f4e2070e984c2291dfd0c0766af073c23905eb6",
+  "checks/thrown_away_output.txt": "bf98fcd1141925e9c080ce746e14dd8c4979548fee1e984bcf48316a11a8fb1f",
+  "rehearsal/FakeAachen/faithful/stage0_exact.json": "aac4641a2e6fbe65d58f8a0132fb7dcc071453868f9bd825776b5764b35f0d2b",
+  "rehearsal/FakeAachen/faithful/stage0_table.txt": "9d95691da40c0235f756c5d605fbdaedc2a0e3392ee6113c657bd27966a3d783",
+  "rehearsal/FakeAachen/faithful/stage1_exact.json": "5868af9d7a0afd11cda196e850b5b9ab0af3a5edbafde5d0e73129d674d47c04",
+  "rehearsal/FakeAachen/faithful/stage1_table.txt": "1940d88006ef648acb76b036d908037f840f86b91413d2404d9c4ee4bb0c96d4",
+  "rehearsal/FakeAachen/faithful/stage2_exact.json": "465818c9c0deea2c55379e83be0e64cd936ce40472691d55e282b207e1b087fa",
+  "rehearsal/FakeAachen/faithful/stage2_table.txt": "5790a82a30b5126b16525dcd9c7ed9fc74cc5ddb6eb627adc9981f026f096471",
+  "rehearsal/FakeFez/faithful/stage0_exact.json": "2d9e15341ef779f46ead22adcc7aad7c923affaaf6622161936299d4357ae174",
+  "rehearsal/FakeFez/faithful/stage0_table.txt": "4ed4fb0023948f9f22fa886ac452a253f4f578e5e97c5c2d64e564ff0405e743",
+  "rehearsal/FakeFez/faithful/stage1_exact.json": "7a76d6b5dbc39e5d1991335f8ea66b614cf019b5fb8f01428465b17e6e6dfe87",
+  "rehearsal/FakeFez/faithful/stage1_table.txt": "640daccc3b68ed9f02414a02faaf28edc81bc18f94a98b8d416e20b3e8730c03",
+  "rehearsal/FakeFez/faithful/stage2_exact.json": "ae1974a56f866e8a0f72f3799f35e02b5978f40c72067ccc3f04f2234d3c5cdb",
+  "rehearsal/FakeFez/faithful/stage2_table.txt": "2031aec4402980623cc3fa2b317e3f987bef27d2289fedcf94fc327f19a14549",
+  "rehearsal/FakeKingston/faithful/stage0_exact.json": "b7ad79302e6b7488e0ef913957a62dc4baba8f34f3b8489a801c24aa3a5b290f",
+  "rehearsal/FakeKingston/faithful/stage0_table.txt": "ed85e86a3d184b686c0d8200af737eff6a42c8d6666f49800a809c51f0f34c62",
+  "rehearsal/FakeKingston/faithful/stage1_exact.json": "68a6ca3925758293509243d0bb5a181a8899ed41330297407558e948d0793999",
+  "rehearsal/FakeKingston/faithful/stage1_table.txt": "e5465b948e7047de45afbc0ccb5a50555911eb48eddcacbda653996ba48be950",
+  "rehearsal/FakeKingston/faithful/stage2_exact.json": "bcfc7549011ae3211ed6f4a4097d73bde88f8b8215a8293d433a02c92cd21cb1",
+  "rehearsal/FakeKingston/faithful/stage2_table.txt": "48e790f393439693290f8e7d7881d017a8413d5e043011f2d3c4dda195bcbffc",
+  "rehearsal/FakeMarrakesh/angles_0.9/stage0_exact.json": "21f689b396517dbea90a017db47cfa80f795ed9cbf8b21ebf024951d7910d946",
+  "rehearsal/FakeMarrakesh/angles_0.9/stage0_table.txt": "27a6a3543c4f697269d272af58e1d3cd480a00aa8c78790f97b5a79273532399",
+  "rehearsal/FakeMarrakesh/angles_0.9/stage1_exact.json": "22b0ba693cb21f9041b02e73566fcb5ecf0f9da81fe34423542ca3cdad65d971",
+  "rehearsal/FakeMarrakesh/angles_0.9/stage1_table.txt": "11838b6c8bf1409e7b0cbfc80338c8be5f443539bb190641fb39c782f3cb15a7",
+  "rehearsal/FakeMarrakesh/angles_0.9/stage2_exact.json": "756c05b25fb2033c5a2e196fc202593618dec9c9bf9a37f09fbd3459ee955594",
+  "rehearsal/FakeMarrakesh/angles_0.9/stage2_table.txt": "0673f83d2c18eda544850e9fd727f42092a6aaa522a3312699db47fc1a0f5c25",
+  "rehearsal/FakeMarrakesh/errors_x1.5/stage0_exact.json": "975a57529e88e1785f29d289ff17074b65e2fb8f34e0b43f12151787875afb16",
+  "rehearsal/FakeMarrakesh/errors_x1.5/stage0_table.txt": "5f46786072328b6437ad80919c0e1a4109d945cc742b81b870abd600ce1c517b",
+  "rehearsal/FakeMarrakesh/errors_x1.5/stage1_exact.json": "bd85a3cebde89da905efb022dd50e67e8906246e488fd27a8fb4965442464fd6",
+  "rehearsal/FakeMarrakesh/errors_x1.5/stage1_table.txt": "f9737d575d27338cad3cf90fa7392c19b991fcdb2d4954043b36da8e0723483b",
+  "rehearsal/FakeMarrakesh/errors_x1.5/stage2_exact.json": "593591b835c2c6923790b03a756b6ac9cd01916b44475ead8f55cef0f8203dd8",
+  "rehearsal/FakeMarrakesh/errors_x1.5/stage2_table.txt": "862b6cf643180527377b63af0286e3398488b92bb169af9c654bd0b79445a4df",
+  "rehearsal/FakeMarrakesh/faithful/stage0_exact.json": "0fca1044391cd868eaeb08c82c0904bf181547ace1872aca29fd07d330e86391",
+  "rehearsal/FakeMarrakesh/faithful/stage0_table.txt": "3ad19a81b4011a4c1fde00dc4e1fb1f10c93d5e591f3fbc4188b9f89677a9623",
+  "rehearsal/FakeMarrakesh/faithful/stage1_exact.json": "a1e85e50a2872560d17140613cc52dd5c896f75c789efbb1bef87ad0fe051c4d",
+  "rehearsal/FakeMarrakesh/faithful/stage1_table.txt": "270dc820c424f257b6840b6c47b5c978c58a852e89bb0921de43c6c298e44353",
+  "rehearsal/FakeMarrakesh/faithful/stage2_exact.json": "4f2321a4c68306756cd9aae5bec04080b2231687690052d4aed5f47ffccbf27c",
+  "rehearsal/FakeMarrakesh/faithful/stage2_table.txt": "dd24046dbc8b22702bc6b4a05ac24635d7b43afe6be82d452a2e227407c2d095",
+  "rehearsal/FakeMarrakesh/midread_x2/stage0_exact.json": "048999b00626d2e3e92adb6f42e18ad91a8a81bba49d5729fa04109e1ab94fcf",
+  "rehearsal/FakeMarrakesh/midread_x2/stage0_table.txt": "12b4a735d006252750a22b53a010abefdc69b624b5aa2769f8f9ed706f2c0ac5",
+  "rehearsal/FakeMarrakesh/midread_x2/stage1_exact.json": "f47ff8244da9d98956c04671a29ad5aff859031ef3bd7d707f06a1ff51b8d088",
+  "rehearsal/FakeMarrakesh/midread_x2/stage1_table.txt": "51031cda4ea82bab0f79ec56d685a2ecbec57c0ac1b8bd39cd09dc1426e0d1e6",
+  "rehearsal/FakeMarrakesh/midread_x2/stage2_exact.json": "b756d1d338d0494101b840fb83de4128930783bdd050a0d090f39ba5a90c3fbd",
+  "rehearsal/FakeMarrakesh/midread_x2/stage2_table.txt": "27afa1851b7a692b86b43fe7462cbcc9fd544f980b4d597d45e73d3a08509b8b",
+  "rehearsal/FakeMarrakesh/spectator_0.05/stage0_exact.json": "4720fbac4370f2f3012ee3466747aa29621bc9a4af3ffc1b41811bc758f752c4",
+  "rehearsal/FakeMarrakesh/spectator_0.05/stage0_table.txt": "5e37efe1994168033b4f5e22924360bec5e4b2e6d681a9b41e3245772a0ab3b8",
+  "rehearsal/FakeMarrakesh/spectator_0.05/stage1_exact.json": "9dff1418b676cc80ffe947d1fbfadc5327b5e191d3908484467cce3d0bd22e6f",
+  "rehearsal/FakeMarrakesh/spectator_0.05/stage1_table.txt": "e3d583a36b06af11c72d20ab8dcf0969bb81c5a6f7b57ef46f4c41c9e129e889",
+  "rehearsal/FakeMarrakesh/spectator_0.05/stage2_exact.json": "d40cd90e11076bc6c550cfad70dcac19c12930c41137c7dfefec66dcdb4a923f",
+  "rehearsal/FakeMarrakesh/spectator_0.05/stage2_table.txt": "cb40880b0251045b45bbb375f440df5fa8b045e173966fc052200a2ae749cd52",
+  "rehearsal/FakeMarrakesh/z3_twin/stage0_exact.json": "3d8976403a53af905930fecfae6936194db4032bd34209209bcab0e3dbe0ec6b",
+  "rehearsal/FakeMarrakesh/z3_twin/stage0_table.txt": "36f69865dbafcc2d05965135a604cd3778209e68e05475aff8577a04e80dead4",
+  "rehearsal/FakeMarrakesh/z3_twin/stage1_exact.json": "45a1b12d84f21536f5bada982f78a815908fdb2ef2a69a88516aa43a41a4feed",
+  "rehearsal/FakeMarrakesh/z3_twin/stage1_table.txt": "913a7a07bfbc109b3ba77a172b31fc951529ed37085c874828a15b3a04bb6cfa",
+  "rehearsal/FakeMarrakesh/z3_twin/stage2_exact.json": "f70dc3c5fda16246ebfdd1cb00a5176d4d6d54677928eda330321fc7e8c4dec7",
+  "rehearsal/FakeMarrakesh/z3_twin/stage2_table.txt": "86d1f3a4722d915e1f4d9a5bc596c9a3ea5e1104e69ab4a04ed672949b6a08d7",
+  "rehearsal/passrates/study.json": "c0f2df92630cf0306a087ef462209560adcb4a1931295d2c5a032aa7bfc54ae0",
+  "rehearsal/passrates/tables.txt": "24646d7c1dad59a4fde2cfb17bb0dbbf4167c7d631164f42af6593fd611755ed",
+  "rehearsal/stage0_agreement_lines.json": "6165b142242a89a8ac79c382a8ab6e2cf748d95bd6bb5c0bd0828e5641eb8d39",
+  "rehearsal/summary_angles_0.9.json": "2c9e1d0dda592e1a5019e3c43c606bb2f71d1d8e2d6c71f8ac1a730ac7970e61",
+  "rehearsal/summary_angles_0.9.txt": "3bcea54024d7125a63312b61cce6c6a31f15635e92dd8ce6db684d28bb6d5a96",
+  "rehearsal/summary_errors_x1.5.json": "a95c726eabcccf160bc9dd7c2325b27a60e7ac7d10e4e0016530b29bcdf7c154",
+  "rehearsal/summary_errors_x1.5.txt": "6485ad64dc7b21f31651fbf3c2b24e80c80d7b8411617309065cc636947533d1",
+  "rehearsal/summary_faithful.json": "fa16825b5c7cc81baf5ebad40214c65c65e01ef4ff8391a3b501effde2e36cf0",
+  "rehearsal/summary_faithful.txt": "aa8168a3064bf2b2fd1b0f7f8f76175ab887afeeadea4fe8ea36d2627258f991",
+  "rehearsal/summary_midread_x2.json": "69c3e8ee006c7e85977b72d41c458265463d34007c216ecd15175bbd2fe82002",
+  "rehearsal/summary_midread_x2.txt": "0453ade9b92867e9f61f825e73999ccaf88a037242a04bd532cb5749617716e1",
+  "rehearsal/summary_spectator_0.05.json": "c92d7670b944d6c8d8f837dc197213ebde99666e07740211361a4b7f697f490f",
+  "rehearsal/summary_spectator_0.05.txt": "e16030b70d70e5b40520caa58bffd66f8d30c8fa919d9ada051eefa68cc7248f",
+  "rehearsal/summary_z3_twin.json": "1ffb91e13d72ad4d3922bc52f0a4a5fbbc7096fd704face1783864f72bf225c9",
+  "rehearsal/summary_z3_twin.txt": "fafe62ba8b5c058b44d1f662a2dbcdd7685ef523824e3985add1d49b7825de15",
+  "rehearsal/z3/study.json": "6e7af2e0f08523ffd7de1810b279d61a39768e6577de22fb8540cf32bc804388",
+  "rehearsal/z3/study_double.json": "e418360bdca44b87e82279a7128adf34254e6662f2277a80e72ae8511338fe28",
+  "rehearsal/z3/study_double_raw.json": "ee690ff44aad95812a3bd9da7b9668623aab1cbadb578f25ff581d921a218baa",
+  "rehearsal/z3/study_near.json": "503d8c10b06d68d8dabc6311bc22cdb3256ed0f640167bc2d101110485fc1332",
+  "rehearsal/z3/study_near_raw.json": "bd6cf97265905bae132180c030e700997d986cb12c9e15f93d8676a9fb1cb778",
+  "rehearsal/z3/study_raw.json": "773fb87675adc620e107005873687ef5521606541f2ad8c7b7dc9acaf2e64321",
+  "rehearsal/z3/times_ranges.json": "9d250a5cff03e08138bf56cd7cff63418dea7f6d1c9a7265955c0eb7487adbef",
+  "rehearsal/z3/times_ranges_raw.json": "77d3d72201c6566700941fe7cbfce40114d6b95ac2ca7b8665f6a35e4e2a925c",
+  "rehearsal/z3/times_search.json": "a2baf0a7e0810ccc8ab8a8782934976021df5b2dc7f28eb4347317a2edb009e1",
+  "rehearsal/z3/times_verify.json": "6d94af026029ef38f6c0fa961d0c18a1d9351f522155578908ed60275e681f92"
+ },
+ "export": null,
+ "format": "su3-parameters-1",
+ "framing": "device test: every outcome on a perfect device is fixed by the circuit and computed beforehand; this runner sends exactly the exported circuits and compares counts with those outcomes",
+ "launcher_sha256": "851d5bcd32eb8f2be3919b6fa14a7f11817b847e87f11bdad275bf1dd561463c",
+ "notes": [
+  "no backend export: this file names no backend and pins no exported circuit; it cannot pass the pre-registration gate.  After lines --backend NAME and export-isa --backend NAME it is written again with params --isa isa/NAME, and the pre-registration quotes that file's sha256",
+  "shots and tolerances (tau1, tau2) are the draft values of SPEC amendment 6 from the pass-rate study, and the Stage 2 lock (SPEC 18: Stage 2 after a final Stage 1 verdict, PASS or FAIL) is the draft's value; they become binding only when the pre-registration is adopted",
+  "fallback sampler (SPEC amendment 8): the fallback (client-side) sampler cannot build the idle controls with randomised gates as installed; under the fallback they are left out of the job (SPEC amendment 8: a pre-registered consequence, not a deviation); the fallback (client-side) sampler cannot carry a job with gate randomisation off as installed (every circuit fails client-side: \"ALAP schedule runs on physical circuits only\"), so this stage is not sent with it (SPEC amendment 8)",
+  "a pub may return more shots than sent (the sampler rounds up to whole randomisations); more are accepted and recorded with the counts, fewer are refused"
+ ],
+ "parameters": {
+  "couplings": {
+   "stage1": [
+    1.0,
+    1.5
+   ],
+   "stage1_twin": [
+    1.0
+   ],
+   "stage2": [
+    2.0,
+    1.5
+   ],
+   "stage2_twin": [
+    2.0
+   ]
+  },
+  "device_options": {
+   "classical_control": "none anywhere (no if on any outcome)",
+   "dynamical_decoupling": {
+    "enable": true,
+    "sequence_type": "XY4"
+   },
+   "gate_twirling": true,
+   "measure_twirling": false,
+   "optimization_level": 1,
+   "optimization_level_note": "transpiler optimisation level of every circuit (SPEC 6, amendment 9)",
+   "sampler": "SamplerV2 (as in the SU(2) round); client-side sampler is the pre-registered fallback"
+  },
+  "framing": "device test: every outcome on a perfect device is fixed by the circuit and computed beforehand",
+  "idle_delay": {
+   "length": 2584,
+   "note": "default: one measurement length on the stored snapshots FakeMarrakesh and FakeAachen (646 dt at dt = 4 ns); FakeKingston measures in 2280 ns",
+   "per_backend": "one measurement length of the named backend (su3isa.idle_delay_ns: the longest on the model qubits of the two lines, rounded up to whole dt); the logical hashes in predictions/ are for the default length, the pinned hashes are those of the exported circuits (pinned_hashes)",
+   "unit": "ns"
+  },
+  "lattice_spacing": 1.0,
+  "models": {
+   "stage1": {
+    "H": "g2*diag(0,6,8/3,20/3) - W1/(2 g2)",
+    "W1_nonzero": {
+     "(0,2)": "sqrt2",
+     "(1,2)": "sqrt2",
+     "(1,3)": "sqrt2",
+     "(2,2)": "1",
+     "(2,3)": "1"
+    },
+    "bit_string_convention": "b(q1) b(q0); code index = 2*b(q1) + b(q0)",
+    "code_order": {
+     "1": "00",
+     "3s": "10",
+     "6s": "11",
+     "8": "01"
+    },
+    "diagonal_over_g2": [
+     0.0,
+     6.0,
+     2.6666666666666665,
+     6.666666666666667
+    ],
+    "reading_A": "Z on q1 (triality bit): +1 on 1, 8; -1 on 3s, 6s",
+    "twin_W_nonzero": {
+     "(0,2)": "sqrt2",
+     "(2,2)": "1"
+    }
+   },
+   "stage2": {
+    "H_on_P1_P2_J": "(g2/2) diag(8/3,8/3,16/3) - (1/(2 g2)) [[0,1/3,1/sqrt3],[1/3,0,1/sqrt3],[1/sqrt3,1/sqrt3,0]]",
+    "X_reading": "H on q0, then X = P(q1=0,q0=0) - P(q1=0,q0=1) over all runs",
+    "code_order": {
+     "J": "11",
+     "P1": "00",
+     "P2": "01",
+     "unused": "10"
+    },
+    "twin_offdiagonal": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "unused_code_word": "decoupled, diagonal energy equal to J's, (g2/2) 16/3 (SPEC amendment 1); PREP prepares the lowest state within (P1, P2, J), which is also the lowest state of the full 4 x 4 matrix"
+   }
+  },
+  "name": "SU(3) one-plaquette device test, round 1",
+  "placement": {
+   "layouts": "chosen by the ranking rule of SPEC section 6 at submission",
+   "layouts_per_stage": 2,
+   "line": "x - y - z",
+   "q0": "z",
+   "q1": "y (middle)",
+   "q2": "x (spare)",
+   "shots_split": "half of each circuit's shots on each layout"
+  },
+  "registers": {
+   "fin": "2 bits, fin[0] = q0, fin[1] = q1",
+   "mid": "stage 1: 1 bit = q1 (mid-run look); stage 2: 2 bits, mid[0] = q0, mid[1] = q1; stage 0: 1 bit, the looked qubit",
+   "outcome_key": "'mid=<bits> fin=<bits> rec=<bits>' (registers present only, in this order, each written most significant bit first: fin=10 means fin[1]=1, fin[0]=0)",
+   "rec": "1 bit, the spare q2 (stage 0 and the recorded variants of stage 1)"
+  },
+  "scored_quantities": {
+   "stage1": {
+    "L": [
+     "second_reading",
+     "correlation"
+    ],
+    "Lrec": [
+     "second_reading",
+     "correlation"
+    ],
+    "Lstep": [
+     "second_reading",
+     "correlation"
+    ],
+    "Lsteprec": [
+     "second_reading",
+     "correlation"
+    ],
+    "Ustep": [
+     "A"
+    ]
+   },
+   "stage2": {
+    "M": [
+     "X"
+    ],
+    "Nstepx": [
+     "X"
+    ],
+    "Nstepz": [
+     "P1",
+     "P2"
+    ],
+    "T": [
+     "p2_given_p1"
+    ]
+   }
+  },
+  "shots": {
+   "per_layout": {
+    "stage0": 1000,
+    "stage1": 2000,
+    "stage2": 2000
+   },
+   "per_logical_circuit": {
+    "stage0": 2000,
+    "stage1": 4000,
+    "stage2": 4000
+   },
+   "status": "draft value from the pass-rate study; binding only once the pre-registration is adopted (SPEC amendment 6)"
+  },
+  "software": {
+   "numpy": "2.5.4",
+   "qiskit": "2.6.1",
+   "qiskit-aer": "0.18.2",
+   "qiskit-ibm-runtime": "0.51.0",
+   "scipy": "1.18.1"
+  },
+  "stage0_rule": {
+   "final_readout_error_max": 0.05,
+   "look_repeat_agreement_min": 0.95
+  },
+  "stage_locks": {
+   "note": "Stage 2 is sent after Stage 1 has a final verdict, PASS or FAIL, whichever it is (SPEC 18, Joey's decision of 11 December 2026; until then SPEC amendment 6 sent it only after a Stage 1 PASS); binding only once the pre-registration is adopted",
+   "stage2_requires_stage1_pass": false
+  },
+  "state_preparation": "exact: Ry on q1, CX(q1 -> q0), real orthogonal 2x2 on each qubit (one two-qubit gate)",
+  "step_reference_floor": 0.02,
+  "steps": {
+   "factor_gates": "diagonal: rz on q0, rz on q1, cx-rz-cx (ZZ), each only where its coefficient is nonzero (Stage 1: all three; Stage 2: rz on q1 only, no two-qubit gate); pair differing in one bit: rx + (h, cx-rz-cx, h); pair differing in both bits: XX and YY rotations, each a cx-rz-cx with basis changes",
+   "references": "same depth: n/2 steps then n/2 inverse steps",
+   "splitting": "second order, one pair at a time: D(dt/2), M_1(dt/2) .. M_{m-1}(dt/2), M_m(dt), M_{m-1}(dt/2) .. M_1(dt/2), D(dt/2); pairs (a<b) lexicographic in code order, unused skipped",
+   "stage1_counts": [
+    2,
+    4,
+    8,
+    12
+   ],
+   "stage1_dt": 0.2,
+   "stage1_pairs": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "stage1_scored_counts": [
+    2,
+    4
+   ],
+   "stage2_counts": [
+    4,
+    8
+   ],
+   "stage2_dt": 0.5,
+   "stage2_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "stage2_scored_counts": [
+    4
+   ],
+   "two_qubit_gates_per_step_logical": {
+    "stage1": 22,
+    "stage2": 14
+   }
+  },
+  "times": {
+   "stage1_T5": [
+    0.5,
+    1.0,
+    1.25,
+    2.0,
+    3.0
+   ],
+   "stage1_extra": 7.0,
+   "stage1_idle": [
+    1.0,
+    2.0
+   ],
+   "stage2_T": {
+    "1.5": [
+     6.7,
+     10.3,
+     11.8,
+     18.1
+    ],
+    "2.0": [
+     5.0,
+     10.0,
+     15.0,
+     20.0
+    ]
+   },
+   "stage2_T_note": "g2 = 1.5 times from SPEC amendment 5 (2026-12-02)"
+  },
+  "tolerances": {
+   "status": "draft value from the pass-rate study; binding only once the pre-registration is adopted (SPEC amendment 6)",
+   "tau1": 0.05,
+   "tau1_applies_to": "Stage 1 in the looked and in the recorded form",
+   "tau2": 0.04,
+   "tau2_rule": "the smallest value on the 0.005 grid at which the faithful device passes Stage 2 at least 95% on every one of FakeMarrakesh, FakeKingston, FakeAachen at 4,000 shots per logical circuit, with the Stage 2 times of amendment 5"
+  },
+  "wait": "exp(-i H t) as one UnitaryGate on (q0, q1)"
+ },
+ "parameters_sha256": "4e0443f037e76d73ba5fcadc3396bab0fc7bdce047f83f0a9431d83e8766c86d",
+ "predictions_sha256": {
+  "circuit_list.json": "33c20f546a4812fa965c45a6ba1e19814b2ee039f36a0342053fa4b8f7147270",
+  "predictions_stage0.json": "1d6f0ac780db2718d8b1b7c26e553b4f0463ee9a82770ff4f6ac72d348def3fd",
+  "predictions_stage1.json": "1593c706ae6af2e181c864ef3affe7ed9aad6ac78f103029b905ba1c076d2d62",
+  "predictions_stage2.json": "8fffcaae69d08f99ad2efeadbdeea670b89ee41e05b1542833b56e9160b1a031"
+ },
+ "sampler": {
+  "dynamical_decoupling": {
+   "enable": true,
+   "sequence_type": "XY4"
+  },
+  "fallback": "qiskit_ibm_runtime.executor_sampler.Sampler (client-side)",
+  "fallback_rule": "only after the service refused the primary sampler's job (an answer 400 or 422 to the submission request, or a library error before sending; recorded after the account's job list showed no job), or after a primary job that ended in ERROR or FAILED; never again after the fallback itself was refused",
+  "gate_twirling": true,
+  "measure_twirling": false,
+  "one_job_per_stage": "both layouts in one job, every pub with the shots per layout",
+  "primary": "qiskit_ibm_runtime.SamplerV2"
+ },
+ "shots_per_layout": {
+  "stage0": 1000,
+  "stage1": 2000,
+  "stage2": 2000
+ },
+ "stage_locks": {
+  "stage1": "a final Stage 0 validation with a PASS in the same folder (final: made with no change of the code, the predictions, the parameter file or the pre-registration since the job was sent)",
+  "stage2": "a final Stage 1 analysis in the same folder with a PASS or a FAIL (SPEC 18: not one that reads NO VERDICT)"
+ },
+ "time_estimate": "2 s + 0.35 ms per shot, shown with a margin x1.5"
+}

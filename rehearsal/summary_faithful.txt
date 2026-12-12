@@ -1,0 +1,451 @@
+== FakeAachen, faithful, stage 0; lines {'A': [3, 16, 23], 'B': [63, 56, 43]}; 1000 shots per layout per circuit; idle delay 2584 ns
+   device test rehearsal: exact noisy outcome probabilities of the circuits as exported, under the error model of a stored device snapshot (not today's device), analysed by su3analysis as real data would be
+  [exact] verdict PASS; consequences: stage1 look, stage2 looked arms kept, randomisation on
+    layout A readout e0/e1: fin0 0.0029/0.0032, fin1 0.0033/0.0035, rec0 0.0032/0.0034, mid0@q0 0.0029/0.0032, mid0@q1 0.0033/0.0035
+    layout B readout e0/e1: fin0 0.0029/0.0032, fin1 0.0040/0.0043, rec0 0.0045/0.0048, mid0@q0 0.0029/0.0032, mid0@q1 0.0040/0.0043
+    layout A repeat agreement: q0 0.9942 (prep0 0.9942, prep1 0.9942), q1 0.9934 (prep0 0.9934, prep1 0.9934)
+    layout B repeat agreement: q0 0.9942 (prep0 0.9942, prep1 0.9942), q1 0.9920 (prep0 0.9920, prep1 0.9920)
+    s0_spect_0 neighbour coherence: predicted 1.0000; raw A 0.9870, B 0.9796; readout-corrected A 0.9936, B 0.9875
+    s0_spect_1 neighbour coherence: predicted 1.0000; raw A 0.9842, B 0.9792; readout-corrected A 0.9900, B 0.9850
+  [sampled] verdict PASS; consequences: stage1 look, stage2 looked arms kept, randomisation on
+    layout A readout e0/e1: fin0 0.0010/0.0030, fin1 0.0030/0.0020, rec0 0.0040/0.0060, mid0@q0 0.0020/0.0030, mid0@q1 0.0040/0.0020
+    layout B readout e0/e1: fin0 0.0030/0.0080, fin1 0.0060/0.0020, rec0 0.0020/0.0090, mid0@q0 0.0010/0.0020, mid0@q1 0.0060/0.0050
+    layout A repeat agreement: q0 0.9940 (prep0 0.9940, prep1 0.9940), q1 0.9930 (prep0 0.9900, prep1 0.9960)
+    layout B repeat agreement: q0 0.9955 (prep0 0.9950, prep1 0.9960), q1 0.9915 (prep0 0.9920, prep1 0.9910)
+    s0_spect_0 neighbour coherence: predicted 1.0000; raw A 0.9920, B 0.9700; readout-corrected A 0.9980, B 0.9819
+    s0_spect_1 neighbour coherence: predicted 1.0000; raw A 0.9760, B 0.9820; readout-corrected A 0.9779, B 0.9879
+
+== FakeAachen, faithful, stage 1; lines {'A': [3, 16, 23], 'B': [63, 56, 43]}; 2000 shots per layout per circuit; idle delay 2584 ns
+   device test rehearsal: exact noisy outcome probabilities of the circuits as exported, under the error model of a stored device snapshot (not today's device), analysed by su3analysis as real data would be
+  [look] exact (infinite shots): D = 0.0090 (s1_g150_L_t03000:second_reading), PASS at tau 0.050;  sampled: D = 0.0336 (s1_g100_Ustep_n02:A), PASS
+    Z3 comparison of the sampled numbers (reported, no verdict) stage1_g100: best Z3 (e 0.3864, x -0.4862) within 0.0405; SU(3) within 0.0336; twin within 0.1298
+    Z3 comparison of the sampled numbers (reported, no verdict) stage1_g150: best Z3 (e 0.9785, x +0.3341) within 0.0149; SU(3) within 0.0195; twin within 0.0259
+    step arms: largest |deviation| raw 0.1118, readout-corrected 0.1055, reference-corrected 0.0077; largest exact |deviation| of the other scored numbers 0.0090
+      s1_g100_Ustep_n02:A                        pred 0.8203  raw -0.0511  readout-corr -0.0455  ref-corr -0.0011  (ref measured 0.7724/0.7796, predicted 0.8205)
+      s1_g100_Ustep_n04:A                        pred 0.8186  raw -0.0948  readout-corr -0.0895  ref-corr -0.0046  (ref measured 0.7285/0.7412, predicted 0.8205)
+      s1_g100_Lstep_n02:second_reading           pred 0.7119  raw -0.0425  readout-corr -0.0377  ref-corr 0.0008  (ref measured 0.7726/0.7797, predicted 0.8205)
+      s1_g100_Lstep_n02:correlation              pred 0.8392  raw -0.0598  readout-corr -0.0482  ref-corr 0.0011  (ref measured 0.9379/0.9449, predicted 1.0000)
+      s1_g100_Lstep_n04:second_reading           pred 0.5101  raw -0.0492  readout-corr -0.0459  ref-corr 0.0077  (ref measured 0.7295/0.7417, predicted 0.8205)
+      s1_g100_Lstep_n04:correlation              pred 0.5659  raw -0.0654  readout-corr -0.0580  ref-corr 0.0074  (ref measured 0.8799/0.8917, predicted 1.0000)
+      s1_g150_Ustep_n02:A                        pred 0.9666  raw -0.0623  readout-corr -0.0557  ref-corr -0.0007  (ref measured 0.9088/0.9167, predicted 0.9678)
+      s1_g150_Ustep_n04:A                        pred 0.9650  raw -0.1118  readout-corr -0.1055  ref-corr -0.0013  (ref measured 0.8559/0.8705, predicted 0.9678)
+      s1_g150_Lstep_n02:second_reading           pred 0.9103  raw -0.0578  readout-corr -0.0516  ref-corr 0.0002  (ref measured 0.9089/0.9167, predicted 0.9678)
+      s1_g150_Lstep_n02:correlation              pred 0.9387  raw -0.0656  readout-corr -0.0526  ref-corr 0.0002  (ref measured 0.9399/0.9476, predicted 1.0000)
+      s1_g150_Lstep_n04:second_reading           pred 0.8437  raw -0.0938  readout-corr -0.0883  ref-corr 0.0032  (ref measured 0.8562/0.8704, predicted 0.9678)
+      s1_g150_Lstep_n04:correlation              pred 0.8700  raw -0.1031  readout-corr -0.0918  ref-corr 0.0030  (ref measured 0.8844/0.8985, predicted 1.0000)
+  [recorded] exact (infinite shots): D = 0.0109 (s1_g100_Lrec_t03000:correlation), PASS at tau 0.050;  sampled: D = 0.0336 (s1_g100_Ustep_n02:A), PASS
+    step arms: largest |deviation| raw 0.1118, readout-corrected 0.1055, reference-corrected 0.0099; largest exact |deviation| of the other scored numbers 0.0109
+      s1_g100_Ustep_n02:A                        pred 0.8203  raw -0.0511  readout-corr -0.0455  ref-corr -0.0011  (ref measured 0.7724/0.7796, predicted 0.8205)
+      s1_g100_Ustep_n04:A                        pred 0.8186  raw -0.0948  readout-corr -0.0895  ref-corr -0.0046  (ref measured 0.7285/0.7412, predicted 0.8205)
+      s1_g100_Lsteprec_n02:second_reading        pred 0.7119  raw -0.0433  readout-corr -0.0384  ref-corr 0.0009  (ref measured 0.7717/0.7787, predicted 0.8205)
+      s1_g100_Lsteprec_n02:correlation           pred 0.8392  raw -0.0645  readout-corr -0.0527  ref-corr 0.0016  (ref measured 0.9322/0.9386, predicted 1.0000)
+      s1_g100_Lsteprec_n04:second_reading        pred 0.5101  raw -0.0494  readout-corr -0.0461  ref-corr 0.0080  (ref measured 0.7286/0.7408, predicted 0.8205)
+      s1_g100_Lsteprec_n04:correlation           pred 0.5659  raw -0.0685  readout-corr -0.0610  ref-corr 0.0099  (ref measured 0.8714/0.8825, predicted 1.0000)
+      s1_g150_Ustep_n02:A                        pred 0.9666  raw -0.0623  readout-corr -0.0557  ref-corr -0.0007  (ref measured 0.9088/0.9167, predicted 0.9678)
+      s1_g150_Ustep_n04:A                        pred 0.9650  raw -0.1118  readout-corr -0.1055  ref-corr -0.0013  (ref measured 0.8559/0.8705, predicted 0.9678)
+      s1_g150_Lsteprec_n02:second_reading        pred 0.9103  raw -0.0589  readout-corr -0.0526  ref-corr 0.0003  (ref measured 0.9077/0.9155, predicted 0.9678)
+      s1_g150_Lsteprec_n02:correlation           pred 0.9387  raw -0.0684  readout-corr -0.0552  ref-corr 0.0002  (ref measured 0.9373/0.9446, predicted 1.0000)
+      s1_g150_Lsteprec_n04:second_reading        pred 0.8437  raw -0.0947  readout-corr -0.0892  ref-corr 0.0032  (ref measured 0.8551/0.8693, predicted 0.9678)
+      s1_g150_Lsteprec_n04:correlation           pred 0.8700  raw -0.1061  readout-corr -0.0945  ref-corr 0.0031  (ref measured 0.8814/0.8950, predicted 1.0000)
+    scored numbers (look form): predicted, exact value, exact deviation, sampled deviation, bootstrap sd
+      s1_g100_L_t00500:second_reading                0.6646 0.6586 -0.0060 -0.0175 0.0132
+      s1_g100_L_t00500:correlation                   0.7721 0.7663 -0.0058 -0.0209 0.0122
+      s1_g100_L_t01000:second_reading                0.4136 0.4092 -0.0044 -0.0061 0.0140
+      s1_g100_L_t01000:correlation                   0.4577 0.4533 -0.0045 -0.0092 0.0134
+      s1_g100_L_t01250:second_reading                0.3222 0.3195 -0.0027 -0.0249 0.0162
+      s1_g100_L_t01250:correlation                   0.3683 0.3654 -0.0029 -0.0000 0.0160
+      s1_g100_L_t02000:second_reading                0.5898 0.5847 -0.0051 0.0085 0.0128
+      s1_g100_L_t02000:correlation                   0.7086 0.7027 -0.0059 -0.0026 0.0109
+      s1_g100_L_t03000:second_reading                0.7414 0.7337 -0.0078 -0.0158 0.0110
+      s1_g100_L_t03000:correlation                   0.8729 0.8642 -0.0087 -0.0145 0.0083
+      s1_g100_Ustep_n02:A                            0.8203 0.8192 -0.0011 0.0336 0.0164
+      s1_g100_Ustep_n04:A                            0.8186 0.8139 -0.0046 0.0008 0.0191
+      s1_g100_Lstep_n02:second_reading               0.7119 0.7127 +0.0008 0.0118 0.0152
+      s1_g100_Lstep_n02:correlation                  0.8392 0.8403 +0.0011 0.0031 0.0123
+      s1_g100_Lstep_n04:second_reading               0.5101 0.5178 +0.0077 -0.0135 0.0171
+      s1_g100_Lstep_n04:correlation                  0.5659 0.5734 +0.0074 -0.0023 0.0149
+      s1_g150_L_t00500:second_reading                0.8910 0.8843 -0.0067 -0.0123 0.0081
+      s1_g150_L_t00500:correlation                   0.9186 0.9132 -0.0054 -0.0166 0.0079
+      s1_g150_L_t01000:second_reading                0.8559 0.8477 -0.0082 -0.0094 0.0075
+      s1_g150_L_t01000:correlation                   0.8838 0.8767 -0.0071 -0.0103 0.0080
+      s1_g150_L_t01250:second_reading                0.9032 0.8947 -0.0085 -0.0195 0.0075
+      s1_g150_L_t01250:correlation                   0.9332 0.9257 -0.0075 -0.0140 0.0075
+      s1_g150_L_t02000:second_reading                0.9324 0.9241 -0.0083 -0.0094 0.0063
+      s1_g150_L_t02000:correlation                   0.9618 0.9543 -0.0076 -0.0010 0.0056
+      s1_g150_L_t03000:second_reading                0.9191 0.9101 -0.0090 -0.0072 0.0068
+      s1_g150_L_t03000:correlation                   0.9476 0.9393 -0.0083 -0.0096 0.0069
+      s1_g150_Ustep_n02:A                            0.9666 0.9659 -0.0007 0.0052 0.0085
+      s1_g150_Ustep_n04:A                            0.9650 0.9637 -0.0013 -0.0129 0.0130
+      s1_g150_Lstep_n02:second_reading               0.9103 0.9105 +0.0002 -0.0035 0.0111
+      s1_g150_Lstep_n02:correlation                  0.9387 0.9389 +0.0002 -0.0058 0.0105
+      s1_g150_Lstep_n04:second_reading               0.8437 0.8469 +0.0032 0.0081 0.0150
+      s1_g150_Lstep_n04:correlation                  0.8700 0.8729 +0.0030 0.0045 0.0138
+
+== FakeAachen, faithful, stage 2; lines {'A': [3, 16, 23], 'B': [63, 56, 43]}; 2000 shots per layout per circuit; idle delay 2584 ns
+   device test rehearsal: exact noisy outcome probabilities of the circuits as exported, under the error model of a stored device snapshot (not today's device), analysed by su3analysis as real data would be
+  [look] exact (infinite shots): D = 0.0037 (s2_g150_T_t11800:p2_given_p1), PASS at tau 0.040;  sampled: D = 0.0152 (s2_g200_Nstepz_n04:P1), PASS
+    Z3 comparison of the sampled numbers (reported, no verdict) stage2_g150: best Z3 (e 0.8279, x -0.1403) within 0.0051; SU(3) within 0.0113; twin within 0.4460
+    Z3 comparison of the sampled numbers (reported, no verdict) stage2_g200: best Z3 (e 8.9652, x +11.5426) within 0.0068; SU(3) within 0.0152; twin within 0.7349
+    step arms: largest |deviation| raw 0.0868, readout-corrected 0.0781, reference-corrected 0.0024; largest exact |deviation| of the other scored numbers 0.0037
+      s2_g200_Nstepz_n04:P1                      pred 0.4972  raw -0.0082  readout-corr -0.0074  ref-corr -0.0017  (ref measured 0.4897/0.4933, predicted 0.4973)
+      s2_g200_Nstepz_n04:P2                      pred 0.4972  raw -0.0114  readout-corr -0.0104  ref-corr 0.0012  (ref measured 0.4860/0.4853, predicted 0.4973)
+      s2_g200_Nstepx_n04:X                       pred 0.9943  raw -0.0868  readout-corr -0.0781  ref-corr -0.0008  (ref measured 0.9122/0.9222, predicted 0.9946)
+      s2_g150_Nstepz_n04:P1                      pred 0.4909  raw -0.0085  readout-corr -0.0078  ref-corr -0.0024  (ref measured 0.4848/0.4884, predicted 0.4921)
+      s2_g150_Nstepz_n04:P2                      pred 0.4909  raw -0.0106  readout-corr -0.0097  ref-corr 0.0017  (ref measured 0.4811/0.4802, predicted 0.4921)
+      s2_g150_Nstepx_n04:X                       pred 0.9818  raw -0.0863  readout-corr -0.0778  ref-corr -0.0012  (ref measured 0.9025/0.9122, predicted 0.9842)
+    scored numbers (look form): predicted, exact value, exact deviation, sampled deviation, bootstrap sd
+      s2_g200_M:X                                    0.0000 -0.0001 -0.0001 0.0028 0.0164
+      s2_g200_T_t05000:p2_given_p1                   0.1897 0.1906 +0.0009 0.0043 0.0086
+      s2_g200_T_t10000:p2_given_p1                   0.6145 0.6131 -0.0014 0.0014 0.0124
+      s2_g200_T_t15000:p2_given_p1                   0.9497 0.9463 -0.0035 -0.0017 0.0051
+      s2_g200_T_t20000:p2_given_p1                   0.9373 0.9340 -0.0033 0.0014 0.0052
+      s2_g200_Nstepz_n04:P1                          0.4972 0.4955 -0.0017 -0.0152 0.0114
+      s2_g200_Nstepz_n04:P2                          0.4972 0.4984 +0.0012 0.0116 0.0114
+      s2_g200_Nstepx_n04:X                           0.9943 0.9935 -0.0008 0.0115 0.0093
+      s2_g150_M:X                                    0.0000 -0.0001 -0.0001 0.0126 0.0154
+      s2_g150_T_t06700:p2_given_p1                   0.5544 0.5533 -0.0011 -0.0113 0.0120
+      s2_g150_T_t10300:p2_given_p1                   0.9132 0.9100 -0.0032 -0.0068 0.0069
+      s2_g150_T_t11800:p2_given_p1                   0.9937 0.9900 -0.0037 -0.0031 0.0037
+      s2_g150_T_t18100:p2_given_p1                   0.5305 0.5295 -0.0010 -0.0048 0.0108
+      s2_g150_Nstepz_n04:P1                          0.4909 0.4886 -0.0024 -0.0039 0.0122
+      s2_g150_Nstepz_n04:P2                          0.4909 0.4926 +0.0017 0.0029 0.0119
+      s2_g150_Nstepx_n04:X                           0.9818 0.9806 -0.0012 0.0002 0.0077
+
+== FakeFez, faithful, stage 0; lines {'A': [142, 143, 136], 'B': [10, 9, 8]}; 1000 shots per layout per circuit; idle delay 1560 ns
+   device test rehearsal: exact noisy outcome probabilities of the circuits as exported, under the error model of a stored device snapshot (not today's device), analysed by su3analysis as real data would be
+  [exact] verdict PASS; consequences: stage1 look, stage2 looked arms kept, randomisation on
+    layout A readout e0/e1: fin0 0.0046/0.0050, fin1 0.0044/0.0046, rec0 0.0061/0.0065, mid0@q0 0.0046/0.0050, mid0@q1 0.0044/0.0046
+    layout B readout e0/e1: fin0 0.0042/0.0045, fin1 0.0071/0.0072, rec0 0.0032/0.0035, mid0@q0 0.0042/0.0045, mid0@q1 0.0071/0.0072
+    layout A repeat agreement: q0 0.9908 (prep0 0.9908, prep1 0.9908), q1 0.9912 (prep0 0.9912, prep1 0.9912)
+    layout B repeat agreement: q0 0.9917 (prep0 0.9917, prep1 0.9917), q1 0.9859 (prep0 0.9859, prep1 0.9859)
+    s0_spect_0 neighbour coherence: predicted 1.0000; raw A 0.9784, B 0.9570; readout-corrected A 0.9871, B 0.9707
+    s0_spect_1 neighbour coherence: predicted 1.0000; raw A 0.9738, B 0.9559; readout-corrected A 0.9829, B 0.9639
+  [sampled] verdict PASS; consequences: stage1 look, stage2 looked arms kept, randomisation on
+    layout A readout e0/e1: fin0 0.0050/0.0000, fin1 0.0020/0.0050, rec0 0.0060/0.0050, mid0@q0 0.0010/0.0050, mid0@q1 0.0040/0.0060
+    layout B readout e0/e1: fin0 0.0030/0.0040, fin1 0.0060/0.0080, rec0 0.0040/0.0050, mid0@q0 0.0090/0.0020, mid0@q1 0.0070/0.0080
+    layout A repeat agreement: q0 0.9930 (prep0 0.9940, prep1 0.9920), q1 0.9890 (prep0 0.9870, prep1 0.9910)
+    layout B repeat agreement: q0 0.9900 (prep0 0.9870, prep1 0.9930), q1 0.9870 (prep0 0.9860, prep1 0.9880)
+    s0_spect_0 neighbour coherence: predicted 1.0000; raw A 0.9820, B 0.9540; readout-corrected A 0.9859, B 0.9655
+    s0_spect_1 neighbour coherence: predicted 1.0000; raw A 0.9800, B 0.9460; readout-corrected A 0.9899, B 0.9517
+
+== FakeFez, faithful, stage 1; lines {'A': [142, 143, 136], 'B': [10, 9, 8]}; 2000 shots per layout per circuit; idle delay 1560 ns
+   device test rehearsal: exact noisy outcome probabilities of the circuits as exported, under the error model of a stored device snapshot (not today's device), analysed by su3analysis as real data would be
+  [look] exact (infinite shots): D = 0.0182 (s1_g100_Lstep_n04:correlation), PASS at tau 0.050;  sampled: D = 0.0323 (s1_g100_Lstep_n04:second_reading), PASS
+    Z3 comparison of the sampled numbers (reported, no verdict) stage1_g100: best Z3 (e 0.3905, x -0.4638) within 0.0547; SU(3) within 0.0323; twin within 0.1322
+    Z3 comparison of the sampled numbers (reported, no verdict) stage1_g150: best Z3 (e 28.9285, x +10.3695) within 0.0196; SU(3) within 0.0304; twin within 0.0342
+    step arms: largest |deviation| raw 0.2085, readout-corrected 0.1997, reference-corrected 0.0182; largest exact |deviation| of the other scored numbers 0.0173
+      s1_g100_Ustep_n02:A                        pred 0.8203  raw -0.0978  readout-corr -0.0895  ref-corr -0.0022  (ref measured 0.7388/0.7271, predicted 0.8205)
+      s1_g100_Ustep_n04:A                        pred 0.8186  raw -0.1815  readout-corr -0.1742  ref-corr -0.0117  (ref measured 0.6665/0.6439, predicted 0.8205)
+      s1_g100_Lstep_n02:second_reading           pred 0.7119  raw -0.0813  readout-corr -0.0741  ref-corr 0.0023  (ref measured 0.7389/0.7266, predicted 0.8205)
+      s1_g100_Lstep_n02:correlation              pred 0.8392  raw -0.1075  readout-corr -0.0904  ref-corr 0.0039  (ref measured 0.8939/0.8825, predicted 1.0000)
+      s1_g100_Lstep_n04:second_reading           pred 0.5101  raw -0.0963  readout-corr -0.0916  ref-corr 0.0150  (ref measured 0.6666/0.6413, predicted 0.8205)
+      s1_g100_Lstep_n04:correlation              pred 0.5659  raw -0.1181  readout-corr -0.1078  ref-corr 0.0182  (ref measured 0.7975/0.7713, predicted 1.0000)
+      s1_g150_Ustep_n02:A                        pred 0.9666  raw -0.1168  readout-corr -0.1070  ref-corr -0.0012  (ref measured 0.8680/0.8557, predicted 0.9678)
+      s1_g150_Ustep_n04:A                        pred 0.9650  raw -0.2085  readout-corr -0.1997  ref-corr -0.0037  (ref measured 0.7820/0.7589, predicted 0.9678)
+      s1_g150_Lstep_n02:second_reading           pred 0.9103  raw -0.1081  readout-corr -0.0988  ref-corr 0.0012  (ref measured 0.8679/0.8553, predicted 0.9678)
+      s1_g150_Lstep_n02:correlation              pred 0.9387  raw -0.1198  readout-corr -0.1007  ref-corr 0.0012  (ref measured 0.8975/0.8856, predicted 1.0000)
+      s1_g150_Lstep_n04:second_reading           pred 0.8437  raw -0.1754  readout-corr -0.1677  ref-corr 0.0067  (ref measured 0.7817/0.7570, predicted 0.9678)
+      s1_g150_Lstep_n04:correlation              pred 0.8700  raw -0.1893  readout-corr -0.1735  ref-corr 0.0065  (ref measured 0.8067/0.7827, predicted 1.0000)
+  [recorded] exact (infinite shots): D = 0.0216 (s1_g100_Lrec_t03000:correlation), PASS at tau 0.050;  sampled: D = 0.0305 (s1_g100_Lrec_t00500:correlation), PASS
+    step arms: largest |deviation| raw 0.2085, readout-corrected 0.1997, reference-corrected 0.0216; largest exact |deviation| of the other scored numbers 0.0216
+      s1_g100_Ustep_n02:A                        pred 0.8203  raw -0.0978  readout-corr -0.0895  ref-corr -0.0022  (ref measured 0.7388/0.7271, predicted 0.8205)
+      s1_g100_Ustep_n04:A                        pred 0.8186  raw -0.1815  readout-corr -0.1742  ref-corr -0.0117  (ref measured 0.6665/0.6439, predicted 0.8205)
+      s1_g100_Lsteprec_n02:second_reading        pred 0.7119  raw -0.0832  readout-corr -0.0759  ref-corr 0.0025  (ref measured 0.7365/0.7244, predicted 0.8205)
+      s1_g100_Lsteprec_n02:correlation           pred 0.8392  raw -0.1131  readout-corr -0.0977  ref-corr 0.0045  (ref measured 0.8843/0.8734, predicted 1.0000)
+      s1_g100_Lsteprec_n04:second_reading        pred 0.5101  raw -0.0969  readout-corr -0.0922  ref-corr 0.0158  (ref measured 0.6646/0.6394, predicted 0.8205)
+      s1_g100_Lsteprec_n04:correlation           pred 0.5659  raw -0.1215  readout-corr -0.1122  ref-corr 0.0216  (ref measured 0.7852/0.7596, predicted 1.0000)
+      s1_g150_Ustep_n02:A                        pred 0.9666  raw -0.1168  readout-corr -0.1070  ref-corr -0.0012  (ref measured 0.8680/0.8557, predicted 0.9678)
+      s1_g150_Ustep_n04:A                        pred 0.9650  raw -0.2085  readout-corr -0.1997  ref-corr -0.0037  (ref measured 0.7820/0.7589, predicted 0.9678)
+      s1_g150_Lsteprec_n02:second_reading        pred 0.9103  raw -0.1106  readout-corr -0.1014  ref-corr 0.0013  (ref measured 0.8650/0.8526, predicted 0.9678)
+      s1_g150_Lsteprec_n02:correlation           pred 0.9387  raw -0.1229  readout-corr -0.1057  ref-corr 0.0013  (ref measured 0.8919/0.8804, predicted 1.0000)
+      s1_g150_Lsteprec_n04:second_reading        pred 0.8437  raw -0.1774  readout-corr -0.1697  ref-corr 0.0068  (ref measured 0.7792/0.7547, predicted 0.9678)
+      s1_g150_Lsteprec_n04:correlation           pred 0.8700  raw -0.1923  readout-corr -0.1781  ref-corr 0.0066  (ref measured 0.8011/0.7774, predicted 1.0000)
+    scored numbers (look form): predicted, exact value, exact deviation, sampled deviation, bootstrap sd
+      s1_g100_L_t00500:second_reading                0.6646 0.6529 -0.0117 -0.0080 0.0121
+      s1_g100_L_t00500:correlation                   0.7721 0.7604 -0.0117 -0.0171 0.0105
+      s1_g100_L_t01000:second_reading                0.4136 0.4049 -0.0087 -0.0172 0.0124
+      s1_g100_L_t01000:correlation                   0.4577 0.4486 -0.0091 -0.0118 0.0140
+      s1_g100_L_t01250:second_reading                0.3222 0.3170 -0.0052 0.0081 0.0149
+      s1_g100_L_t01250:correlation                   0.3683 0.3627 -0.0056 -0.0116 0.0172
+      s1_g100_L_t02000:second_reading                0.5898 0.5799 -0.0099 -0.0110 0.0128
+      s1_g100_L_t02000:correlation                   0.7086 0.6969 -0.0117 -0.0063 0.0106
+      s1_g100_L_t03000:second_reading                0.7414 0.7264 -0.0150 -0.0313 0.0108
+      s1_g100_L_t03000:correlation                   0.8729 0.8559 -0.0171 -0.0231 0.0091
+      s1_g100_Ustep_n02:A                            0.8203 0.8181 -0.0022 -0.0184 0.0165
+      s1_g100_Ustep_n04:A                            0.8186 0.8069 -0.0117 -0.0011 0.0253
+      s1_g100_Lstep_n02:second_reading               0.7119 0.7142 +0.0023 -0.0175 0.0190
+      s1_g100_Lstep_n02:correlation                  0.8392 0.8431 +0.0039 -0.0043 0.0151
+      s1_g100_Lstep_n04:second_reading               0.5101 0.5252 +0.0150 0.0323 0.0221
+      s1_g100_Lstep_n04:correlation                  0.5659 0.5841 +0.0182 0.0128 0.0206
+      s1_g150_L_t00500:second_reading                0.8910 0.8784 -0.0127 -0.0304 0.0082
+      s1_g150_L_t00500:correlation                   0.9186 0.9080 -0.0106 -0.0244 0.0089
+      s1_g150_L_t01000:second_reading                0.8559 0.8397 -0.0162 -0.0205 0.0099
+      s1_g150_L_t01000:correlation                   0.8838 0.8691 -0.0147 -0.0217 0.0096
+      s1_g150_L_t01250:second_reading                0.9032 0.8863 -0.0169 -0.0098 0.0072
+      s1_g150_L_t01250:correlation                   0.9332 0.9177 -0.0155 -0.0157 0.0071
+      s1_g150_L_t02000:second_reading                0.9324 0.9172 -0.0152 -0.0238 0.0071
+      s1_g150_L_t02000:correlation                   0.9618 0.9477 -0.0141 -0.0280 0.0073
+      s1_g150_L_t03000:second_reading                0.9191 0.9018 -0.0173 -0.0221 0.0078
+      s1_g150_L_t03000:correlation                   0.9476 0.9314 -0.0162 -0.0218 0.0077
+      s1_g150_Ustep_n02:A                            0.9666 0.9653 -0.0012 0.0098 0.0123
+      s1_g150_Ustep_n04:A                            0.9650 0.9613 -0.0037 0.0004 0.0163
+      s1_g150_Lstep_n02:second_reading               0.9103 0.9115 +0.0012 -0.0012 0.0133
+      s1_g150_Lstep_n02:correlation                  0.9387 0.9400 +0.0012 -0.0038 0.0130
+      s1_g150_Lstep_n04:second_reading               0.8437 0.8504 +0.0067 0.0165 0.0192
+      s1_g150_Lstep_n04:correlation                  0.8700 0.8765 +0.0065 0.0151 0.0181
+
+== FakeFez, faithful, stage 2; lines {'A': [142, 143, 136], 'B': [10, 9, 8]}; 2000 shots per layout per circuit; idle delay 1560 ns
+   device test rehearsal: exact noisy outcome probabilities of the circuits as exported, under the error model of a stored device snapshot (not today's device), analysed by su3analysis as real data would be
+  [look] exact (infinite shots): D = 0.0084 (s2_g150_T_t11800:p2_given_p1), PASS at tau 0.040;  sampled: D = 0.0276 (s2_g150_M:X), PASS
+    Z3 comparison of the sampled numbers (reported, no verdict) stage2_g150: best Z3 (e 0.7192, x +0.1199) within 0.0199; SU(3) within 0.0193; twin within 0.4453
+    Z3 comparison of the sampled numbers (reported, no verdict) stage2_g200: best Z3 (e 27.4922, x -6.6222) within 0.0038; SU(3) within 0.0230; twin within 0.7283
+    step arms: largest |deviation| raw 0.1779, readout-corrected 0.1660, reference-corrected 0.0046; largest exact |deviation| of the other scored numbers 0.0084
+      s2_g200_Nstepz_n04:P1                      pred 0.4972  raw -0.0155  readout-corr -0.0143  ref-corr -0.0031  (ref measured 0.4864/0.4855, predicted 0.4973)
+      s2_g200_Nstepz_n04:P2                      pred 0.4972  raw -0.0216  readout-corr -0.0202  ref-corr 0.0027  (ref measured 0.4762/0.4727, predicted 0.4973)
+      s2_g200_Nstepx_n04:X                       pred 0.9943  raw -0.1779  readout-corr -0.1660  ref-corr -0.0009  (ref measured 0.8437/0.8148, predicted 0.9946)
+      s2_g150_Nstepz_n04:P1                      pred 0.4909  raw -0.0163  readout-corr -0.0152  ref-corr -0.0046  (ref measured 0.4818/0.4809, predicted 0.4921)
+      s2_g150_Nstepz_n04:P2                      pred 0.4909  raw -0.0205  readout-corr -0.0191  ref-corr 0.0034  (ref measured 0.4714/0.4678, predicted 0.4921)
+      s2_g150_Nstepx_n04:X                       pred 0.9818  raw -0.1774  readout-corr -0.1657  ref-corr -0.0021  (ref measured 0.8344/0.8053, predicted 0.9842)
+    scored numbers (look form): predicted, exact value, exact deviation, sampled deviation, bootstrap sd
+      s2_g200_M:X                                    0.0000 -0.0001 -0.0001 -0.0074 0.0160
+      s2_g200_T_t05000:p2_given_p1                   0.1897 0.1923 +0.0025 0.0110 0.0107
+      s2_g200_T_t10000:p2_given_p1                   0.6145 0.6114 -0.0031 -0.0207 0.0112
+      s2_g200_T_t15000:p2_given_p1                   0.9497 0.9418 -0.0079 -0.0060 0.0058
+      s2_g200_T_t20000:p2_given_p1                   0.9373 0.9297 -0.0076 -0.0172 0.0066
+      s2_g200_Nstepz_n04:P1                          0.4972 0.4941 -0.0031 0.0014 0.0115
+      s2_g200_Nstepz_n04:P2                          0.4972 0.4999 +0.0027 -0.0015 0.0118
+      s2_g200_Nstepx_n04:X                           0.9943 0.9934 -0.0009 -0.0230 0.0136
+      s2_g150_M:X                                    0.0000 -0.0001 -0.0001 -0.0276 0.0174
+      s2_g150_T_t06700:p2_given_p1                   0.5544 0.5521 -0.0023 0.0021 0.0109
+      s2_g150_T_t10300:p2_given_p1                   0.9132 0.9059 -0.0074 -0.0074 0.0073
+      s2_g150_T_t11800:p2_given_p1                   0.9937 0.9853 -0.0084 -0.0096 0.0036
+      s2_g150_T_t18100:p2_given_p1                   0.5305 0.5283 -0.0022 -0.0040 0.0124
+      s2_g150_Nstepz_n04:P1                          0.4909 0.4863 -0.0046 0.0183 0.0112
+      s2_g150_Nstepz_n04:P2                          0.4909 0.4944 +0.0034 -0.0193 0.0114
+      s2_g150_Nstepx_n04:X                           0.9818 0.9798 -0.0021 0.0034 0.0130
+
+== FakeKingston, faithful, stage 0; lines {'A': [104, 105, 117], 'B': [88, 89, 90]}; 1000 shots per layout per circuit; idle delay 2280 ns
+   device test rehearsal: exact noisy outcome probabilities of the circuits as exported, under the error model of a stored device snapshot (not today's device), analysed by su3analysis as real data would be
+  [exact] verdict PASS; consequences: stage1 look, stage2 looked arms kept, randomisation on
+    layout A readout e0/e1: fin0 0.0042/0.0047, fin1 0.0059/0.0062, rec0 0.0048/0.0052, mid0@q0 0.0042/0.0047, mid0@q1 0.0059/0.0062
+    layout B readout e0/e1: fin0 0.0045/0.0048, fin1 0.0095/0.0098, rec0 0.0044/0.0045, mid0@q0 0.0045/0.0048, mid0@q1 0.0095/0.0098
+    layout A repeat agreement: q0 0.9917 (prep0 0.9917, prep1 0.9917), q1 0.9883 (prep0 0.9883, prep1 0.9883)
+    layout B repeat agreement: q0 0.9910 (prep0 0.9910, prep1 0.9910), q1 0.9811 (prep0 0.9811, prep1 0.9811)
+    s0_spect_0 neighbour coherence: predicted 1.0000; raw A 0.9771, B 0.9679; readout-corrected A 0.9886, B 0.9867
+    s0_spect_1 neighbour coherence: predicted 1.0000; raw A 0.9748, B 0.9779; readout-corrected A 0.9830, B 0.9868
+  [sampled] verdict PASS; consequences: stage1 look, stage2 looked arms kept, randomisation on
+    layout A readout e0/e1: fin0 0.0030/0.0050, fin1 0.0050/0.0040, rec0 0.0050/0.0090, mid0@q0 0.0060/0.0080, mid0@q1 0.0050/0.0080
+    layout B readout e0/e1: fin0 0.0030/0.0060, fin1 0.0060/0.0090, rec0 0.0040/0.0040, mid0@q0 0.0030/0.0010, mid0@q1 0.0080/0.0160
+    layout A repeat agreement: q0 0.9865 (prep0 0.9860, prep1 0.9870), q1 0.9905 (prep0 0.9910, prep1 0.9900)
+    layout B repeat agreement: q0 0.9950 (prep0 0.9960, prep1 0.9940), q1 0.9775 (prep0 0.9830, prep1 0.9720)
+    s0_spect_0 neighbour coherence: predicted 1.0000; raw A 0.9700, B 0.9700; readout-corrected A 0.9798, B 0.9817
+    s0_spect_1 neighbour coherence: predicted 1.0000; raw A 0.9840, B 0.9820; readout-corrected A 0.9899, B 0.9879
+
+== FakeKingston, faithful, stage 1; lines {'A': [104, 105, 117], 'B': [88, 89, 90]}; 2000 shots per layout per circuit; idle delay 2280 ns
+   device test rehearsal: exact noisy outcome probabilities of the circuits as exported, under the error model of a stored device snapshot (not today's device), analysed by su3analysis as real data would be
+  [look] exact (infinite shots): D = 0.0123 (s1_g150_L_t03000:second_reading), PASS at tau 0.050;  sampled: D = 0.0383 (s1_g100_Ustep_n04:A), PASS
+    Z3 comparison of the sampled numbers (reported, no verdict) stage1_g100: best Z3 (e 0.6282, x +0.4742) within 0.0435; SU(3) within 0.0383; twin within 0.1301
+    Z3 comparison of the sampled numbers (reported, no verdict) stage1_g150: best Z3 (e 23.7628, x -10.3029) within 0.0212; SU(3) within 0.0319; twin within 0.0316
+    step arms: largest |deviation| raw 0.1469, readout-corrected 0.1341, reference-corrected 0.0076; largest exact |deviation| of the other scored numbers 0.0123
+      s1_g100_Ustep_n02:A                        pred 0.8203  raw -0.0707  readout-corr -0.0591  ref-corr -0.0012  (ref measured 0.7612/0.7637, predicted 0.8205)
+      s1_g100_Ustep_n04:A                        pred 0.8186  raw -0.1254  readout-corr -0.1147  ref-corr -0.0052  (ref measured 0.7076/0.7124, predicted 0.8205)
+      s1_g100_Lstep_n02:second_reading           pred 0.7119  raw -0.0596  readout-corr -0.0495  ref-corr 0.0009  (ref measured 0.7613/0.7637, predicted 0.8205)
+      s1_g100_Lstep_n02:correlation              pred 0.8392  raw -0.0840  readout-corr -0.0602  ref-corr 0.0013  (ref measured 0.9250/0.9286, predicted 1.0000)
+      s1_g100_Lstep_n04:second_reading           pred 0.5101  raw -0.0690  readout-corr -0.0623  ref-corr 0.0072  (ref measured 0.7082/0.7123, predicted 0.8205)
+      s1_g100_Lstep_n04:correlation              pred 0.5659  raw -0.0889  readout-corr -0.0739  ref-corr 0.0076  (ref measured 0.8547/0.8610, predicted 1.0000)
+      s1_g150_Ustep_n02:A                        pred 0.9666  raw -0.0848  readout-corr -0.0711  ref-corr -0.0007  (ref measured 0.8958/0.8990, predicted 0.9678)
+      s1_g150_Ustep_n04:A                        pred 0.9650  raw -0.1469  readout-corr -0.1341  ref-corr -0.0018  (ref measured 0.8320/0.8378, predicted 0.9678)
+      s1_g150_Lstep_n02:second_reading           pred 0.9103  raw -0.0790  readout-corr -0.0660  ref-corr 0.0003  (ref measured 0.8958/0.8989, predicted 0.9678)
+      s1_g150_Lstep_n02:correlation              pred 0.9387  raw -0.0932  readout-corr -0.0666  ref-corr 0.0003  (ref measured 0.9271/0.9304, predicted 1.0000)
+      s1_g150_Lstep_n04:second_reading           pred 0.8437  raw -0.1249  readout-corr -0.1137  ref-corr 0.0026  (ref measured 0.8320/0.8376, predicted 0.9678)
+      s1_g150_Lstep_n04:correlation              pred 0.8700  raw -0.1400  readout-corr -0.1171  ref-corr 0.0024  (ref measured 0.8602/0.8660, predicted 1.0000)
+  [recorded] exact (infinite shots): D = 0.0166 (s1_g100_Lrec_t03000:correlation), PASS at tau 0.050;  sampled: D = 0.0434 (s1_g100_Lrec_t01000:second_reading), PASS
+    step arms: largest |deviation| raw 0.1469, readout-corrected 0.1341, reference-corrected 0.0098; largest exact |deviation| of the other scored numbers 0.0166
+      s1_g100_Ustep_n02:A                        pred 0.8203  raw -0.0707  readout-corr -0.0591  ref-corr -0.0012  (ref measured 0.7612/0.7637, predicted 0.8205)
+      s1_g100_Ustep_n04:A                        pred 0.8186  raw -0.1254  readout-corr -0.1147  ref-corr -0.0052  (ref measured 0.7076/0.7124, predicted 0.8205)
+      s1_g100_Lsteprec_n02:second_reading        pred 0.7119  raw -0.0601  readout-corr -0.0500  ref-corr 0.0009  (ref measured 0.7600/0.7638, predicted 0.8205)
+      s1_g100_Lsteprec_n02:correlation           pred 0.8392  raw -0.0853  readout-corr -0.0665  ref-corr 0.0018  (ref measured 0.9187/0.9191, predicted 1.0000)
+      s1_g100_Lsteprec_n04:second_reading        pred 0.5101  raw -0.0691  readout-corr -0.0623  ref-corr 0.0075  (ref measured 0.7071/0.7124, predicted 0.8205)
+      s1_g100_Lsteprec_n04:correlation           pred 0.5659  raw -0.0897  readout-corr -0.0779  ref-corr 0.0098  (ref measured 0.8460/0.8495, predicted 1.0000)
+      s1_g150_Ustep_n02:A                        pred 0.9666  raw -0.0848  readout-corr -0.0711  ref-corr -0.0007  (ref measured 0.8958/0.8990, predicted 0.9678)
+      s1_g150_Ustep_n04:A                        pred 0.9650  raw -0.1469  readout-corr -0.1341  ref-corr -0.0018  (ref measured 0.8320/0.8378, predicted 0.9678)
+      s1_g150_Lsteprec_n02:second_reading        pred 0.9103  raw -0.0797  readout-corr -0.0667  ref-corr 0.0003  (ref measured 0.8942/0.8989, predicted 0.9678)
+      s1_g150_Lsteprec_n02:correlation           pred 0.9387  raw -0.0926  readout-corr -0.0714  ref-corr 0.0003  (ref measured 0.9236/0.9236, predicted 1.0000)
+      s1_g150_Lsteprec_n04:second_reading        pred 0.8437  raw -0.1255  readout-corr -0.1143  ref-corr 0.0027  (ref measured 0.8306/0.8376, predicted 0.9678)
+      s1_g150_Lsteprec_n04:correlation           pred 0.8700  raw -0.1398  readout-corr -0.1216  ref-corr 0.0025  (ref measured 0.8563/0.8593, predicted 1.0000)
+    scored numbers (look form): predicted, exact value, exact deviation, sampled deviation, bootstrap sd
+      s1_g100_L_t00500:second_reading                0.6646 0.6562 -0.0084 -0.0095 0.0109
+      s1_g100_L_t00500:correlation                   0.7721 0.7642 -0.0079 -0.0140 0.0109
+      s1_g100_L_t01000:second_reading                0.4136 0.4075 -0.0061 0.0200 0.0138
+      s1_g100_L_t01000:correlation                   0.4577 0.4517 -0.0060 0.0201 0.0136
+      s1_g100_L_t01250:second_reading                0.3222 0.3178 -0.0044 -0.0114 0.0153
+      s1_g100_L_t01250:correlation                   0.3683 0.3637 -0.0046 -0.0104 0.0134
+      s1_g100_L_t02000:second_reading                0.5898 0.5817 -0.0081 0.0034 0.0138
+      s1_g100_L_t02000:correlation                   0.7086 0.6991 -0.0095 -0.0037 0.0125
+      s1_g100_L_t03000:second_reading                0.7414 0.7305 -0.0109 -0.0055 0.0114
+      s1_g100_L_t03000:correlation                   0.8729 0.8608 -0.0122 -0.0141 0.0095
+      s1_g100_Ustep_n02:A                            0.8203 0.8191 -0.0012 -0.0211 0.0189
+      s1_g100_Ustep_n04:A                            0.8186 0.8134 -0.0052 0.0383 0.0181
+      s1_g100_Lstep_n02:second_reading               0.7119 0.7128 +0.0009 0.0053 0.0161
+      s1_g100_Lstep_n02:correlation                  0.8392 0.8406 +0.0013 0.0004 0.0140
+      s1_g100_Lstep_n04:second_reading               0.5101 0.5173 +0.0072 -0.0115 0.0194
+      s1_g100_Lstep_n04:correlation                  0.5659 0.5735 +0.0076 -0.0165 0.0179
+      s1_g150_L_t00500:second_reading                0.8910 0.8806 -0.0105 -0.0104 0.0087
+      s1_g150_L_t00500:correlation                   0.9186 0.9101 -0.0085 -0.0111 0.0082
+      s1_g150_L_t01000:second_reading                0.8559 0.8445 -0.0114 -0.0174 0.0090
+      s1_g150_L_t01000:correlation                   0.8838 0.8741 -0.0098 -0.0079 0.0083
+      s1_g150_L_t01250:second_reading                0.9032 0.8913 -0.0119 -0.0119 0.0091
+      s1_g150_L_t01250:correlation                   0.9332 0.9227 -0.0105 -0.0067 0.0088
+      s1_g150_L_t02000:second_reading                0.9324 0.9202 -0.0122 -0.0182 0.0070
+      s1_g150_L_t02000:correlation                   0.9618 0.9508 -0.0111 -0.0085 0.0075
+      s1_g150_L_t03000:second_reading                0.9191 0.9067 -0.0123 -0.0125 0.0083
+      s1_g150_L_t03000:correlation                   0.9476 0.9364 -0.0112 -0.0144 0.0081
+      s1_g150_Ustep_n02:A                            0.9666 0.9658 -0.0007 0.0107 0.0100
+      s1_g150_Ustep_n04:A                            0.9650 0.9632 -0.0018 -0.0102 0.0134
+      s1_g150_Lstep_n02:second_reading               0.9103 0.9106 +0.0003 -0.0221 0.0109
+      s1_g150_Lstep_n02:correlation                  0.9387 0.9390 +0.0003 -0.0143 0.0104
+      s1_g150_Lstep_n04:second_reading               0.8437 0.8463 +0.0026 0.0286 0.0151
+      s1_g150_Lstep_n04:correlation                  0.8700 0.8723 +0.0024 0.0319 0.0162
+
+== FakeKingston, faithful, stage 2; lines {'A': [104, 105, 117], 'B': [88, 89, 90]}; 2000 shots per layout per circuit; idle delay 2280 ns
+   device test rehearsal: exact noisy outcome probabilities of the circuits as exported, under the error model of a stored device snapshot (not today's device), analysed by su3analysis as real data would be
+  [look] exact (infinite shots): D = 0.0056 (s2_g150_T_t11800:p2_given_p1), PASS at tau 0.040;  sampled: D = 0.0198 (s2_g150_Nstepz_n04:P1), PASS
+    Z3 comparison of the sampled numbers (reported, no verdict) stage2_g150: best Z3 (e 8.1487, x +6.4933) within 0.0177; SU(3) within 0.0198; twin within 0.4583
+    Z3 comparison of the sampled numbers (reported, no verdict) stage2_g200: best Z3 (e 37.3429, x +12.6101) within 0.0034; SU(3) within 0.0167; twin within 0.7331
+    step arms: largest |deviation| raw 0.1182, readout-corrected 0.1038, reference-corrected 0.0019; largest exact |deviation| of the other scored numbers 0.0056
+      s2_g200_Nstepz_n04:P1                      pred 0.4972  raw -0.0122  readout-corr -0.0106  ref-corr -0.0013  (ref measured 0.4875/0.4885, predicted 0.4973)
+      s2_g200_Nstepz_n04:P2                      pred 0.4972  raw -0.0144  readout-corr -0.0125  ref-corr 0.0009  (ref measured 0.4839/0.4840, predicted 0.4973)
+      s2_g200_Nstepx_n04:X                       pred 0.9943  raw -0.1182  readout-corr -0.1038  ref-corr -0.0007  (ref measured 0.8809/0.9019, predicted 0.9946)
+      s2_g150_Nstepz_n04:P1                      pred 0.4909  raw -0.0124  readout-corr -0.0108  ref-corr -0.0019  (ref measured 0.4826/0.4836, predicted 0.4921)
+      s2_g150_Nstepz_n04:P2                      pred 0.4909  raw -0.0137  readout-corr -0.0119  ref-corr 0.0012  (ref measured 0.4791/0.4791, predicted 0.4921)
+      s2_g150_Nstepx_n04:X                       pred 0.9818  raw -0.1176  readout-corr -0.1034  ref-corr -0.0013  (ref measured 0.8713/0.8921, predicted 0.9842)
+    scored numbers (look form): predicted, exact value, exact deviation, sampled deviation, bootstrap sd
+      s2_g200_M:X                                    0.0000 -0.0003 -0.0003 0.0160 0.0170
+      s2_g200_T_t05000:p2_given_p1                   0.1897 0.1915 +0.0017 0.0061 0.0105
+      s2_g200_T_t10000:p2_given_p1                   0.6145 0.6125 -0.0020 0.0011 0.0098
+      s2_g200_T_t15000:p2_given_p1                   0.9497 0.9445 -0.0053 0.0005 0.0062
+      s2_g200_T_t20000:p2_given_p1                   0.9373 0.9322 -0.0051 -0.0167 0.0065
+      s2_g200_Nstepz_n04:P1                          0.4972 0.4959 -0.0013 0.0144 0.0111
+      s2_g200_Nstepz_n04:P2                          0.4972 0.4980 +0.0009 -0.0096 0.0109
+      s2_g200_Nstepx_n04:X                           0.9943 0.9936 -0.0007 0.0021 0.0106
+      s2_g150_M:X                                    0.0000 -0.0003 -0.0003 0.0063 0.0172
+      s2_g150_T_t06700:p2_given_p1                   0.5544 0.5529 -0.0015 0.0094 0.0116
+      s2_g150_T_t10300:p2_given_p1                   0.9132 0.9083 -0.0049 0.0055 0.0073
+      s2_g150_T_t11800:p2_given_p1                   0.9937 0.9881 -0.0056 -0.0112 0.0052
+      s2_g150_T_t18100:p2_given_p1                   0.5305 0.5291 -0.0014 -0.0140 0.0110
+      s2_g150_Nstepz_n04:P1                          0.4909 0.4890 -0.0019 0.0198 0.0121
+      s2_g150_Nstepz_n04:P2                          0.4909 0.4921 +0.0012 -0.0155 0.0117
+      s2_g150_Nstepx_n04:X                           0.9818 0.9805 -0.0013 -0.0178 0.0118
+
+== FakeMarrakesh, faithful, stage 0; lines {'A': [12, 13, 14], 'B': [112, 111, 98]}; 1000 shots per layout per circuit; idle delay 2584 ns
+   device test rehearsal: exact noisy outcome probabilities of the circuits as exported, under the error model of a stored device snapshot (not today's device), analysed by su3analysis as real data would be
+  [exact] verdict PASS; consequences: stage1 look, stage2 looked arms kept, randomisation on
+    layout A readout e0/e1: fin0 0.0039/0.0041, fin1 0.0051/0.0054, rec0 0.0039/0.0041, mid0@q0 0.0039/0.0041, mid0@q1 0.0051/0.0054
+    layout B readout e0/e1: fin0 0.0039/0.0040, fin1 0.0063/0.0065, rec0 0.0032/0.0036, mid0@q0 0.0039/0.0040, mid0@q1 0.0063/0.0065
+    layout A repeat agreement: q0 0.9922 (prep0 0.9922, prep1 0.9922), q1 0.9898 (prep0 0.9898, prep1 0.9898)
+    layout B repeat agreement: q0 0.9922 (prep0 0.9922, prep1 0.9922), q1 0.9874 (prep0 0.9874, prep1 0.9874)
+    s0_spect_0 neighbour coherence: predicted 1.0000; raw A 0.9824, B 0.9557; readout-corrected A 0.9926, B 0.9680
+    s0_spect_1 neighbour coherence: predicted 1.0000; raw A 0.9748, B 0.9526; readout-corrected A 0.9825, B 0.9601
+  [sampled] verdict PASS; consequences: stage1 look, stage2 looked arms kept, randomisation on
+    layout A readout e0/e1: fin0 0.0040/0.0020, fin1 0.0050/0.0090, rec0 0.0050/0.0020, mid0@q0 0.0060/0.0020, mid0@q1 0.0070/0.0030
+    layout B readout e0/e1: fin0 0.0050/0.0060, fin1 0.0040/0.0060, rec0 0.0020/0.0030, mid0@q0 0.0050/0.0030, mid0@q1 0.0040/0.0070
+    layout A repeat agreement: q0 0.9915 (prep0 0.9920, prep1 0.9910), q1 0.9870 (prep0 0.9850, prep1 0.9890)
+    layout B repeat agreement: q0 0.9905 (prep0 0.9870, prep1 0.9940), q1 0.9870 (prep0 0.9880, prep1 0.9860)
+    s0_spect_0 neighbour coherence: predicted 1.0000; raw A 0.9840, B 0.9580; readout-corrected A 0.9939, B 0.9657
+    s0_spect_1 neighbour coherence: predicted 1.0000; raw A 0.9800, B 0.9580; readout-corrected A 0.9879, B 0.9676
+
+== FakeMarrakesh, faithful, stage 1; lines {'A': [12, 13, 14], 'B': [112, 111, 98]}; 2000 shots per layout per circuit; idle delay 2584 ns
+   device test rehearsal: exact noisy outcome probabilities of the circuits as exported, under the error model of a stored device snapshot (not today's device), analysed by su3analysis as real data would be
+  [look] exact (infinite shots): D = 0.0104 (s1_g150_L_t03000:second_reading), PASS at tau 0.050;  sampled: D = 0.0262 (s1_g100_L_t01250:second_reading), PASS
+    Z3 comparison of the sampled numbers (reported, no verdict) stage1_g100: best Z3 (e 0.6210, x +0.4735) within 0.0372; SU(3) within 0.0262; twin within 0.1465
+    Z3 comparison of the sampled numbers (reported, no verdict) stage1_g150: best Z3 (e 23.8307, x -10.2037) within 0.0195; SU(3) within 0.0247; twin within 0.0255
+    step arms: largest |deviation| raw 0.1345, readout-corrected 0.1249, reference-corrected 0.0102; largest exact |deviation| of the other scored numbers 0.0104
+      s1_g100_Ustep_n02:A                        pred 0.8203  raw -0.0630  readout-corr -0.0543  ref-corr -0.0016  (ref measured 0.7726/0.7627, predicted 0.8205)
+      s1_g100_Ustep_n04:A                        pred 0.8186  raw -0.1160  readout-corr -0.1079  ref-corr -0.0073  (ref measured 0.7287/0.7087, predicted 0.8205)
+      s1_g100_Lstep_n02:second_reading           pred 0.7119  raw -0.0523  readout-corr -0.0447  ref-corr 0.0012  (ref measured 0.7728/0.7624, predicted 0.8205)
+      s1_g100_Lstep_n02:correlation              pred 0.8392  raw -0.0736  readout-corr -0.0557  ref-corr 0.0022  (ref measured 0.9383/0.9242, predicted 1.0000)
+      s1_g100_Lstep_n04:second_reading           pred 0.5101  raw -0.0608  readout-corr -0.0557  ref-corr 0.0088  (ref measured 0.7295/0.7077, predicted 0.8205)
+      s1_g100_Lstep_n04:correlation              pred 0.5659  raw -0.0789  readout-corr -0.0676  ref-corr 0.0102  (ref measured 0.8799/0.8501, predicted 1.0000)
+      s1_g150_Ustep_n02:A                        pred 0.9666  raw -0.0759  readout-corr -0.0656  ref-corr -0.0010  (ref measured 0.9091/0.8970, predicted 0.9678)
+      s1_g150_Ustep_n04:A                        pred 0.9650  raw -0.1345  readout-corr -0.1249  ref-corr -0.0026  (ref measured 0.8564/0.8333, predicted 0.9678)
+      s1_g150_Lstep_n02:second_reading           pred 0.9103  raw -0.0703  readout-corr -0.0606  ref-corr 0.0005  (ref measured 0.9091/0.8968, predicted 0.9678)
+      s1_g150_Lstep_n02:correlation              pred 0.9387  raw -0.0816  readout-corr -0.0617  ref-corr 0.0005  (ref measured 0.9404/0.9273, predicted 1.0000)
+      s1_g150_Lstep_n04:second_reading           pred 0.8437  raw -0.1130  readout-corr -0.1045  ref-corr 0.0034  (ref measured 0.8566/0.8325, predicted 0.9678)
+      s1_g150_Lstep_n04:correlation              pred 0.8700  raw -0.1256  readout-corr -0.1083  ref-corr 0.0032  (ref measured 0.8850/0.8595, predicted 1.0000)
+  [recorded] exact (infinite shots): D = 0.0130 (s1_g100_Lsteprec_n04:correlation), PASS at tau 0.050;  sampled: D = 0.0363 (s1_g100_Lsteprec_n02:second_reading), PASS
+    step arms: largest |deviation| raw 0.1345, readout-corrected 0.1249, reference-corrected 0.0130; largest exact |deviation| of the other scored numbers 0.0126
+      s1_g100_Ustep_n02:A                        pred 0.8203  raw -0.0630  readout-corr -0.0543  ref-corr -0.0016  (ref measured 0.7726/0.7627, predicted 0.8205)
+      s1_g100_Ustep_n04:A                        pred 0.8186  raw -0.1160  readout-corr -0.1079  ref-corr -0.0073  (ref measured 0.7287/0.7087, predicted 0.8205)
+      s1_g100_Lsteprec_n02:second_reading        pred 0.7119  raw -0.0532  readout-corr -0.0456  ref-corr 0.0013  (ref measured 0.7720/0.7611, predicted 0.8205)
+      s1_g100_Lsteprec_n02:correlation           pred 0.8392  raw -0.0752  readout-corr -0.0608  ref-corr 0.0026  (ref measured 0.9321/0.9174, predicted 1.0000)
+      s1_g100_Lsteprec_n04:second_reading        pred 0.5101  raw -0.0608  readout-corr -0.0557  ref-corr 0.0094  (ref measured 0.7288/0.7065, predicted 0.8205)
+      s1_g100_Lsteprec_n04:correlation           pred 0.5659  raw -0.0797  readout-corr -0.0707  ref-corr 0.0130  (ref measured 0.8703/0.8409, predicted 1.0000)
+      s1_g150_Ustep_n02:A                        pred 0.9666  raw -0.0759  readout-corr -0.0656  ref-corr -0.0010  (ref measured 0.9091/0.8970, predicted 0.9678)
+      s1_g150_Ustep_n04:A                        pred 0.9650  raw -0.1345  readout-corr -0.1249  ref-corr -0.0026  (ref measured 0.8564/0.8333, predicted 0.9678)
+      s1_g150_Lsteprec_n02:second_reading        pred 0.9103  raw -0.0715  readout-corr -0.0618  ref-corr 0.0005  (ref measured 0.9081/0.8952, predicted 0.9678)
+      s1_g150_Lsteprec_n02:correlation           pred 0.9387  raw -0.0808  readout-corr -0.0646  ref-corr 0.0005  (ref measured 0.9379/0.9234, predicted 1.0000)
+      s1_g150_Lsteprec_n04:second_reading        pred 0.8437  raw -0.1139  readout-corr -0.1055  ref-corr 0.0035  (ref measured 0.8556/0.8309, predicted 0.9678)
+      s1_g150_Lsteprec_n04:correlation           pred 0.8700  raw -0.1253  readout-corr -0.1114  ref-corr 0.0033  (ref measured 0.8819/0.8554, predicted 1.0000)
+    scored numbers (look form): predicted, exact value, exact deviation, sampled deviation, bootstrap sd
+      s1_g100_L_t00500:second_reading                0.6646 0.6578 -0.0068 0.0022 0.0123
+      s1_g100_L_t00500:correlation                   0.7721 0.7656 -0.0065 0.0045 0.0112
+      s1_g100_L_t01000:second_reading                0.4136 0.4086 -0.0051 0.0041 0.0133
+      s1_g100_L_t01000:correlation                   0.4577 0.4526 -0.0052 0.0017 0.0131
+      s1_g100_L_t01250:second_reading                0.3222 0.3189 -0.0033 0.0262 0.0149
+      s1_g100_L_t01250:correlation                   0.3683 0.3646 -0.0036 0.0187 0.0152
+      s1_g100_L_t02000:second_reading                0.5898 0.5835 -0.0063 -0.0197 0.0134
+      s1_g100_L_t02000:correlation                   0.7086 0.7011 -0.0074 -0.0167 0.0111
+      s1_g100_L_t03000:second_reading                0.7414 0.7324 -0.0090 0.0059 0.0107
+      s1_g100_L_t03000:correlation                   0.8729 0.8628 -0.0102 0.0023 0.0077
+      s1_g100_Ustep_n02:A                            0.8203 0.8187 -0.0016 -0.0227 0.0150
+      s1_g100_Ustep_n04:A                            0.8186 0.8112 -0.0073 0.0024 0.0167
+      s1_g100_Lstep_n02:second_reading               0.7119 0.7131 +0.0012 -0.0193 0.0150
+      s1_g100_Lstep_n02:correlation                  0.8392 0.8414 +0.0022 -0.0110 0.0130
+      s1_g100_Lstep_n04:second_reading               0.5101 0.5189 +0.0088 0.0010 0.0183
+      s1_g100_Lstep_n04:correlation                  0.5659 0.5762 +0.0102 0.0198 0.0161
+      s1_g150_L_t00500:second_reading                0.8910 0.8829 -0.0081 -0.0034 0.0068
+      s1_g150_L_t00500:correlation                   0.9186 0.9120 -0.0066 -0.0050 0.0073
+      s1_g150_L_t01000:second_reading                0.8559 0.8467 -0.0092 -0.0210 0.0102
+      s1_g150_L_t01000:correlation                   0.8838 0.8758 -0.0080 -0.0187 0.0106
+      s1_g150_L_t01250:second_reading                0.9032 0.8936 -0.0096 -0.0080 0.0073
+      s1_g150_L_t01250:correlation                   0.9332 0.9247 -0.0085 -0.0089 0.0069
+      s1_g150_L_t02000:second_reading                0.9324 0.9224 -0.0100 -0.0114 0.0071
+      s1_g150_L_t02000:correlation                   0.9618 0.9527 -0.0091 -0.0120 0.0063
+      s1_g150_L_t03000:second_reading                0.9191 0.9087 -0.0104 -0.0047 0.0077
+      s1_g150_L_t03000:correlation                   0.9476 0.9380 -0.0096 -0.0121 0.0073
+      s1_g150_Ustep_n02:A                            0.9666 0.9656 -0.0010 -0.0122 0.0106
+      s1_g150_Ustep_n04:A                            0.9650 0.9624 -0.0026 -0.0247 0.0151
+      s1_g150_Lstep_n02:second_reading               0.9103 0.9107 +0.0005 -0.0143 0.0127
+      s1_g150_Lstep_n02:correlation                  0.9387 0.9392 +0.0005 -0.0071 0.0114
+      s1_g150_Lstep_n04:second_reading               0.8437 0.8471 +0.0034 -0.0028 0.0163
+      s1_g150_Lstep_n04:correlation                  0.8700 0.8732 +0.0032 -0.0063 0.0164
+
+== FakeMarrakesh, faithful, stage 2; lines {'A': [12, 13, 14], 'B': [112, 111, 98]}; 2000 shots per layout per circuit; idle delay 2584 ns
+   device test rehearsal: exact noisy outcome probabilities of the circuits as exported, under the error model of a stored device snapshot (not today's device), analysed by su3analysis as real data would be
+  [look] exact (infinite shots): D = 0.0053 (s2_g150_T_t11800:p2_given_p1), PASS at tau 0.040;  sampled: D = 0.0274 (s2_g200_M:X), PASS
+    Z3 comparison of the sampled numbers (reported, no verdict) stage2_g150: best Z3 (e 0.7121, x +0.1197) within 0.0099; SU(3) within 0.0173; twin within 0.4529
+    Z3 comparison of the sampled numbers (reported, no verdict) stage2_g200: best Z3 (e 7.9994, x -1.2762) within 0.0038; SU(3) within 0.0187; twin within 0.7406
+    step arms: largest |deviation| raw 0.1154, readout-corrected 0.1035, reference-corrected 0.0022; largest exact |deviation| of the other scored numbers 0.0053
+      s2_g200_Nstepz_n04:P1                      pred 0.4972  raw -0.0108  readout-corr -0.0095  ref-corr -0.0014  (ref measured 0.4910/0.4874, predicted 0.4973)
+      s2_g200_Nstepz_n04:P2                      pred 0.4972  raw -0.0133  readout-corr -0.0119  ref-corr 0.0009  (ref measured 0.4850/0.4840, predicted 0.4973)
+      s2_g200_Nstepx_n04:X                       pred 0.9943  raw -0.1154  readout-corr -0.1035  ref-corr -0.0009  (ref measured 0.9126/0.8713, predicted 0.9946)
+      s2_g150_Nstepz_n04:P1                      pred 0.4909  raw -0.0112  readout-corr -0.0099  ref-corr -0.0022  (ref measured 0.4862/0.4825, predicted 0.4921)
+      s2_g150_Nstepz_n04:P2                      pred 0.4909  raw -0.0126  readout-corr -0.0113  ref-corr 0.0012  (ref measured 0.4800/0.4791, predicted 0.4921)
+      s2_g150_Nstepx_n04:X                       pred 0.9818  raw -0.1151  readout-corr -0.1034  ref-corr -0.0017  (ref measured 0.9027/0.8614, predicted 0.9842)
+    scored numbers (look form): predicted, exact value, exact deviation, sampled deviation, bootstrap sd
+      s2_g200_M:X                                    0.0000 0.0000 +0.0000 0.0274 0.0164
+      s2_g200_T_t05000:p2_given_p1                   0.1897 0.1914 +0.0017 -0.0014 0.0094
+      s2_g200_T_t10000:p2_given_p1                   0.6145 0.6126 -0.0019 -0.0177 0.0122
+      s2_g200_T_t15000:p2_given_p1                   0.9497 0.9448 -0.0049 -0.0090 0.0061
+      s2_g200_T_t20000:p2_given_p1                   0.9373 0.9325 -0.0047 0.0037 0.0064
+      s2_g200_Nstepz_n04:P1                          0.4972 0.4957 -0.0014 -0.0135 0.0121
+      s2_g200_Nstepz_n04:P2                          0.4972 0.4981 +0.0009 0.0187 0.0138
+      s2_g200_Nstepx_n04:X                           0.9943 0.9934 -0.0009 0.0014 0.0105
+      s2_g150_M:X                                    0.0000 0.0000 +0.0000 -0.0009 0.0189
+      s2_g150_T_t06700:p2_given_p1                   0.5544 0.5530 -0.0014 0.0173 0.0115
+      s2_g150_T_t10300:p2_given_p1                   0.9132 0.9087 -0.0046 0.0002 0.0074
+      s2_g150_T_t11800:p2_given_p1                   0.9937 0.9884 -0.0053 0.0004 0.0041
+      s2_g150_T_t18100:p2_given_p1                   0.5305 0.5292 -0.0013 -0.0130 0.0120
+      s2_g150_Nstepz_n04:P1                          0.4909 0.4887 -0.0022 0.0052 0.0113
+      s2_g150_Nstepz_n04:P2                          0.4909 0.4921 +0.0012 -0.0094 0.0121
+      s2_g150_Nstepx_n04:X                           0.9818 0.9802 -0.0017 0.0023 0.0096

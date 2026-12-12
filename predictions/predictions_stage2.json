@@ -1,0 +1,1678 @@
+{
+ "stage": 2,
+ "n_circuits": 44,
+ "scored_names": [
+  "s2_g200_M:X",
+  "s2_g200_T_t05000:p2_given_p1",
+  "s2_g200_T_t10000:p2_given_p1",
+  "s2_g200_T_t15000:p2_given_p1",
+  "s2_g200_T_t20000:p2_given_p1",
+  "s2_g200_Nstepz_n04:P1",
+  "s2_g200_Nstepz_n04:P2",
+  "s2_g200_Nstepx_n04:X",
+  "s2_g150_M:X",
+  "s2_g150_T_t06700:p2_given_p1",
+  "s2_g150_T_t10300:p2_given_p1",
+  "s2_g150_T_t11800:p2_given_p1",
+  "s2_g150_T_t18100:p2_given_p1",
+  "s2_g150_Nstepz_n04:P1",
+  "s2_g150_Nstepz_n04:P2",
+  "s2_g150_Nstepx_n04:X"
+ ],
+ "key_format": "'mid=<bits> fin=<bits> rec=<bits>': registers present only, in the order mid, fin, rec; each register most significant bit first (fin=10 means fin[1]=q1=1, fin[0]=q0=0)",
+ "json_floor": 1e-15,
+ "software": {
+  "qiskit": "2.6.1",
+  "qiskit-aer": "0.18.2",
+  "qiskit-ibm-runtime": "0.51.0",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1"
+ },
+ "parameter_sha256": "4e0443f037e76d73ba5fcadc3396bab0fc7bdce047f83f0a9431d83e8766c86d",
+ "code_sha256": {
+  "su3models.py": "d1503caaf092cfb669a9a4988d6e1db53db43dcb62f6ed69355e78aa2104f96f",
+  "su3circuits.py": "70cbcbdaae9a7016bc06fe388dc65e0385e699cd7f73af78aade084b4b07af51",
+  "su3predict.py": "553c6083eb2baad16d73c4d720df54756e5fb3c4a39827f95c5d80b3169131d4",
+  "su3manifest.py": "2c7e723cf3995747145721afab587f2029709cae3376f6dfc0a170f06abb06a4",
+  "su3quantities.py": "109777083dbc619e98296a3173285cc0bd8b2e92fda05ca0eda0c3fb19443c81"
+ },
+ "framing": "device test: exact outcome distributions of the circuits as built",
+ "logical_hash_delay_ns": 2584,
+ "logical_hash_note": "qpy_sha256 is the sha256 of the logical circuit (QPY, this qiskit version) built with the default idle delay of 2584 ns; only the idle arms (I) depend on the delay, and their logical hashes differ for another delay while no prediction changes.  A pre-registration pins the hashes of the exported circuits for the named backend (isa/<backend>/index_stage<k>.json, built with that backend's own delay; see su3manifest.pinned_hashes).",
+ "circuits": {
+  "s2_cal_fin0": {
+   "qpy_sha256": "7aefb69a2d865c7996c8179b9f35eff164f63d459c1d4d8189e95dce0f82b439",
+   "arm": "cal_fin0",
+   "g2": null,
+   "param": null,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": true,
+    "twin": false,
+    "variant": null,
+    "expected": "fin=00"
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 1.0
+   },
+   "quantities": {
+    "bit1_fin0": 0.0,
+    "bit1_fin1": 0.0,
+    "p_expected": 1.0
+   }
+  },
+  "s2_cal_fin1": {
+   "qpy_sha256": "fa110bde7bb6984b4df161ceeb17c837493c7e447ff73ad9c9b78f9d4cd8e878",
+   "arm": "cal_fin1",
+   "g2": null,
+   "param": null,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": true,
+    "twin": false,
+    "variant": null,
+    "expected": "fin=11"
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=11": 1.0
+   },
+   "quantities": {
+    "bit1_fin0": 1.0,
+    "bit1_fin1": 1.0,
+    "p_expected": 1.0
+   }
+  },
+  "s2_cal_mid0": {
+   "qpy_sha256": "c59dba8940649ab5980377e6eb48981c7312fc53fbf08c2b63733ddd1bc434fe",
+   "arm": "cal_mid0",
+   "g2": null,
+   "param": null,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "mid": 2,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": true,
+    "twin": false,
+    "variant": null,
+    "expected": "mid=00 fin=00"
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=00 fin=00": 1.0
+   },
+   "quantities": {
+    "bit1_mid0": 0.0,
+    "bit1_mid1": 0.0,
+    "bit1_fin0": 0.0,
+    "bit1_fin1": 0.0,
+    "p_expected": 1.0
+   }
+  },
+  "s2_cal_mid1": {
+   "qpy_sha256": "86eb9d55b00c8dd6c62fd6a25a43c52a6274903ba9733593ffce21fdc8b1a155",
+   "arm": "cal_mid1",
+   "g2": null,
+   "param": null,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "mid": 2,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": true,
+    "twin": false,
+    "variant": null,
+    "expected": "mid=11 fin=11"
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=11 fin=11": 1.0
+   },
+   "quantities": {
+    "bit1_mid0": 1.0,
+    "bit1_mid1": 1.0,
+    "bit1_fin0": 1.0,
+    "bit1_fin1": 1.0,
+    "p_expected": 1.0
+   }
+  },
+  "s2_g200_M": {
+   "qpy_sha256": "748fe9121c13a8aef424c350c1f141a090557e00cf6378cb2ed5e95da7e40889",
+   "arm": "M",
+   "g2": 2.0,
+   "param": null,
+   "basis": "x",
+   "scored": true,
+   "scored_quantities": [
+    "X"
+   ],
+   "registers": {
+    "mid": 2,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=00 fin=00": 0.2486449464243496,
+    "mid=00 fin=01": 0.2486449464243496,
+    "mid=01 fin=00": 0.24864494642434987,
+    "mid=01 fin=01": 0.24864494642434987,
+    "mid=11 fin=10": 0.002710107151300475,
+    "mid=11 fin=11": 0.002710107151300475
+   },
+   "quantities": {
+    "bit1_mid0": 0.5027101071513008,
+    "bit1_mid1": 0.005420214302600951,
+    "bit1_fin0": 0.5,
+    "bit1_fin1": 0.005420214302600951,
+    "X": 0.0,
+    "P_q1_1": 0.005420214302600951,
+    "mid_P1": 0.49728989284869923,
+    "mid_P2": 0.4972898928486998,
+    "mid_unused": 0.0,
+    "mid_J": 0.005420214302600951,
+    "X_given_mid_P1": 0.0,
+    "X_given_mid_P2": 0.0
+   }
+  },
+  "s2_g200_T_t05000": {
+   "qpy_sha256": "b5b1584f19ef381fd90a39d5ced4ae621bd4fc5552dbf1b812cda5e3d7719f39",
+   "arm": "T",
+   "g2": 2.0,
+   "param": 5.0,
+   "basis": "z",
+   "scored": true,
+   "scored_quantities": [
+    "p2_given_p1"
+   ],
+   "registers": {
+    "mid": 2,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=00 fin=00": 0.40088162662355475,
+    "mid=00 fin=01": 0.09435551689581123,
+    "mid=00 fin=11": 0.002052749329333785,
+    "mid=01 fin=00": 0.09435551689581131,
+    "mid=01 fin=01": 0.40088162662355387,
+    "mid=01 fin=11": 0.0020527493293337937,
+    "mid=11 fin=00": 2.2373954175446487e-05,
+    "mid=11 fin=01": 2.237395417544657e-05,
+    "mid=11 fin=11": 0.005375466394250058
+   },
+   "quantities": {
+    "bit1_mid0": 0.5027101071513002,
+    "bit1_mid1": 0.0054202143026009526,
+    "bit1_fin0": 0.5047404825264584,
+    "bit1_fin1": 0.00948096505291764,
+    "P1": 0.4952595174735417,
+    "P2": 0.4952595174735407,
+    "J": 0.00948096505291764,
+    "unused": 0.0,
+    "mid_P1": 0.49728989284869995,
+    "mid_P2": 0.4972898928486991,
+    "mid_unused": 0.0,
+    "mid_J": 0.0054202143026009526,
+    "p2_given_p1": 0.1897394623391609,
+    "p1_given_p1": 0.8061326650479961,
+    "j_given_p1": 0.0041278726128430145,
+    "unused_given_p1": 0.0,
+    "p1_given_p2": 0.1897394623391614
+   }
+  },
+  "s2_g200_T_t10000": {
+   "qpy_sha256": "a2092e3511f1eea2f75ab42cf4187b672cb8dc4fc56730dc7369bb796dc5a849",
+   "arm": "T",
+   "g2": 2.0,
+   "param": 10.0,
+   "basis": "z",
+   "scored": true,
+   "scored_quantities": [
+    "p2_given_p1"
+   ],
+   "registers": {
+    "mid": 2,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=00 fin=00": 0.18664180238606323,
+    "mid=00 fin=01": 0.30558075709594656,
+    "mid=00 fin=11": 0.005067333366689694,
+    "mid=01 fin=00": 0.3055807570959468,
+    "mid=01 fin=01": 0.18664180238606282,
+    "mid=01 fin=11": 0.005067333366689715,
+    "mid=11 fin=00": 5.523143177682692e-05,
+    "mid=11 fin=01": 5.523143177682713e-05,
+    "mid=11 fin=11": 0.005309751439047296
+   },
+   "quantities": {
+    "bit1_mid0": 0.5027101071513004,
+    "bit1_mid1": 0.005420214302600951,
+    "bit1_fin0": 0.507722209086213,
+    "bit1_fin1": 0.015444418172426708,
+    "P1": 0.492277790913787,
+    "P2": 0.4922777909137863,
+    "J": 0.015444418172426708,
+    "unused": 0.0,
+    "mid_P1": 0.4972898928486996,
+    "mid_P2": 0.49728989284869946,
+    "mid_unused": 0.0,
+    "mid_J": 0.005420214302600951,
+    "p2_given_p1": 0.6144921935683088,
+    "p1_given_p1": 0.375317908266535,
+    "j_given_p1": 0.010189898165156214,
+    "unused_given_p1": 0.0,
+    "p1_given_p2": 0.6144921935683094
+   }
+  },
+  "s2_g200_T_t15000": {
+   "qpy_sha256": "75207aabfd1c44dca5ee14beb26caeff3f56c5ab5fd8c8d8134067913d37d334",
+   "arm": "T",
+   "g2": 2.0,
+   "param": 15.0,
+   "basis": "z",
+   "scored": true,
+   "scored_quantities": [
+    "p2_given_p1"
+   ],
+   "registers": {
+    "mid": 2,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=00 fin=00": 0.02057176392236153,
+    "mid=00 fin=01": 0.4722910336213154,
+    "mid=00 fin=11": 0.004427095305022194,
+    "mid=01 fin=00": 0.47229103362131586,
+    "mid=01 fin=01": 0.02057176392236147,
+    "mid=01 fin=11": 0.004427095305022218,
+    "mid=11 fin=00": 4.825315301262227e-05,
+    "mid=11 fin=01": 4.825315301262249e-05,
+    "mid=11 fin=11": 0.005323707996575708
+   },
+   "quantities": {
+    "bit1_mid0": 0.5027101071513007,
+    "bit1_mid1": 0.005420214302600954,
+    "bit1_fin0": 0.5070889493033098,
+    "bit1_fin1": 0.014177898606620125,
+    "P1": 0.49291105069669017,
+    "P2": 0.49291105069668967,
+    "J": 0.014177898606620125,
+    "unused": 0.0,
+    "mid_P1": 0.4972898928486993,
+    "mid_P2": 0.49728989284869973,
+    "mid_unused": 0.0,
+    "mid_J": 0.005420214302600954,
+    "p2_given_p1": 0.9497298063224671,
+    "p1_given_p1": 0.041367749914475956,
+    "j_given_p1": 0.008902443763057018,
+    "unused_given_p1": 0.0,
+    "p1_given_p2": 0.9497298063224671
+   }
+  },
+  "s2_g200_T_t20000": {
+   "qpy_sha256": "b3cb270695a12b1b344a4c712cf5c4fb6225ddf3d2a5ae368c437b58b37572de",
+   "arm": "T",
+   "g2": 2.0,
+   "param": 20.0,
+   "basis": "z",
+   "scored": true,
+   "scored_quantities": [
+    "p2_given_p1"
+   ],
+   "registers": {
+    "mid": 2,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=00 fin=00": 0.030077264675936334,
+    "mid=00 fin=01": 0.4661001063779019,
+    "mid=00 fin=11": 0.0011125217948608139,
+    "mid=01 fin=00": 0.4661001063779025,
+    "mid=01 fin=01": 0.03007726467593627,
+    "mid=01 fin=11": 0.001112521794860823,
+    "mid=11 fin=00": 1.2125938272979394e-05,
+    "mid=11 fin=01": 1.2125938272979487e-05,
+    "mid=11 fin=11": 0.0053959624260549914
+   },
+   "quantities": {
+    "bit1_mid0": 0.5027101071513008,
+    "bit1_mid1": 0.0054202143026009526,
+    "bit1_fin0": 0.503810503007888,
+    "bit1_fin1": 0.007621006015776631,
+    "P1": 0.496189496992112,
+    "P2": 0.49618949699211135,
+    "J": 0.007621006015776631,
+    "unused": 0.0,
+    "mid_P1": 0.49728989284869923,
+    "mid_P2": 0.49728989284869984,
+    "mid_unused": 0.0,
+    "mid_J": 0.0054202143026009526,
+    "p2_given_p1": 0.9372804737853647,
+    "p1_given_p1": 0.06048235668664067,
+    "j_given_p1": 0.0022371695279946096,
+    "unused_given_p1": 0.0,
+    "p1_given_p2": 0.9372804737853648
+   }
+  },
+  "s2_g200_Nstepz_n04": {
+   "qpy_sha256": "02c5efcbaaf8c49add2b6ed2bb1570ace1e53572d737d5e4cf1353cfe3344e46",
+   "arm": "Nstepz",
+   "g2": 2.0,
+   "param": 4,
+   "basis": "z",
+   "scored": true,
+   "scored_quantities": [
+    "P1",
+    "P2"
+   ],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.49715955891533786,
+    "fin=01": 0.49716239731439543,
+    "fin=11": 0.005678043770252883
+   },
+   "quantities": {
+    "bit1_fin0": 0.5028404410846552,
+    "bit1_fin1": 0.005678043770252961,
+    "P1": 0.4971595589153447,
+    "P2": 0.49716239731440226,
+    "J": 0.005678043770252961,
+    "unused": 0.0
+   }
+  },
+  "s2_g200_Nstepx_n04": {
+   "qpy_sha256": "1afb36c03be4a63cd62237fb3a39abc8596a06603e37235f7d7196621f0a6283",
+   "arm": "Nstepx",
+   "g2": 2.0,
+   "param": 4,
+   "basis": "x",
+   "scored": true,
+   "scored_quantities": [
+    "X"
+   ],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9943219561605035,
+    "fin=01": 6.922960625964842e-11,
+    "fin=10": 0.002839021885126437,
+    "fin=11": 0.0028390218851264445
+   },
+   "quantities": {
+    "bit1_fin0": 0.002839021954356091,
+    "bit1_fin1": 0.005678043770252961,
+    "X": 0.9943219560912878,
+    "P_q1_1": 0.005678043770252961
+   }
+  },
+  "s2_g200_Nstepz_n08": {
+   "qpy_sha256": "5122ce63edb4134a38f44d5b0125f510115045b983c01c64ba3519a1ee19ac4e",
+   "arm": "Nstepz",
+   "g2": 2.0,
+   "param": 8,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.4968348904180165,
+    "fin=01": 0.4968459075083566,
+    "fin=11": 0.0063192020735997915
+   },
+   "quantities": {
+    "bit1_fin0": 0.50316510958197,
+    "bit1_fin1": 0.006319202073599962,
+    "P1": 0.4968348904180299,
+    "P2": 0.49684590750837004,
+    "J": 0.006319202073599962,
+    "unused": 0.0
+   }
+  },
+  "s2_g200_Nstepx_n08": {
+   "qpy_sha256": "f0a4e727c5d0f63c3a17353dc61c3a7a09f37b0098b19a72b78acab9566f3d94",
+   "arm": "Nstepx",
+   "g2": 2.0,
+   "param": 8,
+   "basis": "x",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9936807976615547,
+    "fin=01": 2.648182028129515e-10,
+    "fin=10": 0.003159601036799883,
+    "fin=11": 0.0031596010367999075
+   },
+   "quantities": {
+    "bit1_fin0": 0.0031596013016181967,
+    "bit1_fin1": 0.006319202073599963,
+    "X": 0.9936807973967636,
+    "P_q1_1": 0.006319202073599963
+   }
+  },
+  "s2_g200_refNz_n04": {
+   "qpy_sha256": "d662b43c1854bcfea304839f0b436c837c1b6ab3f9c956d039d70d8d4aefe73a",
+   "arm": "refNz",
+   "g2": 2.0,
+   "param": 4,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.4972898928486935,
+    "fin=01": 0.4972898928486932,
+    "fin=11": 0.005420214302600863
+   },
+   "quantities": {
+    "bit1_fin0": 0.5027101071513003,
+    "bit1_fin1": 0.005420214302600931,
+    "P1": 0.4972898928486997,
+    "P2": 0.49728989284869934,
+    "J": 0.005420214302600931,
+    "unused": 0.0
+   }
+  },
+  "s2_g200_refNx_n04": {
+   "qpy_sha256": "0bfb4d48a0dbc4d39f3327604836f67f2690e7b46624a350fdbc45299e16575d",
+   "arm": "refNx",
+   "g2": 2.0,
+   "param": 4,
+   "basis": "x",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9945797856973866,
+    "fin=10": 0.0027101071513004208,
+    "fin=11": 0.002710107151300442
+   },
+   "quantities": {
+    "bit1_fin0": 0.002710107151300476,
+    "bit1_fin1": 0.00542021430260093,
+    "X": 0.994579785697399,
+    "P_q1_1": 0.00542021430260093
+   }
+  },
+  "s2_g200_refNz_n08": {
+   "qpy_sha256": "12c3d18d1619b7e815eba749f71b2fd7cc65ffc1809284caf4006157151ae415",
+   "arm": "refNz",
+   "g2": 2.0,
+   "param": 8,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.49728989284868613,
+    "fin=01": 0.49728989284868613,
+    "fin=11": 0.005420214302600765
+   },
+   "quantities": {
+    "bit1_fin0": 0.5027101071513005,
+    "bit1_fin1": 0.005420214302600912,
+    "P1": 0.49728989284869957,
+    "P2": 0.49728989284869957,
+    "J": 0.005420214302600912,
+    "unused": 0.0
+   }
+  },
+  "s2_g200_refNx_n08": {
+   "qpy_sha256": "f31f6cf5848cb076247d05b6f30ef3778f83bb24d7d70ccb1e95fc3a8f2d141b",
+   "arm": "refNx",
+   "g2": 2.0,
+   "param": 8,
+   "basis": "x",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9945797856973723,
+    "fin=10": 0.0027101071513003752,
+    "fin=11": 0.002710107151300389
+   },
+   "quantities": {
+    "bit1_fin0": 0.0027101071513004624,
+    "bit1_fin1": 0.005420214302600911,
+    "X": 0.9945797856973991,
+    "P_q1_1": 0.005420214302600911
+   }
+  },
+  "s2_g200_Gz": {
+   "qpy_sha256": "dc733b7b79d77ded2fe424c72bf877abb46d8418c1addde9b350db6eb14f5769",
+   "arm": "Gz",
+   "g2": 2.0,
+   "param": null,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.4972898928486993,
+    "fin=01": 0.4972898928486998,
+    "fin=11": 0.005420214302600952
+   },
+   "quantities": {
+    "bit1_fin0": 0.5027101071513007,
+    "bit1_fin1": 0.005420214302600952,
+    "P1": 0.4972898928486993,
+    "P2": 0.4972898928486998,
+    "J": 0.005420214302600952,
+    "unused": 0.0
+   }
+  },
+  "s2_g200_Gx": {
+   "qpy_sha256": "9219a6092c31632dce8f2dffb6c11a77b30e408b08081bc18791172c1688080d",
+   "arm": "Gx",
+   "g2": 2.0,
+   "param": null,
+   "basis": "x",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9945797856973988,
+    "fin=10": 0.002710107151300476,
+    "fin=11": 0.002710107151300475
+   },
+   "quantities": {
+    "bit1_fin0": 0.0027101071513004754,
+    "bit1_fin1": 0.005420214302600952,
+    "X": 0.994579785697399,
+    "P_q1_1": 0.005420214302600952
+   }
+  },
+  "s2_g200_F": {
+   "qpy_sha256": "100db622ce3abe937d28e63dff0ecf4b92190fe8a589c364314cdbfd859854fd",
+   "arm": "F",
+   "g2": 2.0,
+   "param": null,
+   "basis": "x",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=01": 0.9945797856973988,
+    "fin=10": 0.002710107151300475,
+    "fin=11": 0.002710107151300476
+   },
+   "quantities": {
+    "bit1_fin0": 0.9972898928486995,
+    "bit1_fin1": 0.005420214302600952,
+    "X": -0.994579785697399,
+    "P_q1_1": 0.005420214302600952
+   }
+  },
+  "s2_g200_I": {
+   "qpy_sha256": "d2ab5e260f44c5cc083f311a0423577696d6ad1a3e7cb6b203abd1de71ca3a5a",
+   "arm": "I",
+   "g2": 2.0,
+   "param": null,
+   "basis": "x",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": 2584,
+   "distribution": {
+    "fin=00": 0.9945797856973988,
+    "fin=10": 0.002710107151300476,
+    "fin=11": 0.002710107151300475
+   },
+   "quantities": {
+    "bit1_fin0": 0.0027101071513004754,
+    "bit1_fin1": 0.005420214302600952,
+    "X": 0.994579785697399,
+    "P_q1_1": 0.005420214302600952
+   }
+  },
+  "s2_g150_M": {
+   "qpy_sha256": "873ddcb2ae473dc06da1b420b33b9aab4f2492e9c6341e2ac1ff0f050a2d2e0f",
+   "arm": "M",
+   "g2": 1.5,
+   "param": null,
+   "basis": "x",
+   "scored": true,
+   "scored_quantities": [
+    "X"
+   ],
+   "registers": {
+    "mid": 2,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=00 fin=00": 0.24604120796643558,
+    "mid=00 fin=01": 0.24604120796643558,
+    "mid=01 fin=00": 0.24604120796643647,
+    "mid=01 fin=01": 0.24604120796643647,
+    "mid=11 fin=10": 0.007917584067127894,
+    "mid=11 fin=11": 0.007917584067127894
+   },
+   "quantities": {
+    "bit1_mid0": 0.5079175840671288,
+    "bit1_mid1": 0.01583516813425579,
+    "bit1_fin0": 0.5,
+    "bit1_fin1": 0.01583516813425579,
+    "X": 0.0,
+    "P_q1_1": 0.01583516813425579,
+    "mid_P1": 0.4920824159328712,
+    "mid_P2": 0.492082415932873,
+    "mid_unused": 0.0,
+    "mid_J": 0.01583516813425579,
+    "X_given_mid_P1": 0.0,
+    "X_given_mid_P2": 0.0
+   }
+  },
+  "s2_g150_T_t06700": {
+   "qpy_sha256": "5efcedb9e33c714bbf343f90e8bfa452e57e18d2d54a94e1e0d170a310f2f858",
+   "arm": "T",
+   "g2": 1.5,
+   "param": 6.7,
+   "basis": "z",
+   "scored": true,
+   "scored_quantities": [
+    "p2_given_p1"
+   ],
+   "registers": {
+    "mid": 2,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=00 fin=00": 0.2081268441150463,
+    "mid=00 fin=01": 0.27281441984964294,
+    "mid=00 fin=11": 0.011141151968181964,
+    "mid=01 fin=00": 0.27281441984964394,
+    "mid=01 fin=01": 0.20812684411504725,
+    "mid=01 fin=11": 0.011141151968182033,
+    "mid=11 fin=00": 0.00035852127390287243,
+    "mid=11 fin=01": 0.0003585212739028734,
+    "mid=11 fin=11": 0.015118125586450055
+   },
+   "quantities": {
+    "bit1_mid0": 0.507917584067129,
+    "bit1_mid1": 0.015835168134255798,
+    "bit1_fin0": 0.518700214761407,
+    "bit1_fin1": 0.03740042952281405,
+    "P1": 0.481299785238593,
+    "P2": 0.48129978523859296,
+    "J": 0.03740042952281405,
+    "unused": 0.0,
+    "mid_P1": 0.4920824159328711,
+    "mid_P2": 0.4920824159328731,
+    "mid_unused": 0.0,
+    "mid_J": 0.015835168134255798,
+    "p2_given_p1": 0.5544079833302957,
+    "p1_given_p1": 0.4229511914594374,
+    "j_given_p1": 0.02264082521026684,
+    "unused_given_p1": 0.0,
+    "p1_given_p2": 0.5544079833302955
+   }
+  },
+  "s2_g150_T_t10300": {
+   "qpy_sha256": "b904cf3f807429cdb1a5e732f4e34acdd4d6bd3504722f443d9391caeb041ed7",
+   "arm": "T",
+   "g2": 1.5,
+   "param": 10.3,
+   "basis": "z",
+   "scored": true,
+   "scored_quantities": [
+    "p2_given_p1"
+   ],
+   "registers": {
+    "mid": 2,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=00 fin=00": 0.02817170702886015,
+    "mid=00 fin=01": 0.44938552663885173,
+    "mid=00 fin=11": 0.014525182265159454,
+    "mid=01 fin=00": 0.4493855266388532,
+    "mid=01 fin=01": 0.028171707028860245,
+    "mid=01 fin=11": 0.014525182265159548,
+    "mid=11 fin=00": 0.0004674190662014786,
+    "mid=11 fin=01": 0.00046741906620147996,
+    "mid=11 fin=11": 0.014900330001852839
+   },
+   "quantities": {
+    "bit1_mid0": 0.5079175840671287,
+    "bit1_mid1": 0.015835168134255794,
+    "bit1_fin0": 0.5219753472660852,
+    "bit1_fin1": 0.04395069453217183,
+    "P1": 0.47802465273391476,
+    "P2": 0.47802465273391337,
+    "J": 0.04395069453217183,
+    "unused": 0.0,
+    "mid_P1": 0.4920824159328712,
+    "mid_P2": 0.4920824159328729,
+    "mid_unused": 0.0,
+    "mid_J": 0.015835168134255794,
+    "p2_given_p1": 0.9132322393331685,
+    "p1_given_p1": 0.057249977070311056,
+    "j_given_p1": 0.029517783596520433,
+    "unused_given_p1": 0.0,
+    "p1_given_p2": 0.9132322393331684
+   }
+  },
+  "s2_g150_T_t11800": {
+   "qpy_sha256": "1c56541419b7d0d81788707304b947b74c0ecbc30fd64287e9be2d94bd804f24",
+   "arm": "T",
+   "g2": 1.5,
+   "param": 11.8,
+   "basis": "z",
+   "scored": true,
+   "scored_quantities": [
+    "p2_given_p1"
+   ],
+   "registers": {
+    "mid": 2,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=00 fin=00": 0.0017912367126652392,
+    "mid=00 fin=01": 0.4889813666011608,
+    "mid=00 fin=11": 0.00130981261904539,
+    "mid=01 fin=00": 0.48898136660116237,
+    "mid=01 fin=01": 0.0017912367126652448,
+    "mid=01 fin=11": 0.0013098126190453938,
+    "mid=11 fin=00": 4.21496529349326e-05,
+    "mid=11 fin=01": 4.2149652934932574e-05,
+    "mid=11 fin=11": 0.01575086882838593
+   },
+   "quantities": {
+    "bit1_mid0": 0.5079175840671287,
+    "bit1_mid1": 0.01583516813425579,
+    "bit1_fin0": 0.5091852470332376,
+    "bit1_fin1": 0.01837049406647671,
+    "P1": 0.4908147529667624,
+    "P2": 0.49081475296676086,
+    "J": 0.01837049406647671,
+    "unused": 0.0,
+    "mid_P1": 0.49208241593287133,
+    "mid_P2": 0.4920824159328729,
+    "mid_unused": 0.0,
+    "mid_J": 0.01583516813425579,
+    "p2_given_p1": 0.9936981098464334,
+    "p1_given_p1": 0.003640115262540889,
+    "j_given_p1": 0.0026617748910257163,
+    "unused_given_p1": 0.0,
+    "p1_given_p2": 0.9936981098464335
+   }
+  },
+  "s2_g150_T_t18100": {
+   "qpy_sha256": "5758196f8a971c4e7a77b83aebeb24611c1de9c92649e0164da3e32220074666",
+   "arm": "T",
+   "g2": 1.5,
+   "param": 18.1,
+   "basis": "z",
+   "scored": true,
+   "scored_quantities": [
+    "p2_given_p1"
+   ],
+   "registers": {
+    "mid": 2,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=00 fin=00": 0.22190994335325948,
+    "mid=00 fin=01": 0.26104824321427217,
+    "mid=00 fin=11": 0.009124229365339551,
+    "mid=01 fin=00": 0.2610482432142731,
+    "mid=01 fin=01": 0.22190994335326045,
+    "mid=01 fin=11": 0.009124229365339681,
+    "mid=11 fin=00": 0.0002936168849312752,
+    "mid=11 fin=01": 0.00029361688493127823,
+    "mid=11 fin=11": 0.015247934364393246
+   },
+   "quantities": {
+    "bit1_mid0": 0.507917584067129,
+    "bit1_mid1": 0.015835168134255794,
+    "bit1_fin0": 0.5167481965475362,
+    "bit1_fin1": 0.03349639309507247,
+    "P1": 0.48325180345246377,
+    "P2": 0.48325180345246377,
+    "J": 0.03349639309507247,
+    "unused": 0.0,
+    "mid_P1": 0.4920824159328711,
+    "mid_P2": 0.4920824159328731,
+    "mid_unused": 0.0,
+    "mid_J": 0.015835168134255794,
+    "p2_given_p1": 0.5304969955477616,
+    "p1_given_p1": 0.4509609288366279,
+    "j_given_p1": 0.01854207561561041,
+    "unused_given_p1": 0.0,
+    "p1_given_p2": 0.5304969955477614
+   }
+  },
+  "s2_g150_Nstepz_n04": {
+   "qpy_sha256": "10516803c8759ffa692b9939906810739fbb60d745ee35341152d648b0c51e6a",
+   "arm": "Nstepz",
+   "g2": 1.5,
+   "param": 4,
+   "basis": "z",
+   "scored": true,
+   "scored_quantities": [
+    "P1",
+    "P2"
+   ],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.4909102228516471,
+    "fin=01": 0.4909265970820872,
+    "fin=11": 0.01816318006624711
+   },
+   "quantities": {
+    "bit1_fin0": 0.5090897771483438,
+    "bit1_fin1": 0.01816318006624745,
+    "P1": 0.49091022285165625,
+    "P2": 0.49092659708209635,
+    "J": 0.01816318006624745,
+    "unused": 0.0
+   }
+  },
+  "s2_g150_Nstepx_n04": {
+   "qpy_sha256": "ac04d4a93203c2fb0a3107f142f44d14f98696e10361055fe58081f923970941",
+   "arm": "Nstepx",
+   "g2": 1.5,
+   "param": 4,
+   "basis": "x",
+   "scored": true,
+   "scored_quantities": [
+    "X"
+   ],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9818368186270785,
+    "fin=01": 1.3066554097006294e-09,
+    "fin=10": 0.009081590033123522,
+    "fin=11": 0.009081590033123582
+   },
+   "quantities": {
+    "bit1_fin0": 0.009081591339779163,
+    "bit1_fin1": 0.01816318006624745,
+    "X": 0.9818368173204417,
+    "P_q1_1": 0.01816318006624745
+   }
+  },
+  "s2_g150_Nstepz_n08": {
+   "qpy_sha256": "e48ab65930e7946f0dae436b145360ce7475da7b1c5dbc9ca29bca81ec830507",
+   "arm": "Nstepz",
+   "g2": 1.5,
+   "param": 8,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.4905530495652519,
+    "fin=01": 0.4906177879532987,
+    "fin=11": 0.018829162481413447
+   },
+   "quantities": {
+    "bit1_fin0": 0.5094469504347304,
+    "bit1_fin1": 0.018829162481414124,
+    "P1": 0.49055304956526957,
+    "P2": 0.49061778795331634,
+    "J": 0.018829162481414124,
+    "unused": 0.0
+   }
+  },
+  "s2_g150_Nstepx_n08": {
+   "qpy_sha256": "b0cfeff335e21f5137804b7e6b908123dd511bfa7bf6e4dcad31b61d1a4cec90",
+   "arm": "Nstepx",
+   "g2": 1.5,
+   "param": 8,
+   "basis": "x",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9811708328164678,
+    "fin=01": 4.702082773159328e-09,
+    "fin=10": 0.009414581240706729,
+    "fin=11": 0.009414581240706717
+   },
+   "quantities": {
+    "bit1_fin0": 0.009414585942789828,
+    "bit1_fin1": 0.018829162481414124,
+    "X": 0.9811708281144204,
+    "P_q1_1": 0.018829162481414124
+   }
+  },
+  "s2_g150_refNz_n04": {
+   "qpy_sha256": "5824e001162901f94207d0f562d9cf33b9cd53ebfb44cbe4fae4a76d4dca5a80",
+   "arm": "refNz",
+   "g2": 1.5,
+   "param": 4,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.49208241593286195,
+    "fin=01": 0.49208241593286417,
+    "fin=11": 0.015835168134255496
+   },
+   "quantities": {
+    "bit1_fin0": 0.507917584067129,
+    "bit1_fin1": 0.015835168134255787,
+    "P1": 0.492082415932871,
+    "P2": 0.4920824159328732,
+    "J": 0.015835168134255787,
+    "unused": 0.0
+   }
+  },
+  "s2_g150_refNx_n04": {
+   "qpy_sha256": "59dac75d727889dad17637f67ed537fbb5db600ac097963d1b57f7bd166965ca",
+   "arm": "refNx",
+   "g2": 1.5,
+   "param": 4,
+   "basis": "x",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.984164831865726,
+    "fin=10": 0.007917584067127757,
+    "fin=11": 0.007917584067127734
+   },
+   "quantities": {
+    "bit1_fin0": 0.007917584067127881,
+    "bit1_fin1": 0.015835168134255787,
+    "X": 0.9841648318657442,
+    "P_q1_1": 0.015835168134255787
+   }
+  },
+  "s2_g150_refNz_n08": {
+   "qpy_sha256": "b1d24f4997255fcc06993c5444578acd69be80f23c50d154f60b326bf8f0a83a",
+   "arm": "refNz",
+   "g2": 1.5,
+   "param": 8,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.49208241593285373,
+    "fin=01": 0.4920824159328546,
+    "fin=11": 0.015835168134255104
+   },
+   "quantities": {
+    "bit1_fin0": 0.5079175840671283,
+    "bit1_fin1": 0.015835168134255683,
+    "P1": 0.4920824159328717,
+    "P2": 0.4920824159328726,
+    "J": 0.015835168134255683,
+    "unused": 0.0
+   }
+  },
+  "s2_g150_refNx_n08": {
+   "qpy_sha256": "674d2dbd65508dab5adae3c48b5e4fd5f54fc6401028d4cda92521a0506be71e",
+   "arm": "refNx",
+   "g2": 1.5,
+   "param": 8,
+   "basis": "x",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9841648318657082,
+    "fin=10": 0.007917584067127588,
+    "fin=11": 0.007917584067127512
+   },
+   "quantities": {
+    "bit1_fin0": 0.007917584067127802,
+    "bit1_fin1": 0.01583516813425568,
+    "X": 0.9841648318657443,
+    "P_q1_1": 0.01583516813425568
+   }
+  },
+  "s2_g150_Gz": {
+   "qpy_sha256": "d45b93a1ba71aa7113f3a944fdf6fb3c6230a7d74124b7bb2c07594bec8b73a1",
+   "arm": "Gz",
+   "g2": 1.5,
+   "param": null,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.49208241593287133,
+    "fin=01": 0.49208241593287305,
+    "fin=11": 0.015835168134255787
+   },
+   "quantities": {
+    "bit1_fin0": 0.5079175840671287,
+    "bit1_fin1": 0.015835168134255784,
+    "P1": 0.4920824159328712,
+    "P2": 0.49208241593287294,
+    "J": 0.015835168134255784,
+    "unused": 0.0
+   }
+  },
+  "s2_g150_Gx": {
+   "qpy_sha256": "e824a671e9464cd63fc28e86c2486918db0ac89968f0cabccdcfae8d12c8eb09",
+   "arm": "Gx",
+   "g2": 1.5,
+   "param": null,
+   "basis": "x",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.9841648318657441,
+    "fin=10": 0.007917584067127894,
+    "fin=11": 0.007917584067127894
+   },
+   "quantities": {
+    "bit1_fin0": 0.007917584067127895,
+    "bit1_fin1": 0.01583516813425579,
+    "X": 0.9841648318657442,
+    "P_q1_1": 0.01583516813425579
+   }
+  },
+  "s2_g150_F": {
+   "qpy_sha256": "59f74b7a38bf9e51248b6e33a8b8f54bcfb63ded578f7fc22ed7cebcfe9fe131",
+   "arm": "F",
+   "g2": 1.5,
+   "param": null,
+   "basis": "x",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=01": 0.9841648318657441,
+    "fin=10": 0.007917584067127894,
+    "fin=11": 0.007917584067127894
+   },
+   "quantities": {
+    "bit1_fin0": 0.9920824159328722,
+    "bit1_fin1": 0.01583516813425579,
+    "X": -0.9841648318657442,
+    "P_q1_1": 0.01583516813425579
+   }
+  },
+  "s2_g150_I": {
+   "qpy_sha256": "10b198802a8241900c34c32dc39015841b66ab3ce5f2a39e4a80d9027f201aed",
+   "arm": "I",
+   "g2": 1.5,
+   "param": null,
+   "basis": "x",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": false,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": 2584,
+   "distribution": {
+    "fin=00": 0.9841648318657441,
+    "fin=10": 0.007917584067127894,
+    "fin=11": 0.007917584067127894
+   },
+   "quantities": {
+    "bit1_fin0": 0.007917584067127895,
+    "bit1_fin1": 0.01583516813425579,
+    "X": 0.9841648318657442,
+    "P_q1_1": 0.01583516813425579
+   }
+  },
+  "s2_g200_Z3Gz": {
+   "qpy_sha256": "61bbede37df4534cfa26d74d5bccb3b0b5ab1c20780c5ba2de5dbdf545203845",
+   "arm": "Z3Gz",
+   "g2": 2.0,
+   "param": null,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": true,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.49296183835308993,
+    "fin=01": 0.49296183835309226,
+    "fin=11": 0.01407632329381751
+   },
+   "quantities": {
+    "bit1_fin0": 0.50703816164691,
+    "bit1_fin1": 0.014076323293817515,
+    "P1": 0.4929618383530901,
+    "P2": 0.49296183835309243,
+    "J": 0.014076323293817515,
+    "unused": 0.0
+   }
+  },
+  "s2_g200_Z3Gx": {
+   "qpy_sha256": "98b0dbbf1f545cd25bdd86542b14a3a9c79b5c1777a3f6f4522d0304936d2c0e",
+   "arm": "Z3Gx",
+   "g2": 2.0,
+   "param": null,
+   "basis": "x",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": true,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "fin=00": 0.985923676706182,
+    "fin=10": 0.007038161646908753,
+    "fin=11": 0.007038161646908753
+   },
+   "quantities": {
+    "bit1_fin0": 0.007038161646908758,
+    "bit1_fin1": 0.014076323293817515,
+    "X": 0.9859236767061825,
+    "P_q1_1": 0.014076323293817515
+   }
+  },
+  "s2_g200_Z3T_t05000": {
+   "qpy_sha256": "a856700b148ebb6fdea215c9257aadddfea7c96bf73ce08ceba185b18227133e",
+   "arm": "Z3T",
+   "g2": 2.0,
+   "param": 5.0,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "mid": 2,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": true,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=00 fin=00": 0.022938994112601703,
+    "mid=00 fin=01": 0.45795843811917797,
+    "mid=00 fin=11": 0.012064406121310083,
+    "mid=01 fin=00": 0.45795843811918013,
+    "mid=01 fin=01": 0.022938994112601727,
+    "mid=01 fin=11": 0.01206440612131021,
+    "mid=11 fin=00": 0.0003444941731774261,
+    "mid=11 fin=01": 0.00034449417317742806,
+    "mid=11 fin=11": 0.013387334947462654
+   },
+   "quantities": {
+    "bit1_mid0": 0.50703816164691,
+    "bit1_mid1": 0.014076323293817517,
+    "bit1_fin0": 0.5187580735950404,
+    "bit1_fin1": 0.03751614719008298,
+    "P1": 0.4812419264049596,
+    "P2": 0.48124192640495744,
+    "J": 0.03751614719008298,
+    "unused": 0.0,
+    "mid_P1": 0.4929618383530901,
+    "mid_P2": 0.49296183835309243,
+    "mid_unused": 0.0,
+    "mid_J": 0.014076323293817517,
+    "p2_given_p1": 0.9289936917817964,
+    "p1_given_p1": 0.046533001802406,
+    "j_given_p1": 0.024473306415797664,
+    "unused_given_p1": 0.0,
+    "p1_given_p2": 0.9289936917817964
+   }
+  },
+  "s2_g200_Z3T_t10000": {
+   "qpy_sha256": "e2bd77a5b041b647cb2aaba4a7e65933d1dda59a1b0b2241f6e63f2fad6b41bc",
+   "arm": "Z3T",
+   "g2": 2.0,
+   "param": 10.0,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "mid": 2,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": true,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=00 fin=00": 0.4050110561942969,
+    "mid=00 fin=01": 0.08224281459885119,
+    "mid=00 fin=11": 0.00570796755994184,
+    "mid=01 fin=00": 0.08224281459885156,
+    "mid=01 fin=01": 0.4050110561942986,
+    "mid=01 fin=11": 0.005707967559941893,
+    "mid=11 fin=00": 0.0001629886747274225,
+    "mid=11 fin=01": 0.00016298867472742322,
+    "mid=11 fin=11": 0.01375034594436266
+   },
+   "quantities": {
+    "bit1_mid0": 0.50703816164691,
+    "bit1_mid1": 0.014076323293817514,
+    "bit1_fin0": 0.512583140532124,
+    "bit1_fin1": 0.025166281064246405,
+    "P1": 0.48741685946787616,
+    "P2": 0.4874168594678775,
+    "J": 0.025166281064246405,
+    "unused": 0.0,
+    "mid_P1": 0.4929618383530902,
+    "mid_P2": 0.4929618383530923,
+    "mid_unused": 0.0,
+    "mid_J": 0.014076323293817514,
+    "p2_given_p1": 0.1668340390680379,
+    "p1_given_p1": 0.8215870371373509,
+    "j_given_p1": 0.011578923794611133,
+    "unused_given_p1": 0.0,
+    "p1_given_p2": 0.16683403906803795
+   }
+  },
+  "s2_g200_Z3T_t15000": {
+   "qpy_sha256": "1e1f30c8a59a7f766a2ff34d2e3a130fb10da1c0d78f5ec1e55dcd8e11ece0aa",
+   "arm": "Z3T",
+   "g2": 2.0,
+   "param": 15.0,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "mid": 2,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": true,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=00 fin=00": 0.18009809580545927,
+    "mid=00 fin=01": 0.30951469156425226,
+    "mid=00 fin=11": 0.0033490509833783194,
+    "mid=01 fin=00": 0.30951469156425393,
+    "mid=01 fin=01": 0.18009809580545993,
+    "mid=01 fin=11": 0.003349050983378361,
+    "mid=11 fin=00": 9.563077849394179e-05,
+    "mid=11 fin=01": 9.563077849394253e-05,
+    "mid=11 fin=11": 0.013885061736829627
+   },
+   "quantities": {
+    "bit1_mid0": 0.50703816164691,
+    "bit1_mid1": 0.014076323293817519,
+    "bit1_fin0": 0.5102915818517927,
+    "bit1_fin1": 0.02058316370358632,
+    "P1": 0.48970841814820737,
+    "P2": 0.48970841814820637,
+    "J": 0.02058316370358632,
+    "unused": 0.0,
+    "mid_P1": 0.4929618383530901,
+    "mid_P2": 0.49296183835309243,
+    "mid_unused": 0.0,
+    "mid_J": 0.014076323293817519,
+    "p2_given_p1": 0.6278674483166761,
+    "p1_given_p1": 0.3653388189380733,
+    "j_given_p1": 0.006793732745250599,
+    "unused_given_p1": 0.0,
+    "p1_given_p2": 0.6278674483166764
+   }
+  },
+  "s2_g200_Z3T_t20000": {
+   "qpy_sha256": "9e2e57439d5c63eefdd94298390cab722648ce5d7481d467bd3855dd770580de",
+   "arm": "Z3T",
+   "g2": 2.0,
+   "param": 20.0,
+   "basis": "z",
+   "scored": false,
+   "scored_quantities": [],
+   "registers": {
+    "mid": 2,
+    "fin": 2
+   },
+   "meta": {
+    "calibration": false,
+    "twin": true,
+    "variant": "look",
+    "expected": null
+   },
+   "delay_ns": null,
+   "distribution": {
+    "mid=00 fin=00": 0.20496444072019498,
+    "mid=00 fin=01": 0.27469013644358165,
+    "mid=00 fin=11": 0.01330726118931328,
+    "mid=01 fin=00": 0.274690136443583,
+    "mid=01 fin=01": 0.20496444072019568,
+    "mid=01 fin=11": 0.013307261189313406,
+    "mid=11 fin=00": 0.0003799833903610932,
+    "mid=11 fin=01": 0.00037998339036109487,
+    "mid=11 fin=11": 0.013316356513095321
+   },
+   "quantities": {
+    "bit1_mid0": 0.50703816164691,
+    "bit1_mid1": 0.014076323293817517,
+    "bit1_fin0": 0.5199654394458607,
+    "bit1_fin1": 0.039930878891722026,
+    "P1": 0.48003456055413934,
+    "P2": 0.4800345605541387,
+    "J": 0.039930878891722026,
+    "unused": 0.0,
+    "mid_P1": 0.4929618383530902,
+    "mid_P2": 0.4929618383530923,
+    "mid_unused": 0.0,
+    "mid_J": 0.014076323293817517,
+    "p2_given_p1": 0.5572239371738781,
+    "p1_given_p1": 0.4157815570571341,
+    "j_given_p1": 0.026994505768987723,
+    "unused_given_p1": 0.0,
+    "p1_given_p2": 0.5572239371738784
+   }
+  }
+ }
+}

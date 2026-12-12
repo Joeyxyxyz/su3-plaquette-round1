@@ -1,0 +1,1087 @@
+== FakeMarrakesh, midread_x2, stage 1; lines {'A': [12, 13, 14], 'B': [112, 111, 98]}; 2000 shots per layout per circuit; idle delay 2584 ns
+   device test rehearsal: exact noisy outcome probabilities of the circuits as exported, under the error model of a stored device snapshot (not today's device), analysed by su3analysis as real data would be
+  [look] exact (infinite shots): D = 0.0104 (s1_g150_L_t03000:second_reading), PASS at tau 0.050;  sampled: D = 0.0284 (s1_g100_Ustep_n04:A), PASS
+    Z3 comparison of the sampled numbers (reported, no verdict) stage1_g100: best Z3 (e 0.6206, x +0.4710) within 0.0363; SU(3) within 0.0284; twin within 0.1301
+    Z3 comparison of the sampled numbers (reported, no verdict) stage1_g150: best Z3 (e 0.8205, x -0.3336) within 0.0192; SU(3) within 0.0195; twin within 0.0293
+    step arms: largest |deviation| raw 0.1345, readout-corrected 0.1249, reference-corrected 0.0098; largest exact |deviation| of the other scored numbers 0.0104
+      s1_g100_Ustep_n02:A                        pred 0.8203  raw -0.0630  readout-corr -0.0543  ref-corr -0.0016  (ref measured 0.7726/0.7627, predicted 0.8205)
+      s1_g100_Ustep_n04:A                        pred 0.8186  raw -0.1160  readout-corr -0.1079  ref-corr -0.0073  (ref measured 0.7287/0.7087, predicted 0.8205)
+      s1_g100_Lstep_n02:second_reading           pred 0.7119  raw -0.0523  readout-corr -0.0447  ref-corr 0.0013  (ref measured 0.7728/0.7624, predicted 0.8205)
+      s1_g100_Lstep_n02:correlation              pred 0.8392  raw -0.0824  readout-corr -0.0556  ref-corr 0.0023  (ref measured 0.9383/0.9242, predicted 1.0000)
+      s1_g100_Lstep_n04:second_reading           pred 0.5101  raw -0.0611  readout-corr -0.0560  ref-corr 0.0084  (ref measured 0.7295/0.7077, predicted 0.8205)
+      s1_g100_Lstep_n04:correlation              pred 0.5659  raw -0.0849  readout-corr -0.0680  ref-corr 0.0098  (ref measured 0.8799/0.8501, predicted 1.0000)
+      s1_g150_Ustep_n02:A                        pred 0.9666  raw -0.0759  readout-corr -0.0656  ref-corr -0.0010  (ref measured 0.9091/0.8970, predicted 0.9678)
+      s1_g150_Ustep_n04:A                        pred 0.9650  raw -0.1345  readout-corr -0.1249  ref-corr -0.0026  (ref measured 0.8564/0.8333, predicted 0.9678)
+      s1_g150_Lstep_n02:second_reading           pred 0.9103  raw -0.0703  readout-corr -0.0606  ref-corr 0.0005  (ref measured 0.9091/0.8968, predicted 0.9678)
+      s1_g150_Lstep_n02:correlation              pred 0.9387  raw -0.0916  readout-corr -0.0617  ref-corr 0.0005  (ref measured 0.9404/0.9273, predicted 1.0000)
+      s1_g150_Lstep_n04:second_reading           pred 0.8437  raw -0.1130  readout-corr -0.1046  ref-corr 0.0034  (ref measured 0.8566/0.8325, predicted 0.9678)
+      s1_g150_Lstep_n04:correlation              pred 0.8700  raw -0.1343  readout-corr -0.1083  ref-corr 0.0032  (ref measured 0.8850/0.8595, predicted 1.0000)
+  [recorded] exact (infinite shots): D = 0.0130 (s1_g100_Lsteprec_n04:correlation), PASS at tau 0.050;  sampled: D = 0.0284 (s1_g100_Ustep_n04:A), PASS
+    step arms: largest |deviation| raw 0.1345, readout-corrected 0.1249, reference-corrected 0.0130; largest exact |deviation| of the other scored numbers 0.0126
+      s1_g100_Ustep_n02:A                        pred 0.8203  raw -0.0630  readout-corr -0.0543  ref-corr -0.0016  (ref measured 0.7726/0.7627, predicted 0.8205)
+      s1_g100_Ustep_n04:A                        pred 0.8186  raw -0.1160  readout-corr -0.1079  ref-corr -0.0073  (ref measured 0.7287/0.7087, predicted 0.8205)
+      s1_g100_Lsteprec_n02:second_reading        pred 0.7119  raw -0.0532  readout-corr -0.0456  ref-corr 0.0013  (ref measured 0.7720/0.7611, predicted 0.8205)
+      s1_g100_Lsteprec_n02:correlation           pred 0.8392  raw -0.0752  readout-corr -0.0608  ref-corr 0.0026  (ref measured 0.9321/0.9174, predicted 1.0000)
+      s1_g100_Lsteprec_n04:second_reading        pred 0.5101  raw -0.0608  readout-corr -0.0557  ref-corr 0.0094  (ref measured 0.7288/0.7065, predicted 0.8205)
+      s1_g100_Lsteprec_n04:correlation           pred 0.5659  raw -0.0797  readout-corr -0.0707  ref-corr 0.0130  (ref measured 0.8703/0.8409, predicted 1.0000)
+      s1_g150_Ustep_n02:A                        pred 0.9666  raw -0.0759  readout-corr -0.0656  ref-corr -0.0010  (ref measured 0.9091/0.8970, predicted 0.9678)
+      s1_g150_Ustep_n04:A                        pred 0.9650  raw -0.1345  readout-corr -0.1249  ref-corr -0.0026  (ref measured 0.8564/0.8333, predicted 0.9678)
+      s1_g150_Lsteprec_n02:second_reading        pred 0.9103  raw -0.0715  readout-corr -0.0618  ref-corr 0.0005  (ref measured 0.9081/0.8952, predicted 0.9678)
+      s1_g150_Lsteprec_n02:correlation           pred 0.9387  raw -0.0808  readout-corr -0.0646  ref-corr 0.0005  (ref measured 0.9379/0.9234, predicted 1.0000)
+      s1_g150_Lsteprec_n04:second_reading        pred 0.8437  raw -0.1139  readout-corr -0.1055  ref-corr 0.0035  (ref measured 0.8556/0.8309, predicted 0.9678)
+      s1_g150_Lsteprec_n04:correlation           pred 0.8700  raw -0.1253  readout-corr -0.1114  ref-corr 0.0033  (ref measured 0.8819/0.8554, predicted 1.0000)
+    scored numbers (look form): predicted, exact value, exact deviation, sampled deviation, bootstrap sd
+      s1_g100_L_t00500:second_reading                0.6646 0.6578 -0.0068 -0.0168 --
+      s1_g100_L_t00500:correlation                   0.7721 0.7657 -0.0064 0.0053 --
+      s1_g100_L_t01000:second_reading                0.4136 0.4081 -0.0056 0.0003 --
+      s1_g100_L_t01000:correlation                   0.4577 0.4519 -0.0058 0.0044 --
+      s1_g100_L_t01250:second_reading                0.3222 0.3187 -0.0035 0.0007 --
+      s1_g100_L_t01250:correlation                   0.3683 0.3642 -0.0041 -0.0120 --
+      s1_g100_L_t02000:second_reading                0.5898 0.5833 -0.0065 0.0156 --
+      s1_g100_L_t02000:correlation                   0.7086 0.7009 -0.0077 -0.0042 --
+      s1_g100_L_t03000:second_reading                0.7414 0.7323 -0.0091 -0.0213 --
+      s1_g100_L_t03000:correlation                   0.8729 0.8625 -0.0104 -0.0150 --
+      s1_g100_Ustep_n02:A                            0.8203 0.8187 -0.0016 -0.0164 --
+      s1_g100_Ustep_n04:A                            0.8186 0.8112 -0.0073 0.0284 --
+      s1_g100_Lstep_n02:second_reading               0.7119 0.7132 +0.0013 -0.0047 --
+      s1_g100_Lstep_n02:correlation                  0.8392 0.8415 +0.0023 -0.0086 --
+      s1_g100_Lstep_n04:second_reading               0.5101 0.5185 +0.0084 0.0034 --
+      s1_g100_Lstep_n04:correlation                  0.5659 0.5757 +0.0098 0.0045 --
+      s1_g150_L_t00500:second_reading                0.8910 0.8829 -0.0081 -0.0133 --
+      s1_g150_L_t00500:correlation                   0.9186 0.9120 -0.0066 -0.0130 --
+      s1_g150_L_t01000:second_reading                0.8559 0.8467 -0.0092 -0.0055 --
+      s1_g150_L_t01000:correlation                   0.8838 0.8758 -0.0080 -0.0032 --
+      s1_g150_L_t01250:second_reading                0.9032 0.8936 -0.0096 -0.0088 --
+      s1_g150_L_t01250:correlation                   0.9332 0.9247 -0.0085 -0.0099 --
+      s1_g150_L_t02000:second_reading                0.9324 0.9224 -0.0100 -0.0148 --
+      s1_g150_L_t02000:correlation                   0.9618 0.9527 -0.0092 -0.0080 --
+      s1_g150_L_t03000:second_reading                0.9191 0.9087 -0.0104 -0.0014 --
+      s1_g150_L_t03000:correlation                   0.9476 0.9380 -0.0096 -0.0170 --
+      s1_g150_Ustep_n02:A                            0.9666 0.9656 -0.0010 -0.0105 --
+      s1_g150_Ustep_n04:A                            0.9650 0.9624 -0.0026 -0.0195 --
+      s1_g150_Lstep_n02:second_reading               0.9103 0.9107 +0.0005 -0.0085 --
+      s1_g150_Lstep_n02:correlation                  0.9387 0.9392 +0.0005 -0.0144 --
+      s1_g150_Lstep_n04:second_reading               0.8437 0.8471 +0.0034 0.0148 --
+      s1_g150_Lstep_n04:correlation                  0.8700 0.8732 +0.0032 0.0060 --
+
+
+==== su3analysis on the sampled counts ====
+SU(3) one-plaquette device test, round 1 -- Stage 1 analysis (Stage 1 variant: look)
+device test: every number is compared with the exact outcome of the circuit as built; nothing here bears on any property of the continuum theory
+layouts: A [12, 13, 14], B [112, 111, 98]
+
+VERDICT: PASS   D1 = 0.0284 (worst: s1_g100_Ustep_n04:A)   tau = 0.05 (draft value from the pass-rate study; binding only once the pre-registration is adopted (SPEC amendment 6))
+
+scored numbers (32):
+  number                                   predicted         A         B   average      diff   +-boot   spread
+  s1_g100_L_t00500:second_reading             0.6646    0.6460    0.6496    0.6478   -0.0168       --   0.0036
+  s1_g100_L_t00500:correlation                0.7721    0.7816    0.7733    0.7774    0.0053       --   0.0083
+  s1_g100_L_t01000:second_reading             0.4136    0.3989    0.4289    0.4139    0.0003       --   0.0300
+  s1_g100_L_t01000:correlation                0.4577    0.4526    0.4718    0.4622    0.0044       --   0.0193
+  s1_g100_L_t01250:second_reading             0.3222    0.3263    0.3195    0.3229    0.0007       --   0.0068
+  s1_g100_L_t01250:correlation                0.3683    0.3463    0.3661    0.3562   -0.0120       --   0.0198
+  s1_g100_L_t02000:second_reading             0.5898    0.6006    0.6101    0.6054    0.0156       --   0.0095
+  s1_g100_L_t02000:correlation                0.7086    0.7114    0.6974    0.7044   -0.0042       --   0.0140
+  s1_g100_L_t03000:second_reading             0.7414    0.7095    0.7306    0.7201   -0.0213       --   0.0211
+  s1_g100_L_t03000:correlation                0.8729    0.8507    0.8651    0.8579   -0.0150       --   0.0145
+  s1_g100_Ustep_n02:A                         0.8203    0.8119    0.7959    0.8039   -0.0164       --   0.0161
+  s1_g100_Ustep_n04:A                         0.8186    0.8352    0.8587    0.8470    0.0284       --   0.0234
+  s1_g100_Lstep_n02:second_reading            0.7119    0.6965    0.7179    0.7072   -0.0047       --   0.0214
+  s1_g100_Lstep_n02:correlation               0.8392    0.8123    0.8489    0.8306   -0.0086       --   0.0366
+  s1_g100_Lstep_n04:second_reading            0.5101    0.5144    0.5127    0.5136    0.0034       --   0.0017
+  s1_g100_Lstep_n04:correlation               0.5659    0.5662    0.5747    0.5704    0.0045       --   0.0085
+  s1_g150_L_t00500:second_reading             0.8910    0.8860    0.8694    0.8777   -0.0133       --   0.0167
+  s1_g150_L_t00500:correlation                0.9186    0.9030    0.9082    0.9056   -0.0130       --   0.0053
+  s1_g150_L_t01000:second_reading             0.8559    0.8517    0.8491    0.8504   -0.0055       --   0.0026
+  s1_g150_L_t01000:correlation                0.8838    0.8823    0.8790    0.8807   -0.0032       --   0.0034
+  s1_g150_L_t01250:second_reading             0.9032    0.8830    0.9058    0.8944   -0.0088       --   0.0228
+  s1_g150_L_t01250:correlation                0.9332    0.9143    0.9323    0.9233   -0.0099       --   0.0180
+  s1_g150_L_t02000:second_reading             0.9324    0.9133    0.9220    0.9176   -0.0148       --   0.0088
+  s1_g150_L_t02000:correlation                0.9618    0.9545    0.9532    0.9539   -0.0080       --   0.0014
+  s1_g150_L_t03000:second_reading             0.9191    0.9102    0.9251    0.9177   -0.0014       --   0.0148
+  s1_g150_L_t03000:correlation                0.9476    0.9194    0.9418    0.9306   -0.0170       --   0.0223
+  s1_g150_Ustep_n02:A                         0.9666    0.9529    0.9592    0.9561   -0.0105       --   0.0063
+  s1_g150_Ustep_n04:A                         0.9650    0.9489    0.9421    0.9455   -0.0195       --   0.0068
+  s1_g150_Lstep_n02:second_reading            0.9103    0.8975    0.9061    0.9018   -0.0085       --   0.0086
+  s1_g150_Lstep_n02:correlation               0.9387    0.9254    0.9232    0.9243   -0.0144       --   0.0021
+  s1_g150_Lstep_n04:second_reading            0.8437    0.8576    0.8594    0.8585    0.0148       --   0.0019
+  s1_g150_Lstep_n04:correlation               0.8700    0.8853    0.8665    0.8759    0.0060       --   0.0188
+
+readout matrices (e0 = P(1|0), e1 = P(0|1)):
+  A: fin0 0.0055/0.0065; fin1 0.0035/0.0050; mid0 0.0110/0.0115; rec0 0.0060/0.0025
+  B: fin0 0.0045/0.0050; fin1 0.0085/0.0040; mid0 0.0155/0.0105; rec0 0.0025/0.0025
+
+reported only, no verdict:
+  kick half-sum minus L second reading g100 t00500           meas   0.0101  pred   0.0000  +-    --
+  flip average (F+U)/2 minus L second reading g100 t00500    meas   0.0101  pred   0.0000  +-    --
+  response S = (Km-Kp)/2 g100 t00500                         meas   0.2901  pred   0.2917  +-    --
+  kick half-sum minus L second reading g100 t01000           meas   0.0075  pred   0.0000  +-    --
+  flip average (F+U)/2 minus L second reading g100 t01000    meas  -0.0162  pred   0.0000  +-    --
+  response S = (Km-Kp)/2 g100 t01000                         meas   0.2087  pred   0.2088  +-    --
+  kick half-sum minus L second reading g100 t01250           meas  -0.0169  pred  -0.0000  +-    --
+  flip average (F+U)/2 minus L second reading g100 t01250    meas  -0.0131  pred   0.0000  +-    --
+  response S = (Km-Kp)/2 g100 t01250                         meas   0.0654  pred   0.0585  +-    --
+  kick half-sum minus L second reading g100 t02000           meas  -0.0276  pred   0.0000  +-    --
+  flip average (F+U)/2 minus L second reading g100 t02000    meas  -0.0306  pred   0.0000  +-    --
+  response S = (Km-Kp)/2 g100 t02000                         meas  -0.3115  pred  -0.3173  +-    --
+  kick half-sum minus L second reading g100 t03000           meas   0.0106  pred   0.0000  +-    --
+  flip average (F+U)/2 minus L second reading g100 t03000    meas  -0.0026  pred   0.0000  +-    --
+  response S = (Km-Kp)/2 g100 t03000                         meas   0.2400  pred   0.2347  +-    --
+  idle I minus U g100 t01000                                 meas   0.0106  pred  -0.0000  +-    --
+  idle I minus U g100 t02000                                 meas   0.0161  pred  -0.0000  +-    --
+  kick half-sum minus L second reading g150 t00500           meas   0.0066  pred  -0.0000  +-    --
+  flip average (F+U)/2 minus L second reading g150 t00500    meas   0.0144  pred   0.0000  +-    --
+  response S = (Km-Kp)/2 g150 t00500                         meas   0.0591  pred   0.0595  +-    --
+  kick half-sum minus L second reading g150 t01000           meas  -0.0063  pred   0.0000  +-    --
+  flip average (F+U)/2 minus L second reading g150 t01000    meas   0.0055  pred   0.0000  +-    --
+  response S = (Km-Kp)/2 g150 t01000                         meas  -0.0351  pred  -0.0342  +-    --
+  kick half-sum minus L second reading g150 t01250           meas  -0.0018  pred   0.0000  +-    --
+  flip average (F+U)/2 minus L second reading g150 t01250    meas  -0.0094  pred   0.0000  +-    --
+  response S = (Km-Kp)/2 g150 t01250                         meas  -0.0700  pred  -0.0632  +-    --
+  kick half-sum minus L second reading g150 t02000           meas   0.0116  pred   0.0000  +-    --
+  flip average (F+U)/2 minus L second reading g150 t02000    meas   0.0104  pred   0.0000  +-    --
+  response S = (Km-Kp)/2 g150 t02000                         meas   0.0521  pred   0.0571  +-    --
+  kick half-sum minus L second reading g150 t03000           meas  -0.0094  pred   0.0000  +-    --
+  flip average (F+U)/2 minus L second reading g150 t03000    meas  -0.0048  pred   0.0000  +-    --
+  response S = (Km-Kp)/2 g150 t03000                         meas  -0.0518  pred  -0.0612  +-    --
+  idle I minus U g150 t01000                                 meas  -0.0217  pred  -0.0000  +-    --
+  idle I minus U g150 t02000                                 meas  -0.0177  pred  -0.0000  +-    --
+  first frequency g2=1: fitted 2.3803 +- --; same fit on predictions 2.3914; model 2.3961; Z3 twin 2.5874 (distance -0.2071, -- sd)
+    twin arm Z3L: fitted 2.5960 +- --; same fit on its predictions 2.5874
+  first frequency g2=1.5: fitted 3.6965 +- --; same fit on predictions 3.7231; model 3.7236; Z3 twin 3.7859 (distance -0.0895, -- sd)
+  zero-temperature ratio g2=1: 1.0250 +- -- (same procedure on predictions 1.0200)
+  zero-temperature ratio g2=1.5: 1.0774 +- -- (same procedure on predictions 0.9864)
+    caveat: consistency check of how well the vacuum was prepared and read, not a thermometer: on a device the ratio also absorbs readout and kick errors (a 1% misread of the look shifts it by about 2%), and the two-term fit form leaves a small offset, so compare with the same procedure applied to the predicted numbers
+
+twin arms against their own predictions (max |diff| 0.0250):
+  number                                   predicted         A         B   average      diff   +-boot   spread
+  s1_g100_Z3U:A                               0.8374    0.8427    0.8329    0.8378    0.0004       --   0.0098
+  s1_g100_Z3L_t00500:second_reading           0.6557    0.6208    0.6405    0.6306   -0.0250       --   0.0197
+  s1_g100_Z3L_t00500:correlation              0.7830    0.7733    0.7713    0.7723   -0.0107       --   0.0020
+  s1_g100_Z3L_t01000:second_reading           0.3745    0.3585    0.3782    0.3684   -0.0061       --   0.0197
+  s1_g100_Z3L_t01000:correlation              0.4472    0.4443    0.4745    0.4594    0.0122       --   0.0302
+  s1_g100_Z3L_t01250:second_reading           0.3381    0.3495    0.3539    0.3517    0.0136       --   0.0045
+  s1_g100_Z3L_t01250:correlation              0.4038    0.4020    0.4082    0.4051    0.0013       --   0.0062
+  s1_g100_Z3L_t02000:second_reading           0.6988    0.7146    0.6962    0.7054    0.0066       --   0.0184
+  s1_g100_Z3L_t02000:correlation              0.8345    0.8444    0.8225    0.8335   -0.0010       --   0.0219
+  s1_g100_Z3L_t03000:second_reading           0.6102    0.6117    0.5818    0.5967   -0.0134       --   0.0299
+  s1_g100_Z3L_t03000:correlation              0.7287    0.7279    0.7127    0.7203   -0.0084       --   0.0151
+  s1_g100_Z3L_t07000:second_reading           0.7723    0.7468    0.7965    0.7717   -0.0007       --   0.0496
+  s1_g100_Z3L_t07000:correlation              0.9223    0.9249    0.9281    0.9265    0.0043       --   0.0032
+
+Z3 theories of the same form, couplings free on the stated range 0 < e <= 40, |x| <= 15 (reported, no verdict):
+  Z3 numbers compared as analysed (SPEC amendment 11.9): every step-arm number that su3analysis corrects by its reference is raw x (SU(3) reference predicted / the Z3 theory's own reference value), no value when that Z3 reference is below 0.02 in size; every other number raw
+  stage1_g100    n=16  best Z3 e=0.6206 x=+0.4710: largest |Z3 - measured| 0.0363 (s1_g100_Lstep_n02:correlation); SU(3): 0.0284; twin at the same couplings: 0.1301
+                       the same best theory with its raw numbers (no reference correction): 0.0363 (s1_g100_Lstep_n02:correlation); twin raw: 0.1301
+  stage1_g150    n=16  best Z3 e=0.8205 x=-0.3336: largest |Z3 - measured| 0.0192 (s1_g150_Ustep_n04:A); SU(3): 0.0195; twin at the same couplings: 0.0293
+                       the same best theory with its raw numbers (no reference correction): 0.0194 (s1_g150_Lstep_n04:second_reading); twin raw: 0.0293
+
+every other number (reported):
+  number                                   predicted         A         B   average      diff   +-boot   spread
+  s1_g100_U:A                                 0.8205    0.7892    0.8046    0.7969   -0.0236       --   0.0153
+  s1_g100_U:P_fin_00                          0.9089    0.8940    0.8967    0.8954   -0.0135       --   0.0027
+  s1_g100_U:P_fin_01                          0.0014    0.0006    0.0056    0.0031    0.0017       --   0.0050
+  s1_g100_U:P_fin_10                          0.0891    0.1050    0.0972    0.1011    0.0120       --   0.0078
+  s1_g100_U:P_fin_11                          0.0006    0.0004    0.0005    0.0004   -0.0002       --   0.0001
+  s1_g100_L_t00500:A                          0.6646    0.6460    0.6496    0.6478   -0.0168       --   0.0036
+  s1_g100_L_t00500:P_fin_00                   0.8195    0.8042    0.8087    0.8065   -0.0130       --   0.0045
+  s1_g100_L_t00500:P_fin_01                   0.0128    0.0188    0.0161    0.0174    0.0046       --   0.0027
+  s1_g100_L_t00500:P_fin_10                   0.1656    0.1730    0.1711    0.1720    0.0064       --   0.0019
+  s1_g100_L_t00500:P_fin_11                   0.0021    0.0040    0.0041    0.0041    0.0020       --   0.0001
+  s1_g100_L_t00500:first_reading              0.8205    0.8087    0.8101    0.8094   -0.0111       --   0.0014
+  s1_g100_L_t00500:second_given_first_plus    0.7892    0.7893    0.7861    0.7877   -0.0015       --   0.0032
+  s1_g100_L_t00500:second_given_first_minus   -0.5989   -0.7087   -0.6509   -0.6798   -0.0810       --   0.0578
+  s1_g100_L_t01000:A                          0.4136    0.3989    0.4289    0.4139    0.0003       --   0.0300
+  s1_g100_L_t01000:P_fin_00                   0.6800    0.6719    0.6913    0.6816    0.0015       --   0.0193
+  s1_g100_L_t01000:P_fin_01                   0.0268    0.0275    0.0232    0.0253   -0.0014       --   0.0043
+  s1_g100_L_t01000:P_fin_10                   0.2814    0.2871    0.2729    0.2800   -0.0014       --   0.0142
+  s1_g100_L_t01000:P_fin_11                   0.0118    0.0135    0.0127    0.0131    0.0013       --   0.0008
+  s1_g100_L_t01000:first_reading              0.8205    0.8107    0.8460    0.8284    0.0079       --   0.0353
+  s1_g100_L_t01000:second_given_first_plus    0.4786    0.4702    0.4879    0.4791    0.0004       --   0.0177
+  s1_g100_L_t01000:second_given_first_minus   -0.2457   -0.2836   -0.2789   -0.2812   -0.0355       --   0.0046
+  s1_g100_L_t01250:A                          0.3222    0.3263    0.3195    0.3229    0.0007       --   0.0068
+  s1_g100_L_t01250:P_fin_00                   0.6455    0.6461    0.6465    0.6463    0.0008       --   0.0004
+  s1_g100_L_t01250:P_fin_01                   0.0156    0.0170    0.0132    0.0151   -0.0005       --   0.0038
+  s1_g100_L_t01250:P_fin_10                   0.3271    0.3215    0.3303    0.3259   -0.0012       --   0.0088
+  s1_g100_L_t01250:P_fin_11                   0.0118    0.0153    0.0100    0.0127    0.0009       --   0.0054
+  s1_g100_L_t01250:first_reading              0.8205    0.8056    0.8203    0.8130   -0.0075       --   0.0147
+  s1_g100_L_t01250:second_given_first_plus    0.3793    0.3725    0.3766    0.3746   -0.0047       --   0.0041
+  s1_g100_L_t01250:second_given_first_minus   -0.2567   -0.1032   -0.2596   -0.1814    0.0754       --   0.1564
+  s1_g100_L_t02000:A                          0.5898    0.6006    0.6101    0.6054    0.0156       --   0.0095
+  s1_g100_L_t02000:P_fin_00                   0.7875    0.7931    0.7981    0.7956    0.0081       --   0.0050
+  s1_g100_L_t02000:P_fin_01                   0.0074    0.0072    0.0070    0.0071   -0.0003       --   0.0002
+  s1_g100_L_t02000:P_fin_10                   0.2014    0.1958    0.1893    0.1925   -0.0089       --   0.0064
+  s1_g100_L_t02000:P_fin_11                   0.0037    0.0039    0.0056    0.0048    0.0011       --   0.0017
+  s1_g100_L_t02000:first_reading              0.8205    0.8281    0.8614    0.8448    0.0243       --   0.0333
+  s1_g100_L_t02000:second_given_first_plus    0.7132    0.7177    0.7024    0.7101   -0.0032       --   0.0152
+  s1_g100_L_t02000:second_given_first_minus   -0.6616   -0.6447   -0.6296   -0.6371    0.0245       --   0.0151
+  s1_g100_L_t03000:A                          0.7414    0.7095    0.7306    0.7201   -0.0213       --   0.0211
+  s1_g100_L_t03000:P_fin_00                   0.8571    0.8443    0.8520    0.8482   -0.0089       --   0.0076
+  s1_g100_L_t03000:P_fin_01                   0.0136    0.0104    0.0133    0.0119   -0.0018       --   0.0029
+  s1_g100_L_t03000:P_fin_10                   0.1225    0.1344    0.1263    0.1304    0.0078       --   0.0081
+  s1_g100_L_t03000:P_fin_11                   0.0068    0.0108    0.0084    0.0096    0.0028       --   0.0025
+  s1_g100_L_t03000:first_reading              0.8205    0.8210    0.8060    0.8135   -0.0070       --   0.0150
+  s1_g100_L_t03000:second_given_first_plus    0.8868    0.8568    0.8836    0.8702   -0.0166       --   0.0268
+  s1_g100_L_t03000:second_given_first_minus   -0.7326   -0.7883   -0.6932   -0.7407   -0.0082       --   0.0951
+  s1_g100_L_t07000:A                          0.4244    0.3938    0.3965    0.3952   -0.0293       --   0.0026
+  s1_g100_L_t07000:P_fin_00                   0.7101    0.6947    0.6928    0.6937   -0.0163       --   0.0020
+  s1_g100_L_t07000:P_fin_01                   0.0021    0.0022    0.0055    0.0038    0.0017       --   0.0033
+  s1_g100_L_t07000:P_fin_10                   0.2873    0.3017    0.2992    0.3004    0.0132       --   0.0026
+  s1_g100_L_t07000:P_fin_11                   0.0005    0.0013    0.0026    0.0020    0.0015       --   0.0013
+  s1_g100_L_t07000:first_reading              0.8205    0.8005    0.8039    0.8022   -0.0183       --   0.0034
+  s1_g100_L_t07000:second_reading             0.4244    0.3938    0.3965    0.3952   -0.0293       --   0.0026
+  s1_g100_L_t07000:correlation                0.5160    0.4866    0.4767    0.4816   -0.0344       --   0.0100
+  s1_g100_L_t07000:second_given_first_plus    0.5166    0.4890    0.4840    0.4865   -0.0301       --   0.0050
+  s1_g100_L_t07000:second_given_first_minus   -0.5101   -0.4651   -0.4090   -0.4370    0.0731       --   0.0561
+  s1_g100_Ustep_n02:P_fin_00                  0.9087    0.8595    0.8357    0.8476   -0.0610       --   0.0238
+  s1_g100_Ustep_n02:P_fin_01                  0.0015    0.0235    0.0408    0.0321    0.0306       --   0.0173
+  s1_g100_Ustep_n02:P_fin_10                  0.0891    0.1040    0.1073    0.1056    0.0165       --   0.0032
+  s1_g100_Ustep_n02:P_fin_11                  0.0007    0.0130    0.0163    0.0146    0.0139       --   0.0033
+  s1_g100_Ustep_n04:P_fin_00                  0.9078    0.8317    0.8164    0.8240   -0.0838       --   0.0153
+  s1_g100_Ustep_n04:P_fin_01                  0.0015    0.0392    0.0479    0.0436    0.0421       --   0.0087
+  s1_g100_Ustep_n04:P_fin_10                  0.0900    0.1066    0.1109    0.1087    0.0187       --   0.0043
+  s1_g100_Ustep_n04:P_fin_11                  0.0007    0.0225    0.0248    0.0237    0.0230       --   0.0023
+  s1_g100_Ustep_n08:A                         0.8182    0.7935    0.8136    0.8036   -0.0146       --   0.0201
+  s1_g100_Ustep_n08:P_fin_00                  0.9076    0.7588    0.7153    0.7370   -0.1705       --   0.0435
+  s1_g100_Ustep_n08:P_fin_01                  0.0015    0.0526    0.0847    0.0687    0.0671       --   0.0321
+  s1_g100_Ustep_n08:P_fin_10                  0.0902    0.1431    0.1358    0.1394    0.0493       --   0.0073
+  s1_g100_Ustep_n08:P_fin_11                  0.0007    0.0455    0.0642    0.0549    0.0541       --   0.0187
+  s1_g100_Ustep_n12:A                         0.8206    0.7821    0.8541    0.8181   -0.0025       --   0.0720
+  s1_g100_Ustep_n12:P_fin_00                  0.9089    0.6859    0.6431    0.6645   -0.2444       --   0.0427
+  s1_g100_Ustep_n12:P_fin_01                  0.0014    0.0811    0.1143    0.0977    0.0963       --   0.0332
+  s1_g100_Ustep_n12:P_fin_10                  0.0890    0.1522    0.1605    0.1563    0.0673       --   0.0083
+  s1_g100_Ustep_n12:P_fin_11                  0.0007    0.0808    0.0820    0.0814    0.0807       --   0.0012
+  s1_g100_Lstep_n02:A                         0.7119    0.6571    0.6942    0.6756   -0.0363       --   0.0371
+  s1_g100_Lstep_n02:P_fin_00                  0.8474    0.8068    0.8123    0.8096   -0.0378       --   0.0055
+  s1_g100_Lstep_n02:P_fin_01                  0.0085    0.0217    0.0348    0.0282    0.0197       --   0.0131
+  s1_g100_Lstep_n02:P_fin_10                  0.1426    0.1547    0.1397    0.1472    0.0046       --   0.0150
+  s1_g100_Lstep_n02:P_fin_11                  0.0014    0.0168    0.0132    0.0150    0.0135       --   0.0036
+  s1_g100_Lstep_n02:first_reading             0.8205    0.8005    0.8357    0.8181   -0.0024       --   0.0352
+  s1_g100_Lstep_n02:second_given_first_plus    0.8520    0.7813    0.8160    0.7986   -0.0534       --   0.0347
+  s1_g100_Lstep_n02:second_given_first_minus   -0.7092   -0.4637   -0.6670   -0.5654    0.1438       --   0.2033
+  s1_g100_Lstep_n04:A                         0.5101    0.4544    0.4370    0.4457   -0.0645       --   0.0174
+  s1_g100_Lstep_n04:P_fin_00                  0.7279    0.6674    0.6522    0.6598   -0.0681       --   0.0152
+  s1_g100_Lstep_n04:P_fin_01                  0.0271    0.0598    0.0663    0.0630    0.0359       --   0.0065
+  s1_g100_Lstep_n04:P_fin_10                  0.2370    0.2369    0.2287    0.2328   -0.0043       --   0.0083
+  s1_g100_Lstep_n04:P_fin_11                  0.0079    0.0359    0.0529    0.0444    0.0365       --   0.0170
+  s1_g100_Lstep_n04:first_reading             0.8205    0.8138    0.8316    0.8227    0.0022       --   0.0178
+  s1_g100_Lstep_n04:second_given_first_plus    0.5911    0.5273    0.5064    0.5168   -0.0743       --   0.0209
+  s1_g100_Lstep_n04:second_given_first_minus   -0.3108   -0.2561   -0.3180   -0.2871    0.0237       --   0.0619
+  s1_g100_Lstep_n08:A                         0.3444    0.3031    0.2678    0.2855   -0.0589       --   0.0352
+  s1_g100_Lstep_n08:P_fin_00                  0.6699    0.5869    0.5470    0.5669   -0.1030       --   0.0399
+  s1_g100_Lstep_n08:P_fin_01                  0.0023    0.0647    0.0870    0.0758    0.0735       --   0.0223
+  s1_g100_Lstep_n08:P_fin_10                  0.3253    0.2993    0.3021    0.3007   -0.0246       --   0.0028
+  s1_g100_Lstep_n08:P_fin_11                  0.0025    0.0492    0.0640    0.0566    0.0541       --   0.0148
+  s1_g100_Lstep_n08:first_reading             0.8205    0.8322    0.8214    0.8268    0.0063       --   0.0109
+  s1_g100_Lstep_n08:second_reading            0.3444    0.3874    0.3817    0.3845    0.0402       --   0.0056
+  s1_g100_Lstep_n08:correlation               0.4176    0.4494    0.4549    0.4522    0.0346       --   0.0055
+  s1_g100_Lstep_n08:second_given_first_plus    0.4185    0.3561    0.3217    0.3389   -0.0797       --   0.0344
+  s1_g100_Lstep_n08:second_given_first_minus   -0.4078   -0.2761   -0.2810   -0.2785    0.1293       --   0.0049
+  s1_g100_Lstep_n12:A                         0.7987    0.5250    0.4694    0.4972   -0.3015       --   0.0556
+  s1_g100_Lstep_n12:P_fin_00                  0.8868    0.6747    0.6096    0.6422   -0.2446       --   0.0651
+  s1_g100_Lstep_n12:P_fin_01                  0.0125    0.0877    0.1251    0.1064    0.0939       --   0.0373
+  s1_g100_Lstep_n12:P_fin_10                  0.0899    0.1522    0.1642    0.1582    0.0684       --   0.0120
+  s1_g100_Lstep_n12:P_fin_11                  0.0108    0.0853    0.1011    0.0932    0.0824       --   0.0158
+  s1_g100_Lstep_n12:first_reading             0.8205    0.8138    0.8316    0.8227    0.0022       --   0.0178
+  s1_g100_Lstep_n12:second_reading            0.7987    0.8127    0.7553    0.7840   -0.0147       --   0.0574
+  s1_g100_Lstep_n12:correlation               0.9397    0.9063    0.8832    0.8948   -0.0449       --   0.0231
+  s1_g100_Lstep_n12:second_given_first_plus    0.9549    0.6197    0.5355    0.5776   -0.3773       --   0.0842
+  s1_g100_Lstep_n12:second_given_first_minus   -0.7854   -0.3976   -0.2500   -0.3238    0.4615       --   0.1476
+  s1_g100_refU_n02:A                          0.8205    0.7741    0.7762    0.7751   -0.0453       --   0.0021
+  s1_g100_refU_n02:P_fin_00                   0.9089    0.8687    0.8494    0.8591   -0.0498       --   0.0192
+  s1_g100_refU_n02:P_fin_01                   0.0014    0.0184    0.0387    0.0285    0.0272       --   0.0203
+  s1_g100_refU_n02:P_fin_10                   0.0891    0.0999    0.0955    0.0977    0.0086       --   0.0044
+  s1_g100_refU_n02:P_fin_11                   0.0006    0.0130    0.0164    0.0147    0.0140       --   0.0033
+  s1_g100_refU_n04:A                          0.8205    0.7287    0.6962    0.7124   -0.1080       --   0.0325
+  s1_g100_refU_n04:P_fin_00                   0.9089    0.8271    0.7889    0.8080   -0.1008       --   0.0382
+  s1_g100_refU_n04:P_fin_01                   0.0014    0.0372    0.0592    0.0482    0.0468       --   0.0220
+  s1_g100_refU_n04:P_fin_10                   0.0891    0.1081    0.1212    0.1146    0.0255       --   0.0131
+  s1_g100_refU_n04:P_fin_11                   0.0006    0.0276    0.0307    0.0291    0.0285       --   0.0031
+  s1_g100_refU_n08:A                          0.8205    0.6440    0.6051    0.6245   -0.1960       --   0.0389
+  s1_g100_refU_n08:P_fin_00                   0.9089    0.7557    0.7158    0.7358   -0.1731       --   0.0399
+  s1_g100_refU_n08:P_fin_01                   0.0014    0.0663    0.0867    0.0765    0.0751       --   0.0205
+  s1_g100_refU_n08:P_fin_10                   0.0891    0.1248    0.1348    0.1298    0.0407       --   0.0099
+  s1_g100_refU_n08:P_fin_11                   0.0006    0.0532    0.0627    0.0579    0.0573       --   0.0095
+  s1_g100_refU_n12:A                          0.8205    0.5603    0.4947    0.5275   -0.2930       --   0.0656
+  s1_g100_refU_n12:P_fin_00                   0.9089    0.6893    0.6233    0.6563   -0.2526       --   0.0660
+  s1_g100_refU_n12:P_fin_01                   0.0014    0.0908    0.1240    0.1074    0.1061       --   0.0332
+  s1_g100_refU_n12:P_fin_10                   0.0891    0.1543    0.1606    0.1575    0.0683       --   0.0063
+  s1_g100_refU_n12:P_fin_11                   0.0006    0.0656    0.0920    0.0788    0.0782       --   0.0265
+  s1_g100_refL_n02:A                          0.8205    0.7741    0.7934    0.7837   -0.0367       --   0.0193
+  s1_g100_refL_n02:P_fin_00                   0.9089    0.8672    0.8688    0.8680   -0.0409       --   0.0016
+  s1_g100_refL_n02:P_fin_01                   0.0014    0.0199    0.0279    0.0239    0.0225       --   0.0081
+  s1_g100_refL_n02:P_fin_10                   0.0891    0.0979    0.0868    0.0924    0.0032       --   0.0111
+  s1_g100_refL_n02:P_fin_11                   0.0006    0.0151    0.0165    0.0158    0.0151       --   0.0014
+  s1_g100_refL_n02:first_reading              0.8205    0.8230    0.8573    0.8402    0.0197       --   0.0343
+  s1_g100_refL_n02:second_reading             0.8205    0.7741    0.7934    0.7837   -0.0367       --   0.0193
+  s1_g100_refL_n02:correlation                1.0000    0.9228    0.9468    0.9348   -0.0652       --   0.0240
+  s1_g100_refL_n02:second_given_first_plus    1.0000    0.9308    0.9370    0.9339   -0.0661       --   0.0061
+  s1_g100_refL_n02:second_given_first_minus   -1.0000   -0.8405   -1.0748   -0.9576    0.0424       --   0.2342
+  s1_g100_refL_n04:A                          0.8205    0.7247    0.6992    0.7120   -0.1085       --   0.0254
+  s1_g100_refL_n04:P_fin_00                   0.9089    0.8231    0.7843    0.8037   -0.1052       --   0.0388
+  s1_g100_refL_n04:P_fin_01                   0.0014    0.0392    0.0653    0.0523    0.0509       --   0.0260
+  s1_g100_refL_n04:P_fin_10                   0.0891    0.1101    0.1268    0.1185    0.0294       --   0.0167
+  s1_g100_refL_n04:P_fin_11                   0.0006    0.0276    0.0236    0.0256    0.0249       --   0.0040
+  s1_g100_refL_n04:first_reading              0.8205    0.8128    0.8101    0.8114   -0.0091       --   0.0027
+  s1_g100_refL_n04:second_reading             0.8205    0.7247    0.6992    0.7120   -0.1085       --   0.0254
+  s1_g100_refL_n04:correlation                1.0000    0.8868    0.8536    0.8702   -0.1298       --   0.0332
+  s1_g100_refL_n04:second_given_first_plus    1.0000    0.8889    0.8579    0.8734   -0.1266       --   0.0310
+  s1_g100_refL_n04:second_given_first_minus   -1.0000   -0.8659   -0.8125   -0.8392    0.1608       --   0.0534
+  s1_g100_refL_n08:A                          0.8205    0.6420    0.5757    0.6088   -0.2117       --   0.0663
+  s1_g100_refL_n08:P_fin_00                   0.9089    0.7587    0.6894    0.7240   -0.1848       --   0.0694
+  s1_g100_refL_n08:P_fin_01                   0.0014    0.0622    0.0985    0.0804    0.0790       --   0.0363
+  s1_g100_refL_n08:P_fin_10                   0.0891    0.1345    0.1491    0.1418    0.0527       --   0.0146
+  s1_g100_refL_n08:P_fin_11                   0.0006    0.0445    0.0630    0.0538    0.0531       --   0.0185
+  s1_g100_refL_n08:first_reading              0.8205    0.8169    0.8142    0.8155   -0.0050       --   0.0027
+  s1_g100_refL_n08:second_reading             0.8205    0.6420    0.5757    0.6088   -0.2117       --   0.0663
+  s1_g100_refL_n08:correlation                1.0000    0.7774    0.6991    0.7383   -0.2617       --   0.0784
+  s1_g100_refL_n08:second_given_first_plus    1.0000    0.7812    0.7027    0.7420   -0.2580       --   0.0785
+  s1_g100_refL_n08:second_given_first_minus   -1.0000   -0.7398   -0.6639   -0.7019    0.2981       --   0.0759
+  s1_g100_refL_n12:A                          0.8205    0.5300    0.5099    0.5199   -0.3005       --   0.0201
+  s1_g100_refL_n12:P_fin_00                   0.9089    0.6787    0.6238    0.6513   -0.2576       --   0.0550
+  s1_g100_refL_n12:P_fin_01                   0.0014    0.0863    0.1312    0.1087    0.1074       --   0.0449
+  s1_g100_refL_n12:P_fin_10                   0.0891    0.1598    0.1657    0.1628    0.0737       --   0.0059
+  s1_g100_refL_n12:P_fin_11                   0.0006    0.0752    0.0793    0.0773    0.0766       --   0.0042
+  s1_g100_refL_n12:first_reading              0.8205    0.7985    0.7977    0.7981   -0.0224       --   0.0007
+  s1_g100_refL_n12:second_reading             0.8205    0.5300    0.5099    0.5199   -0.3005       --   0.0201
+  s1_g100_refL_n12:correlation                1.0000    0.6609    0.5791    0.6200   -0.3800       --   0.0818
+  s1_g100_refL_n12:second_given_first_plus    1.0000    0.6622    0.6057    0.6340   -0.3660       --   0.0564
+  s1_g100_refL_n12:second_given_first_minus   -1.0000   -0.6496   -0.3423   -0.4959    0.5041       --   0.3074
+  s1_g100_Kp_t00500:A                         0.3729    0.3656    0.3701    0.3679   -0.0050       --   0.0045
+  s1_g100_Kp_t00500:P_fin_00                  0.6700    0.6673    0.6643    0.6658   -0.0042       --   0.0031
+  s1_g100_Kp_t00500:P_fin_01                  0.0164    0.0155    0.0208    0.0181    0.0017       --   0.0053
+  s1_g100_Kp_t00500:P_fin_10                  0.3104    0.3104    0.3105    0.3104    0.0001       --   0.0001
+  s1_g100_Kp_t00500:P_fin_11                  0.0032    0.0068    0.0044    0.0056    0.0024       --   0.0024
+  s1_g100_Kp_t01000:A                         0.2049    0.2204    0.2051    0.2127    0.0079       --   0.0153
+  s1_g100_Kp_t01000:P_fin_00                  0.5725    0.5715    0.5692    0.5704   -0.0022       --   0.0023
+  s1_g100_Kp_t01000:P_fin_01                  0.0299    0.0386    0.0333    0.0360    0.0061       --   0.0053
+  s1_g100_Kp_t01000:P_fin_10                  0.3834    0.3708    0.3808    0.3758   -0.0076       --   0.0101
+  s1_g100_Kp_t01000:P_fin_11                  0.0142    0.0190    0.0166    0.0178    0.0036       --   0.0024
+  s1_g100_Kp_t01250:A                         0.2637    0.2315    0.2496    0.2405   -0.0231       --   0.0182
+  s1_g100_Kp_t01250:P_fin_00                  0.6191    0.5984    0.6140    0.6062   -0.0129       --   0.0156
+  s1_g100_Kp_t01250:P_fin_01                  0.0127    0.0173    0.0108    0.0141    0.0014       --   0.0065
+  s1_g100_Kp_t01250:P_fin_10                  0.3573    0.3743    0.3608    0.3675    0.0102       --   0.0135
+  s1_g100_Kp_t01250:P_fin_11                  0.0109    0.0100    0.0144    0.0122    0.0013       --   0.0044
+  s1_g100_Kp_t02000:A                         0.9071    0.8941    0.8846    0.8893   -0.0177       --   0.0095
+  s1_g100_Kp_t02000:P_fin_00                  0.9488    0.9412    0.9374    0.9393   -0.0095       --   0.0038
+  s1_g100_Kp_t02000:P_fin_01                  0.0048    0.0059    0.0049    0.0054    0.0006       --   0.0010
+  s1_g100_Kp_t02000:P_fin_10                  0.0431    0.0472    0.0545    0.0508    0.0077       --   0.0073
+  s1_g100_Kp_t02000:P_fin_11                  0.0033    0.0058    0.0032    0.0045    0.0012       --   0.0026
+  s1_g100_Kp_t03000:A                         0.5068    0.4957    0.4856    0.4906   -0.0161       --   0.0101
+  s1_g100_Kp_t03000:P_fin_00                  0.7338    0.7287    0.7197    0.7242   -0.0096       --   0.0090
+  s1_g100_Kp_t03000:P_fin_01                  0.0196    0.0191    0.0231    0.0211    0.0015       --   0.0039
+  s1_g100_Kp_t03000:P_fin_10                  0.2372    0.2404    0.2470    0.2437    0.0065       --   0.0065
+  s1_g100_Kp_t03000:P_fin_11                  0.0094    0.0117    0.0103    0.0110    0.0016       --   0.0015
+  s1_g100_Km_t00500:A                         0.9564    0.9365    0.9595    0.9480   -0.0084       --   0.0230
+  s1_g100_Km_t00500:P_fin_00                  0.9690    0.9594    0.9618    0.9606   -0.0083       --   0.0024
+  s1_g100_Km_t00500:P_fin_01                  0.0092    0.0088    0.0179    0.0134    0.0041       --   0.0091
+  s1_g100_Km_t00500:P_fin_10                  0.0209    0.0269    0.0185    0.0227    0.0018       --   0.0084
+  s1_g100_Km_t00500:P_fin_11                  0.0009    0.0049    0.0017    0.0033    0.0024       --   0.0031
+  s1_g100_Km_t01000:A                         0.6224    0.6319    0.6284    0.6301    0.0077       --   0.0035
+  s1_g100_Km_t01000:P_fin_00                  0.7876    0.7946    0.7838    0.7892    0.0017       --   0.0108
+  s1_g100_Km_t01000:P_fin_01                  0.0236    0.0213    0.0304    0.0258    0.0022       --   0.0091
+  s1_g100_Km_t01000:P_fin_10                  0.1795    0.1730    0.1768    0.1749   -0.0046       --   0.0038
+  s1_g100_Km_t01000:P_fin_11                  0.0093    0.0111    0.0090    0.0100    0.0007       --   0.0021
+  s1_g100_Km_t01250:A                         0.3807    0.3767    0.3661    0.3714   -0.0093       --   0.0106
+  s1_g100_Km_t01250:P_fin_00                  0.6719    0.6638    0.6612    0.6625   -0.0093       --   0.0026
+  s1_g100_Km_t01250:P_fin_01                  0.0185    0.0245    0.0218    0.0232    0.0047       --   0.0027
+  s1_g100_Km_t01250:P_fin_10                  0.2969    0.2992    0.3085    0.3039    0.0070       --   0.0092
+  s1_g100_Km_t01250:P_fin_11                  0.0127    0.0124    0.0085    0.0104   -0.0023       --   0.0039
+  s1_g100_Km_t02000:A                         0.2725    0.2789    0.2537    0.2663   -0.0063       --   0.0252
+  s1_g100_Km_t02000:P_fin_00                  0.6262    0.6293    0.6170    0.6232   -0.0031       --   0.0123
+  s1_g100_Km_t02000:P_fin_01                  0.0101    0.0101    0.0098    0.0100   -0.0001       --   0.0003
+  s1_g100_Km_t02000:P_fin_10                  0.3597    0.3555    0.3669    0.3612    0.0015       --   0.0114
+  s1_g100_Km_t02000:P_fin_11                  0.0040    0.0051    0.0063    0.0057    0.0017       --   0.0012
+  s1_g100_Km_t03000:A                         0.9761    0.9657    0.9757    0.9707   -0.0054       --   0.0100
+  s1_g100_Km_t03000:P_fin_00                  0.9803    0.9762    0.9756    0.9759   -0.0045       --   0.0006
+  s1_g100_Km_t03000:P_fin_01                  0.0077    0.0067    0.0123    0.0095    0.0018       --   0.0056
+  s1_g100_Km_t03000:P_fin_10                  0.0079    0.0127    0.0068    0.0097    0.0019       --   0.0059
+  s1_g100_Km_t03000:P_fin_11                  0.0041    0.0044    0.0054    0.0049    0.0008       --   0.0009
+  s1_g100_Q_t00500:A                          0.7901    0.7902    0.7904    0.7903    0.0002       --   0.0002
+  s1_g100_Q_t00500:P_fin_00                   0.8924    0.8910    0.8886    0.8898   -0.0026       --   0.0024
+  s1_g100_Q_t00500:P_fin_01                   0.0027    0.0041    0.0066    0.0054    0.0027       --   0.0025
+  s1_g100_Q_t00500:P_fin_10                   0.1036    0.1019    0.0998    0.1009   -0.0028       --   0.0021
+  s1_g100_Q_t00500:P_fin_11                   0.0013    0.0029    0.0050    0.0040    0.0027       --   0.0021
+  s1_g100_Q_t01000:A                          0.4550    0.4493    0.4562    0.4528   -0.0022       --   0.0069
+  s1_g100_Q_t01000:P_fin_00                   0.7150    0.7084    0.7136    0.7110   -0.0040       --   0.0052
+  s1_g100_Q_t01000:P_fin_01                   0.0125    0.0162    0.0145    0.0154    0.0029       --   0.0018
+  s1_g100_Q_t01000:P_fin_10                   0.2669    0.2708    0.2616    0.2662   -0.0006       --   0.0092
+  s1_g100_Q_t01000:P_fin_11                   0.0057    0.0045    0.0103    0.0074    0.0017       --   0.0058
+  s1_g100_Q_t01250:A                          0.3663    0.3727    0.3549    0.3638   -0.0025       --   0.0177
+  s1_g100_Q_t01250:P_fin_00                   0.6724    0.6765    0.6673    0.6719   -0.0005       --   0.0091
+  s1_g100_Q_t01250:P_fin_01                   0.0107    0.0099    0.0101    0.0100   -0.0007       --   0.0003
+  s1_g100_Q_t01250:P_fin_10                   0.3121    0.3073    0.3160    0.3117   -0.0004       --   0.0087
+  s1_g100_Q_t01250:P_fin_11                   0.0048    0.0063    0.0065    0.0064    0.0017       --   0.0002
+  s1_g100_Q_t02000:A                          0.7065    0.6873    0.7235    0.7054   -0.0010       --   0.0362
+  s1_g100_Q_t02000:P_fin_00                   0.8487    0.8408    0.8576    0.8492    0.0005       --   0.0168
+  s1_g100_Q_t02000:P_fin_01                   0.0046    0.0029    0.0042    0.0036   -0.0010       --   0.0013
+  s1_g100_Q_t02000:P_fin_10                   0.1446    0.1532    0.1359    0.1445   -0.0001       --   0.0173
+  s1_g100_Q_t02000:P_fin_11                   0.0021    0.0032    0.0023    0.0028    0.0006       --   0.0008
+  s1_g100_Q_t03000:A                          0.8819    0.8860    0.8866    0.8863    0.0045       --   0.0006
+  s1_g100_Q_t03000:P_fin_00                   0.9365    0.9381    0.9374    0.9378    0.0013       --   0.0007
+  s1_g100_Q_t03000:P_fin_01                   0.0044    0.0049    0.0059    0.0054    0.0010       --   0.0010
+  s1_g100_Q_t03000:P_fin_10                   0.0571    0.0528    0.0535    0.0531   -0.0040       --   0.0007
+  s1_g100_Q_t03000:P_fin_11                   0.0019    0.0042    0.0032    0.0037    0.0018       --   0.0010
+  s1_g100_F_t00500:A                          0.5087    0.5008    0.5372    0.5190    0.0102       --   0.0365
+  s1_g100_F_t00500:P_fin_00                   0.7301    0.7251    0.7390    0.7321    0.0020       --   0.0139
+  s1_g100_F_t00500:P_fin_01                   0.0243    0.0252    0.0296    0.0274    0.0031       --   0.0043
+  s1_g100_F_t00500:P_fin_10                   0.2422    0.2450    0.2266    0.2358   -0.0063       --   0.0184
+  s1_g100_F_t00500:P_fin_11                   0.0035    0.0046    0.0047    0.0047    0.0012       --   0.0001
+  s1_g100_F_t01000:A                          0.0068   -0.0207    0.0177   -0.0015   -0.0082       --   0.0384
+  s1_g100_F_t01000:P_fin_00                   0.4512    0.4438    0.4547    0.4493   -0.0020       --   0.0110
+  s1_g100_F_t01000:P_fin_01                   0.0522    0.0459    0.0541    0.0500   -0.0022       --   0.0082
+  s1_g100_F_t01000:P_fin_10                   0.4737    0.4849    0.4746    0.4797    0.0060       --   0.0103
+  s1_g100_F_t01000:P_fin_11                   0.0229    0.0255    0.0165    0.0210   -0.0019       --   0.0089
+  s1_g100_F_t01250:A                         -0.1761   -0.1730   -0.1818   -0.1774   -0.0013       --   0.0088
+  s1_g100_F_t01250:P_fin_00                   0.3821    0.3850    0.3805    0.3827    0.0007       --   0.0044
+  s1_g100_F_t01250:P_fin_01                   0.0299    0.0286    0.0286    0.0286   -0.0013       --   0.0000
+  s1_g100_F_t01250:P_fin_10                   0.5651    0.5670    0.5644    0.5657    0.0006       --   0.0025
+  s1_g100_F_t01250:P_fin_11                   0.0230    0.0195    0.0265    0.0230    0.0000       --   0.0069
+  s1_g100_F_t02000:A                          0.3591    0.3585    0.3468    0.3527   -0.0064       --   0.0117
+  s1_g100_F_t02000:P_fin_00                   0.6661    0.6608    0.6552    0.6580   -0.0081       --   0.0056
+  s1_g100_F_t02000:P_fin_01                   0.0135    0.0185    0.0183    0.0184    0.0049       --   0.0002
+  s1_g100_F_t02000:P_fin_10                   0.3137    0.3099    0.3136    0.3117   -0.0020       --   0.0037
+  s1_g100_F_t02000:P_fin_11                   0.0067    0.0109    0.0130    0.0119    0.0053       --   0.0022
+  s1_g100_F_t03000:A                          0.6624    0.6480    0.6284    0.6382   -0.0242       --   0.0197
+  s1_g100_F_t03000:P_fin_00                   0.8053    0.7962    0.7803    0.7882   -0.0171       --   0.0159
+  s1_g100_F_t03000:P_fin_01                   0.0259    0.0278    0.0339    0.0309    0.0050       --   0.0061
+  s1_g100_F_t03000:P_fin_10                   0.1559    0.1603    0.1687    0.1645    0.0086       --   0.0084
+  s1_g100_F_t03000:P_fin_11                   0.0129    0.0157    0.0171    0.0164    0.0035       --   0.0014
+  s1_g100_I_t01000:A                          0.8205    0.8124    0.8025    0.8075   -0.0130       --   0.0099
+  s1_g100_I_t01000:P_fin_00                   0.9089    0.9036    0.8937    0.8987   -0.0102       --   0.0100
+  s1_g100_I_t01000:P_fin_01                   0.0014    0.0026    0.0076    0.0051    0.0037       --   0.0050
+  s1_g100_I_t01000:P_fin_10                   0.0891    0.0913    0.0952    0.0933    0.0041       --   0.0039
+  s1_g100_I_t01000:P_fin_11                   0.0006    0.0025    0.0035    0.0030    0.0024       --   0.0010
+  s1_g100_I_t02000:A                          0.8205    0.8195    0.8066    0.8130   -0.0075       --   0.0129
+  s1_g100_I_t02000:P_fin_00                   0.9089    0.9067    0.9018    0.9042   -0.0046       --   0.0049
+  s1_g100_I_t02000:P_fin_01                   0.0014    0.0031    0.0015    0.0023    0.0009       --   0.0016
+  s1_g100_I_t02000:P_fin_10                   0.0891    0.0898    0.0931    0.0915    0.0023       --   0.0034
+  s1_g100_I_t02000:P_fin_11                   0.0006    0.0005    0.0036    0.0020    0.0014       --   0.0031
+  s1_g150_U:A                                 0.9678    0.9738    0.9646    0.9692    0.0013       --   0.0092
+  s1_g150_U:P_fin_00                          0.9839    0.9848    0.9806    0.9827   -0.0012       --   0.0041
+  s1_g150_U:P_fin_01                          0.0000    0.0021    0.0016    0.0019    0.0018       --   0.0005
+  s1_g150_U:P_fin_10                          0.0161    0.0127    0.0158    0.0143   -0.0018       --   0.0031
+  s1_g150_U:P_fin_11                          0.0000    0.0004    0.0019    0.0012    0.0011       --   0.0015
+  s1_g150_L_t00500:A                          0.8910    0.8860    0.8694    0.8777   -0.0133       --   0.0167
+  s1_g150_L_t00500:P_fin_00                   0.9445    0.9396    0.9344    0.9370   -0.0075       --   0.0053
+  s1_g150_L_t00500:P_fin_01                   0.0011    0.0034    0.0003    0.0019    0.0008       --   0.0031
+  s1_g150_L_t00500:P_fin_10                   0.0543    0.0568    0.0626    0.0597    0.0055       --   0.0058
+  s1_g150_L_t00500:P_fin_11                   0.0002    0.0002    0.0027    0.0014    0.0012       --   0.0025
+  s1_g150_L_t00500:first_reading              0.9678    0.9540    0.9815    0.9677   -0.0001       --   0.0276
+  s1_g150_L_t00500:second_given_first_plus    0.9196    0.9156    0.8971    0.9063   -0.0133       --   0.0185
+  s1_g150_L_t00500:second_given_first_minus   -0.8569   -0.3682   -2.1037   -1.2359   -0.3791       --   1.7355
+  s1_g150_L_t01000:A                          0.8559    0.8517    0.8491    0.8504   -0.0055       --   0.0026
+  s1_g150_L_t01000:P_fin_00                   0.9277    0.9265    0.9191    0.9228   -0.0049       --   0.0074
+  s1_g150_L_t01000:P_fin_01                   0.0003   -0.0006    0.0055    0.0024    0.0021       --   0.0061
+  s1_g150_L_t01000:P_fin_10                   0.0719    0.0725    0.0728    0.0727    0.0008       --   0.0003
+  s1_g150_L_t01000:P_fin_11                   0.0002    0.0016    0.0026    0.0021    0.0019       --   0.0010
+  s1_g150_L_t01000:first_reading              0.9678    0.9724    0.9692    0.9708    0.0030       --   0.0032
+  s1_g150_L_t01000:second_given_first_plus    0.8841    0.8792    0.8776    0.8784   -0.0057       --   0.0016
+  s1_g150_L_t01000:second_given_first_minus   -0.8683   -1.1077   -0.9694   -1.0385   -0.1702       --   0.1382
+  s1_g150_L_t01250:A                          0.9032    0.8830    0.9058    0.8944   -0.0088       --   0.0228
+  s1_g150_L_t01250:P_fin_00                   0.9515    0.9376    0.9506    0.9441   -0.0074       --   0.0130
+  s1_g150_L_t01250:P_fin_01                   0.0001    0.0039    0.0023    0.0031    0.0030       --   0.0016
+  s1_g150_L_t01250:P_fin_10                   0.0484    0.0538    0.0453    0.0496    0.0012       --   0.0084
+  s1_g150_L_t01250:P_fin_11                   0.0000    0.0047    0.0018    0.0032    0.0032       --   0.0030
+  s1_g150_L_t01250:first_reading              0.9678    0.9744    0.9641    0.9692    0.0014       --   0.0104
+  s1_g150_L_t01250:second_given_first_plus    0.9332    0.9103    0.9359    0.9231   -0.0101       --   0.0256
+  s1_g150_L_t01250:second_given_first_minus   -0.9319   -1.2237   -0.7358   -0.9798   -0.0478       --   0.4878
+  s1_g150_L_t02000:A                          0.9324    0.9133    0.9220    0.9176   -0.0148       --   0.0088
+  s1_g150_L_t02000:P_fin_00                   0.9654    0.9574    0.9578    0.9576   -0.0078       --   0.0004
+  s1_g150_L_t02000:P_fin_01                   0.0008   -0.0008    0.0033    0.0012    0.0004       --   0.0040
+  s1_g150_L_t02000:P_fin_10                   0.0335    0.0416    0.0357    0.0386    0.0051       --   0.0059
+  s1_g150_L_t02000:P_fin_11                   0.0003    0.0018    0.0033    0.0025    0.0023       --   0.0015
+  s1_g150_L_t02000:first_reading              0.9678    0.9611    0.9682    0.9646   -0.0032       --   0.0070
+  s1_g150_L_t02000:second_given_first_plus    0.9626    0.9524    0.9528    0.9526   -0.0100       --   0.0003
+  s1_g150_L_t02000:second_given_first_minus   -0.9154   -1.0619   -0.9782   -1.0201   -0.1047       --   0.0837
+  s1_g150_L_t03000:A                          0.9191    0.9102    0.9251    0.9177   -0.0014       --   0.0148
+  s1_g150_L_t03000:P_fin_00                   0.9585    0.9544    0.9577    0.9560   -0.0025       --   0.0034
+  s1_g150_L_t03000:P_fin_01                   0.0010    0.0008    0.0048    0.0028    0.0018       --   0.0040
+  s1_g150_L_t03000:P_fin_10                   0.0401    0.0431    0.0367    0.0399   -0.0002       --   0.0064
+  s1_g150_L_t03000:P_fin_11                   0.0003    0.0018    0.0008    0.0013    0.0009       --   0.0010
+  s1_g150_L_t03000:first_reading              0.9678    0.9765    0.9784    0.9775    0.0096       --   0.0020
+  s1_g150_L_t03000:second_given_first_plus    0.9486    0.9257    0.9436    0.9347   -0.0139       --   0.0179
+  s1_g150_L_t03000:second_given_first_minus   -0.8863   -0.3913   -0.7756   -0.5834    0.3029       --   0.3844
+  s1_g150_L_t07000:A                          0.9439    0.9304    0.9433    0.9368   -0.0071       --   0.0129
+  s1_g150_L_t07000:P_fin_00                   0.9715    0.9675    0.9679    0.9677   -0.0038       --   0.0004
+  s1_g150_L_t07000:P_fin_01                   0.0004   -0.0023    0.0037    0.0007    0.0003       --   0.0061
+  s1_g150_L_t07000:P_fin_10                   0.0279    0.0330    0.0255    0.0292    0.0013       --   0.0075
+  s1_g150_L_t07000:P_fin_11                   0.0002    0.0018    0.0028    0.0023    0.0022       --   0.0010
+  s1_g150_L_t07000:first_reading              0.9678    0.9652    0.9754    0.9703    0.0025       --   0.0101
+  s1_g150_L_t07000:second_reading             0.9439    0.9304    0.9433    0.9368   -0.0071       --   0.0129
+  s1_g150_L_t07000:correlation                0.9746    0.9597    0.9762    0.9679   -0.0067       --   0.0165
+  s1_g150_L_t07000:second_given_first_plus    0.9749    0.9618    0.9717    0.9667   -0.0082       --   0.0099
+  s1_g150_L_t07000:second_given_first_minus   -0.9547   -0.8418   -1.3346   -1.0882   -0.1335       --   0.4927
+  s1_g150_Ustep_n02:P_fin_00                  0.9832    0.9331    0.9151    0.9241   -0.0592       --   0.0180
+  s1_g150_Ustep_n02:P_fin_01                  0.0001    0.0180    0.0343    0.0262    0.0261       --   0.0163
+  s1_g150_Ustep_n02:P_fin_10                  0.0167    0.0355    0.0335    0.0345    0.0178       --   0.0021
+  s1_g150_Ustep_n02:P_fin_11                  0.0000    0.0134    0.0172    0.0153    0.0153       --   0.0038
+  s1_g150_Ustep_n04:P_fin_00                  0.9825    0.8921    0.8576    0.8748   -0.1076       --   0.0344
+  s1_g150_Ustep_n04:P_fin_01                  0.0001    0.0373    0.0507    0.0440    0.0440       --   0.0134
+  s1_g150_Ustep_n04:P_fin_10                  0.0175    0.0437    0.0641    0.0539    0.0365       --   0.0205
+  s1_g150_Ustep_n04:P_fin_11                  0.0000    0.0269    0.0275    0.0272    0.0272       --   0.0006
+  s1_g150_Ustep_n08:A                         0.9678    0.9937    0.9665    0.9801    0.0123       --   0.0273
+  s1_g150_Ustep_n08:P_fin_00                  0.9838    0.8231    0.7636    0.7934   -0.1905       --   0.0595
+  s1_g150_Ustep_n08:P_fin_01                  0.0001    0.0639    0.0931    0.0785    0.0785       --   0.0292
+  s1_g150_Ustep_n08:P_fin_10                  0.0161    0.0731    0.0779    0.0755    0.0594       --   0.0047
+  s1_g150_Ustep_n08:P_fin_11                  0.0000    0.0398    0.0654    0.0526    0.0526       --   0.0256
+  s1_g150_Ustep_n12:A                         0.9652    0.9416    0.9678    0.9547   -0.0105       --   0.0263
+  s1_g150_Ustep_n12:P_fin_00                  0.9825    0.7578    0.6670    0.7124   -0.2702       --   0.0908
+  s1_g150_Ustep_n12:P_fin_01                  0.0001    0.0859    0.1320    0.1089    0.1089       --   0.0461
+  s1_g150_Ustep_n12:P_fin_10                  0.0174    0.0975    0.1230    0.1103    0.0929       --   0.0255
+  s1_g150_Ustep_n12:P_fin_11                  0.0000    0.0588    0.0780    0.0684    0.0684       --   0.0192
+  s1_g150_Lstep_n02:A                         0.9103    0.8497    0.8471    0.8484   -0.0619       --   0.0026
+  s1_g150_Lstep_n02:P_fin_00                  0.9544    0.9031    0.8947    0.8989   -0.0554       --   0.0084
+  s1_g150_Lstep_n02:P_fin_01                  0.0008    0.0217    0.0288    0.0253    0.0245       --   0.0071
+  s1_g150_Lstep_n02:P_fin_10                  0.0447    0.0650    0.0588    0.0619    0.0172       --   0.0061
+  s1_g150_Lstep_n02:P_fin_11                  0.0002    0.0102    0.0176    0.0139    0.0137       --   0.0074
+  s1_g150_Lstep_n02:first_reading             0.9678    0.9642    0.9692    0.9667   -0.0011       --   0.0050
+  s1_g150_Lstep_n02:second_given_first_plus    0.9396    0.8818    0.8765    0.8792   -0.0605       --   0.0053
+  s1_g150_Lstep_n02:second_given_first_minus   -0.8847   -0.9112   -1.0348   -0.9730   -0.0883       --   0.1236
+  s1_g150_Lstep_n04:A                         0.8437    0.7529    0.7387    0.7458   -0.0979       --   0.0142
+  s1_g150_Lstep_n04:P_fin_00                  0.9207    0.8398    0.8215    0.8307   -0.0900       --   0.0183
+  s1_g150_Lstep_n04:P_fin_01                  0.0012    0.0367    0.0478    0.0422    0.0411       --   0.0112
+  s1_g150_Lstep_n04:P_fin_10                  0.0778    0.1015    0.0952    0.0983    0.0206       --   0.0063
+  s1_g150_Lstep_n04:P_fin_11                  0.0004    0.0221    0.0355    0.0288    0.0284       --   0.0134
+  s1_g150_Lstep_n04:first_reading             0.9678    0.9673    0.9877    0.9775    0.0096       --   0.0204
+  s1_g150_Lstep_n04:second_given_first_plus    0.8708    0.7793    0.7535    0.7664   -0.1044       --   0.0259
+  s1_g150_Lstep_n04:second_given_first_minus   -0.8171   -0.8354   -1.6389   -1.2371   -0.4200       --   0.8036
+  s1_g150_Lstep_n08:A                         0.9655    0.7529    0.6891    0.7210   -0.2445       --   0.0638
+  s1_g150_Lstep_n08:P_fin_00                  0.9821    0.8237    0.7606    0.7921   -0.1899       --   0.0631
+  s1_g150_Lstep_n08:P_fin_01                  0.0007    0.0528    0.0840    0.0684    0.0677       --   0.0312
+  s1_g150_Lstep_n08:P_fin_10                  0.0171    0.0746    0.0935    0.0841    0.0670       --   0.0189
+  s1_g150_Lstep_n08:P_fin_11                  0.0002    0.0490    0.0619    0.0554    0.0552       --   0.0129
+  s1_g150_Lstep_n08:first_reading             0.9678    0.9714    0.9692    0.9703    0.0024       --   0.0022
+  s1_g150_Lstep_n08:second_reading            0.9655    0.9796    0.9103    0.9450   -0.0205       --   0.0693
+  s1_g150_Lstep_n08:correlation               0.9959    0.9986    0.9300    0.9643   -0.0316       --   0.0687
+  s1_g150_Lstep_n08:second_given_first_plus    0.9967    0.7714    0.7093    0.7404   -0.2563       --   0.0621
+  s1_g150_Lstep_n08:second_given_first_minus   -0.9455   -0.5222   -0.6016   -0.5619    0.3836       --   0.0793
+  s1_g150_Lstep_n12:A                         0.8476    0.5925    0.5291    0.5608   -0.2867       --   0.0634
+  s1_g150_Lstep_n12:P_fin_00                  0.9237    0.7173    0.6416    0.6794   -0.2443       --   0.0756
+  s1_g150_Lstep_n12:P_fin_01                  0.0001    0.0790    0.1229    0.1010    0.1009       --   0.0439
+  s1_g150_Lstep_n12:P_fin_10                  0.0762    0.1350    0.1448    0.1399    0.0637       --   0.0099
+  s1_g150_Lstep_n12:P_fin_11                  0.0001    0.0688    0.0906    0.0797    0.0796       --   0.0218
+  s1_g150_Lstep_n12:first_reading             0.9678    0.9673    0.9743    0.9708    0.0030       --   0.0071
+  s1_g150_Lstep_n12:second_reading            0.8476    0.8094    0.8256    0.8175   -0.0301       --   0.0162
+  s1_g150_Lstep_n12:correlation               0.8757    0.8246    0.8632    0.8439   -0.0319       --   0.0386
+  s1_g150_Lstep_n12:second_given_first_plus    0.8757    0.6092    0.5486    0.5789   -0.2968       --   0.0606
+  s1_g150_Lstep_n12:second_given_first_minus   -0.8755   -0.4099   -0.9699   -0.6899    0.1856       --   0.5600
+  s1_g150_refU_n02:A                          0.9678    0.9163    0.9068    0.9116   -0.0563       --   0.0095
+  s1_g150_refU_n02:P_fin_00                   0.9839    0.9442    0.9237    0.9339   -0.0499       --   0.0205
+  s1_g150_refU_n02:P_fin_01                   0.0000    0.0139    0.0297    0.0218    0.0218       --   0.0158
+  s1_g150_refU_n02:P_fin_10                   0.0161    0.0345    0.0364    0.0355    0.0194       --   0.0019
+  s1_g150_refU_n02:P_fin_11                   0.0000    0.0073    0.0101    0.0087    0.0087       --   0.0028
+  s1_g150_refU_n04:A                          0.9678    0.8759    0.8390    0.8575   -0.1104       --   0.0370
+  s1_g150_refU_n04:P_fin_00                   0.9839    0.9042    0.8658    0.8850   -0.0989       --   0.0385
+  s1_g150_refU_n04:P_fin_01                   0.0000    0.0337    0.0537    0.0437    0.0437       --   0.0200
+  s1_g150_refU_n04:P_fin_10                   0.0161    0.0356    0.0510    0.0433    0.0272       --   0.0154
+  s1_g150_refU_n04:P_fin_11                   0.0000    0.0265    0.0295    0.0280    0.0280       --   0.0031
+  s1_g150_refU_n08:A                          0.9678    0.7539    0.7144    0.7342   -0.2337       --   0.0395
+  s1_g150_refU_n08:P_fin_00                   0.9839    0.8211    0.7692    0.7952   -0.1887       --   0.0520
+  s1_g150_refU_n08:P_fin_01                   0.0000    0.0558    0.0880    0.0719    0.0719       --   0.0322
+  s1_g150_refU_n08:P_fin_10                   0.0161    0.0761    0.0905    0.0833    0.0673       --   0.0144
+  s1_g150_refU_n08:P_fin_11                   0.0000    0.0469    0.0523    0.0496    0.0496       --   0.0054
+  s1_g150_refU_n12:A                          0.9678    0.7065    0.5980    0.6522   -0.3156       --   0.1085
+  s1_g150_refU_n12:P_fin_00                   0.9839    0.7516    0.6569    0.7042   -0.2796       --   0.0948
+  s1_g150_refU_n12:P_fin_01                   0.0000    0.1016    0.1421    0.1219    0.1218       --   0.0405
+  s1_g150_refU_n12:P_fin_10                   0.0161    0.0935    0.1135    0.1035    0.0874       --   0.0199
+  s1_g150_refU_n12:P_fin_11                   0.0000    0.0532    0.0876    0.0704    0.0704       --   0.0343
+  s1_g150_refL_n02:A                          0.9678    0.9163    0.9048    0.9105   -0.0573       --   0.0115
+  s1_g150_refL_n02:P_fin_00                   0.9839    0.9402    0.9196    0.9299   -0.0540       --   0.0205
+  s1_g150_refL_n02:P_fin_01                   0.0000    0.0180    0.0328    0.0254    0.0253       --   0.0148
+  s1_g150_refL_n02:P_fin_10                   0.0161    0.0325    0.0344    0.0335    0.0174       --   0.0019
+  s1_g150_refL_n02:P_fin_11                   0.0000    0.0093    0.0132    0.0112    0.0112       --   0.0038
+  s1_g150_refL_n02:first_reading              0.9678    0.9673    0.9723    0.9698    0.0019       --   0.0050
+  s1_g150_refL_n02:second_reading             0.9678    0.9163    0.9048    0.9105   -0.0573       --   0.0115
+  s1_g150_refL_n02:correlation                1.0000    0.9535    0.9521    0.9528   -0.0472       --   0.0015
+  s1_g150_refL_n02:second_given_first_plus    1.0000    0.9505    0.9415    0.9460   -0.0540       --   0.0090
+  s1_g150_refL_n02:second_given_first_minus   -1.0000   -1.1368   -1.7042   -1.4205   -0.4205       --   0.5674
+  s1_g150_refL_n04:A                          0.9678    0.8497    0.8319    0.8408   -0.1270       --   0.0178
+  s1_g150_refL_n04:P_fin_00                   0.9839    0.8930    0.8510    0.8720   -0.1119       --   0.0421
+  s1_g150_refL_n04:P_fin_01                   0.0000    0.0318    0.0650    0.0484    0.0483       --   0.0332
+  s1_g150_refL_n04:P_fin_10                   0.0161    0.0538    0.0577    0.0557    0.0397       --   0.0038
+  s1_g150_refL_n04:P_fin_11                   0.0000    0.0213    0.0264    0.0239    0.0238       --   0.0051
+  s1_g150_refL_n04:first_reading              0.9678    0.9775    0.9795    0.9785    0.0106       --   0.0020
+  s1_g150_refL_n04:second_reading             0.9678    0.8497    0.8319    0.8408   -0.1270       --   0.0178
+  s1_g150_refL_n04:correlation                1.0000    0.8813    0.8758    0.8786   -0.1214       --   0.0055
+  s1_g150_refL_n04:second_given_first_plus    1.0000    0.8754    0.8627    0.8690   -0.1310       --   0.0126
+  s1_g150_refL_n04:second_given_first_minus   -1.0000   -1.4029   -2.1386   -1.7707   -0.7707       --   0.7357
+  s1_g150_refL_n08:A                          0.9678    0.7438    0.7327    0.7382   -0.2296       --   0.0112
+  s1_g150_refL_n08:P_fin_00                   0.9839    0.8079    0.7575    0.7827   -0.2012       --   0.0504
+  s1_g150_refL_n08:P_fin_01                   0.0000    0.0640    0.1089    0.0864    0.0864       --   0.0449
+  s1_g150_refL_n08:P_fin_10                   0.0161    0.0843    0.0764    0.0804    0.0643       --   0.0078
+  s1_g150_refL_n08:P_fin_11                   0.0000    0.0438    0.0572    0.0505    0.0505       --   0.0134
+  s1_g150_refL_n08:first_reading              0.9678    0.9509    0.9815    0.9662   -0.0016       --   0.0306
+  s1_g150_refL_n08:second_reading             0.9678    0.7438    0.7327    0.7382   -0.2296       --   0.0112
+  s1_g150_refL_n08:correlation                1.0000    0.7689    0.7609    0.7649   -0.2351       --   0.0080
+  s1_g150_refL_n08:second_given_first_plus    1.0000    0.7754    0.7538    0.7646   -0.2354       --   0.0216
+  s1_g150_refL_n08:second_given_first_minus   -1.0000   -0.5112   -1.5307   -1.0210   -0.0210       --   1.0195
+  s1_g150_refL_n12:A                          0.9678    0.7085    0.6203    0.6644   -0.3034       --   0.0883
+  s1_g150_refL_n12:P_fin_00                   0.9839    0.7669    0.6756    0.7213   -0.2626       --   0.0912
+  s1_g150_refL_n12:P_fin_01                   0.0000    0.0874    0.1345    0.1109    0.1109       --   0.0471
+  s1_g150_refL_n12:P_fin_10                   0.0161    0.0909    0.1134    0.1021    0.0861       --   0.0224
+  s1_g150_refL_n12:P_fin_11                   0.0000    0.0548    0.0765    0.0657    0.0656       --   0.0217
+  s1_g150_refL_n12:first_reading              0.9678    0.9632    0.9764    0.9698    0.0019       --   0.0132
+  s1_g150_refL_n12:second_reading             0.9678    0.7085    0.6203    0.6644   -0.3034       --   0.0883
+  s1_g150_refL_n12:correlation                1.0000    0.7349    0.6418    0.6883   -0.3117       --   0.0931
+  s1_g150_refL_n12:second_given_first_plus    1.0000    0.7352    0.6386    0.6869   -0.3131       --   0.0967
+  s1_g150_refL_n12:second_given_first_minus   -1.0000   -0.7156   -0.9134   -0.8145    0.1855       --   0.1978
+  s1_g150_Kp_t00500:A                         0.8315    0.8285    0.8218    0.8252   -0.0064       --   0.0068
+  s1_g150_Kp_t00500:P_fin_00                  0.9144    0.9077    0.9059    0.9068   -0.0076       --   0.0018
+  s1_g150_Kp_t00500:P_fin_01                  0.0014    0.0066    0.0050    0.0058    0.0044       --   0.0016
+  s1_g150_Kp_t00500:P_fin_10                  0.0839    0.0852    0.0860    0.0856    0.0017       --   0.0008
+  s1_g150_Kp_t00500:P_fin_11                  0.0003    0.0005    0.0031    0.0018    0.0015       --   0.0026
+  s1_g150_Kp_t01000:A                         0.8901    0.8749    0.8835    0.8792   -0.0109       --   0.0086
+  s1_g150_Kp_t01000:P_fin_00                  0.9449    0.9376    0.9405    0.9390   -0.0059       --   0.0028
+  s1_g150_Kp_t01000:P_fin_01                  0.0001   -0.0002    0.0013    0.0006    0.0004       --   0.0015
+  s1_g150_Kp_t01000:P_fin_10                  0.0548    0.0609    0.0550    0.0579    0.0031       --   0.0059
+  s1_g150_Kp_t01000:P_fin_11                  0.0001    0.0017    0.0032    0.0025    0.0023       --   0.0016
+  s1_g150_Kp_t01250:A                         0.9664    0.9586    0.9666    0.9626   -0.0038       --   0.0079
+  s1_g150_Kp_t01250:P_fin_00                  0.9831    0.9787    0.9822    0.9804   -0.0027       --   0.0035
+  s1_g150_Kp_t01250:P_fin_01                  0.0001    0.0006    0.0011    0.0009    0.0008       --   0.0005
+  s1_g150_Kp_t01250:P_fin_10                  0.0168    0.0183    0.0148    0.0165   -0.0003       --   0.0035
+  s1_g150_Kp_t01250:P_fin_11                  0.0000    0.0024    0.0019    0.0022    0.0021       --   0.0005
+  s1_g150_Kp_t02000:A                         0.8753    0.8749    0.8795    0.8772    0.0019       --   0.0046
+  s1_g150_Kp_t02000:P_fin_00                  0.9366    0.9381    0.9369    0.9375    0.0010       --   0.0012
+  s1_g150_Kp_t02000:P_fin_01                  0.0011   -0.0007    0.0029    0.0011    0.0000       --   0.0035
+  s1_g150_Kp_t02000:P_fin_10                  0.0620    0.0598    0.0596    0.0597   -0.0023       --   0.0003
+  s1_g150_Kp_t02000:P_fin_11                  0.0004    0.0027    0.0007    0.0017    0.0013       --   0.0020
+  s1_g150_Kp_t03000:A                         0.9803    0.9677    0.9524    0.9601   -0.0202       --   0.0153
+  s1_g150_Kp_t03000:P_fin_00                  0.9894    0.9827    0.9735    0.9781   -0.0113       --   0.0092
+  s1_g150_Kp_t03000:P_fin_01                  0.0007    0.0011    0.0027    0.0019    0.0012       --   0.0016
+  s1_g150_Kp_t03000:P_fin_10                  0.0097    0.0142    0.0189    0.0166    0.0069       --   0.0047
+  s1_g150_Kp_t03000:P_fin_11                  0.0002    0.0019    0.0049    0.0034    0.0032       --   0.0030
+  s1_g150_Km_t00500:A                         0.9505    0.9476    0.9392    0.9434   -0.0071       --   0.0083
+  s1_g150_Km_t00500:P_fin_00                  0.9745    0.9716    0.9690    0.9703   -0.0042       --   0.0026
+  s1_g150_Km_t00500:P_fin_01                  0.0008    0.0022    0.0007    0.0014    0.0007       --   0.0015
+  s1_g150_Km_t00500:P_fin_10                  0.0246    0.0233    0.0265    0.0249    0.0003       --   0.0032
+  s1_g150_Km_t00500:P_fin_11                  0.0001    0.0029    0.0039    0.0034    0.0032       --   0.0010
+  s1_g150_Km_t01000:A                         0.8217    0.8215    0.7965    0.8090   -0.0127       --   0.0250
+  s1_g150_Km_t01000:P_fin_00                  0.9104    0.9118    0.8957    0.9037   -0.0067       --   0.0160
+  s1_g150_Km_t01000:P_fin_01                  0.0004   -0.0010    0.0025    0.0008    0.0003       --   0.0035
+  s1_g150_Km_t01000:P_fin_10                  0.0889    0.0882    0.0977    0.0930    0.0041       --   0.0095
+  s1_g150_Km_t01000:P_fin_11                  0.0002    0.0010    0.0040    0.0025    0.0023       --   0.0030
+  s1_g150_Km_t01250:A                         0.8400    0.8154    0.8299    0.8227   -0.0174       --   0.0144
+  s1_g150_Km_t01250:P_fin_00                  0.9199    0.9067    0.9064    0.9065   -0.0134       --   0.0003
+  s1_g150_Km_t01250:P_fin_01                  0.0001    0.0010    0.0086    0.0048    0.0047       --   0.0075
+  s1_g150_Km_t01250:P_fin_10                  0.0799    0.0888    0.0810    0.0849    0.0050       --   0.0078
+  s1_g150_Km_t01250:P_fin_11                  0.0001    0.0035    0.0041    0.0038    0.0037       --   0.0005
+  s1_g150_Km_t02000:A                         0.9895    0.9748    0.9878    0.9813   -0.0082       --   0.0131
+  s1_g150_Km_t02000:P_fin_00                  0.9942    0.9893    0.9944    0.9919   -0.0023       --   0.0050
+  s1_g150_Km_t02000:P_fin_01                  0.0006   -0.0020   -0.0005   -0.0012   -0.0018       --   0.0015
+  s1_g150_Km_t02000:P_fin_10                  0.0051    0.0101    0.0041    0.0071    0.0021       --   0.0060
+  s1_g150_Km_t02000:P_fin_11                  0.0002    0.0025    0.0020    0.0022    0.0020       --   0.0005
+  s1_g150_Km_t03000:A                         0.8579    0.8659    0.8471    0.8565   -0.0014       --   0.0188
+  s1_g150_Km_t03000:P_fin_00                  0.9276    0.9295    0.9211    0.9253   -0.0023       --   0.0084
+  s1_g150_Km_t03000:P_fin_01                  0.0013    0.0034    0.0024    0.0029    0.0016       --   0.0010
+  s1_g150_Km_t03000:P_fin_10                  0.0706    0.0654    0.0753    0.0704   -0.0002       --   0.0099
+  s1_g150_Km_t03000:P_fin_11                  0.0004    0.0016    0.0011    0.0014    0.0009       --   0.0005
+  s1_g150_Q_t00500:A                          0.9190    0.9183    0.9230    0.9207    0.0017       --   0.0047
+  s1_g150_Q_t00500:P_fin_00                   0.9592    0.9609    0.9623    0.9616    0.0025       --   0.0014
+  s1_g150_Q_t00500:P_fin_01                   0.0003   -0.0018   -0.0008   -0.0013   -0.0016       --   0.0010
+  s1_g150_Q_t00500:P_fin_10                   0.0404    0.0401    0.0377    0.0389   -0.0015       --   0.0024
+  s1_g150_Q_t00500:P_fin_11                   0.0001    0.0008    0.0008    0.0008    0.0007       --   0.0000
+  s1_g150_Q_t01000:A                          0.8840    0.8588    0.8633    0.8610   -0.0229       --   0.0045
+  s1_g150_Q_t01000:P_fin_00                   0.9418    0.9300    0.9323    0.9312   -0.0106       --   0.0023
+  s1_g150_Q_t01000:P_fin_01                   0.0002   -0.0006   -0.0007   -0.0006   -0.0009       --   0.0001
+  s1_g150_Q_t01000:P_fin_10                   0.0579    0.0700    0.0651    0.0676    0.0096       --   0.0048
+  s1_g150_Q_t01000:P_fin_11                   0.0001    0.0006    0.0032    0.0019    0.0018       --   0.0026
+  s1_g150_Q_t01250:A                          0.9331    0.9344    0.9473    0.9409    0.0078       --   0.0129
+  s1_g150_Q_t01250:P_fin_00                   0.9664    0.9706    0.9730    0.9718    0.0054       --   0.0024
+  s1_g150_Q_t01250:P_fin_01                   0.0001   -0.0034    0.0006   -0.0014   -0.0015       --   0.0040
+  s1_g150_Q_t01250:P_fin_10                   0.0334    0.0299    0.0219    0.0259   -0.0075       --   0.0080
+  s1_g150_Q_t01250:P_fin_11                   0.0001    0.0029    0.0044    0.0036    0.0036       --   0.0015
+  s1_g150_Q_t02000:A                          0.9622    0.9445    0.9595    0.9520   -0.0102       --   0.0150
+  s1_g150_Q_t02000:P_fin_00                   0.9808    0.9731    0.9811    0.9771   -0.0037       --   0.0080
+  s1_g150_Q_t02000:P_fin_01                   0.0003   -0.0008   -0.0014   -0.0011   -0.0014       --   0.0005
+  s1_g150_Q_t02000:P_fin_10                   0.0188    0.0264    0.0204    0.0234    0.0045       --   0.0060
+  s1_g150_Q_t02000:P_fin_11                   0.0001    0.0014   -0.0001    0.0006    0.0006       --   0.0015
+  s1_g150_Q_t03000:A                          0.9482    0.9324    0.9372    0.9348   -0.0133       --   0.0048
+  s1_g150_Q_t03000:P_fin_00                   0.9738    0.9665    0.9674    0.9670   -0.0068       --   0.0009
+  s1_g150_Q_t03000:P_fin_01                   0.0003   -0.0003    0.0012    0.0004    0.0001       --   0.0015
+  s1_g150_Q_t03000:P_fin_10                   0.0258    0.0320    0.0275    0.0297    0.0039       --   0.0044
+  s1_g150_Q_t03000:P_fin_11                   0.0001    0.0018    0.0039    0.0028    0.0028       --   0.0020
+  s1_g150_F_t00500:A                          0.8142    0.8265    0.8035    0.8150    0.0008       --   0.0230
+  s1_g150_F_t00500:P_fin_00                   0.9050    0.9087    0.8972    0.9030   -0.0021       --   0.0115
+  s1_g150_F_t00500:P_fin_01                   0.0021    0.0045    0.0045    0.0045    0.0025       --   0.0000
+  s1_g150_F_t00500:P_fin_10                   0.0925    0.0837    0.0952    0.0894   -0.0030       --   0.0115
+  s1_g150_F_t00500:P_fin_11                   0.0004    0.0030    0.0030    0.0030    0.0026       --   0.0000
+  s1_g150_F_t01000:A                          0.7439    0.7559    0.7296    0.7428   -0.0012       --   0.0263
+  s1_g150_F_t01000:P_fin_00                   0.8714    0.8783    0.8647    0.8715    0.0001       --   0.0136
+  s1_g150_F_t01000:P_fin_01                   0.0005   -0.0003    0.0001   -0.0001   -0.0006       --   0.0005
+  s1_g150_F_t01000:P_fin_10                   0.1277    0.1197    0.1323    0.1260   -0.0017       --   0.0126
+  s1_g150_F_t01000:P_fin_11                   0.0003    0.0024    0.0029    0.0026    0.0023       --   0.0005
+  s1_g150_F_t01250:A                          0.8386    0.8013    0.8005    0.8009   -0.0377       --   0.0008
+  s1_g150_F_t01250:P_fin_00                   0.9191    0.9011    0.8967    0.8989   -0.0202       --   0.0044
+  s1_g150_F_t01250:P_fin_01                   0.0002   -0.0005    0.0035    0.0015    0.0014       --   0.0040
+  s1_g150_F_t01250:P_fin_10                   0.0807    0.0969    0.0957    0.0963    0.0156       --   0.0012
+  s1_g150_F_t01250:P_fin_11                   0.0000    0.0025    0.0040    0.0033    0.0032       --   0.0016
+  s1_g150_F_t02000:A                          0.8970    0.8729    0.9008    0.8868   -0.0101       --   0.0278
+  s1_g150_F_t02000:P_fin_00                   0.9469    0.9361    0.9496    0.9429   -0.0040       --   0.0135
+  s1_g150_F_t02000:P_fin_01                   0.0016    0.0004    0.0008    0.0006   -0.0010       --   0.0004
+  s1_g150_F_t02000:P_fin_10                   0.0510    0.0634    0.0453    0.0544    0.0034       --   0.0181
+  s1_g150_F_t02000:P_fin_11                   0.0006    0.0001    0.0043    0.0022    0.0017       --   0.0042
+  s1_g150_F_t03000:A                          0.8703    0.8689    0.8441    0.8565   -0.0139       --   0.0248
+  s1_g150_F_t03000:P_fin_00                   0.9332    0.9346    0.9201    0.9274   -0.0058       --   0.0145
+  s1_g150_F_t03000:P_fin_01                   0.0020   -0.0001    0.0019    0.0009   -0.0011       --   0.0020
+  s1_g150_F_t03000:P_fin_10                   0.0642    0.0629    0.0728    0.0678    0.0036       --   0.0099
+  s1_g150_F_t03000:P_fin_11                   0.0006    0.0027    0.0052    0.0039    0.0033       --   0.0025
+  s1_g150_I_t01000:A                          0.9678    0.9486    0.9463    0.9474   -0.0204       --   0.0022
+  s1_g150_I_t01000:P_fin_00                   0.9839    0.9731    0.9735    0.9733   -0.0105       --   0.0004
+  s1_g150_I_t01000:P_fin_01                   0.0000    0.0012   -0.0004    0.0004    0.0003       --   0.0015
+  s1_g150_I_t01000:P_fin_10                   0.0161    0.0223    0.0219    0.0221    0.0061       --   0.0004
+  s1_g150_I_t01000:P_fin_11                   0.0000    0.0034    0.0049    0.0042    0.0041       --   0.0015
+  s1_g150_I_t02000:A                          0.9678    0.9496    0.9534    0.9515   -0.0163       --   0.0038
+  s1_g150_I_t02000:P_fin_00                   0.9839    0.9741    0.9761    0.9751   -0.0088       --   0.0019
+  s1_g150_I_t02000:P_fin_01                   0.0000    0.0007    0.0006    0.0006    0.0006       --   0.0000
+  s1_g150_I_t02000:P_fin_10                   0.0161    0.0239    0.0184    0.0211    0.0051       --   0.0055
+  s1_g150_I_t02000:P_fin_11                   0.0000    0.0014    0.0049    0.0031    0.0031       --   0.0036
+  s1_g100_Z3U:A                               0.8374    0.8427    0.8329    0.8378    0.0004       --   0.0098
+  s1_g100_Z3U:P_fin_00                        0.9187    0.9219    0.9155    0.9187    0.0000       --   0.0064
+  s1_g100_Z3U:P_fin_01                        0.0000   -0.0006    0.0009    0.0002    0.0002       --   0.0015
+  s1_g100_Z3U:P_fin_10                        0.0813    0.0781    0.0830    0.0805   -0.0008       --   0.0048
+  s1_g100_Z3U:P_fin_11                        0.0000    0.0006    0.0006    0.0006    0.0006       --   0.0000
+  s1_g100_Z3L_t00500:A                        0.6557    0.6208    0.6405    0.6306   -0.0250       --   0.0197
+  s1_g100_Z3L_t00500:P_fin_00                 0.8278    0.8093    0.8179    0.8136   -0.0142       --   0.0086
+  s1_g100_Z3L_t00500:P_fin_01                 0.0000    0.0011    0.0024    0.0017    0.0017       --   0.0013
+  s1_g100_Z3L_t00500:P_fin_10                 0.1722    0.1881    0.1786    0.1834    0.0112       --   0.0096
+  s1_g100_Z3L_t00500:P_fin_11                 0.0000    0.0015    0.0012    0.0013    0.0013       --   0.0003
+  s1_g100_Z3L_t00500:first_reading            0.8374    0.8302    0.8419    0.8360   -0.0014       --   0.0117
+  s1_g100_Z3L_t00500:second_reading           0.6557    0.6208    0.6405    0.6306   -0.0250       --   0.0197
+  s1_g100_Z3L_t00500:correlation              0.7830    0.7733    0.7713    0.7723   -0.0107       --   0.0020
+  s1_g100_Z3L_t00500:second_given_first_plus    0.7830    0.7617    0.7665    0.7641   -0.0189       --   0.0048
+  s1_g100_Z3L_t00500:second_given_first_minus   -0.7830   -0.8981   -0.8271   -0.8626   -0.0796       --   0.0711
+  s1_g100_Z3L_t01000:A                        0.3745    0.3585    0.3782    0.3684   -0.0061       --   0.0197
+  s1_g100_Z3L_t01000:P_fin_00                 0.6872    0.6770    0.6887    0.6828   -0.0044       --   0.0117
+  s1_g100_Z3L_t01000:P_fin_01                 0.0000    0.0023    0.0004    0.0014    0.0014       --   0.0019
+  s1_g100_Z3L_t01000:P_fin_10                 0.3128    0.3180    0.3113    0.3146    0.0019       --   0.0066
+  s1_g100_Z3L_t01000:P_fin_11                 0.0000    0.0028   -0.0004    0.0012    0.0012       --   0.0032
+  s1_g100_Z3L_t01000:first_reading            0.8374    0.8210    0.8183    0.8196   -0.0178       --   0.0027
+  s1_g100_Z3L_t01000:second_reading           0.3745    0.3585    0.3782    0.3684   -0.0061       --   0.0197
+  s1_g100_Z3L_t01000:correlation              0.4472    0.4443    0.4745    0.4594    0.0122       --   0.0302
+  s1_g100_Z3L_t01000:second_given_first_plus    0.4472    0.4409    0.4690    0.4549    0.0077       --   0.0281
+  s1_g100_Z3L_t01000:second_given_first_minus   -0.4472   -0.4790   -0.5300   -0.5045   -0.0573       --   0.0510
+  s1_g100_Z3L_t01250:A                        0.3381    0.3495    0.3539    0.3517    0.0136       --   0.0045
+  s1_g100_Z3L_t01250:P_fin_00                 0.6691    0.6755    0.6739    0.6747    0.0056       --   0.0015
+  s1_g100_Z3L_t01250:P_fin_01                 0.0000   -0.0007    0.0030    0.0012    0.0012       --   0.0038
+  s1_g100_Z3L_t01250:P_fin_10                 0.3309    0.3240    0.3225    0.3233   -0.0077       --   0.0015
+  s1_g100_Z3L_t01250:P_fin_11                 0.0000    0.0012    0.0005    0.0009    0.0009       --   0.0007
+  s1_g100_Z3L_t01250:first_reading            0.8374    0.8537    0.8840    0.8688    0.0314       --   0.0303
+  s1_g100_Z3L_t01250:second_reading           0.3381    0.3495    0.3539    0.3517    0.0136       --   0.0045
+  s1_g100_Z3L_t01250:correlation              0.4038    0.4020    0.4082    0.4051    0.0013       --   0.0062
+  s1_g100_Z3L_t01250:second_given_first_plus    0.4038    0.4054    0.4045    0.4049    0.0012       --   0.0008
+  s1_g100_Z3L_t01250:second_given_first_minus   -0.4038   -0.3588   -0.4677   -0.4132   -0.0095       --   0.1089
+  s1_g100_Z3L_t02000:A                        0.6988    0.7146    0.6962    0.7054    0.0066       --   0.0184
+  s1_g100_Z3L_t02000:P_fin_00                 0.8494    0.8565    0.8433    0.8499    0.0005       --   0.0132
+  s1_g100_Z3L_t02000:P_fin_01                 0.0000    0.0008    0.0048    0.0028    0.0028       --   0.0040
+  s1_g100_Z3L_t02000:P_fin_10                 0.1506    0.1420    0.1506    0.1463   -0.0043       --   0.0086
+  s1_g100_Z3L_t02000:P_fin_11                 0.0000    0.0007    0.0013    0.0010    0.0010       --   0.0006
+  s1_g100_Z3L_t02000:first_reading            0.8374    0.8404    0.8398    0.8401    0.0027       --   0.0006
+  s1_g100_Z3L_t02000:second_reading           0.6988    0.7146    0.6962    0.7054    0.0066       --   0.0184
+  s1_g100_Z3L_t02000:correlation              0.8345    0.8444    0.8225    0.8335   -0.0010       --   0.0219
+  s1_g100_Z3L_t02000:second_given_first_plus    0.8345    0.8471    0.8255    0.8363    0.0018       --   0.0216
+  s1_g100_Z3L_t02000:second_given_first_minus   -0.8345   -0.8137   -0.7885   -0.8011    0.0334       --   0.0252
+  s1_g100_Z3L_t03000:A                        0.6102    0.6117    0.5818    0.5967   -0.0134       --   0.0299
+  s1_g100_Z3L_t03000:P_fin_00                 0.8051    0.8022    0.7863    0.7943   -0.0108       --   0.0159
+  s1_g100_Z3L_t03000:P_fin_01                 0.0000    0.0036    0.0045    0.0041    0.0041       --   0.0009
+  s1_g100_Z3L_t03000:P_fin_10                 0.1949    0.1948    0.2081    0.2014    0.0065       --   0.0134
+  s1_g100_Z3L_t03000:P_fin_11                 0.0000   -0.0006    0.0010    0.0002    0.0002       --   0.0016
+  s1_g100_Z3L_t03000:first_reading            0.8374    0.8537    0.8357    0.8447    0.0073       --   0.0180
+  s1_g100_Z3L_t03000:second_reading           0.6102    0.6117    0.5818    0.5967   -0.0134       --   0.0299
+  s1_g100_Z3L_t03000:correlation              0.7287    0.7279    0.7127    0.7203   -0.0084       --   0.0151
+  s1_g100_Z3L_t03000:second_given_first_plus    0.7287    0.7226    0.7052    0.7139   -0.0148       --   0.0175
+  s1_g100_Z3L_t03000:second_given_first_minus   -0.7287   -0.7941   -0.7972   -0.7956   -0.0670       --   0.0031
+  s1_g100_Z3L_t07000:A                        0.7723    0.7468    0.7965    0.7717   -0.0007       --   0.0496
+  s1_g100_Z3L_t07000:P_fin_00                 0.8862    0.8757    0.8967    0.8862    0.0001       --   0.0210
+  s1_g100_Z3L_t07000:P_fin_01                 0.0000   -0.0023    0.0015   -0.0004   -0.0004       --   0.0038
+  s1_g100_Z3L_t07000:P_fin_10                 0.1138    0.1268    0.1003    0.1135   -0.0003       --   0.0265
+  s1_g100_Z3L_t07000:P_fin_11                 0.0000   -0.0002    0.0015    0.0007    0.0007       --   0.0017
+  s1_g100_Z3L_t07000:first_reading            0.8374    0.8322    0.8645    0.8484    0.0109       --   0.0323
+  s1_g100_Z3L_t07000:second_reading           0.7723    0.7468    0.7965    0.7717   -0.0007       --   0.0496
+  s1_g100_Z3L_t07000:correlation              0.9223    0.9249    0.9281    0.9265    0.0043       --   0.0032
+  s1_g100_Z3L_t07000:second_given_first_plus    0.9223    0.9124    0.9250    0.9187   -0.0036       --   0.0126
+  s1_g100_Z3L_t07000:second_given_first_minus   -0.9223   -1.0613   -0.9716   -1.0164   -0.0942       --   0.0897
+  s1_g100_Lrec_t00500:A                       0.6646    0.6662    0.6648    0.6655    0.0009       --   0.0014
+  s1_g100_Lrec_t00500:P_fin_00                0.8195    0.8159    0.8189    0.8174   -0.0021       --   0.0030
+  s1_g100_Lrec_t00500:P_fin_01                0.0128    0.0172    0.0135    0.0153    0.0025       --   0.0037
+  s1_g100_Lrec_t00500:P_fin_10                0.1656    0.1639    0.1624    0.1631   -0.0025       --   0.0014
+  s1_g100_Lrec_t00500:P_fin_11                0.0021    0.0031    0.0052    0.0041    0.0021       --   0.0021
+  s1_g100_Lrec_t00500:first_reading           0.8205    0.8265    0.8241    0.8253    0.0048       --   0.0024
+  s1_g100_Lrec_t00500:second_reading          0.6646    0.6662    0.6648    0.6655    0.0009       --   0.0014
+  s1_g100_Lrec_t00500:correlation             0.7721    0.7620    0.7752    0.7686   -0.0035       --   0.0132
+  s1_g100_Lrec_t00500:second_given_first_plus    0.7892    0.7819    0.7894    0.7857   -0.0035       --   0.0075
+  s1_g100_Lrec_t00500:second_given_first_minus   -0.5989   -0.5524   -0.6277   -0.5900    0.0088       --   0.0753
+  s1_g100_Lrec_t01000:A                       0.4136    0.4281    0.4187    0.4234    0.0098       --   0.0094
+  s1_g100_Lrec_t01000:P_fin_00                0.6800    0.6866    0.6790    0.6828    0.0028       --   0.0076
+  s1_g100_Lrec_t01000:P_fin_01                0.0268    0.0274    0.0303    0.0289    0.0021       --   0.0029
+  s1_g100_Lrec_t01000:P_fin_10                0.2814    0.2734    0.2775    0.2755   -0.0060       --   0.0042
+  s1_g100_Lrec_t01000:P_fin_11                0.0118    0.0125    0.0131    0.0128    0.0010       --   0.0006
+  s1_g100_Lrec_t01000:first_reading           0.8205    0.8406    0.8111    0.8259    0.0054       --   0.0296
+  s1_g100_Lrec_t01000:second_reading          0.4136    0.4281    0.4187    0.4234    0.0098       --   0.0094
+  s1_g100_Lrec_t01000:correlation             0.4577    0.4621    0.4800    0.4710    0.0133       --   0.0179
+  s1_g100_Lrec_t01000:second_given_first_plus    0.4786    0.4836    0.4962    0.4899    0.0113       --   0.0126
+  s1_g100_Lrec_t01000:second_given_first_minus   -0.2457   -0.2129   -0.3243   -0.2686   -0.0228       --   0.1114
+  s1_g100_Lrec_t01250:A                       0.3222    0.2900    0.3114    0.3007   -0.0215       --   0.0214
+  s1_g100_Lrec_t01250:P_fin_00                0.6455    0.6288    0.6277    0.6282   -0.0172       --   0.0012
+  s1_g100_Lrec_t01250:P_fin_01                0.0156    0.0162    0.0280    0.0221    0.0065       --   0.0119
+  s1_g100_Lrec_t01250:P_fin_10                0.3271    0.3474    0.3345    0.3409    0.0138       --   0.0129
+  s1_g100_Lrec_t01250:P_fin_11                0.0118    0.0076    0.0098    0.0087   -0.0031       --   0.0022
+  s1_g100_Lrec_t01250:first_reading           0.8205    0.8064    0.8181    0.8122   -0.0083       --   0.0117
+  s1_g100_Lrec_t01250:second_reading          0.3222    0.2900    0.3114    0.3007   -0.0215       --   0.0214
+  s1_g100_Lrec_t01250:correlation             0.3683    0.3467    0.3406    0.3436   -0.0246       --   0.0061
+  s1_g100_Lrec_t01250:second_given_first_plus    0.3793    0.3524    0.3586    0.3555   -0.0237       --   0.0062
+  s1_g100_Lrec_t01250:second_given_first_minus   -0.2567   -0.2929   -0.1606   -0.2267    0.0300       --   0.1323
+  s1_g100_Lrec_t02000:A                       0.5898    0.5754    0.5878    0.5816   -0.0082       --   0.0125
+  s1_g100_Lrec_t02000:P_fin_00                0.7875    0.7820    0.7848    0.7834   -0.0041       --   0.0029
+  s1_g100_Lrec_t02000:P_fin_01                0.0074    0.0057    0.0091    0.0074    0.0000       --   0.0034
+  s1_g100_Lrec_t02000:P_fin_10                0.2014    0.2059    0.2021    0.2040    0.0025       --   0.0038
+  s1_g100_Lrec_t02000:P_fin_11                0.0037    0.0064    0.0040    0.0052    0.0015       --   0.0024
+  s1_g100_Lrec_t02000:first_reading           0.8205    0.8134    0.8101    0.8117   -0.0087       --   0.0034
+  s1_g100_Lrec_t02000:second_reading          0.5898    0.5754    0.5878    0.5816   -0.0082       --   0.0125
+  s1_g100_Lrec_t02000:correlation             0.7086    0.6976    0.7059    0.7018   -0.0068       --   0.0083
+  s1_g100_Lrec_t02000:second_given_first_plus    0.7132    0.7020    0.7148    0.7084   -0.0048       --   0.0128
+  s1_g100_Lrec_t02000:second_given_first_minus   -0.6616   -0.6550   -0.6217   -0.6383    0.0233       --   0.0333
+  s1_g100_Lrec_t03000:A                       0.7414    0.7388    0.7468    0.7428    0.0014       --   0.0081
+  s1_g100_Lrec_t03000:P_fin_00                0.8571    0.8580    0.8555    0.8568   -0.0003       --   0.0025
+  s1_g100_Lrec_t03000:P_fin_01                0.0136    0.0114    0.0179    0.0146    0.0010       --   0.0065
+  s1_g100_Lrec_t03000:P_fin_10                0.1225    0.1222    0.1167    0.1195   -0.0031       --   0.0055
+  s1_g100_Lrec_t03000:P_fin_11                0.0068    0.0084    0.0099    0.0091    0.0024       --   0.0015
+  s1_g100_Lrec_t03000:first_reading           0.8205    0.8275    0.8101    0.8188   -0.0017       --   0.0175
+  s1_g100_Lrec_t03000:second_reading          0.7414    0.7388    0.7468    0.7428    0.0014       --   0.0081
+  s1_g100_Lrec_t03000:correlation             0.8729    0.8833    0.8718    0.8776    0.0046       --   0.0115
+  s1_g100_Lrec_t03000:second_given_first_plus    0.8868    0.8876    0.8943    0.8909    0.0041       --   0.0067
+  s1_g100_Lrec_t03000:second_given_first_minus   -0.7326   -0.8379   -0.6580   -0.7480   -0.0154       --   0.1799
+  s1_g100_Lrec_t07000:A                       0.4244    0.4110    0.4106    0.4108   -0.0136       --   0.0004
+  s1_g100_Lrec_t07000:P_fin_00                0.7101    0.7028    0.7055    0.7042   -0.0059       --   0.0026
+  s1_g100_Lrec_t07000:P_fin_01                0.0021    0.0027   -0.0002    0.0013   -0.0009       --   0.0028
+  s1_g100_Lrec_t07000:P_fin_10                0.2873    0.2941    0.2930    0.2936    0.0063       --   0.0011
+  s1_g100_Lrec_t07000:P_fin_11                0.0005    0.0004    0.0017    0.0010    0.0005       --   0.0013
+  s1_g100_Lrec_t07000:first_reading           0.8205    0.8205    0.8050    0.8127   -0.0077       --   0.0154
+  s1_g100_Lrec_t07000:second_reading          0.4244    0.4110    0.4106    0.4108   -0.0136       --   0.0004
+  s1_g100_Lrec_t07000:correlation             0.5160    0.5058    0.5268    0.5163    0.0003       --   0.0210
+  s1_g100_Lrec_t07000:second_given_first_plus    0.5166    0.5036    0.5193    0.5115   -0.0051       --   0.0158
+  s1_g100_Lrec_t07000:second_given_first_minus   -0.5101   -0.5279   -0.5958   -0.5618   -0.0518       --   0.0678
+  s1_g100_Lsteprec_n02:A                      0.7119    0.6803    0.6759    0.6781   -0.0338       --   0.0043
+  s1_g100_Lsteprec_n02:P_fin_00               0.8474    0.8114    0.7976    0.8045   -0.0430       --   0.0138
+  s1_g100_Lsteprec_n02:P_fin_01               0.0085    0.0288    0.0404    0.0346    0.0261       --   0.0116
+  s1_g100_Lsteprec_n02:P_fin_10               0.1426    0.1482    0.1444    0.1463    0.0036       --   0.0038
+  s1_g100_Lsteprec_n02:P_fin_11               0.0014    0.0117    0.0176    0.0147    0.0133       --   0.0059
+  s1_g100_Lsteprec_n02:first_reading          0.8205    0.8487    0.8181    0.8334    0.0129       --   0.0306
+  s1_g100_Lsteprec_n02:second_reading         0.7119    0.7229    0.7173    0.7201    0.0082       --   0.0056
+  s1_g100_Lsteprec_n02:correlation            0.8392    0.8384    0.8446    0.8415    0.0023       --   0.0062
+  s1_g100_Lsteprec_n02:second_given_first_plus    0.8520    0.7945    0.8010    0.7977   -0.0543       --   0.0065
+  s1_g100_Lsteprec_n02:second_given_first_minus   -0.7092   -0.7150   -0.5735   -0.6442    0.0650       --   0.1415
+  s1_g100_Lsteprec_n04:A                      0.5101    0.4624    0.4582    0.4603   -0.0498       --   0.0042
+  s1_g100_Lsteprec_n04:P_fin_00               0.7279    0.6771    0.6547    0.6659   -0.0620       --   0.0224
+  s1_g100_Lsteprec_n04:P_fin_01               0.0271    0.0542    0.0744    0.0643    0.0371       --   0.0203
+  s1_g100_Lsteprec_n04:P_fin_10               0.2370    0.2344    0.2302    0.2323   -0.0048       --   0.0042
+  s1_g100_Lsteprec_n04:P_fin_11               0.0079    0.0344    0.0407    0.0375    0.0297       --   0.0063
+  s1_g100_Lsteprec_n04:first_reading          0.8205    0.8417    0.8241    0.8329    0.0124       --   0.0175
+  s1_g100_Lsteprec_n04:second_reading         0.5101    0.5250    0.5203    0.5227    0.0126       --   0.0047
+  s1_g100_Lsteprec_n04:correlation            0.5659    0.5679    0.5855    0.5767    0.0107       --   0.0177
+  s1_g100_Lsteprec_n04:second_given_first_plus    0.5911    0.5225    0.5255    0.5240   -0.0671       --   0.0030
+  s1_g100_Lsteprec_n04:second_given_first_minus   -0.3108   -0.2361   -0.2399   -0.2380    0.0728       --   0.0038
+  s1_g100_Lsteprec_n08:A                      0.3444    0.3253    0.3073    0.3163   -0.0281       --   0.0179
+  s1_g100_Lsteprec_n08:P_fin_00               0.6699    0.5965    0.5546    0.5755   -0.0943       --   0.0419
+  s1_g100_Lsteprec_n08:P_fin_01               0.0023    0.0661    0.0991    0.0826    0.0803       --   0.0329
+  s1_g100_Lsteprec_n08:P_fin_10               0.3253    0.2876    0.2788    0.2832   -0.0421       --   0.0088
+  s1_g100_Lsteprec_n08:P_fin_11               0.0025    0.0498    0.0675    0.0586    0.0561       --   0.0177
+  s1_g100_Lsteprec_n08:first_reading          0.8205    0.8447    0.8302    0.8374    0.0169       --   0.0145
+  s1_g100_Lsteprec_n08:second_reading         0.3444    0.4112    0.4072    0.4092    0.0648       --   0.0040
+  s1_g100_Lsteprec_n08:correlation            0.4176    0.4682    0.4468    0.4575    0.0399       --   0.0213
+  s1_g100_Lsteprec_n08:second_given_first_plus    0.4185    0.3682    0.3463    0.3572   -0.0613       --   0.0219
+  s1_g100_Lsteprec_n08:second_given_first_minus   -0.4078   -0.1842   -0.1123   -0.1482    0.2596       --   0.0719
+  s1_g100_Lsteprec_n12:A                      0.7987    0.5421    0.4633    0.5027   -0.2960       --   0.0788
+  s1_g100_Lsteprec_n12:P_fin_00               0.8868    0.6818    0.6127    0.6472   -0.2396       --   0.0691
+  s1_g100_Lsteprec_n12:P_fin_01               0.0125    0.0893    0.1190    0.1041    0.0916       --   0.0297
+  s1_g100_Lsteprec_n12:P_fin_10               0.0899    0.1527    0.1698    0.1612    0.0714       --   0.0170
+  s1_g100_Lsteprec_n12:P_fin_11               0.0108    0.0762    0.0986    0.0874    0.0766       --   0.0224
+  s1_g100_Lsteprec_n12:first_reading          0.8205    0.8618    0.8462    0.8540    0.0335       --   0.0156
+  s1_g100_Lsteprec_n12:second_reading         0.7987    0.7597    0.7268    0.7432   -0.0555       --   0.0329
+  s1_g100_Lsteprec_n12:correlation            0.9397    0.9023    0.8942    0.8982   -0.0415       --   0.0081
+  s1_g100_Lsteprec_n12:second_given_first_plus    0.9549    0.6149    0.5303    0.5726   -0.3823       --   0.0846
+  s1_g100_Lsteprec_n12:second_given_first_minus   -0.7854   -0.4393   -0.3414   -0.3903    0.3950       --   0.0979
+  s1_g100_refLrec_n02:A                       0.8205    0.7721    0.7732    0.7726   -0.0479       --   0.0011
+  s1_g100_refLrec_n02:P_fin_00                0.9089    0.8697    0.8510    0.8603   -0.0485       --   0.0187
+  s1_g100_refLrec_n02:P_fin_01                0.0014    0.0163    0.0356    0.0260    0.0246       --   0.0193
+  s1_g100_refLrec_n02:P_fin_10                0.0891    0.0999    0.0960    0.0980    0.0089       --   0.0039
+  s1_g100_refLrec_n02:P_fin_11                0.0006    0.0140    0.0174    0.0157    0.0151       --   0.0034
+  s1_g100_refLrec_n02:first_reading           0.8205    0.8205    0.8211    0.8208    0.0003       --   0.0006
+  s1_g100_refLrec_n02:second_reading          0.8205    0.7721    0.7732    0.7726   -0.0479       --   0.0011
+  s1_g100_refLrec_n02:correlation             1.0000    0.9404    0.9238    0.9321   -0.0679       --   0.0166
+  s1_g100_refLrec_n02:second_given_first_plus    1.0000    0.9407    0.9318    0.9362   -0.0638       --   0.0088
+  s1_g100_refLrec_n02:second_given_first_minus   -1.0000   -0.9376   -0.8420   -0.8898    0.1102       --   0.0956
+  s1_g100_refLrec_n04:A                       0.8205    0.7226    0.7225    0.7226   -0.0979       --   0.0001
+  s1_g100_refLrec_n04:P_fin_00                0.9089    0.8292    0.7955    0.8123   -0.0965       --   0.0336
+  s1_g100_refLrec_n04:P_fin_01                0.0014    0.0322    0.0657    0.0489    0.0476       --   0.0336
+  s1_g100_refLrec_n04:P_fin_10                0.0891    0.1152    0.1151    0.1151    0.0260       --   0.0000
+  s1_g100_refLrec_n04:P_fin_11                0.0006    0.0235    0.0236    0.0236    0.0229       --   0.0001
+  s1_g100_refLrec_n04:first_reading           0.8205    0.8205    0.8412    0.8308    0.0104       --   0.0207
+  s1_g100_refLrec_n04:second_reading          0.8205    0.7226    0.7225    0.7226   -0.0979       --   0.0001
+  s1_g100_refLrec_n04:correlation             1.0000    0.8802    0.8547    0.8674   -0.1326       --   0.0255
+  s1_g100_refLrec_n04:second_given_first_plus    1.0000    0.8804    0.8566    0.8685   -0.1315       --   0.0238
+  s1_g100_refLrec_n04:second_given_first_minus   -1.0000   -0.8776   -0.8321   -0.8549    0.1451       --   0.0455
+  s1_g100_refLrec_n08:A                       0.8205    0.6490    0.6192    0.6341   -0.1864       --   0.0298
+  s1_g100_refLrec_n08:P_fin_00                0.9089    0.7603    0.7020    0.7311   -0.1777       --   0.0582
+  s1_g100_refLrec_n08:P_fin_01                0.0014    0.0643    0.1076    0.0859    0.0846       --   0.0433
+  s1_g100_refLrec_n08:P_fin_10                0.0891    0.1314    0.1364    0.1339    0.0448       --   0.0050
+  s1_g100_refLrec_n08:P_fin_11                0.0006    0.0440    0.0539    0.0490    0.0483       --   0.0099
+  s1_g100_refLrec_n08:first_reading           0.8205    0.8275    0.8332    0.8303    0.0099       --   0.0056
+  s1_g100_refLrec_n08:second_reading          0.8205    0.6490    0.6192    0.6341   -0.1864       --   0.0298
+  s1_g100_refLrec_n08:correlation             1.0000    0.7558    0.7305    0.7431   -0.2569       --   0.0254
+  s1_g100_refLrec_n08:second_given_first_plus    1.0000    0.7687    0.7363    0.7525   -0.2475       --   0.0324
+  s1_g100_refLrec_n08:second_given_first_minus   -1.0000   -0.6193   -0.6667   -0.6430    0.3570       --   0.0474
+  s1_g100_refLrec_n12:A                       0.8205    0.5855    0.5230    0.5543   -0.2662       --   0.0624
+  s1_g100_refLrec_n12:P_fin_00                0.9089    0.7091    0.6309    0.6700   -0.2389       --   0.0782
+  s1_g100_refLrec_n12:P_fin_01                0.0014    0.0836    0.1306    0.1071    0.1058       --   0.0470
+  s1_g100_refLrec_n12:P_fin_10                0.0891    0.1401    0.1586    0.1493    0.0602       --   0.0185
+  s1_g100_refLrec_n12:P_fin_11                0.0006    0.0672    0.0799    0.0735    0.0729       --   0.0127
+  s1_g100_refLrec_n12:first_reading           0.8205    0.8386    0.8392    0.8389    0.0184       --   0.0006
+  s1_g100_refLrec_n12:second_reading          0.8205    0.5855    0.5230    0.5543   -0.2662       --   0.0624
+  s1_g100_refLrec_n12:correlation             1.0000    0.6681    0.5768    0.6225   -0.3775       --   0.0913
+  s1_g100_refLrec_n12:second_given_first_plus    1.0000    0.6818    0.5980    0.6399   -0.3601       --   0.0838
+  s1_g100_refLrec_n12:second_given_first_minus   -1.0000   -0.5120   -0.3344   -0.4232    0.5768       --   0.1776
+  s1_g150_Lrec_t00500:A                       0.8910    0.8780    0.8967    0.8873   -0.0037       --   0.0187
+  s1_g150_Lrec_t00500:P_fin_00                0.9445    0.9402    0.9415    0.9408   -0.0036       --   0.0013
+  s1_g150_Lrec_t00500:P_fin_01                0.0011   -0.0012    0.0069    0.0029    0.0018       --   0.0081
+  s1_g150_Lrec_t00500:P_fin_10                0.0543    0.0578    0.0499    0.0539   -0.0004       --   0.0079
+  s1_g150_Lrec_t00500:P_fin_11                0.0002    0.0032    0.0017    0.0025    0.0022       --   0.0015
+  s1_g150_Lrec_t00500:first_reading           0.9678    0.9657    0.9618    0.9638   -0.0041       --   0.0039
+  s1_g150_Lrec_t00500:second_reading          0.8910    0.8780    0.8967    0.8873   -0.0037       --   0.0187
+  s1_g150_Lrec_t00500:correlation             0.9186    0.9110    0.9265    0.9187    0.0002       --   0.0154
+  s1_g150_Lrec_t00500:second_given_first_plus    0.9196    0.9101    0.9293    0.9197    0.0001       --   0.0192
+  s1_g150_Lrec_t00500:second_given_first_minus   -0.8569   -0.9645   -0.7791   -0.8718   -0.0149       --   0.1855
+  s1_g150_Lrec_t01000:A                       0.8559    0.8235    0.8451    0.8343   -0.0216       --   0.0216
+  s1_g150_Lrec_t01000:P_fin_00                0.9277    0.9118    0.9196    0.9157   -0.0120       --   0.0078
+  s1_g150_Lrec_t01000:P_fin_01                0.0003   -0.0000    0.0029    0.0015    0.0012       --   0.0029
+  s1_g150_Lrec_t01000:P_fin_10                0.0719    0.0842    0.0748    0.0795    0.0076       --   0.0093
+  s1_g150_Lrec_t01000:P_fin_11                0.0002    0.0041    0.0026    0.0033    0.0032       --   0.0014
+  s1_g150_Lrec_t01000:first_reading           0.9678    0.9597    0.9558    0.9577   -0.0101       --   0.0039
+  s1_g150_Lrec_t01000:second_reading          0.8559    0.8235    0.8451    0.8343   -0.0216       --   0.0216
+  s1_g150_Lrec_t01000:correlation             0.8838    0.8742    0.8786    0.8764   -0.0074       --   0.0044
+  s1_g150_Lrec_t01000:second_given_first_plus    0.8841    0.8663    0.8813    0.8738   -0.0102       --   0.0150
+  s1_g150_Lrec_t01000:second_given_first_minus   -0.8683   -1.2576   -0.7584   -1.0080   -0.1397       --   0.4992
+  s1_g150_Lrec_t01250:A                       0.9032    0.8981    0.8957    0.8969   -0.0063       --   0.0024
+  s1_g150_Lrec_t01250:P_fin_00                0.9515    0.9488    0.9430    0.9459   -0.0056       --   0.0058
+  s1_g150_Lrec_t01250:P_fin_01                0.0001    0.0003    0.0048    0.0026    0.0025       --   0.0046
+  s1_g150_Lrec_t01250:P_fin_10                0.0484    0.0487    0.0499    0.0493    0.0010       --   0.0012
+  s1_g150_Lrec_t01250:P_fin_11                0.0000    0.0022    0.0022    0.0022    0.0022       --   0.0000
+  s1_g150_Lrec_t01250:first_reading           0.9678    0.9586    0.9538    0.9562   -0.0116       --   0.0049
+  s1_g150_Lrec_t01250:second_reading          0.9032    0.8981    0.8957    0.8969   -0.0063       --   0.0024
+  s1_g150_Lrec_t01250:correlation             0.9332    0.9386    0.9234    0.9310   -0.0022       --   0.0152
+  s1_g150_Lrec_t01250:second_given_first_plus    0.9332    0.9377    0.9311    0.9344    0.0012       --   0.0067
+  s1_g150_Lrec_t01250:second_given_first_minus   -0.9319   -0.9782   -0.5986   -0.7884    0.1435       --   0.3796
+  s1_g150_Lrec_t02000:A                       0.9324    0.9304    0.9372    0.9338    0.0014       --   0.0068
+  s1_g150_Lrec_t02000:P_fin_00                0.9654    0.9630    0.9710    0.9670    0.0016       --   0.0080
+  s1_g150_Lrec_t02000:P_fin_01                0.0008    0.0022   -0.0024   -0.0001   -0.0009       --   0.0046
+  s1_g150_Lrec_t02000:P_fin_10                0.0335    0.0340    0.0295    0.0318   -0.0017       --   0.0045
+  s1_g150_Lrec_t02000:P_fin_11                0.0003    0.0008    0.0019    0.0013    0.0010       --   0.0011
+  s1_g150_Lrec_t02000:first_reading           0.9678    0.9708    0.9698    0.9703    0.0025       --   0.0009
+  s1_g150_Lrec_t02000:second_reading          0.9324    0.9304    0.9372    0.9338    0.0014       --   0.0068
+  s1_g150_Lrec_t02000:correlation             0.9618    0.9672    0.9530    0.9601   -0.0018       --   0.0142
+  s1_g150_Lrec_t02000:second_given_first_plus    0.9626    0.9629    0.9596    0.9612   -0.0014       --   0.0033
+  s1_g150_Lrec_t02000:second_given_first_minus   -0.9154   -1.2566   -0.5222   -0.8894    0.0260       --   0.7344
+  s1_g150_Lrec_t03000:A                       0.9191    0.8961    0.8967    0.8964   -0.0227       --   0.0006
+  s1_g150_Lrec_t03000:P_fin_00                0.9585    0.9447    0.9445    0.9446   -0.0139       --   0.0002
+  s1_g150_Lrec_t03000:P_fin_01                0.0010    0.0033    0.0038    0.0036    0.0026       --   0.0005
+  s1_g150_Lrec_t03000:P_fin_10                0.0401    0.0472    0.0484    0.0478    0.0076       --   0.0012
+  s1_g150_Lrec_t03000:P_fin_11                0.0003    0.0048    0.0032    0.0040    0.0037       --   0.0015
+  s1_g150_Lrec_t03000:first_reading           0.9678    0.9637    0.9618    0.9628   -0.0051       --   0.0019
+  s1_g150_Lrec_t03000:second_reading          0.9191    0.8961    0.8967    0.8964   -0.0227       --   0.0006
+  s1_g150_Lrec_t03000:correlation             0.9476    0.9294    0.9326    0.9310   -0.0166       --   0.0032
+  s1_g150_Lrec_t03000:second_given_first_plus    0.9486    0.9296    0.9324    0.9310   -0.0175       --   0.0028
+  s1_g150_Lrec_t03000:second_given_first_minus   -0.8863   -0.9171   -0.9389   -0.9280   -0.0417       --   0.0219
+  s1_g150_Lrec_t07000:A                       0.9439    0.9203    0.9382    0.9293   -0.0146       --   0.0179
+  s1_g150_Lrec_t07000:P_fin_00                0.9715    0.9584    0.9618    0.9601   -0.0114       --   0.0034
+  s1_g150_Lrec_t07000:P_fin_01                0.0004    0.0018    0.0073    0.0045    0.0041       --   0.0055
+  s1_g150_Lrec_t07000:P_fin_10                0.0279    0.0396    0.0266    0.0331    0.0052       --   0.0130
+  s1_g150_Lrec_t07000:P_fin_11                0.0002    0.0003    0.0043    0.0023    0.0021       --   0.0041
+  s1_g150_Lrec_t07000:first_reading           0.9678    0.9617    0.9628    0.9622   -0.0056       --   0.0011
+  s1_g150_Lrec_t07000:second_reading          0.9439    0.9203    0.9382    0.9293   -0.0146       --   0.0179
+  s1_g150_Lrec_t07000:correlation             0.9746    0.9702    0.9651    0.9677   -0.0070       --   0.0051
+  s1_g150_Lrec_t07000:second_given_first_plus    0.9749    0.9637    0.9697    0.9667   -0.0082       --   0.0060
+  s1_g150_Lrec_t07000:second_given_first_minus   -0.9547   -1.3012   -0.7237   -1.0125   -0.0577       --   0.5775
+  s1_g150_Lsteprec_n02:A                      0.9103    0.8517    0.8410    0.8464   -0.0639       --   0.0107
+  s1_g150_Lsteprec_n02:P_fin_00               0.9544    0.9072    0.8901    0.8987   -0.0557       --   0.0171
+  s1_g150_Lsteprec_n02:P_fin_01               0.0008    0.0187    0.0304    0.0245    0.0238       --   0.0117
+  s1_g150_Lsteprec_n02:P_fin_10               0.0447    0.0655    0.0629    0.0642    0.0195       --   0.0026
+  s1_g150_Lsteprec_n02:P_fin_11               0.0002    0.0087    0.0166    0.0126    0.0124       --   0.0079
+  s1_g150_Lsteprec_n02:first_reading          0.9678    0.9627    0.9608    0.9617   -0.0061       --   0.0019
+  s1_g150_Lsteprec_n02:second_reading         0.9103    0.9168    0.9108    0.9138    0.0035       --   0.0060
+  s1_g150_Lsteprec_n02:correlation            0.9387    0.9455    0.9511    0.9483    0.0096       --   0.0056
+  s1_g150_Lsteprec_n02:second_given_first_plus    0.9396    0.8851    0.8734    0.8793   -0.0604       --   0.0118
+  s1_g150_Lsteprec_n02:second_given_first_minus   -0.8847   -0.9052   -0.7778   -0.8415    0.0432       --   0.1274
+  s1_g150_Lsteprec_n04:A                      0.8437    0.7448    0.7327    0.7387   -0.1050       --   0.0122
+  s1_g150_Lsteprec_n04:P_fin_00               0.9207    0.8464    0.8113    0.8289   -0.0918       --   0.0351
+  s1_g150_Lsteprec_n04:P_fin_01               0.0012    0.0260    0.0550    0.0405    0.0393       --   0.0290
+  s1_g150_Lsteprec_n04:P_fin_10               0.0778    0.0974    0.1044    0.1009    0.0231       --   0.0070
+  s1_g150_Lsteprec_n04:P_fin_11               0.0004    0.0302    0.0293    0.0298    0.0294       --   0.0009
+  s1_g150_Lsteprec_n04:first_reading          0.9678    0.9697    0.9497    0.9597   -0.0081       --   0.0200
+  s1_g150_Lsteprec_n04:second_reading         0.8437    0.8617    0.8361    0.8489    0.0052       --   0.0256
+  s1_g150_Lsteprec_n04:correlation            0.8700    0.8916    0.8732    0.8824    0.0124       --   0.0184
+  s1_g150_Lsteprec_n04:second_given_first_plus    0.8708    0.7702    0.7643    0.7672   -0.1036       --   0.0059
+  s1_g150_Lsteprec_n04:second_given_first_minus   -0.8171   -0.9052   -0.4936   -0.6994    0.1177       --   0.4116
+  s1_g150_Lsteprec_n08:A                      0.9655    0.7579    0.7124    0.7352   -0.2303       --   0.0455
+  s1_g150_Lsteprec_n08:P_fin_00               0.9821    0.8120    0.7646    0.7883   -0.1938       --   0.0473
+  s1_g150_Lsteprec_n08:P_fin_01               0.0007    0.0670    0.0916    0.0793    0.0786       --   0.0246
+  s1_g150_Lsteprec_n08:P_fin_10               0.0171    0.0757    0.0799    0.0778    0.0607       --   0.0042
+  s1_g150_Lsteprec_n08:P_fin_11               0.0002    0.0454    0.0639    0.0546    0.0545       --   0.0186
+  s1_g150_Lsteprec_n08:first_reading          0.9678    0.9708    0.9588    0.9648   -0.0031       --   0.0120
+  s1_g150_Lsteprec_n08:second_reading         0.9655    0.9551    0.9624    0.9587   -0.0067       --   0.0072
+  s1_g150_Lsteprec_n08:correlation            0.9959    0.9768    1.0070    0.9919   -0.0040       --   0.0302
+  s1_g150_Lsteprec_n08:second_given_first_plus    0.9967    0.7765    0.7343    0.7554   -0.2413       --   0.0422
+  s1_g150_Lsteprec_n08:second_given_first_minus   -0.9455   -0.4897   -0.3288   -0.4092    0.5363       --   0.1609
+  s1_g150_Lsteprec_n12:A                      0.8476    0.5905    0.5504    0.5704   -0.2771       --   0.0401
+  s1_g150_Lsteprec_n12:P_fin_00               0.9237    0.7035    0.6492    0.6764   -0.2473       --   0.0543
+  s1_g150_Lsteprec_n12:P_fin_01               0.0001    0.0917    0.1260    0.1088    0.1087       --   0.0342
+  s1_g150_Lsteprec_n12:P_fin_10               0.0762    0.1355    0.1393    0.1374    0.0612       --   0.0037
+  s1_g150_Lsteprec_n12:P_fin_11               0.0001    0.0692    0.0856    0.0774    0.0773       --   0.0163
+  s1_g150_Lsteprec_n12:first_reading          0.9678    0.9738    0.9638    0.9688    0.0010       --   0.0100
+  s1_g150_Lsteprec_n12:second_reading         0.8476    0.8148    0.8560    0.8354   -0.0122       --   0.0412
+  s1_g150_Lsteprec_n12:correlation            0.8757    0.8510    0.8875    0.8692   -0.0065       --   0.0365
+  s1_g150_Lsteprec_n12:second_given_first_plus    0.8757    0.6092    0.5665    0.5879   -0.2879       --   0.0427
+  s1_g150_Lsteprec_n12:second_given_first_minus   -0.8755   -0.8178   -0.3244   -0.5711    0.3044       --   0.4934
+  s1_g150_refLrec_n02:A                       0.9678    0.8991    0.8937    0.8964   -0.0714       --   0.0055
+  s1_g150_refLrec_n02:P_fin_00                0.9839    0.9351    0.9186    0.9269   -0.0570       --   0.0165
+  s1_g150_refLrec_n02:P_fin_01                0.0000    0.0144    0.0282    0.0213    0.0213       --   0.0138
+  s1_g150_refLrec_n02:P_fin_10                0.0161    0.0345    0.0359    0.0352    0.0192       --   0.0014
+  s1_g150_refLrec_n02:P_fin_11                0.0000    0.0159    0.0172    0.0166    0.0166       --   0.0013
+  s1_g150_refLrec_n02:first_reading           0.9678    0.9677    0.9588    0.9633   -0.0046       --   0.0089
+  s1_g150_refLrec_n02:second_reading          0.9678    0.8991    0.8937    0.8964   -0.0714       --   0.0055
+  s1_g150_refLrec_n02:correlation             1.0000    0.9365    0.9163    0.9264   -0.0736       --   0.0203
+  s1_g150_refLrec_n02:second_given_first_plus    1.0000    0.9329    0.9240    0.9285   -0.0715       --   0.0089
+  s1_g150_refLrec_n02:second_given_first_minus   -1.0000   -1.1587   -0.5485   -0.8536    0.1464       --   0.6103
+  s1_g150_refLrec_n04:A                       0.9678    0.8366    0.8481    0.8424   -0.1255       --   0.0115
+  s1_g150_refLrec_n04:P_fin_00                0.9839    0.8804    0.8683    0.8743   -0.1095       --   0.0121
+  s1_g150_refLrec_n04:P_fin_01                0.0000    0.0379    0.0558    0.0469    0.0468       --   0.0179
+  s1_g150_refLrec_n04:P_fin_10                0.0161    0.0564    0.0525    0.0544    0.0384       --   0.0039
+  s1_g150_refLrec_n04:P_fin_11                0.0000    0.0253    0.0235    0.0244    0.0244       --   0.0019
+  s1_g150_refLrec_n04:first_reading           0.9678    0.9687    0.9698    0.9693    0.0015       --   0.0011
+  s1_g150_refLrec_n04:second_reading          0.9678    0.8366    0.8481    0.8424   -0.1255       --   0.0115
+  s1_g150_refLrec_n04:correlation             1.0000    0.8661    0.8675    0.8668   -0.1332       --   0.0013
+  s1_g150_refLrec_n04:second_given_first_plus    1.0000    0.8649    0.8709    0.8679   -0.1321       --   0.0060
+  s1_g150_refLrec_n04:second_given_first_minus   -1.0000   -0.9441   -0.6424   -0.7932    0.2068       --   0.3017
+  s1_g150_refLrec_n08:A                       0.9678    0.7680    0.7165    0.7422   -0.2256       --   0.0516
+  s1_g150_refLrec_n08:P_fin_00                0.9839    0.8155    0.7646    0.7901   -0.1938       --   0.0509
+  s1_g150_refLrec_n08:P_fin_01                0.0000    0.0685    0.0936    0.0811    0.0810       --   0.0251
+  s1_g150_refLrec_n08:P_fin_10                0.0161    0.0706    0.0850    0.0778    0.0617       --   0.0144
+  s1_g150_refLrec_n08:P_fin_11                0.0000    0.0454    0.0568    0.0511    0.0511       --   0.0114
+  s1_g150_refLrec_n08:first_reading           0.9678    0.9607    0.9698    0.9653   -0.0026       --   0.0092
+  s1_g150_refLrec_n08:second_reading          0.9678    0.7680    0.7165    0.7422   -0.2256       --   0.0516
+  s1_g150_refLrec_n08:correlation             1.0000    0.7906    0.7209    0.7558   -0.2442       --   0.0697
+  s1_g150_refLrec_n08:second_given_first_plus    1.0000    0.7950    0.7297    0.7623   -0.2377       --   0.0653
+  s1_g150_refLrec_n08:second_given_first_minus   -1.0000   -0.5745   -0.1478   -0.3612    0.6388       --   0.4266
+  s1_g150_refLrec_n12:A                       0.9678    0.7015    0.6223    0.6619   -0.3060       --   0.0792
+  s1_g150_refLrec_n12:P_fin_00                0.9839    0.7598    0.6746    0.7172   -0.2667       --   0.0852
+  s1_g150_refLrec_n12:P_fin_01                0.0000    0.0909    0.1365    0.1137    0.1137       --   0.0456
+  s1_g150_refLrec_n12:P_fin_10                0.0161    0.0904    0.1179    0.1042    0.0881       --   0.0275
+  s1_g150_refLrec_n12:P_fin_11                0.0000    0.0588    0.0709    0.0649    0.0649       --   0.0121
+  s1_g150_refLrec_n12:first_reading           0.9678    0.9889    0.9668    0.9779    0.0100       --   0.0221
+  s1_g150_refLrec_n12:second_reading          0.9678    0.7015    0.6223    0.6619   -0.3060       --   0.0792
+  s1_g150_refLrec_n12:correlation             1.0000    0.7191    0.6334    0.6763   -0.3237       --   0.0858
+  s1_g150_refLrec_n12:second_given_first_plus    1.0000    0.7143    0.6384    0.6763   -0.3237       --   0.0759
+  s1_g150_refLrec_n12:second_given_first_minus   -1.0000   -1.5936   -0.3345   -0.9641    0.0359       --   1.2591
+
+error bars: none
+problems: none
+

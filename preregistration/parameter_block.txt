@@ -1,0 +1,37 @@
+BEGIN PARAMETER BLOCK
+backend: none (draft)
+line A (x, y, z): none (draft)
+line B (x, y, z): none (draft)
+lines chosen by: none (draft)
+tau1: 0.050
+tau2: 0.040
+shots per line, Stage 0: 1000
+shots per line, Stage 1: 2000
+shots per line, Stage 2: 2000
+Stage 1 couplings g2: 1.0, 1.5
+Stage 2 couplings g2: 2.0, 1.5
+Stage 1 reading times (scored): 0.5, 1.0, 1.25, 2.0, 3.0
+Stage 1 extra reading time (reported): 7.0
+Stage 2 reading times at g2 = 2.0: 5.0, 10.0, 15.0, 20.0
+Stage 2 reading times at g2 = 1.5: 6.7, 10.3, 11.8, 18.1
+Stage 1 step length: 0.2
+Stage 1 scored step counts: 2, 4
+Stage 2 step length: 0.5
+Stage 2 scored step counts: 4
+Stage 0 final readout error below: 0.050
+Stage 0 repeat agreement of a look at least: 0.950
+reference floor of the step arms: 0.020
+readout-contrast floor (1 - e0 - e1 must exceed it): 0.020
+rounding allowance of the rule (D <= tau + this): 1e-12
+bootstrap replicates: 200
+bootstrap seed: 20261202
+gate randomisation: on
+measurement randomisation: off
+idle pulses (dynamical decoupling): on, XY4
+sampler: SamplerV2 (primary); the client-side sampler (fallback, only after a refusal or an ended job)
+optimisation level: 1
+Stage 2 only after a Stage 1 pass: no
+Stage 0 sent at most this many days after the adoption date: 14
+a later stage sent at most this many days after the stage before it was fetched: 7
+software: qiskit 2.6.1, qiskit-aer 0.18.2, qiskit-ibm-runtime 0.51.0, numpy 2.5.4, scipy 1.18.1
+END PARAMETER BLOCK

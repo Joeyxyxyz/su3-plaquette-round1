@@ -1,0 +1,1440 @@
+{
+ "rehearsal": {
+  "snapshot": "FakeMarrakesh",
+  "variant": {
+   "noise": true,
+   "scale": 1.0,
+   "angle_factor": 1.0,
+   "mid_readout_factor": 1.0,
+   "mid_extra_dephasing": 0.0,
+   "spectator_dephasing": 0.0,
+   "twin": false,
+   "name": "faithful"
+  },
+  "shots_per_layout": 1000,
+  "seed": 20261202,
+  "lines": {
+   "A": [
+    12,
+    13,
+    14
+   ],
+   "B": [
+    112,
+    111,
+    98
+   ]
+  }
+ },
+ "result": {
+  "framing": "device test: every number is compared with the exact outcome of the circuit as built; nothing here bears on any property of the continuum theory",
+  "stage": 0,
+  "variant": null,
+  "layouts": [
+   "A",
+   "B"
+  ],
+  "physical_qubits": {
+   "A": [
+    12,
+    13,
+    14
+   ],
+   "B": [
+    112,
+    111,
+    98
+   ]
+  },
+  "params": {
+   "tau": null,
+   "tau_status": "no tolerance (Stage 0 has its own rule)",
+   "reference_floor": 0.02,
+   "nboot": 100,
+   "seed": 20261202,
+   "stage1_variant": "look",
+   "stage2_looked_dropped": false,
+   "readout_max": 0.05,
+   "agreement_min": 0.95,
+   "omega_range": [
+    0.5,
+    8.0
+   ],
+   "expected_layouts": 2,
+   "omitted_arms": [],
+   "omitted_reason": null,
+   "z3_comparison": true,
+   "z3_params": null
+  },
+  "prediction_sources": {
+   "predictions_stage0.json": "f2e58b3ec1552b931dae472add969f15247b28ef5cab542cc73795e948733a67"
+  },
+  "shots": {
+   "A": {
+    "s0_all_zeros": 1000.0,
+    "s0_walk_0": 1000.0,
+    "s0_walk_1": 1000.0,
+    "s0_walk_2": 1000.0,
+    "s0_cal_fin0": 1000.0,
+    "s0_cal_fin1": 1000.0,
+    "s0_mcm_prep0_0": 1000.0,
+    "s0_mcm_prep1_0": 1000.0,
+    "s0_mcm_flip_0": 1000.0,
+    "s0_spect_0": 1000.0,
+    "s0_mcm_prep0_1": 1000.0,
+    "s0_mcm_prep1_1": 1000.0,
+    "s0_mcm_flip_1": 1000.0,
+    "s0_spect_1": 1000.0,
+    "s0_known_a": 1000.0,
+    "s0_known_b": 1000.0
+   },
+   "B": {
+    "s0_all_zeros": 1000.0,
+    "s0_walk_0": 1000.0,
+    "s0_walk_1": 1000.0,
+    "s0_walk_2": 1000.0,
+    "s0_cal_fin0": 1000.0,
+    "s0_cal_fin1": 1000.0,
+    "s0_mcm_prep0_0": 1000.0,
+    "s0_mcm_prep1_0": 1000.0,
+    "s0_mcm_flip_0": 1000.0,
+    "s0_spect_0": 1000.0,
+    "s0_mcm_prep0_1": 1000.0,
+    "s0_mcm_prep1_1": 1000.0,
+    "s0_mcm_flip_1": 1000.0,
+    "s0_spect_1": 1000.0,
+    "s0_known_a": 1000.0,
+    "s0_known_b": 1000.0
+   }
+  },
+  "readout": {
+   "A": {
+    "fin0": {
+     "e0": 0.004,
+     "e1": 0.0020000000000000018,
+     "cal0": "s0_cal_fin0",
+     "cal1": "s0_cal_fin1",
+     "invertible": true
+    },
+    "fin1": {
+     "e0": 0.005,
+     "e1": 0.009000000000000008,
+     "cal0": "s0_cal_fin0",
+     "cal1": "s0_cal_fin1",
+     "invertible": true
+    },
+    "rec0": {
+     "e0": 0.005,
+     "e1": 0.0020000000000000018,
+     "cal0": "s0_cal_fin0",
+     "cal1": "s0_cal_fin1",
+     "invertible": true
+    },
+    "mid0@q0": {
+     "e0": 0.006,
+     "e1": 0.0020000000000000018,
+     "cal0": "s0_mcm_prep0_0",
+     "cal1": "s0_mcm_prep1_0",
+     "invertible": true
+    },
+    "mid0@q1": {
+     "e0": 0.007,
+     "e1": 0.0030000000000000027,
+     "cal0": "s0_mcm_prep0_1",
+     "cal1": "s0_mcm_prep1_1",
+     "invertible": true
+    }
+   },
+   "B": {
+    "fin0": {
+     "e0": 0.005,
+     "e1": 0.006000000000000005,
+     "cal0": "s0_cal_fin0",
+     "cal1": "s0_cal_fin1",
+     "invertible": true
+    },
+    "fin1": {
+     "e0": 0.004,
+     "e1": 0.006000000000000005,
+     "cal0": "s0_cal_fin0",
+     "cal1": "s0_cal_fin1",
+     "invertible": true
+    },
+    "rec0": {
+     "e0": 0.002,
+     "e1": 0.0030000000000000027,
+     "cal0": "s0_cal_fin0",
+     "cal1": "s0_cal_fin1",
+     "invertible": true
+    },
+    "mid0@q0": {
+     "e0": 0.005,
+     "e1": 0.0030000000000000027,
+     "cal0": "s0_mcm_prep0_0",
+     "cal1": "s0_mcm_prep1_0",
+     "invertible": true
+    },
+    "mid0@q1": {
+     "e0": 0.004,
+     "e1": 0.007000000000000006,
+     "cal0": "s0_mcm_prep0_1",
+     "cal1": "s0_mcm_prep1_1",
+     "invertible": true
+    }
+   }
+  },
+  "readout_sd": {
+   "A": {
+    "fin0": {
+     "e0": 0.002031966753883756,
+     "e1": 0.001560238262043153
+    },
+    "fin1": {
+     "e0": 0.002109526252527095,
+     "e1": 0.0029094065485329615
+    },
+    "rec0": {
+     "e0": 0.0022777802414374456,
+     "e1": 0.0012937690612463983
+    },
+    "mid0@q0": {
+     "e0": 0.0023668373818070375,
+     "e1": 0.0013384749349596185
+    },
+    "mid0@q1": {
+     "e0": 0.002356572583952029,
+     "e1": 0.0015576140780570844
+    }
+   },
+   "B": {
+    "fin0": {
+     "e0": 0.0020548046676563255,
+     "e1": 0.00225314594881616
+    },
+    "fin1": {
+     "e0": 0.002103772465324752,
+     "e1": 0.002558487558277076
+    },
+    "rec0": {
+     "e0": 0.0013026778945578591,
+     "e1": 0.00160416125540213
+    },
+    "mid0@q0": {
+     "e0": 0.002021975231891785,
+     "e1": 0.0018149491464061493
+    },
+    "mid0@q1": {
+     "e0": 0.0019740488055944023,
+     "e1": 0.0026320480177376665
+    }
+   }
+  },
+  "bootstrap": "multinomial over shots within each layout, every circuit (calibration included) resampled; 100 replicates, seed 20261202; no randomisation-to-randomisation variance",
+  "decoding": {
+   "A": {
+    "s0_all_zeros": {
+     "most_frequent": "fin=00 rec=0",
+     "expected": "fin=00 rec=0",
+     "decodes": true
+    },
+    "s0_walk_0": {
+     "most_frequent": "fin=01 rec=0",
+     "expected": "fin=01 rec=0",
+     "decodes": true
+    },
+    "s0_walk_1": {
+     "most_frequent": "fin=10 rec=0",
+     "expected": "fin=10 rec=0",
+     "decodes": true
+    },
+    "s0_walk_2": {
+     "most_frequent": "fin=00 rec=1",
+     "expected": "fin=00 rec=1",
+     "decodes": true
+    },
+    "s0_cal_fin0": {
+     "most_frequent": "fin=00 rec=0",
+     "expected": "fin=00 rec=0",
+     "decodes": true
+    },
+    "s0_cal_fin1": {
+     "most_frequent": "fin=11 rec=1",
+     "expected": "fin=11 rec=1",
+     "decodes": true
+    },
+    "s0_mcm_prep0_0": {
+     "most_frequent": "mid=0 fin=00 rec=0",
+     "expected": "mid=0 fin=00 rec=0",
+     "decodes": true
+    },
+    "s0_mcm_prep1_0": {
+     "most_frequent": "mid=1 fin=01 rec=0",
+     "expected": "mid=1 fin=01 rec=0",
+     "decodes": true
+    },
+    "s0_mcm_flip_0": {
+     "most_frequent": "mid=1 fin=00 rec=0",
+     "expected": "mid=1 fin=00 rec=0",
+     "decodes": true
+    },
+    "s0_spect_0": {
+     "most_frequent": "mid=0 fin=00 rec=0",
+     "expected": "mid=0 fin=00 rec=0",
+     "decodes": true
+    },
+    "s0_mcm_prep0_1": {
+     "most_frequent": "mid=0 fin=00 rec=0",
+     "expected": "mid=0 fin=00 rec=0",
+     "decodes": true
+    },
+    "s0_mcm_prep1_1": {
+     "most_frequent": "mid=1 fin=10 rec=0",
+     "expected": "mid=1 fin=10 rec=0",
+     "decodes": true
+    },
+    "s0_mcm_flip_1": {
+     "most_frequent": "mid=1 fin=00 rec=0",
+     "expected": "mid=1 fin=00 rec=0",
+     "decodes": true
+    },
+    "s0_spect_1": {
+     "most_frequent": "mid=0 fin=00 rec=0",
+     "expected": "mid=0 fin=00 rec=0",
+     "decodes": true
+    },
+    "s0_known_a": {
+     "most_frequent": "mid=1 fin=11 rec=0",
+     "expected": "mid=1 fin=11 rec=0",
+     "decodes": true
+    },
+    "s0_known_b": {
+     "most_frequent": "mid=1 fin=10 rec=0",
+     "expected": "mid=1 fin=10 rec=0",
+     "decodes": true
+    }
+   },
+   "B": {
+    "s0_all_zeros": {
+     "most_frequent": "fin=00 rec=0",
+     "expected": "fin=00 rec=0",
+     "decodes": true
+    },
+    "s0_walk_0": {
+     "most_frequent": "fin=01 rec=0",
+     "expected": "fin=01 rec=0",
+     "decodes": true
+    },
+    "s0_walk_1": {
+     "most_frequent": "fin=10 rec=0",
+     "expected": "fin=10 rec=0",
+     "decodes": true
+    },
+    "s0_walk_2": {
+     "most_frequent": "fin=00 rec=1",
+     "expected": "fin=00 rec=1",
+     "decodes": true
+    },
+    "s0_cal_fin0": {
+     "most_frequent": "fin=00 rec=0",
+     "expected": "fin=00 rec=0",
+     "decodes": true
+    },
+    "s0_cal_fin1": {
+     "most_frequent": "fin=11 rec=1",
+     "expected": "fin=11 rec=1",
+     "decodes": true
+    },
+    "s0_mcm_prep0_0": {
+     "most_frequent": "mid=0 fin=00 rec=0",
+     "expected": "mid=0 fin=00 rec=0",
+     "decodes": true
+    },
+    "s0_mcm_prep1_0": {
+     "most_frequent": "mid=1 fin=01 rec=0",
+     "expected": "mid=1 fin=01 rec=0",
+     "decodes": true
+    },
+    "s0_mcm_flip_0": {
+     "most_frequent": "mid=1 fin=00 rec=0",
+     "expected": "mid=1 fin=00 rec=0",
+     "decodes": true
+    },
+    "s0_spect_0": {
+     "most_frequent": "mid=0 fin=00 rec=0",
+     "expected": "mid=0 fin=00 rec=0",
+     "decodes": true
+    },
+    "s0_mcm_prep0_1": {
+     "most_frequent": "mid=0 fin=00 rec=0",
+     "expected": "mid=0 fin=00 rec=0",
+     "decodes": true
+    },
+    "s0_mcm_prep1_1": {
+     "most_frequent": "mid=1 fin=10 rec=0",
+     "expected": "mid=1 fin=10 rec=0",
+     "decodes": true
+    },
+    "s0_mcm_flip_1": {
+     "most_frequent": "mid=1 fin=00 rec=0",
+     "expected": "mid=1 fin=00 rec=0",
+     "decodes": true
+    },
+    "s0_spect_1": {
+     "most_frequent": "mid=0 fin=00 rec=0",
+     "expected": "mid=0 fin=00 rec=0",
+     "decodes": true
+    },
+    "s0_known_a": {
+     "most_frequent": "mid=1 fin=11 rec=0",
+     "expected": "mid=1 fin=11 rec=0",
+     "decodes": true
+    },
+    "s0_known_b": {
+     "most_frequent": "mid=1 fin=10 rec=0",
+     "expected": "mid=1 fin=10 rec=0",
+     "decodes": true
+    }
+   }
+  },
+  "stage0_rows": [
+   {
+    "name": "s0_all_zeros:p_expected",
+    "circuit": "s0_all_zeros",
+    "quantity": "p_expected",
+    "predicted": 1.0,
+    "measured_raw": {
+     "A": 0.991,
+     "B": 0.985
+    },
+    "average_raw": 0.988,
+    "difference": -0.01200000000000001,
+    "readout_corrected": {
+     "A": 1.0050290939774476,
+     "B": 0.9958922144913781
+    },
+    "bootstrap_sd_raw": {
+     "A": 0.003118792825256065,
+     "B": 0.0034735799365722964
+    },
+    "layout_spread": 0.006000000000000005
+   },
+   {
+    "name": "s0_walk_0:p_expected",
+    "circuit": "s0_walk_0",
+    "quantity": "p_expected",
+    "predicted": 1.0,
+    "measured_raw": {
+     "A": 0.985,
+     "B": 0.992
+    },
+    "average_raw": 0.9884999999999999,
+    "difference": -0.011500000000000066,
+    "readout_corrected": {
+     "A": 0.9969022508472084,
+     "B": 1.0040261073935004
+    },
+    "bootstrap_sd_raw": {
+     "A": 0.004245722743675292,
+     "B": 0.002859310505289095
+    },
+    "layout_spread": 0.007000000000000006
+   },
+   {
+    "name": "s0_walk_1:p_expected",
+    "circuit": "s0_walk_1",
+    "quantity": "p_expected",
+    "predicted": 1.0,
+    "measured_raw": {
+     "A": 0.986,
+     "B": 0.991
+    },
+    "average_raw": 0.9884999999999999,
+    "difference": -0.011500000000000066,
+    "readout_corrected": {
+     "A": 1.003984151996541,
+     "B": 1.0040250932430739
+    },
+    "bootstrap_sd_raw": {
+     "A": 0.0035382327381181314,
+     "B": 0.002955904893154337
+    },
+    "layout_spread": 0.0050000000000000044
+   },
+   {
+    "name": "s0_walk_2:p_expected",
+    "circuit": "s0_walk_2",
+    "quantity": "p_expected",
+    "predicted": 1.0,
+    "measured_raw": {
+     "A": 0.988,
+     "B": 0.982
+    },
+    "average_raw": 0.985,
+    "difference": -0.015000000000000013,
+    "readout_corrected": {
+     "A": 0.9989460107644842,
+     "B": 0.9938546569495044
+    },
+    "bootstrap_sd_raw": {
+     "A": 0.003712713620014672,
+     "B": 0.004139621316795134
+    },
+    "layout_spread": 0.006000000000000005
+   },
+   {
+    "name": "s0_cal_fin0:p_expected",
+    "circuit": "s0_cal_fin0",
+    "quantity": "p_expected",
+    "predicted": 1.0,
+    "measured_raw": {
+     "A": 0.988,
+     "B": 0.989
+    },
+    "average_raw": 0.9884999999999999,
+    "difference": -0.011500000000000066,
+    "readout_corrected": {
+     "A": 1.0019845083628136,
+     "B": 0.9999612077197171
+    },
+    "bootstrap_sd_raw": {
+     "A": 0.003484453205513623,
+     "B": 0.0031962098766754343
+    },
+    "layout_spread": 0.0010000000000000009
+   },
+   {
+    "name": "s0_cal_fin1:p_expected",
+    "circuit": "s0_cal_fin1",
+    "quantity": "p_expected",
+    "predicted": 1.0,
+    "measured_raw": {
+     "A": 0.987,
+     "B": 0.985
+    },
+    "average_raw": 0.986,
+    "difference": -0.014000000000000012,
+    "readout_corrected": {
+     "A": 0.9999591234658871,
+     "B": 0.9999264453529714
+    },
+    "bootstrap_sd_raw": {
+     "A": 0.0035574789620820796,
+     "B": 0.0038702569538583502
+    },
+    "layout_spread": 0.0020000000000000018
+   },
+   {
+    "name": "s0_mcm_prep0_0:p_expected",
+    "circuit": "s0_mcm_prep0_0",
+    "quantity": "p_expected",
+    "predicted": 1.0,
+    "measured_raw": {
+     "A": 0.986,
+     "B": 0.98
+    },
+    "average_raw": 0.983,
+    "difference": -0.017000000000000015,
+    "readout_corrected": {
+     "A": 1.006010463747753,
+     "B": 0.9958153364533193
+    },
+    "bootstrap_sd_raw": {
+     "A": 0.00419806352664385,
+     "B": 0.0045200339678709385
+    },
+    "layout_spread": 0.006000000000000005
+   },
+   {
+    "name": "s0_mcm_prep0_0:repeat_agreement",
+    "circuit": "s0_mcm_prep0_0",
+    "quantity": "repeat_agreement",
+    "predicted": 1.0,
+    "measured_raw": {
+     "A": 0.992,
+     "B": 0.987
+    },
+    "average_raw": 0.9895,
+    "difference": -0.010499999999999954,
+    "readout_corrected": {
+     "A": 1.0019877328487052,
+     "B": 0.9968850908379269
+    },
+    "bootstrap_sd_raw": {
+     "A": 0.0029648445204265004,
+     "B": 0.0037561397549326996
+    },
+    "layout_spread": 0.0050000000000000044
+   },
+   {
+    "name": "s0_mcm_prep0_0:mid_correct",
+    "circuit": "s0_mcm_prep0_0",
+    "quantity": "mid_correct",
+    "predicted": 1.0,
+    "measured_raw": {
+     "A": 0.994,
+     "B": 0.995
+    },
+    "average_raw": 0.9944999999999999,
+    "difference": -0.00550000000000006,
+    "readout_corrected": {
+     "A": 1.0,
+     "B": 1.0
+    },
+    "bootstrap_sd_raw": {
+     "A": 0.0023668373818070397,
+     "B": 0.002021975231891787
+    },
+    "layout_spread": 0.0010000000000000009
+   },
+   {
+    "name": "s0_mcm_prep1_0:p_expected",
+    "circuit": "s0_mcm_prep1_0",
+    "quantity": "p_expected",
+    "predicted": 1.0,
+    "measured_raw": {
+     "A": 0.983,
+     "B": 0.987
+    },
+    "average_raw": 0.985,
+    "difference": -0.015000000000000013,
+    "readout_corrected": {
+     "A": 0.9968848529712916,
+     "B": 1.0019516335358545
+    },
+    "bootstrap_sd_raw": {
+     "A": 0.004245544307229227,
+     "B": 0.0034362741156636237
+    },
+    "layout_spread": 0.0040000000000000036
+   },
+   {
+    "name": "s0_mcm_prep1_0:repeat_agreement",
+    "circuit": "s0_mcm_prep1_0",
+    "quantity": "repeat_agreement",
+    "predicted": 1.0,
+    "measured_raw": {
+     "A": 0.991,
+     "B": 0.994
+    },
+    "average_raw": 0.9924999999999999,
+    "difference": -0.007500000000000062,
+    "readout_corrected": {
+     "A": 0.994941422729928,
+     "B": 1.0030150200593628
+    },
+    "bootstrap_sd_raw": {
+     "A": 0.0027555453730668845,
+     "B": 0.0024549270186029312
+    },
+    "layout_spread": 0.0030000000000000027
+   },
+   {
+    "name": "s0_mcm_prep1_0:mid_correct",
+    "circuit": "s0_mcm_prep1_0",
+    "quantity": "mid_correct",
+    "predicted": 1.0,
+    "measured_raw": {
+     "A": 0.998,
+     "B": 0.997
+    },
+    "average_raw": 0.9975,
+    "difference": -0.0024999999999999467,
+    "readout_corrected": {
+     "A": 1.0,
+     "B": 1.0
+    },
+    "bootstrap_sd_raw": {
+     "A": 0.0013384749349596183,
+     "B": 0.001814949146406149
+    },
+    "layout_spread": 0.0010000000000000009
+   },
+   {
+    "name": "s0_mcm_flip_0:p_expected",
+    "circuit": "s0_mcm_flip_0",
+    "quantity": "p_expected",
+    "predicted": 1.0,
+    "measured_raw": {
+     "A": 0.982,
+     "B": 0.983
+    },
+    "average_raw": 0.9824999999999999,
+    "difference": -0.01750000000000007,
+    "readout_corrected": {
+     "A": 0.9978703718361605,
+     "B": 0.9968705017966345
+    },
+    "bootstrap_sd_raw": {
+     "A": 0.0039981182442431,
+     "B": 0.004244735301261766
+    },
+    "layout_spread": 0.0010000000000000009
+   },
+   {
+    "name": "s0_mcm_flip_0:mid_placement",
+    "circuit": "s0_mcm_flip_0",
+    "quantity": "mid_placement",
+    "predicted": 1.0,
+    "measured_raw": {
+     "A": 0.995,
+     "B": 0.999
+    },
+    "average_raw": 0.997,
+    "difference": -0.0030000000000000027,
+    "readout_corrected": {
+     "A": 0.9969758064516129,
+     "B": 1.002016129032258
+    },
+    "bootstrap_sd_raw": {
+     "A": 0.001993322185030142,
+     "B": 0.0011135075167680692
+    },
+    "layout_spread": 0.0040000000000000036
+   },
+   {
+    "name": "s0_mcm_flip_0:fin_restored",
+    "circuit": "s0_mcm_flip_0",
+    "quantity": "fin_restored",
+    "predicted": 1.0,
+    "measured_raw": {
+     "A": 0.996,
+     "B": 0.994
+    },
+    "average_raw": 0.995,
+    "difference": -0.0050000000000000044,
+    "readout_corrected": {
+     "A": 1.0,
+     "B": 0.9989888776541962
+    },
+    "bootstrap_sd_raw": {
+     "A": 0.0018502252115170572,
+     "B": 0.0023596781153540454
+    },
+    "layout_spread": 0.0020000000000000018
+   },
+   {
+    "name": "s0_spect_0:p_expected",
+    "circuit": "s0_spect_0",
+    "quantity": "p_expected",
+    "predicted": 1.0,
+    "measured_raw": {
+     "A": 0.97,
+     "B": 0.972
+    },
+    "average_raw": 0.971,
+    "difference": -0.029000000000000026,
+    "readout_corrected": {
+     "A": 0.9896019012320161,
+     "B": 0.9876394268450621
+    },
+    "bootstrap_sd_raw": {
+     "A": 0.005150267228528299,
+     "B": 0.00539519988676804
+    },
+    "layout_spread": 0.0020000000000000018
+   },
+   {
+    "name": "s0_spect_0:mid_correct",
+    "circuit": "s0_spect_0",
+    "quantity": "mid_correct",
+    "predicted": 1.0,
+    "measured_raw": {
+     "A": 0.993,
+     "B": 0.999
+    },
+    "average_raw": 0.996,
+    "difference": -0.0040000000000000036,
+    "readout_corrected": {
+     "A": 0.998991935483871,
+     "B": 1.0040322580645162
+    },
+    "bootstrap_sd_raw": {
+     "A": 0.0028230472825647064,
+     "B": 0.0010565333057990308
+    },
+    "layout_spread": 0.006000000000000005
+   },
+   {
+    "name": "s0_spect_0:neighbour_coherence",
+    "circuit": "s0_spect_0",
+    "quantity": "neighbour_coherence",
+    "predicted": 1.0,
+    "measured_raw": {
+     "A": 0.984,
+     "B": 0.958
+    },
+    "average_raw": 0.971,
+    "difference": -0.029000000000000026,
+    "readout_corrected": {
+     "A": 0.9939148073022313,
+     "B": 0.9656565656565657
+    },
+    "bootstrap_sd_raw": {
+     "A": 0.006202117592102128,
+     "B": 0.010146482696536332
+    },
+    "layout_spread": 0.026000000000000023
+   },
+   {
+    "name": "s0_mcm_prep0_1:p_expected",
+    "circuit": "s0_mcm_prep0_1",
+    "quantity": "p_expected",
+    "predicted": 1.0,
+    "measured_raw": {
+     "A": 0.971,
+     "B": 0.985
+    },
+    "average_raw": 0.978,
+    "difference": -0.02200000000000002,
+    "readout_corrected": {
+     "A": 0.9916237378677845,
+     "B": 0.9999098291145493
+    },
+    "bootstrap_sd_raw": {
+     "A": 0.004714045207910321,
+     "B": 0.004040652012592611
+    },
+    "layout_spread": 0.014000000000000012
+   },
+   {
+    "name": "s0_mcm_prep0_1:repeat_agreement",
+    "circuit": "s0_mcm_prep0_1",
+    "quantity": "repeat_agreement",
+    "predicted": 1.0,
+    "measured_raw": {
+     "A": 0.985,
+     "B": 0.988
+    },
+    "average_raw": 0.9864999999999999,
+    "difference": -0.013500000000000068,
+    "readout_corrected": {
+     "A": 0.996842666011023,
+     "B": 0.9958942304746147
+    },
+    "bootstrap_sd_raw": {
+     "A": 0.0038122079288686913,
+     "B": 0.0037387406727642718
+    },
+    "layout_spread": 0.0030000000000000027
+   },
+   {
+    "name": "s0_mcm_prep0_1:mid_correct",
+    "circuit": "s0_mcm_prep0_1",
+    "quantity": "mid_correct",
+    "predicted": 1.0,
+    "measured_raw": {
+     "A": 0.993,
+     "B": 0.996
+    },
+    "average_raw": 0.9944999999999999,
+    "difference": -0.00550000000000006,
+    "readout_corrected": {
+     "A": 1.0,
+     "B": 1.0
+    },
+    "bootstrap_sd_raw": {
+     "A": 0.002356572583952031,
+     "B": 0.001974048805594404
+    },
+    "layout_spread": 0.0030000000000000027
+   },
+   {
+    "name": "s0_mcm_prep1_1:p_expected",
+    "circuit": "s0_mcm_prep1_1",
+    "quantity": "p_expected",
+    "predicted": 1.0,
+    "measured_raw": {
+     "A": 0.983,
+     "B": 0.982
+    },
+    "average_raw": 0.9824999999999999,
+    "difference": -0.01750000000000007,
+    "readout_corrected": {
+     "A": 1.0039377142739885,
+     "B": 1.0019083156999267
+    },
+    "bootstrap_sd_raw": {
+     "A": 0.004381907245836126,
+     "B": 0.00453202966994844
+    },
+    "layout_spread": 0.0010000000000000009
+   },
+   {
+    "name": "s0_mcm_prep1_1:repeat_agreement",
+    "circuit": "s0_mcm_prep1_1",
+    "quantity": "repeat_agreement",
+    "predicted": 1.0,
+    "measured_raw": {
+     "A": 0.989,
+     "B": 0.986
+    },
+    "average_raw": 0.9875,
+    "difference": -0.012499999999999956,
+    "readout_corrected": {
+     "A": 1.0009650255086362,
+     "B": 0.9988898080910216
+    },
+    "bootstrap_sd_raw": {
+     "A": 0.0035158515499395223,
+     "B": 0.0038665099236778145
+    },
+    "layout_spread": 0.0030000000000000027
+   },
+   {
+    "name": "s0_mcm_prep1_1:mid_correct",
+    "circuit": "s0_mcm_prep1_1",
+    "quantity": "mid_correct",
+    "predicted": 1.0,
+    "measured_raw": {
+     "A": 0.997,
+     "B": 0.993
+    },
+    "average_raw": 0.995,
+    "difference": -0.0050000000000000044,
+    "readout_corrected": {
+     "A": 1.0,
+     "B": 1.0
+    },
+    "bootstrap_sd_raw": {
+     "A": 0.0015576140780570842,
+     "B": 0.0026320480177376665
+    },
+    "layout_spread": 0.0040000000000000036
+   },
+   {
+    "name": "s0_mcm_flip_1:p_expected",
+    "circuit": "s0_mcm_flip_1",
+    "quantity": "p_expected",
+    "predicted": 1.0,
+    "measured_raw": {
+     "A": 0.984,
+     "B": 0.982
+    },
+    "average_raw": 0.983,
+    "difference": -0.017000000000000015,
+    "readout_corrected": {
+     "A": 1.0009127439152428,
+     "B": 0.9998789629547964
+    },
+    "bootstrap_sd_raw": {
+     "A": 0.003453164264025599,
+     "B": 0.0038921184281295817
+    },
+    "layout_spread": 0.0020000000000000018
+   },
+   {
+    "name": "s0_mcm_flip_1:mid_placement",
+    "circuit": "s0_mcm_flip_1",
+    "quantity": "mid_placement",
+    "predicted": 1.0,
+    "measured_raw": {
+     "A": 0.999,
+     "B": 0.996
+    },
+    "average_raw": 0.9975,
+    "difference": -0.0024999999999999467,
+    "readout_corrected": {
+     "A": 1.002020202020202,
+     "B": 1.0030333670374114
+    },
+    "bootstrap_sd_raw": {
+     "A": 0.0009729160583347662,
+     "B": 0.0019842562151276572
+    },
+    "layout_spread": 0.0030000000000000027
+   },
+   {
+    "name": "s0_mcm_flip_1:fin_restored",
+    "circuit": "s0_mcm_flip_1",
+    "quantity": "fin_restored",
+    "predicted": 1.0,
+    "measured_raw": {
+     "A": 0.994,
+     "B": 0.993
+    },
+    "average_raw": 0.9935,
+    "difference": -0.00649999999999995,
+    "readout_corrected": {
+     "A": 0.9989858012170386,
+     "B": 0.996969696969697
+    },
+    "bootstrap_sd_raw": {
+     "A": 0.002375718923618788,
+     "B": 0.0025046219900678275
+    },
+    "layout_spread": 0.0010000000000000009
+   },
+   {
+    "name": "s0_spect_1:p_expected",
+    "circuit": "s0_spect_1",
+    "quantity": "p_expected",
+    "predicted": 1.0,
+    "measured_raw": {
+     "A": 0.979,
+     "B": 0.961
+    },
+    "average_raw": 0.97,
+    "difference": -0.030000000000000027,
+    "readout_corrected": {
+     "A": 0.9998409970765513,
+     "B": 0.9754032867401186
+    },
+    "bootstrap_sd_raw": {
+     "A": 0.00458209074065056,
+     "B": 0.005604255237556264
+    },
+    "layout_spread": 0.018000000000000016
+   },
+   {
+    "name": "s0_spect_1:mid_correct",
+    "circuit": "s0_spect_1",
+    "quantity": "mid_correct",
+    "predicted": 1.0,
+    "measured_raw": {
+     "A": 0.994,
+     "B": 0.992
+    },
+    "average_raw": 0.993,
+    "difference": -0.007000000000000006,
+    "readout_corrected": {
+     "A": 1.0010101010101011,
+     "B": 0.9959555106167847
+    },
+    "bootstrap_sd_raw": {
+     "A": 0.0024339974187216067,
+     "B": 0.0029300946308019747
+    },
+    "layout_spread": 0.0020000000000000018
+   },
+   {
+    "name": "s0_spect_1:neighbour_coherence",
+    "circuit": "s0_spect_1",
+    "quantity": "neighbour_coherence",
+    "predicted": 1.0,
+    "measured_raw": {
+     "A": 0.98,
+     "B": 0.958
+    },
+    "average_raw": 0.969,
+    "difference": -0.031000000000000028,
+    "readout_corrected": {
+     "A": 0.9879275653923542,
+     "B": 0.967644084934277
+    },
+    "bootstrap_sd_raw": {
+     "A": 0.0065623351350142505,
+     "B": 0.008397666823636678
+    },
+    "layout_spread": 0.02200000000000002
+   },
+   {
+    "name": "s0_known_a:p_expected",
+    "circuit": "s0_known_a",
+    "quantity": "p_expected",
+    "predicted": 1.0,
+    "measured_raw": {
+     "A": 0.976,
+     "B": 0.974
+    },
+    "average_raw": 0.975,
+    "difference": -0.025000000000000022,
+    "readout_corrected": {
+     "A": 0.9937519578420726,
+     "B": 0.9907065019713427
+    },
+    "bootstrap_sd_raw": {
+     "A": 0.004649492206443389,
+     "B": 0.00554412966455275
+    },
+    "layout_spread": 0.0020000000000000018
+   },
+   {
+    "name": "s0_known_b:p_expected",
+    "circuit": "s0_known_b",
+    "quantity": "p_expected",
+    "predicted": 1.0,
+    "measured_raw": {
+     "A": 0.987,
+     "B": 0.981
+    },
+    "average_raw": 0.984,
+    "difference": -0.016000000000000014,
+    "readout_corrected": {
+     "A": 1.0070265750519924,
+     "B": 0.9968479500515982
+    },
+    "bootstrap_sd_raw": {
+     "A": 0.0035106763571779885,
+     "B": 0.00401305948929822
+    },
+    "layout_spread": 0.006000000000000005
+   }
+  ],
+  "readout_checks": [
+   {
+    "layout": "A",
+    "bit": "fin0",
+    "e0": 0.004,
+    "e1": 0.0020000000000000018,
+    "below_limit": true
+   },
+   {
+    "layout": "A",
+    "bit": "fin1",
+    "e0": 0.005,
+    "e1": 0.009000000000000008,
+    "below_limit": true
+   },
+   {
+    "layout": "A",
+    "bit": "rec0",
+    "e0": 0.005,
+    "e1": 0.0020000000000000018,
+    "below_limit": true
+   },
+   {
+    "layout": "A",
+    "bit": "mid0@q0",
+    "e0": 0.006,
+    "e1": 0.0020000000000000018,
+    "below_limit": null,
+    "note": "mid-run read: reported, not in the rule"
+   },
+   {
+    "layout": "A",
+    "bit": "mid0@q1",
+    "e0": 0.007,
+    "e1": 0.0030000000000000027,
+    "below_limit": null,
+    "note": "mid-run read: reported, not in the rule"
+   },
+   {
+    "layout": "B",
+    "bit": "fin0",
+    "e0": 0.005,
+    "e1": 0.006000000000000005,
+    "below_limit": true
+   },
+   {
+    "layout": "B",
+    "bit": "fin1",
+    "e0": 0.004,
+    "e1": 0.006000000000000005,
+    "below_limit": true
+   },
+   {
+    "layout": "B",
+    "bit": "rec0",
+    "e0": 0.002,
+    "e1": 0.0030000000000000027,
+    "below_limit": true
+   },
+   {
+    "layout": "B",
+    "bit": "mid0@q0",
+    "e0": 0.005,
+    "e1": 0.0030000000000000027,
+    "below_limit": null,
+    "note": "mid-run read: reported, not in the rule"
+   },
+   {
+    "layout": "B",
+    "bit": "mid0@q1",
+    "e0": 0.004,
+    "e1": 0.007000000000000006,
+    "below_limit": null,
+    "note": "mid-run read: reported, not in the rule"
+   }
+  ],
+  "repeat_agreement": {
+   "A": {
+    "q0": 0.9915,
+    "q0_by_prepared": [
+     0.992,
+     0.991
+    ],
+    "q1": 0.987,
+    "q1_by_prepared": [
+     0.985,
+     0.989
+    ]
+   },
+   "B": {
+    "q0": 0.9904999999999999,
+    "q0_by_prepared": [
+     0.987,
+     0.994
+    ],
+    "q1": 0.987,
+    "q1_by_prepared": [
+     0.988,
+     0.986
+    ]
+   }
+  },
+  "consequences": {
+   "stage1_variant": "look",
+   "stage2_looked_arms": "kept",
+   "gate_randomisation": "on",
+   "rule": "repeat agreement = mean over mcm_prep0_k and mcm_prep1_k of the raw fraction of runs whose mid-run read equals the final read of qubit k, per layout; below 0.95 (or no value) on q1 on either layout -> recorded variants in Stage 1; below 0.95 (or no value) on q0 or q1 on either layout -> Stage 2 looked arms dropped, Stage 2 without a verdict; a known-answer circuit not decoding on some layout while every other deterministic circuit decodes on every layout -> gate randomisation off"
+  },
+  "rule": {
+   "decoding_ok": true,
+   "known_answer_ok": true,
+   "final_readout_ok": true,
+   "failed_decodes": [],
+   "readout_max": 0.05,
+   "agreement_min": 0.95,
+   "known_answer_circuits": "judged separately (SPEC amendment 3): a failure alone switches gate randomisation off and does not fail Stage 0"
+  },
+  "verdict": "PASS",
+  "problems": []
+ },
+ "summary": {
+  "stage": 0,
+  "snapshot": "FakeMarrakesh",
+  "variant": "faithful",
+  "lines": {
+   "A": [
+    12,
+    13,
+    14
+   ],
+   "B": [
+    112,
+    111,
+    98
+   ]
+  },
+  "sampled": {
+   "verdict": "PASS",
+   "rule": {
+    "decoding_ok": true,
+    "known_answer_ok": true,
+    "final_readout_ok": true,
+    "failed_decodes": [],
+    "readout_max": 0.05,
+    "agreement_min": 0.95,
+    "known_answer_circuits": "judged separately (SPEC amendment 3): a failure alone switches gate randomisation off and does not fail Stage 0"
+   },
+   "consequences": {
+    "stage1_variant": "look",
+    "stage2_looked_arms": "kept",
+    "gate_randomisation": "on",
+    "rule": "repeat agreement = mean over mcm_prep0_k and mcm_prep1_k of the raw fraction of runs whose mid-run read equals the final read of qubit k, per layout; below 0.95 (or no value) on q1 on either layout -> recorded variants in Stage 1; below 0.95 (or no value) on q0 or q1 on either layout -> Stage 2 looked arms dropped, Stage 2 without a verdict; a known-answer circuit not decoding on some layout while every other deterministic circuit decodes on every layout -> gate randomisation off"
+   },
+   "readout": {
+    "A": {
+     "fin0": {
+      "e0": 0.004,
+      "e1": 0.0020000000000000018
+     },
+     "fin1": {
+      "e0": 0.005,
+      "e1": 0.009000000000000008
+     },
+     "rec0": {
+      "e0": 0.005,
+      "e1": 0.0020000000000000018
+     },
+     "mid0@q0": {
+      "e0": 0.006,
+      "e1": 0.0020000000000000018
+     },
+     "mid0@q1": {
+      "e0": 0.007,
+      "e1": 0.0030000000000000027
+     }
+    },
+    "B": {
+     "fin0": {
+      "e0": 0.005,
+      "e1": 0.006000000000000005
+     },
+     "fin1": {
+      "e0": 0.004,
+      "e1": 0.006000000000000005
+     },
+     "rec0": {
+      "e0": 0.002,
+      "e1": 0.0030000000000000027
+     },
+     "mid0@q0": {
+      "e0": 0.005,
+      "e1": 0.0030000000000000027
+     },
+     "mid0@q1": {
+      "e0": 0.004,
+      "e1": 0.007000000000000006
+     }
+    }
+   },
+   "repeat_agreement": {
+    "A": {
+     "q0": 0.9915,
+     "q0_by_prepared": [
+      0.992,
+      0.991
+     ],
+     "q1": 0.987,
+     "q1_by_prepared": [
+      0.985,
+      0.989
+     ]
+    },
+    "B": {
+     "q0": 0.9904999999999999,
+     "q0_by_prepared": [
+      0.987,
+      0.994
+     ],
+     "q1": 0.987,
+     "q1_by_prepared": [
+      0.988,
+      0.986
+     ]
+    }
+   },
+   "spectator": {
+    "s0_spect_0": {
+     "predicted": 1.0,
+     "raw": {
+      "A": 0.984,
+      "B": 0.958
+     },
+     "readout_corrected": {
+      "A": 0.9939148073022313,
+      "B": 0.9656565656565657
+     }
+    },
+    "s0_spect_1": {
+     "predicted": 1.0,
+     "raw": {
+      "A": 0.98,
+      "B": 0.958
+     },
+     "readout_corrected": {
+      "A": 0.9879275653923542,
+      "B": 0.967644084934277
+     }
+    }
+   },
+   "failed_decodes": []
+  },
+  "exact": {
+   "verdict": "PASS",
+   "rule": {
+    "decoding_ok": true,
+    "known_answer_ok": true,
+    "final_readout_ok": true,
+    "failed_decodes": [],
+    "readout_max": 0.05,
+    "agreement_min": 0.95,
+    "known_answer_circuits": "judged separately (SPEC amendment 3): a failure alone switches gate randomisation off and does not fail Stage 0"
+   },
+   "consequences": {
+    "stage1_variant": "look",
+    "stage2_looked_arms": "kept",
+    "gate_randomisation": "on",
+    "rule": "repeat agreement = mean over mcm_prep0_k and mcm_prep1_k of the raw fraction of runs whose mid-run read equals the final read of qubit k, per layout; below 0.95 (or no value) on q1 on either layout -> recorded variants in Stage 1; below 0.95 (or no value) on q0 or q1 on either layout -> Stage 2 looked arms dropped, Stage 2 without a verdict; a known-answer circuit not decoding on some layout while every other deterministic circuit decodes on every layout -> gate randomisation off"
+   },
+   "readout": {
+    "A": {
+     "fin0": {
+      "e0": 0.00390625,
+      "e1": 0.004088744706826519
+     },
+     "fin1": {
+      "e0": 0.005126953125,
+      "e1": 0.005408000833252102
+     },
+     "rec0": {
+      "e0": 0.00390625,
+      "e1": 0.004065403762560149
+     },
+     "mid0@q0": {
+      "e0": 0.00390625,
+      "e1": 0.00408874470682663
+     },
+     "mid0@q1": {
+      "e0": 0.005126953125,
+      "e1": 0.005408000833252102
+     }
+    },
+    "B": {
+     "fin0": {
+      "e0": 0.00390625,
+      "e1": 0.004025921585879555
+     },
+     "fin1": {
+      "e0": 0.00634765625,
+      "e1": 0.006528243716589999
+     },
+     "rec0": {
+      "e0": 0.003173828125,
+      "e1": 0.0035878561774578266
+     },
+     "mid0@q0": {
+      "e0": 0.00390625,
+      "e1": 0.004025921585879333
+     },
+     "mid0@q1": {
+      "e0": 0.00634765625,
+      "e1": 0.006528243716589888
+     }
+    }
+   },
+   "repeat_agreement": {
+    "A": {
+     "q0": 0.992218017578125,
+     "q0_by_prepared": [
+      0.992218017578125,
+      0.992218017578125
+     ],
+     "q1": 0.9897986650466919,
+     "q1_by_prepared": [
+      0.9897986650466919,
+      0.9897986650466919
+     ]
+    },
+    "B": {
+     "q0": 0.992218017578125,
+     "q0_by_prepared": [
+      0.992218017578125,
+      0.9922180175781251
+     ],
+     "q1": 0.9873852729797363,
+     "q1_by_prepared": [
+      0.9873852729797363,
+      0.9873852729797363
+     ]
+    }
+   },
+   "spectator": {
+    "s0_spect_0": {
+     "predicted": 1.0,
+     "raw": {
+      "A": 0.9824475822464117,
+      "B": 0.9556759311517489
+     },
+     "readout_corrected": {
+      "A": 0.9926237803621408,
+      "B": 0.9679586828574231
+     }
+    },
+    "s0_spect_1": {
+     "predicted": 1.0,
+     "raw": {
+      "A": 0.9748077558705989,
+      "B": 0.9525871820443675
+     },
+     "readout_corrected": {
+      "A": 0.982480185042751,
+      "B": 0.9600830539793475
+     }
+    }
+   },
+   "failed_decodes": []
+  }
+ }
+}

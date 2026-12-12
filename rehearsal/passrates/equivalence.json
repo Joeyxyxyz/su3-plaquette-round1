@@ -1,0 +1,262 @@
+{
+ "framing": "device test pass-rate study: how often the pre-registered rules pass when shot noise is drawn from the exact noisy outcome probabilities of the circuits as exported, under stored device snapshots (not today's device) and deliberately unfaithful device models",
+ "tolerance": 1e-12,
+ "cases": [
+  {
+   "stage": 0,
+   "n": 40,
+   "shots_per_layout": 500,
+   "max_abs_difference": 0.0,
+   "mismatches": [],
+   "model": "faithful",
+   "snapshot": "FakeMarrakesh",
+   "seconds": 1.6435439586639404
+  },
+  {
+   "stage": 0,
+   "n": 40,
+   "shots_per_layout": 1000,
+   "max_abs_difference": 0.0,
+   "mismatches": [],
+   "model": "faithful",
+   "snapshot": "FakeKingston",
+   "seconds": 1.533742904663086
+  },
+  {
+   "stage": 0,
+   "n": 40,
+   "shots_per_layout": 500,
+   "max_abs_difference": 0.0,
+   "mismatches": [],
+   "model": "readout_x2",
+   "snapshot": "FakeAachen",
+   "seconds": 1.973433017730713
+  },
+  {
+   "stage": 0,
+   "n": 40,
+   "shots_per_layout": 1000,
+   "max_abs_difference": 0.0,
+   "mismatches": [],
+   "model": "midread_x2",
+   "snapshot": "FakeMarrakesh",
+   "seconds": 2.282574415206909
+  },
+  {
+   "stage": 1,
+   "form": "look",
+   "n": 40,
+   "shots_per_layout": 500,
+   "max_abs_difference": 6.661338147750939e-16,
+   "mismatches": [],
+   "model": "faithful",
+   "snapshot": "FakeMarrakesh",
+   "seconds": 3.922703981399536
+  },
+  {
+   "stage": 1,
+   "form": "recorded",
+   "n": 40,
+   "shots_per_layout": 500,
+   "max_abs_difference": 5.551115123125783e-16,
+   "mismatches": [],
+   "model": "faithful",
+   "snapshot": "FakeMarrakesh",
+   "seconds": 3.121149778366089
+  },
+  {
+   "stage": 1,
+   "form": "look",
+   "n": 40,
+   "shots_per_layout": 2000,
+   "max_abs_difference": 5.551115123125783e-16,
+   "mismatches": [],
+   "model": "faithful",
+   "snapshot": "FakeKingston",
+   "seconds": 3.0285332202911377
+  },
+  {
+   "stage": 1,
+   "form": "recorded",
+   "n": 40,
+   "shots_per_layout": 2000,
+   "max_abs_difference": 6.661338147750939e-16,
+   "mismatches": [],
+   "model": "faithful",
+   "snapshot": "FakeKingston",
+   "seconds": 3.588970899581909
+  },
+  {
+   "stage": 1,
+   "form": "look",
+   "n": 40,
+   "shots_per_layout": 1000,
+   "max_abs_difference": 1.1102230246251565e-15,
+   "mismatches": [],
+   "model": "angles_0.9",
+   "snapshot": "FakeAachen",
+   "seconds": 3.1851115226745605
+  },
+  {
+   "stage": 1,
+   "form": "recorded",
+   "n": 40,
+   "shots_per_layout": 1000,
+   "max_abs_difference": 8.881784197001252e-16,
+   "mismatches": [],
+   "model": "angles_0.9",
+   "snapshot": "FakeAachen",
+   "seconds": 3.42413592338562
+  },
+  {
+   "stage": 1,
+   "form": "look",
+   "n": 40,
+   "shots_per_layout": 500,
+   "max_abs_difference": 5.551115123125783e-16,
+   "mismatches": [],
+   "model": "z3fit_joint_wide",
+   "snapshot": "FakeMarrakesh",
+   "seconds": 3.241166353225708
+  },
+  {
+   "stage": 1,
+   "form": "recorded",
+   "n": 40,
+   "shots_per_layout": 500,
+   "max_abs_difference": 6.661338147750939e-16,
+   "mismatches": [],
+   "model": "z3fit_joint_wide",
+   "snapshot": "FakeMarrakesh",
+   "seconds": 2.819706439971924
+  },
+  {
+   "stage": 1,
+   "form": "look",
+   "n": 40,
+   "shots_per_layout": 4000,
+   "max_abs_difference": 5.551115123125783e-16,
+   "mismatches": [],
+   "model": "errors_x1.5",
+   "snapshot": "FakeKingston",
+   "seconds": 3.1286025047302246
+  },
+  {
+   "stage": 1,
+   "form": "recorded",
+   "n": 40,
+   "shots_per_layout": 4000,
+   "max_abs_difference": 6.661338147750939e-16,
+   "mismatches": [],
+   "model": "errors_x1.5",
+   "snapshot": "FakeKingston",
+   "seconds": 2.9748034477233887
+  },
+  {
+   "stage": 2,
+   "form": "look",
+   "n": 40,
+   "shots_per_layout": 500,
+   "max_abs_difference": 4.440892098500626e-16,
+   "mismatches": [],
+   "model": "faithful",
+   "snapshot": "FakeAachen",
+   "seconds": 1.981670618057251
+  },
+  {
+   "stage": 2,
+   "form": "look",
+   "n": 40,
+   "shots_per_layout": 1000,
+   "max_abs_difference": 4.440892098500626e-16,
+   "mismatches": [],
+   "model": "z3_twin",
+   "snapshot": "FakeKingston",
+   "seconds": 2.757965326309204
+  },
+  {
+   "stage": 2,
+   "form": "look",
+   "n": 40,
+   "shots_per_layout": 2000,
+   "max_abs_difference": 3.920475055707584e-16,
+   "mismatches": [],
+   "model": "z3fit_joint_near",
+   "snapshot": "FakeMarrakesh",
+   "seconds": 2.1508595943450928
+  },
+  {
+   "stage": 2,
+   "form": "look",
+   "n": 40,
+   "shots_per_layout": 500,
+   "max_abs_difference": 4.440892098500626e-16,
+   "mismatches": [],
+   "model": "midread_x2",
+   "snapshot": "FakeAachen",
+   "seconds": 1.951742172241211
+  },
+  {
+   "stage": 2,
+   "form": "look",
+   "n": 40,
+   "shots_per_layout": 4000,
+   "max_abs_difference": 5.551115123125783e-16,
+   "mismatches": [],
+   "model": "twoq_x2",
+   "snapshot": "FakeMarrakesh",
+   "seconds": 2.0211293697357178
+  },
+  {
+   "stage": 1,
+   "form": "look",
+   "n": 40,
+   "shots_per_layout": 1000,
+   "max_abs_difference": 5.551115123125783e-16,
+   "mismatches": [],
+   "model": "faithful",
+   "snapshot": "FakeFez",
+   "seconds": 2.8580970764160156
+  },
+  {
+   "stage": 1,
+   "form": "recorded",
+   "n": 40,
+   "shots_per_layout": 1000,
+   "max_abs_difference": 6.661338147750939e-16,
+   "mismatches": [],
+   "model": "faithful",
+   "snapshot": "FakeFez",
+   "seconds": 3.1660315990448
+  },
+  {
+   "stage": 2,
+   "form": "look",
+   "n": 40,
+   "shots_per_layout": 1000,
+   "max_abs_difference": 4.440892098500626e-16,
+   "mismatches": [],
+   "model": "faithful",
+   "snapshot": "FakeFez",
+   "seconds": 2.3521969318389893
+  },
+  {
+   "stage": 1,
+   "form": "look",
+   "model": "faithful (hand-made degenerate calibration / reference)",
+   "snapshot": "FakeMarrakesh",
+   "n": 3,
+   "shots_per_layout": 400,
+   "missing_per_trial": [
+    28,
+    1,
+    0
+   ],
+   "max_abs_difference": 2.220446049250313e-16,
+   "mismatches": []
+  }
+ ],
+ "all_equal": true,
+ "max_abs_difference": 1.1102230246251565e-15,
+ "n_trials": 883
+}
