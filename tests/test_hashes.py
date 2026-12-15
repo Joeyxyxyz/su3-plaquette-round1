@@ -32,7 +32,7 @@ import su3predict as P  # noqa: E402
 import su3manifest as MF  # noqa: E402
 
 SNAP_DIRS = ('fake_marrakesh', 'fake_kingston', 'fake_aachen')
-N_FILES = {0: 32, 1: 262, 2: 88}
+N_FILES = {0: 96, 1: 786, 2: 264}       # round 2: six candidate lines (16, 131, 44 circuits x 6)
 
 
 def test_delay_changes_only_idle_hashes():
@@ -74,7 +74,8 @@ def test_prediction_files_name_the_delay():
 
 def test_pinned_hashes_on_stored_exports():
     """The stored exports are complete, consistent and, for the default-delay backends, carry the same
-    logical hashes as predictions/ (Kingston: the same except its idle circuits)."""
+    logical hashes as predictions/ (Kingston: the same except its idle circuits).  Round 2: six candidate lines A to F,
+    every circuit once on each."""
     with open(os.path.join(ROOT, 'predictions', 'circuit_list.json')) as f:
         logical = {e['id']: e['qpy_sha256'] for e in json.load(f)['circuits']}
     for snap in SNAP_DIRS:
@@ -86,12 +87,15 @@ def test_pinned_hashes_on_stored_exports():
                 assert f.read().split()[0] == h['index_sha256']
             for key, e in h['circuits'].items():
                 cid, lay = key.rsplit('__', 1)
-                assert lay in ('A', 'B') and e['file'] == 'stage%d/%s.qasm' % (st, key)
+                assert lay in ('A', 'B', 'C', 'D', 'E', 'F') and e['file'] == 'stage%d/%s.qasm' % (st, key)
                 if h['idle_delay_ns'] == C.DEFAULT_DELAY_NS or not cid.split('_')[2:3] == ['I']:
                     assert e['logical_qpy_sha256'] == logical[cid], (snap, key)
                 else:
                     assert e['logical_qpy_sha256'] != logical[cid] and e['delay_ns'] == h['idle_delay_ns'], (snap, key)
         assert ph[0]['idle_delay_ns'] == (2280 if snap == 'fake_kingston' else 2584)
+        for st, h in ph.items():           # round 2: every circuit once on each of the six candidate lines
+            ids = {key.rsplit('__', 1)[0] for key in h['circuits']}
+            assert sorted(h['circuits']) == sorted('%s__%s' % (i, lab) for i in ids for lab in 'ABCDEF'), (snap, st)
 
 
 def test_pinned_hashes_refuse_changes():
@@ -113,7 +117,7 @@ def test_pinned_hashes_refuse_changes():
                 raise AssertionError('a changed file was accepted')
             except ValueError:
                 pass
-        assert MF.pinned_hashes(idx, verify_files=False)['n_files'] == 32
+        assert MF.pinned_hashes(idx, verify_files=False)['n_files'] == 96
         # a wrong .sha256 file
         with open(os.path.join(d, 'index_stage0.sha256'), 'w') as fh:
             fh.write('0' * 64 + '  index_stage0.json\n')

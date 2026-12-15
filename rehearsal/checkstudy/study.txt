@@ -1,0 +1,104 @@
+SU(3) one-plaquette device test, round 2 -- stored study of the check of a line (R18 (ii))
+
+device test, round 2: the stored study of the check of a line (DESIGN_FINAL R18 (ii)).  Every circuit's outcome on a perfect device is fixed by the circuit and computed beforehand; the figures say how often the pre-registered check passes on simulated lines that behave exactly as the package's model of a stored device snapshot says (shot noise only).  Nothing here bears on any physical theory.
+Model: the package's model (su3rehearse): Aer's noise model of the snapshot applied exactly to the scheduled ISA circuits (depolarizing and relaxation per gate, relaxation while waiting, a readout matrix per qubit); not modelled: crosstalk, leakage, drift, readout errors that depend on the earlier read, any disturbance of a waiting qubit by a neighbour's read beyond T1 and T2, the service's gate randomisation and idle pulses.
+Check: round 1's Stage 0 rule on the line alone (R6): (a) every Stage 0 circuit with a certain outcome other than the two known-answer circuits has it as its most frequent outcome, strictly (a tie does not pass); (b) every final readout error of fin0, fin1, rec0, both kinds, below 0.050.  PASS when at least 2 of the 6 candidates pass the check (R7); the first 2 passing candidates in rank order (R8).
+1000 runs per circuit per line, 100000 trials per line (lines drawn independently), fixed seeds.
+
+CAUTION.  The package's model is optimistic for the look and known-answer circuits, so the pass rates of faithful lines in this study are most likely too high for real lines (judged from one healthy line in one job; no bound has been shown).
+Round 1's line A (physical qubits [108, 107, 97]), whose measured counts pass the check of a line, measured a smallest share of the certain outcome of 0.917 (s0_known_b); the model gives 0.956 (s0_known_a) for the same line under its own calibration snapshot (separate readout errors; 0.953 (s0_spect_1) with the averaged readout error of the stored studies).
+Measured minus model, per circuit: the largest shortfall is -0.063 (s0_mcm_prep1_1) with separate readout errors and -0.058 (s0_mcm_prep1_1) with the averaged one; the measured share is below the model's in 10 of the 10 look and known-answer circuits (separate) and in 10 of 10 (averaged).
+In the model, at 1000 runs per circuit, the 0.1% quantile of line A's smallest share is 0.934 (separate readout errors), above the 0.917 round 1 measured.
+Round 1's line B (physical qubits [7, 6, 5]) passes the check in 1.0000 of the model's trials under the same calibration snapshot (separate readout errors, where its largest final readout error is 0.0228); measured, it did not pass the check, with a final readout error of 0.305 (fin1 e1).
+The rate at which real lines of the device fail the check is not known; a line that reads worse than its calibration says is not in this model at all.
+
+Per line (measured in the model): pass = share of trials passing the check; fails (a)/(b)/both; known = known-answer circuit failed (not part of the check); smallest share of the certain outcome over the sixteen circuits: exact value and its 0.1% and 1% quantiles at the runs above (reported only).
+snapshot       lab rank line                 pass     fails a/b/both  known    exact (circuit)          q0.1%     q1%
+FakeMarrakesh  A      1 [12, 13, 14]      1.00000              0/0/0      0   0.9717 s0_known_a         0.954   0.958
+FakeMarrakesh  B      2 [112, 111, 98]    1.00000              0/0/0      0   0.9609 s0_spect_1         0.941   0.946
+FakeMarrakesh  C      4 [34, 35, 19]      1.00000              0/0/0      0   0.9445 s0_spect_1         0.921   0.927
+FakeMarrakesh  D      5 [7, 6, 5]         1.00000              0/0/0      0   0.9697 s0_known_a         0.952   0.956
+FakeMarrakesh  E      7 [45, 46, 47]      1.00000              0/0/0      0   0.9632 s0_spect_1         0.943   0.948
+FakeMarrakesh  F     14 [0, 1, 2]         1.00000              0/0/0      0   0.9593 s0_known_a         0.939   0.944
+FakeKingston   A      1 [104, 105, 117]   1.00000              0/0/0      0   0.9691 s0_known_a         0.950   0.955
+FakeKingston   B      2 [88, 89, 90]      1.00000              0/0/0      0   0.9659 s0_spect_1         0.946   0.951
+FakeKingston   C      3 [138, 151, 152]   1.00000              0/0/0      0   0.9644 s0_known_a         0.944   0.949
+FakeKingston   D      4 [144, 143, 142]   1.00000              0/0/0      0   0.9553 s0_spect_0         0.934   0.940
+FakeKingston   E      7 [148, 147, 137]   1.00000              0/0/0      0   0.9109 s0_spect_1         0.882   0.890
+FakeKingston   F     10 [110, 109, 108]   1.00000              0/0/0      0   0.9590 s0_spect_1         0.937   0.942
+FakeAachen     A      1 [3, 16, 23]       1.00000              0/0/0      0   0.9743 s0_known_a         0.958   0.962
+FakeAachen     B      4 [63, 56, 43]      1.00000              0/0/0      0   0.9712 s0_known_a         0.953   0.958
+FakeAachen     C      5 [26, 27, 28]      1.00000              0/0/0      0   0.9699 s0_known_a         0.952   0.957
+FakeAachen     D      9 [33, 32, 31]      1.00000              0/0/0      0   0.9685 s0_known_a         0.950   0.955
+FakeAachen     E     10 [107, 106, 105]   1.00000              0/0/0      0   0.9602 s0_known_a         0.940   0.945
+FakeAachen     F     12 [93, 94, 95]      1.00000              0/0/0      0   0.9662 s0_known_a         0.948   0.952
+FakeFez        A      1 [142, 143, 136]   1.00000              0/0/0      0   0.9670 s0_known_a         0.948   0.953
+FakeFez        B      3 [10, 9, 8]        1.00000              0/0/0      0   0.9611 s0_spect_1         0.941   0.946
+FakeFez        C      5 [96, 103, 102]    1.00000              0/0/0      0   0.9679 s0_known_a         0.949   0.954
+FakeFez        D      6 [108, 107, 97]    1.00000              0/0/0      0   0.9477 s0_spect_0         0.925   0.931
+FakeFez        E      8 [126, 125, 124]   1.00000              0/0/0      0   0.9603 s0_spect_0         0.939   0.943
+FakeFez        F     10 [24, 23, 22]      1.00000              0/0/0      0   0.9576 s0_known_a         0.936   0.942
+No line failed the check in any of its 100000 trials: for each line the one-sided 95% upper bound on its chance of failing in this model is 3e-05 (1 - 0.05^(1/trials)).
+
+Six candidates together (measured in the model): at least two pass = Stage 0 PASS (R7); the pair selected (R8); consequences on it (R9, reported only): 1 recorded form, 2 Stage 2 looked arms dropped, 3 gate randomisation off, as shares of the trials with a selection.
+snapshot         >=2 pass fewer (ub95) pairs selected                cons 1  cons 2  cons 3
+FakeMarrakesh     1.00000 0 (0.000030) A,B:100000                    0.0000  0.0000  0.0000
+FakeKingston      1.00000 0 (0.000030) A,B:100000                    0.0000  0.0000  0.0000
+FakeAachen        1.00000 0 (0.000030) A,B:100000                    0.0000  0.0000  0.0000
+FakeFez           1.00000 0 (0.000030) A,B:100000                    0.0000  0.0000  0.0000
+"fewer (ub95)": trials in which fewer than two passed, and when there were none, the one-sided 95% upper bound on that chance (1 - 0.05^(1/trials)).
+
+Round 1's lines under their own calibration snapshot (round1_record/hardware_run/lines.json), the files round 1 sent (round1_record/isa/ibm_marrakesh), against what round 1 measured (round1_record/hardware_run/stage0/counts.json): share of the certain outcome per circuit.
+line A [108, 107, 97]: measured passes the check: yes; model (separate readout) passes in 1.0000 of trials
+  circuit           measured model sep   gap sep model avg   gap avg
+  s0_all_zeros         0.980    0.9959   -0.0159    0.9836   -0.0036
+  s0_cal_fin0          0.986    0.9959   -0.0099    0.9836   +0.0024
+  s0_cal_fin1          0.972    0.9702   +0.0018    0.9823   -0.0103
+  s0_known_a           0.925    0.9556   -0.0306    0.9648   -0.0398
+  s0_known_b           0.917    0.9760   -0.0590    0.9742   -0.0572
+  s0_mcm_flip_0        0.951    0.9833   -0.0323    0.9767   -0.0257
+  s0_mcm_flip_1        0.939    0.9879   -0.0489    0.9782   -0.0392
+  s0_mcm_prep0_0       0.967    0.9946   -0.0276    0.9769   -0.0099
+  s0_mcm_prep0_1       0.961    0.9934   -0.0324    0.9788   -0.0178
+  s0_mcm_prep1_0       0.939    0.9722   -0.0332    0.9767   -0.0377
+  s0_mcm_prep1_1       0.920    0.9833   -0.0633    0.9784   -0.0584
+  s0_spect_0           0.953    0.9877   -0.0347    0.9701   -0.0171
+  s0_spect_1           0.940    0.9669   -0.0269    0.9526   -0.0126
+  s0_walk_0            0.986    0.9845   +0.0015    0.9834   +0.0026
+  s0_walk_1            0.973    0.9906   -0.0176    0.9832   -0.0102
+  s0_walk_2            0.981    0.9866   -0.0056    0.9829   -0.0019
+line B [7, 6, 5]: measured passes the check: no; model (separate readout) passes in 1.0000 of trials
+  circuit           measured model sep   gap sep model avg   gap avg
+  s0_all_zeros         0.964    0.9815   -0.0175    0.9752   -0.0112
+  s0_cal_fin0          0.966    0.9815   -0.0155    0.9752   -0.0092
+  s0_cal_fin1          0.675    0.9678   -0.2928    0.9741   -0.2991
+  s0_known_a           0.530    0.9525   -0.4225    0.9550   -0.4250
+  s0_known_b           0.536    0.9703   -0.4343    0.9695   -0.4335
+  s0_mcm_flip_0        0.556    0.9761   -0.4201    0.9716   -0.4156
+  s0_mcm_flip_1        0.349    0.9769   -0.6279    0.9726   -0.6236
+  s0_mcm_prep0_0       0.558    0.9800   -0.4220    0.9721   -0.4141
+  s0_mcm_prep0_1       0.927    0.9815   -0.0545    0.9733   -0.0463
+  s0_mcm_prep1_0       0.574    0.9730   -0.3990    0.9718   -0.3978
+  s0_mcm_prep1_1       0.354    0.9734   -0.6194    0.9729   -0.6189
+  s0_spect_0           0.535    0.9735   -0.4385    0.9656   -0.4306
+  s0_spect_1           0.918    0.9757   -0.0577    0.9675   -0.0495
+  s0_walk_0            0.959    0.9778   -0.0188    0.9749   -0.0159
+  s0_walk_1            0.680    0.9772   -0.2972    0.9748   -0.2948
+  s0_walk_2            0.972    0.9758   -0.0038    0.9749   -0.0029
+
+Cross-check against su3analysis's candidate rule (the runner's code), trial by trial:
+  faithful FakeMarrakesh     400 trials, 0 mismatches; Stage 0 PASS 400, FAIL 0; lines failing 0; ties 0; selections other than A,B 0; consequence 1 0, 2 0, 3 0
+  faithful FakeKingston      400 trials, 0 mismatches; Stage 0 PASS 400, FAIL 0; lines failing 0; ties 0; selections other than A,B 0; consequence 1 0, 2 0, 3 0
+  faithful FakeAachen        400 trials, 0 mismatches; Stage 0 PASS 400, FAIL 0; lines failing 0; ties 0; selections other than A,B 0; consequence 1 0, 2 0, 3 0
+  faithful FakeFez           400 trials, 0 mismatches; Stage 0 PASS 400, FAIL 0; lines failing 0; ties 0; selections other than A,B 0; consequence 1 0, 2 0, 3 0
+  stress 1                   400 trials, 0 mismatches; Stage 0 PASS 400, FAIL 0; lines failing 826; ties 10; selections other than A,B 400; consequence 1 43, 2 43, 3 170
+  stress 2                   400 trials, 0 mismatches; Stage 0 PASS 400, FAIL 0; lines failing 1000; ties 11; selections other than A,B 304; consequence 1 0, 2 146, 3 59
+  stress 3                   400 trials, 0 mismatches; Stage 0 PASS 306, FAIL 94; lines failing 1487; ties 33; selections other than A,B 306; consequence 1 184, 2 184, 3 0
+
+R20 (computed, exact): each line fails independently with chance b; Stages 1 and 2 are sent with chance
+  b     round 1           round 2                        
+  1/10  81/100     0.8100     199989/200000          0.999945
+  1/5   16/25      0.6400     624/625                0.998400
+  3/10  49/100     0.4900     197813/200000          0.989065
+  2/5   9/25       0.3600     2997/3125              0.959040
+  1/2   1/4        0.2500     57/64                  0.890625

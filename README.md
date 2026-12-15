@@ -1,4 +1,22 @@
-# SU(3) one-plaquette device test, round 1
+# SU(3) one-plaquette device test, round 2
+
+**Round 2 is a new attempt after round 1.** Round 1 ended at Stage 0 on 12 December 2026: FAIL
+(as pre-registered), job dcemp4torb1c738u539g on IBM's ibm_marrakesh; its Stages 1 and 2 were not
+sent. On round 1's line B, physical qubit 6 was put in state 1 and then read as 0 in 30.5% of runs
+(measured in the job's own calibration circuits), against a limit of 5%. Round 1's folder,
+`su3_plaquette_round1`, is its record; round 1's files are also kept unchanged in this folder under
+`round1_record/`. Round 2 keeps round 1's circuits, predictions, scored numbers, tolerances and
+rules, and changes one thing: Stage 0 checks six candidate lines of three qubits in one job, and a
+rule fixed before any data says which two lines Stages 1 and 2 use (the first two, in rank order,
+that pass round 1's Stage 0 rule on their own). This makes Stages 1 and 2 far likelier to be sent,
+and a reported PASS likelier, without saying anything better about the device: the
+pre-registration of round 2 says how a PASS is read (its Section 1). Every result of round 2 is
+labelled as a new attempt after round 1's FAIL and is reported beside it.
+
+The text below the line is round 1's, with the few lines that round 2 changes brought up to date.
+
+---
+
 
 A pre-registration package for a small experiment on an IBM Heron processor: one SU(3) plaquette,
 "looked at" (measured in the middle of the circuit) against not looked at. Built on 2 December
@@ -9,35 +27,40 @@ by further agents of the same kind in two review rounds and six further passes (
 read "as pre-registered" after a single slip; section 17 repairs them. The eighth checked that
 repair. It found smaller problems, and for a user who follows `README_RUN.md` it found no way
 to a wrongly favourable label: none that needs one slip, and none that needs two among the
-cases it tried. It used a stand-in for IBM's service, not the real one. After it, the tests were
+cases it tried. It used a stand-in for IBM's service, not the real one. That was round 1's
+package and round 1's `README_RUN.md`; round 2's changes have not been through those passes, and
+their checks are listed in the pre-registration of round 2, Section 13. After it, the tests were
 changed in two places and the documents were corrected and checked again (`DECISIONS.md`, A25).
 The limits that remain are in `DECISIONS.md`, part C. On 11 December Joey decided that Stage 2 is
 sent after a Stage 1 FAIL as well; that change (section 18 of `SPEC.md`) was built afterwards by
 a further agent of the same kind, and none of the earlier passes saw it.
 
-**Nothing here has been run on a device.** The package is classical work: models, circuits, exact
+**One job has been run on a device: round 1's Stage 0** (12 December 2026, FAIL as pre-registered).
+Nothing has been run under round 2's text. The package is classical work: models, circuits, exact
 predictions, a noisy rehearsal, the rules, and a runner whose every IBM step is Joey's own.
 
 **Every arm is a device test.** The outcome of every circuit on a perfect device is fixed by the
 circuit and was computed beforehand. A run would say how one device handles these circuits. It
-would say nothing about a Yang–Mills mass gap, confinement, or the Lean library; no run of this
-size bears on those.
+would say nothing about a Yang–Mills mass gap, confinement, SU(3) gauge theory, or the Lean library;
+no run of this size bears on those.
 
 ## What to read
 
 | file | what it is |
 |---|---|
-| `preregistration/PREREGISTRATION_su3_round1.md` | the rules, as a DRAFT for Joey to adopt or change |
-| `README_RUN.md` | Joey's steps for a hardware run, one command per step |
-| `DECISIONS.md` | what was decided in the build and why; what only Joey can decide; what is untested |
-| `SPEC.md` | the binding build specification (sections 1 to 9; amendments in sections 10 to 18) |
+| `preregistration/PREREGISTRATION_su3_round2.md` | the rules of round 2 (line 3 of the file says whether it is a DRAFT or ADOPTED) |
+| `README_RUN.md` | Joey's steps for round 2, one command per step |
+| `DECISIONS.md` | what was decided and why; part D is round 2; part C, what is untested and the known limits |
+| `SPEC.md` | the binding build specification (sections 1 to 9; amendments in sections 10 to 18; round 2 in section 19) |
+| `round1_record/` | round 1's adopted pre-registration, parameter file, export and Stage 0 results, unchanged |
 | `../../yang-mills/qpu-2026-12-01/SU3_QPU_DESIGN.md` | the design note: the physics, the reasons, the limits |
 
 ## The experiment in a few lines
 
-* **Stage 0** (16 circuits): does every bit land where the analysis expects it, and how good is a
-  mid-run measurement on the chosen qubits? Its outcome fixes, by rules written in advance, how
-  Stages 1 and 2 are run.
+* **Stage 0** (16 circuits on each of six candidate lines in round 2): does every bit land where
+  the analysis expects it, and how good is a mid-run measurement on the model qubits of each
+  candidate line? Its outcome fixes, by rules written in advance, which two lines Stages 1 and 2
+  use and how they are run.
 * **Stage 1** (101 circuits, two qubits): the lowest state of one SU(3) plaquette without charges,
   cut down to four loop states (1, 3, 6, 8). Looked at or not, then a computed evolution applied
   for a set time (or real steps), then read. Scored: 32 numbers; rule: every one within 0.050 of
@@ -49,8 +72,10 @@ size bears on those.
   that it gets its own verdict; not sent after a Stage 1 that reads NO VERDICT. There is no
   overall PASS.
 
-Cost by the formula recorded in the SU(2) round: about 220 s of processor time for 612,000 shots
-(330 s with a margin of one half).
+Cost by the formula recorded in the SU(2) round, for round 2: about 243 s of processor time for
+676,000 shots (Stage 0 on six lines about 36 s); the runner requires 368.1 s left before Stage 0
+(one and a half times the whole round with Stage 1 in its recorded form). Round 1's Stage 0 on
+two lines was charged 12 s.
 
 ## What the classical work found
 
@@ -73,19 +98,41 @@ Cost by the formula recorded in the SU(2) round: about 220 s of processor time f
 
 ## Checking the package
 
-One offline command (about three quarters of an hour on an idle laptop, an hour or more on a
-busy one; no network, no account; it passes from any location):
+One offline command (more than an hour and a half on this laptop; no network, no account; it
+passes from any location):
 
 ```bash
-bash "/run/media/joeyxyxyz/Seagate Portable Drive/math/quantum/su3_plaquette_round1/verify.sh"
+bash "/run/media/joeyxyxyz/Seagate Portable Drive/math/quantum/su3_plaquette_round2/verify.sh"
 ```
 
+No time has been measured on the package as it is now. Three of the times measured on earlier
+commits: before the fixes of attack round 1, which added twelve cases to the longest test file,
+97 minutes on 12 December 2026 on a quiet laptop, of which the test files took 78, and 190
+minutes in one run on a busy laptop; on the commit before the fixes of check round 2, about 198
+minutes (3 h 17 min 46 s, of which the test files took about 169 minutes) on 15 December 2026
+(UTC), while other agent work ran on the laptop. The fixes of check round 2 added eleven more
+cases to the longest test file.
+
+Before its first step it stops, with one line that begins `FAILED` and no step run, when a
+`__pycache__` folder or a `*.pyc` file lies under `code/`, `checks/` or `tests/`: Python would
+read such byte code in place of the source files that the steps compare.
+
 It runs every test file (each prints its own count) and the separately written predictions,
-regenerates the predictions and the export for one snapshot and compares them with the stored
-files, checks the exported circuits of every stored snapshot with a second, separately written
-simulator, re-derives the pass rates of the pre-registration's table, the rehearsal summaries and
-the thrown-away check, compares the pinned study files with the hashes in the parameter file, and
-prints `OK` or `FAILED`. The Z3 searches are pinned by hash, not recomputed.
+regenerates the predictions and the export of each of the three stored snapshots and compares
+them with the stored files, checks the exported circuits of every stored snapshot with a second,
+separately written simulator, re-derives the pass rates of the pre-registration's table, the
+rehearsal summaries and the thrown-away check, and compares the pinned study files with the hashes
+in the parameter file. For round 2 it also compares, byte for byte with round 1's commit, round
+1's record in `round1_record/`, the five frozen code files, `predictions/` and round 1's stored
+studies (these three comparisons also fail when git holds something that could hide a change: an
+attributes file, a skip-worktree or assume-unchanged flag on a file, or a replace ref); compares
+the parameter file's hashes of the code, the predictions and the launcher with
+the files; re-derives the study of the check (`rehearsal/checkstudy/`) and the Stage 0 part of the
+whole-path rehearsal with planted faults (`rehearsal/faultpath/`); and prints `OK` or `FAILED`.
+It does not re-derive the Stage 1 and Stage 2 parts of that rehearsal: it checks that their
+stored fields agree with each other and with the Stage 0 part, and `code/su3faultpath.py verify
+--full`, which is not part of `verify.sh`, re-derives them.
+The Z3 searches are pinned by hash, not recomputed.
 
 ## Layout
 
@@ -96,8 +143,10 @@ prints `OK` or `FAILED`. The Z3 searches are pinned by hash, not recomputed.
     tests/           plain-Python tests; tests/run_all.py runs them all
     predictions/     exact outcome probabilities and numbers of every circuit
     isa/             circuits compiled for stored device snapshots (a real backend's go in isa/<name>/)
-    rehearsal/       noisy simulations, the Z3 study, the pass-rate study
-    preregistration/ the parameter file and the pre-registration draft
+    rehearsal/       noisy simulations, the Z3 study, the pass-rate study; for round 2 the study of
+                     the check of a line (checkstudy/) and the whole-path rehearsal (faultpath/)
+    preregistration/ the parameter file and the pre-registration of round 2
+    round1_record/   round 1's record, moved here unchanged (verify.sh checks it against round 1's commit)
     env/             the pinned software list (copied from the SU(2) round)
     su3.sh           starts the runner with the pinned Python
     verify.sh        the offline check
@@ -108,6 +157,7 @@ qiskit-ibm-runtime 0.51.0, numpy 2.5.4, scipy 1.18.1.
 ## Who made this
 
 All of it (design, models, code, tests, checks, rehearsals, documents) was produced by Claude
-(Anthropic) AI agents between 1 and 11 December 2026. "Independent" or "separately written" means code
+(Anthropic) AI agents between 1 and 12 December 2026; round 2 was designed and built from 12
+December 2026 (the pre-registration of round 2, Section 13). "Independent" or "separately written" means code
 written by another AI agent of the same kind without reading the first; it does not mean review by
-a person. No physicist has reviewed it.
+a person. No person has reviewed the code. No physicist has reviewed it.

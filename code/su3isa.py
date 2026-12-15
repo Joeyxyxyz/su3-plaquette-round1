@@ -1,5 +1,6 @@
 """su3isa.py -- line ranking, transpilation, pinned two-qubit costs, exact equivalence checks and
-OpenQASM 3 export for the SU(3) one-plaquette device test, round 1 (SPEC.md sections 2, 3 and 6).
+OpenQASM 3 export for the SU(3) one-plaquette device test (round 1's code; round 2 adds the candidate lines)
+(SPEC.md sections 2, 3 and 6).
 Every arm is a device test.  Offline: nothing here contacts IBM or any network service; every function
 takes a BackendV2 object (a stored fake snapshot now, a real backend object later) and reads only its
 own target (coupling map, calibration errors, durations).
@@ -12,6 +13,10 @@ Line ranking (rank_lines, SPEC section 6)
     error >= 0.02, or any missing number is put last ("excluded"; excluded paths are ordered among
     themselves by score, missing numbers counting as +inf).  Ties: by the sorted qubit indices.
     Chosen: the first path of the ranking (A) and the first path after it sharing no qubit with it (B).
+    Round 2 (candidates): carried on greedily, the best path, then the best path sharing no qubit with any
+    path already taken, until N_CANDIDATES (six) are taken, labelled A, B, C, D, E, F in that order
+    (rank_lines(...)['candidates']; 'best', 'second' and 'lines' stay round 1's two, which the stored studies
+    read).  A candidate the ranking puts last is still returned, with its 'excluded' flag; the runner refuses it.
     Orientation (which end is z, i.e. carries q0): SPEC section 2 puts q1 on y, q0 on z and the spare
     on x but does not say which end is z.  Rule used here, fixed: z is the end whose coupler to y has
     the lower two-qubit error (every two-qubit gate of every model circuit acts on y-z; the y-x coupler
@@ -82,7 +87,10 @@ EQUIV_TOL = 1e-7
 QASM_PARAM_TOL = 1e-12
 TWO_QUBIT_GATES = ('cz', 'ecr', 'cx')      # the first one present in the target is used
 SNAPSHOTS = ('FakeMarrakesh', 'FakeKingston', 'FakeAachen')
-LAYOUT_LABELS = ('A', 'B')
+# round 2: the labels of the candidate lines in rank order (the first two are round 1's A and B; every zip over two
+# lines, as in the stored studies, is unchanged) and how many candidates the ranking carries on to
+LAYOUT_LABELS = ('A', 'B', 'C', 'D', 'E', 'F')
+N_CANDIDATES = len(LAYOUT_LABELS)
 FRAMING = 'device test: transpiled (ISA) circuits of the logical circuits as built; nothing submitted'
 
 _NON_GATES = ('barrier', 'measure', 'delay')
@@ -191,14 +199,27 @@ def _props(backend, op, qargs):
         return None
 
 
+def _finite_or_none(v):
+    """A calibration number as a float, or None when it is missing or not finite (NaN or an infinity counts as a
+    missing number: judgement B3 of attack round 1)."""
+    if v is None:
+        return None
+    v = float(v)
+    return v if math.isfinite(v) else None
+
+
 def coupler_error(backend, a, b, gate=None):
-    """Two-qubit gate error of the coupler a-b (the larger of the listed directions); None if missing."""
+    """Two-qubit gate error of the coupler a-b (the larger of the listed directions); None if missing.  A listed
+    direction whose error is not finite (NaN, an infinity) makes the whole coupler's number missing."""
     gate = gate or two_qubit_gate_name(backend)
     vals = []
     for key in ((a, b), (b, a)):
         p = _props(backend, gate, key)
         if p is not None and p.error is not None:
-            vals.append(float(p.error))
+            v = _finite_or_none(p.error)
+            if v is None:
+                return None
+            vals.append(v)
     return max(vals) if vals else None
 
 
@@ -213,8 +234,9 @@ def coupler_duration_ns(backend, a, b, gate=None):
 
 
 def readout_error(backend, q):
+    """The readout error of qubit q; None if missing or not finite (NaN, an infinity)."""
     p = _props(backend, 'measure', (q,))
-    return float(p.error) if p is not None and p.error is not None else None
+    return _finite_or_none(p.error) if p is not None else None
 
 
 def measure_duration_ns(backend, q):
@@ -244,12 +266,15 @@ def _orient(backend, a, y, b, gate):
     return (x, y, z)
 
 
-def rank_lines(backend):
+def rank_lines(backend, n_candidates=N_CANDIDATES):
     """Rank every path x - y - z of the backend's coupling map by SPEC section 6 from the backend's
     own calibration data.  Returns a dict: backend, two_qubit_gate, rule, n_paths, n_excluded, table
     (list of rows in rank order; each row: rank, line [x, y, z], couplers {'x-y', 'y-z'}, readout
     {x, y, z}, mean_2q, mean_readout, score, excluded, reasons), best (row), second (row: first path
-    after best sharing no qubit with it, or None), lines [best line, second line], warnings."""
+    after best sharing no qubit with it, or None), lines [best line, second line] (always two entries,
+    round 1's), candidates (round 2: the greedy pairwise-disjoint rows in rank order, at most n_candidates
+    of them: the best row, then the best row sharing no qubit with any row already taken, and so on; the
+    first two are best and second; fewer when the coupling map holds no more), warnings."""
     gate = two_qubit_gate_name(backend)
     adj = {}
     for a, b in _edges(backend):
@@ -300,12 +325,20 @@ def rank_lines(backend):
         warnings.append('no path disjoint from the best path')
     elif second['excluded']:
         warnings.append('the best disjoint path does not meet the limits')
+    # round 2: the candidates, greedy over the rows in rank order (round 1's best and second are the first two)
+    candidates, taken = [], set()
+    for r in rows:
+        if len(candidates) >= int(n_candidates):
+            break
+        if not taken & set(r['line']):
+            candidates.append(r)
+            taken |= set(r['line'])
     return dict(backend=backend.name, two_qubit_gate=gate,
                 rule='score = mean 2q error of the two couplers + %.1f x mean readout error of the three '
                      'qubits; last: any readout error >= %.2f or coupler error >= %.2f or a missing number; '
                      'z = end with the better coupler to y' % (READOUT_WEIGHT, READOUT_LIMIT, COUPLER_LIMIT),
                 n_paths=len(rows), n_excluded=sum(r['excluded'] for r in rows),
-                table=rows, best=best, second=second,
+                table=rows, best=best, second=second, candidates=candidates,
                 lines=[tuple(best['line']) if best else None, tuple(second['line']) if second else None],
                 warnings=warnings)
 
@@ -558,14 +591,15 @@ def _write_atomic(path, text):
 
 
 def export_stage(stage, backend, lines, folder, seed=SEED, variant='all', verify=True):
-    """Write one OpenQASM 3 file per circuit and layout into folder/stage<k>/ (<id>__<A|B>.qasm), the
+    """Write one OpenQASM 3 file per circuit and layout into folder/stage<k>/ (<id>__<label>.qasm; the labels
+    LAYOUT_LABELS in the order of `lines`: from two lines (round 1) up to six pairwise disjoint ones (round 2)), the
     index folder/index_stage<k>.json and folder/index_stage<k>.sha256 (sha256 of the index file's
     bytes).  The logical circuits are built with the backend's own idle delay (idle_delay_ns).  Every
     circuit is checked (check_isa, assert_cost) and, with verify=True, simulated exactly against the
     logical prediction (EQUIV_TOL) and round-tripped through OpenQASM 3.  Returns (index path, sha256)."""
     lines = [check_line(backend, ln) for ln in lines]
-    if len(lines) != 2 or set(lines[0]) & set(lines[1]):
-        raise ISAError('export needs two disjoint lines, got %s' % lines)
+    if not 2 <= len(lines) <= len(LAYOUT_LABELS) or len({q for ln in lines for q in ln}) != 3 * len(lines):
+        raise ISAError('export needs from 2 to %d pairwise disjoint lines, got %s' % (len(LAYOUT_LABELS), lines))
     delay = idle_delay_ns(backend, lines)
     specs = C.build_stage(stage, variant, delay_ns=delay)
     sub = os.path.join(folder, 'stage%d' % stage)

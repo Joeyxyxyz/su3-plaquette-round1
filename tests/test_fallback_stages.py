@@ -26,7 +26,8 @@ randomisation), and the runner refuses a local fallback rehearsal above that.
   test_fallback_cannot_build ..... why amendment 8 is needed: with gate randomisation on, the fallback refuses
                                    the idle controls (SamplexBuildError); with it off, every circuit
                                    ('ALAP schedule runs on physical circuits only')
-  test_fallback_full_stages ...... Stage 0, then a full Stage 1 job (97 circuits x 2 layouts) and a full Stage 2
+  test_fallback_full_stages ...... Stage 0 (16 circuits x 6 candidate lines), then a full Stage 1 job (97 circuits x
+                                   the 2 selected lines) and a full Stage 2
                                    job (42 x 2) with the fallback: I arms left out and recorded as a
                                    pre-registered consequence, never as missing or as a deviation; Stage 0, which
                                    holds no idle control, leaves nothing out (SPEC 12.12)
@@ -124,7 +125,8 @@ def rehearsal_folder(name, consequences=None):
         s = R.load_session(wd)
         s['job_stage0'] = dict(id='local-stage0', backend='fake_marrakesh', lines=idx['lines'], local=True)
         # final=True: SPEC 11.1 lets only a final record unlock a stage (this one stands for a run with no change)
-        s['validation'] = dict(verdict='PASS', job_id='local-stage0', local=True, consequences=consequences, final=True)
+        s['validation'] = dict(verdict='PASS', job_id='local-stage0', local=True, consequences=consequences, final=True,
+                               selected_lines=consequences.get('selected_lines'))
         R.save_session(wd, s)
     return wd, local
 
@@ -175,11 +177,15 @@ def test_fallback_full_stages():
             assert res['verdict'] in ('PASS', 'FAIL'), res['verdict']
         seconds[k] = round(time.time() - t, 1)
     s = R.load_session(wd)
+    # round 2: Stage 0 on the six candidate lines, Stages 1 and 2 on the two selected (A and B on this snapshot)
+    assert s['validation']['selected_lines'] == ['A', 'B'], s['validation']
     for k, n_all, n_idle in ((0, 16, 0), (1, 101, 4), (2, 44, 2)):
         rec = s['job_stage%d' % k]
+        labs = list('ABCDEF') if k == 0 else ['A', 'B']
         assert rec['local'] is True and rec['options']['kind'] == 'fallback' and rec['options']['gate_twirling'] is True
         assert rec['options']['dd_sequence'] == 'XY4' and rec['options']['measure_twirling'] is False
-        assert rec['n_logical'] == n_all - n_idle and rec['n_pubs'] == 2 * (n_all - n_idle), (k, rec['n_pubs'])
+        assert rec['n_logical'] == n_all - n_idle and rec['n_pubs'] == len(labs) * (n_all - n_idle), (k, rec['n_pubs'])
+        assert R.pub_labels(rec) == labs
         # SPEC 12.12: the fallback leaves out only the arms the stage holds (Stage 0 has no idle control)
         if n_idle:
             assert rec['omitted_arms'] == ['I'] and 'amendment 8' in rec['omitted_reason']
@@ -194,7 +200,8 @@ def test_fallback_full_stages():
         assert rec['raw_result_unencoded'] == ['qiskit_ibm_runtime.results.quantum_program.Metadata'], rec
         assert json.loads(json.dumps(R.counts_from_result(k, rec, raw)))['layouts'] == data['layouts']
         assert data['returned_shots']['sent_per_pub'] == SHOTS and data['returned_shots']['min'] == SHOTS, data['returned_shots']
-        for lab in ('A', 'B'):
+        assert list(data['layouts']) == labs
+        for lab in labs:
             c = data['layouts'][lab]['counts']
             assert len(c) == n_all - n_idle and all(sum(v.values()) >= SHOTS for v in c.values())
         if k == 0:
@@ -222,7 +229,7 @@ def test_fallback_full_stages():
 
 
 def test_fallback_refused_without_randomisation():
-    off = dict(stage1_variant='look', stage2_looked_arms='kept', gate_randomisation='off')
+    off = dict(stage1_variant='look', stage2_looked_arms='kept', gate_randomisation='off', selected_lines=['A', 'B'])
     wd, local = rehearsal_folder('no_twirl', consequences=off)
     msg = refusal(lambda: R.submit_stage(1, wd, kind='fallback', local=local))
     assert msg and 'cannot carry a job with gate randomisation off' in msg and 'amendment 8' in msg, msg

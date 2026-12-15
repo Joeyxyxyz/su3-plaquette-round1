@@ -1,4 +1,13 @@
-# Decisions: SU(3) one-plaquette device test, round 1
+# Decisions: SU(3) one-plaquette device test, rounds 1 and 2
+
+**Round 2.** Parts A to C were written for round 1 and are kept as its record. Part D (12 December
+2026) records Joey's answers and the main session's choices for round 2, the new attempt after
+round 1's Stage 0 FAIL of 12 December 2026 (job dcemp4torb1c738u539g; Stages 1 and 2 not sent).
+Part C was brought up to date on the same day: what round 1's job showed about the service is
+added under each item, beside what was unknown before it, and the known limits of round 2 are
+added at its end. More known limits of round 2 were added there after attack round 1 (13
+December 2026) and after check round 2 (15 December 2026), each under its own heading. Round 2's
+binding specification is `SPEC.md`, section 19.
 
 Written 2026-12-02 by the main Claude session, with A21 to A24 added on 2 and 3 December; A25,
 the end of A24, B9 and the known limits in part C were written on 2026-12-08; the notes of
@@ -9,7 +18,7 @@ lists what has never been tested against the real service, and the known limits 
 labels.
 
 Every arm is a device test: its outcome on a perfect device is fixed by the circuit and computed
-beforehand. Nothing here bears on a Yang–Mills mass gap.
+beforehand. Nothing here bears on a Yang–Mills mass gap, on confinement or on SU(3) gauge theory.
 
 All of this (design, code, checks, rehearsals, documents and the review rounds) was produced by
 Claude AI agents. "Independent" or "separately written" means code written by another AI agent of
@@ -385,32 +394,68 @@ package's folder).
 The runner has met a stand-in for the service (in its tests) and the library's local mode, never
 IBM. What each unknown would look like, and what guards it:
 
+*(This was written before round 1's job. On 12 December 2026 the runner contacted the service for
+one job, round 1's Stage 0, job dcemp4torb1c738u539g on ibm_marrakesh. What that job showed is
+added under each item below, beside the earlier text, which is kept as the record of what was
+unknown before it. Nothing about Stages 1 and 2 has been learnt: they were never sent.)*
+
 1. **The plan and the time left.** Read at `lines --backend`, before adoption. If the plan reads
    anything but "open" (the library reports "unknown" when its catalogue lookup fails), the
    runner refuses there and nothing has been spent or adopted. If the service gives no figure for
    the time left, the screen says so and the submission goes ahead.
+   *After round 1's job (12 December 2026; read from `round1_record/hardware_run/stage0/`):* the plan read open (free), and the time left read 462 s
+   (138 s of 600 s used) before the job. Round 2 adds a check of the whole round before Stage 0
+   (`SPEC.md`, 19, R13); it too does nothing when no figure is given.
 2. **Gate randomisation and idle pulses around a mid-run measurement on the server.** The
    library's local mode ignores both options, so no rehearsal has exercised them. Stage 0 is the
    first test. A wrong result shows in its two known-answer circuits (then Stages 1 and 2 run with
    gate randomisation off). A job the service ends without results frees the stage; if it ended
    in ERROR or FAILED it also opens the fallback (a cancelled one does not).
+   *After round 1's job (12 December 2026; read from `round1_record/hardware_run/stage0/`):* the service accepted the job with gate
+   randomisation on and idle pulses (XY4) on, and returned results; both known-answer circuits
+   had the certain outcome as their most frequent one on both lines. That is one job on one day.
+   In round 2 the known-answer circuits do not enter the check of a line, and consequence 3
+   (randomisation off) is computed on the two selected lines only (`SPEC.md`, 19, R6 and R9;
+   Joey's answer O2 in part D).
 3. **The instance check.** It reads the service's active instance and a private attribute of the
    backend object; the library's source has both, a real backend has not been asked.
+   *After round 1's job (12 December 2026; read from `round1_record/hardware_run/stage0/`):* the check passed against the real service ("the
+   service's active instance and the backend's instance equal the pinned one").
 4. **The job list.** After a failed submission the runner asks the account's job list whether a
    job exists. Whether a job created a second earlier shows there at once, and whether the
    service's clock and this laptop's agree, is not known. So after a failure of unknown kind the
    marker always stays and Joey's own look, several minutes later (the runner insists on one
    minute at least), decides; and at every fetch
    the runner looks again and reports a job it did not record.
+   *After round 1's job (12 December 2026; read from `round1_record/hardware_run/stage0/`):* the submission did not fail, so this path was
+   not used. The job's result carries no deviation, so (judged from that) the looks at the job
+   list at submission and at fetch were read and showed no job the package does not record. How
+   soon a job just created shows in the list is still not known.
 5. **How processor time is counted** for a job with mid-run measurements, waits and 32 randomised
    copies per circuit. Guard: Stage 0's recorded usage is shown beside its estimate before
    Stage 1 is confirmed.
+   *After round 1's job (12 December 2026; read from `round1_record/hardware_run/stage0/`):* Stage 0 on two lines (32 circuits, 32,000
+   shots) was charged 12 s against an estimate of 13.2 s; the execution time recorded was 8.70 s.
+   The analysis of round 1's raw result (12 December 2026) read 16 randomised copies of 64 shots
+   per circuit in the execution data. How a Stage 0 of 96 circuits is charged, and how Stages 1
+   and 2 are charged, has not been measured.
 6. **The calibration snapshot** has been taken only from stored snapshots. If a real backend
    lacks a number, it is recorded as missing and `lines` goes on; `predict-passrate` then refuses
    and names the missing numbers.
+   *After round 1's job (12 December 2026; read from `round1_record/hardware_run/stage0/`):* snapshots were read from the real backend at `lines`
+   (15:28:11Z) and at submission (15:47:21Z); the one at submission records no number as missing.
+   The backend gives no qubit frequency (null in the snapshot). Both snapshots carried a readout
+   calibration measured at 06:11:55 local time (14:11:55 UTC), about 1 h 36 min before the job,
+   and their numbers for the six qubits were identical (analysis of 12 December 2026). Physical
+   qubit 6 read far worse in the job than these numbers said: a snapshot can be right about its
+   own time and still say little about the job.
 7. **The fallback sampler** at 2,000 shots: never rehearsed at that size (A10).
+   *After round 1's job (12 December 2026; read from `round1_record/hardware_run/stage0/`):* not used; still never run against the service.
 8. **Shot rounding.** 2,048 and 1,024 shots are expected back; more than sent are kept and
    recorded, fewer are refused.
+   *After round 1's job (12 December 2026; read from `round1_record/hardware_run/stage0/`):* the service returned exactly the 1,000 shots sent
+   for every circuit on both lines (the stored counts record 1,000 as both the least and the
+   most). The rule is unchanged: more than sent are kept, fewer are refused (`SPEC.md`, 19, R10).
 
 ### Known limits of the locks and labels (after the eighth pass, 8 December)
 
@@ -433,14 +478,23 @@ reports and the check after them (A25).
   has the same backend and an adoption date no later than the day of those jobs. A folder moved
   away after a stage of the new folder was sent still counts for that stage, because that
   stage's record keeps its name.
+  *Round 2 (12 December 2026): the part of L1 that depends on the adoption date is closed for
+  round 2. The job list is read from the fixed time 2026-12-13T00:00:00Z, a constant of the
+  runner, so a later adoption date cannot hide a job (`SPEC.md`, 19, R15). The rest of L1 stands:
+  start a second attempt in a new folder, never by copying or restoring a run folder.*
+  *The last look (15 December 2026) found that when the session file of a run folder is lost after
+  a job was sent, the runner's messages in that folder read as for a fresh folder (a session file
+  that no longer reads as JSON stops them with an error instead; `README_RUN.md`, "Run folders and
+  backups", says what to do).*
 * **L2. Backup copies belong outside this package's folder,** and no command is run on one.
   Inside `hardware_run/` the runner takes a copy for a run folder. A stage sent from it by
   mistake makes the later of the two folders "NOT as pre-registered" from that stage on. A
   damaged copy there counts as an earlier attempt, so that every stage sent or analysed while it
   is there reads "NOT as pre-registered" although the run was clean; the screen shows this as a
   NOTE that begins "not the first attempt", not as a WARNING. Anywhere else in the package a
-  copy would be committed with the results in step 12 (`.gitignore` leaves out its session file,
-  which holds the instance identifier).
+  copy would be committed with the results in the last step of `README_RUN.md` (step 12 in round
+  1, step 14 in round 2; `.gitignore` leaves out its session file, which holds the instance
+  identifier).
 
 *The account's job list*
 
@@ -454,6 +508,8 @@ reports and the check after them (A25).
   unrelated work. Send no other jobs to this backend from adoption until the results are
   committed (B9). A job sent between two stages shows as a WARNING on the next stage's screen:
   type no, and decide with Claude whether to send the next stage at all.
+  *Round 2 (12 December 2026): the window starts at the fixed time 2026-12-13T00:00:00Z, not at
+  the adoption date (`SPEC.md`, 19, R15).*
 * **L4. Jobs the list does not show are not seen:** jobs sent from another account or through
   another instance. The runner reads the pinned instance's list for this backend, with no filter
   by program or tool. Whether IBM's list for an instance also shows jobs sent through it by
@@ -461,7 +517,8 @@ reports and the check after them (A25).
   instance for the run, and send nothing else to this backend from this account through any
   instance.
 * **L5. A slow job list.** IBM's job list may show a new job only after a delay. If the delay
-  lasts beyond the last `look-again` of step 12, the job of a lost submission can go unseen.
+  lasts beyond the last `look-again` (step 12 of round 1's `README_RUN.md`, step 13 of round 2's),
+  the job of a lost submission can go unseen.
   Wait several minutes and look in the browser before `resolve-pending --none` (the runner
   itself insists on one minute only), and run `look-again` once more before committing.
 * **L6. A job found after its submission was recorded as not sent** is the one the
@@ -476,6 +533,10 @@ reports and the check after them (A25).
   after the job list showed them. A job that only the last `look-again` lists appears in its
   output and in the session file, not in the result files. Copy that line for Claude; the report
   takes it from there.
+  *Round 2 (15 December 2026, check round 2, R4): closed for round 2. `look-again`, `validate`
+  and the analyses now write a stage's `result.json` and `result.txt` again when the lines listed
+  as information differ from the stored ones, and say so; the label, the verdict and every number
+  stay. Copying the line for Claude is still asked for (`README_RUN.md`, step 13).*
 
 *The clock*
 
@@ -517,6 +578,9 @@ reports and the check after them (A25).
   accepted, the label would not show the earlier refusal. Show Claude. (For a job recorded by
   hand, another number of circuits or other registers is instead taken as the wrong job, as
   `README_RUN.md` describes.)
+  *Round 2 (13 December 2026, attack round 1, A3): closed. At every stage a result that `fetch`
+  refuses is recorded as refused, the stage reads NO VERDICT with its own result files, the
+  message no longer says that `fetch` may be run again, and a second `fetch` is refused (L26).*
 
 *The package's own check*
 
@@ -548,3 +612,353 @@ reports and the check after them (A25).
   found that makes the file and the record disagree. Found by the pass of 12 December (`SPEC.md`,
   18.10) and left as it is: one more limit of the kind the pre-registration's Section 10 names (a
   file changed by hand).
+
+### Known limits of round 2 (added 12 December 2026)
+
+From `SPEC.md`, section 19, R21. They are also in the pre-registration of round 2, Section 12.
+
+* **L17. The check of a line does not see a disturbed idle neighbour.** The check of a line is
+  round 1's Stage 0 rule on that line alone (part D, O2). It does not catch a line whose only
+  fault is that an idle qubit is disturbed while its neighbour is looked at. In round 1 the broken
+  line B passed every most-frequent test, most narrowly by 349 runs to 326 (circuit
+  `s0_mcm_flip_1`) and by 354 runs to 327 (`s0_mcm_prep1_1`), with a smallest share of the
+  certain outcome of 0.349 (read from round 1's counts), and failed only on the readout limit
+  (0.305 against 0.05). In the review's simulation (review of 12
+  December 2026, not a stored study of the package) a bit flip of q0 after q1's look at a rate of
+  0.05 cut Stage 1's pass rate to between 0.27 and 0.64 on the four stored snapshots (from 0.84
+  to 0.97 without the fault), and at a rate of 0.10 to about 0. The same review found that a line
+  whose idle q1 is flipped while q0 is looked at passes the check for any flip rate up to 0.4;
+  the q0 direction was measured against the share threshold only. In that simulation the
+  fault in q0's direction lowered Stage 1's pass rate on every snapshot and never raised it; but at
+  a rate of 0.05 Stage 1 still passed 27 to 64 times in a hundred, so a PASS does not show that the
+  selected lines were free of it. A threshold on the share of the certain outcome was examined and not adopted (part D, M2).
+* **L18. No Stage 0 circuit uses the q1 – q2 coupler,** which Stage 1's recorded form uses (true
+  in round 1 as well).
+* **L19. No Stage 0 circuit looks at q0 and q1 at the same moment,** which Stage 2's arms M and T
+  do.
+* **L20. A selected line can change between the check and the later stages.** Each later stage
+  may be sent up to 7 days after the fetch of the stage before, and the queue comes on top. Round
+  1 showed a qubit that read far worse in a job than its calibration about 1 h 36 min earlier. The
+  time from the "finished" of the earlier job to the "running" of the later one is reported with
+  every Stage 1 and Stage 2 result (`SPEC.md`, 19, R14).
+* **L21. The rate at which lines fail the check on this device is not known.** Round 1: one line
+  of two would have failed it. The stored study of the check (`rehearsal/checkstudy/`) uses the
+  package's model: in it, every one of the 24 candidate lines of the four stored snapshots passed
+  the check in all 100,000 of its trials (measured in the model). That model is optimistic for the
+  look and known-answer circuits (round 1's healthy line A: smallest measured share of the
+  certain outcome 0.917, against 0.956 computed in the model for its own calibration), and a line
+  that reads worse than its calibration says is not in it at all, so its rates are most likely too
+  high for real lines (judged from one healthy line in one job; no bound has been shown).
+* **L22. The processor-time charge of Stages 1 and 2 has not been measured.** Stage 0 on two
+  lines: 12 s for 32,000 shots. Round 2's check of the whole round before Stage 0 uses the formula
+  (`SPEC.md`, 19, R13).
+* **L23. No offline rehearsal tests gate randomisation or the idle pulses.** The simulator's local
+  mode ignores both. Round 1's job is the only time they ran.
+
+### Known limits of round 2 added after attack round 1 (13 December 2026)
+
+* **L24. What the pass rates rest on.** The pass rates of the pre-registration's Section 8 come
+  from one model of each stored snapshot, which adds decay whenever a qubit waits. An
+  investigation of 13 December 2026 (Pacific time; not a stored study of the package; its text,
+  which names its recipe and scripts, is kept with the build's records outside the package)
+  removed that decay, or doubled it, and ran the package's own pass-rate code unchanged: on
+  FakeMarrakesh, FakeKingston and FakeAachen the Stage 1 pass rate moved by at most 0.005 in the
+  looked form and 0.015 in the recorded form, and Stage 2 by at most 0.005; on FakeFez, Stage 1 by
+  up to 0.037 (computed, 10,000 trials, the stored seeds). How far the device follows the model in
+  Stages 1 and 2 is not known. A rehearsal's Stage 1 and Stage 2 verdicts are one seeded draw:
+  every rehearsal with the same `--seed` repeats the same random draws for the circuit in the same
+  place of a job (`rehearsal/faultpath/summary.txt`, its fourth limit).
+* **L25. What the runner cannot see offline after a hand edit** (brought up to date on 15
+  December 2026, after check round 2; the record of the looks is now L28). Each of these needs
+  the session file, which git does not keep, to be edited or made by hand. The pre-registration's
+  Section 10 names them.
+  - *What the check of a returned result reads.* The runner knows that a record holds a result
+    by six fields (the name and the sha256 of the stored counts, the name and the sha256 of the
+    stored raw result, the time of the fetch, the mark of a refused result), in whichever list of
+    the session file the record lies, and by three kinds of file directly in `stage<k>/`
+    (`raw_result*.json`, `counts*.json`, `result*.json`). It reads nothing else for it: not the
+    usage or the metrics in the record, not `result.txt`, not a file moved into a subfolder.
+  - *The same folder.* A job record moved by hand to another list, with those six fields
+    removed and the stage's result files deleted or moved out of `stage<k>/`, is not detected:
+    the stage would be free again in that folder.
+  - *A second folder.* The first folder's record moved by hand to its list of ended jobs with
+    the six fields removed, and the new job sent from a second folder, is not detected. Nor is
+    the first folder deleted and a session file made by hand that names the job's id among its
+    ended jobs. In both, the id still counts as recorded when the account's job list is read.
+  - *The status of an ended job is not read from the service* (the third part of judgement A1 of
+    attack round 1 was not built): in qiskit-ibm-runtime 0.51.0 the job list does not carry a
+    job's status, and reading it would need a new call to the service for each job. Reading it
+    is what would close the two cases above.
+  - *What does catch them.* The look at the account's job list before "yes" catches every such
+    path in which no session file names the job: the job then shows as one the package does not
+    record.
+  - *The deviations of Stage 0 are not worked out again before Stages 1 and 2.* Before each of
+    them the runner compares the Stage 0 validation record in the session file with the stored
+    counts: the verdict, the selection, the consequences, the number of candidates that passed,
+    whether the data set was the six pinned candidates, and the candidates' table. It does not
+    compare the record's list of deviations or its label. A list of deviations emptied by hand
+    is not noticed, and Stages 1 and 2 then do not carry those lines, while `stage0/result.json`
+    keeps them. It was left so (check round 2, N1) because closing it meant a new refusal after
+    a paid Stage 0, or a change to how every Stage 1 and Stage 2 result carries its lines.
+  - *Closed after check round 2 (R1).* A session file under `hardware_run/` marked by hand as a
+    rehearsal no longer hides its jobs: it counts as a device session, and the gate names its
+    folder (the runner never writes a rehearsal under `hardware_run/`). What that costs: the work
+    folder of a rehearsal copied by hand into `hardware_run/` is now treated like the copy of L2.
+    It stops every submission until it is moved out, and a stage that is analysed while it lies
+    there reads "not the first attempt" for good when the rehearsal's job of that stage carries
+    an earlier time (read in the code). The rule of L2 avoids it: no copy of any run folder
+    inside `hardware_run/`.
+  - *Without any edit, by one command left out (check round 2, N3).* A Stage 0 FAIL that was
+    analysed and never validated does not bring the line "round 2 ended at Stage 0 ..." to a
+    later Stage 0 in another folder: the line is tied to the record that `validate` makes, or to
+    a refused result. That later Stage 0 is still labelled "not the first attempt" and reads
+    "NOT as pre-registered".
+* **L26. Two honest paths now closed (attack round 1, A1 to A3).** A job of other work recorded by
+  mistake with `resolve-pending --id`, which `fetch` then finds not to be the submission's job,
+  leaves its raw result stored; from then on `resolve-pending --none` is refused and the stage is
+  not sent again in that folder, at every stage (another job in the list can still be recorded by
+  its id). Before, `--none` and a new submission were possible. And a result that `fetch` refuses
+  at any stage cannot be fetched again, even if the service would later return it whole. Both
+  close a path in the unfavourable direction: a stage that cannot be sent is reported as NOT SENT
+  or NO VERDICT, never as a PASS. Whether that is acceptable is Joey's decision before adoption.
+  *15 December 2026 (check round 2, R5): in the first case the messages of `submit-stage<k>` and
+  `fetch` no longer name `resolve-pending --none`, which is refused then; they say that the stage
+  is closed in that folder unless another job near the marker is the submission's. In the second
+  case `usage --stage K` still records the usage and the service's timestamps of the job. The
+  decision itself is put before Joey in part D ("What stayed open").*
+
+### Known limits of round 2 added after check round 2 (15 December 2026)
+
+What the fixes of check round 2 changed in the runner and in `verify.sh` (`SPEC.md`, 19.6), each
+with what it leaves open. The rules themselves stand in the pre-registration (Sections 3, 10 and
+11); what Joey meets is in `README_RUN.md`.
+
+* **L27. What stops a new export, and what does not** (check round 2, R2). `export-isa
+  --backend` is refused, before the service is asked, when a folder under `hardware_run/` holds a
+  Stage 0 job that was sent or may have been sent: a Stage 0 job; a marker of a Stage 0
+  submission that was never recorded as sent; a record of a Stage 0 submission that carries a
+  job id or holds a result, in whichever list of the session file it lies; a job that the
+  account's job list showed near a recorded Stage 0 submission (one that was refused, not sent,
+  cleared or ended) and that no folder records; or a session file that cannot be read. A Stage
+  0 submission that created no job does not stop a new export: one that the service refused, one
+  that was not sent, or a marker cleared with `resolve-pending --none`. This is R15 (`SPEC.md`,
+  19): before any Stage 0 job has been sent, the export may be made again and the text adopted
+  again. The fixes of attack round 1 had refused after every recorded Stage 0 submission; a Stage
+  0 request that the service refuses because the stored export no longer fits the backend would
+  then have ended the round with no data. What the path asks for (walked by the fixer with a
+  stand-in for the service; `README_RUN.md`, "If something goes wrong"): the folder of the refused
+  submission keeps its lines and its files, so the new ranking, the new export and the new Stage 0
+  go through a new folder under `hardware_run/`; the old export folder is moved away first; and
+  the text is adopted again, with every look and both adoptions in Section 11. The table of
+  predicted pass rates then lies in the new folder, where the gate does not read it (L28).
+* **L28. The record of the looks: what the gate requires, and what it cannot see** (check round
+  2, R7 to R10). The gate requires that every look which a readable session file under
+  `hardware_run/` lists is there and unchanged, whichever folder the gate runs for; that
+  `hardware_run/looks/` holds only records the runner writes; and, once the text is adopted,
+  that every record there is committed and unchanged. It cannot see: a look whose record was
+  deleted together with the session file that listed it (when that happens before the adoption
+  commit, git holds no copy either); a look made from another copy of the package; and whether
+  any look was made at all (with `hardware_run/looks/` and the session files gone,
+  `check-prereg` lists no look and can read READY). A session file that cannot be read lists no
+  look for this check. The table of predicted pass rates: the gate compares
+  `hardware_run/passrate_pairs.json` with `hardware_run/lines.json` only while that table file is
+  there, reads nothing of it but the sha256 recorded in it, does not compare the table with the
+  export, and does not read a table in another folder. What stands against these gaps:
+  `predict-passrate` is run again after any later look or export (`README_RUN.md`, step 6);
+  Joey copies every screen of a look for Claude (step 5); and before adoption the main session
+  compares the list of the looks with the export's own index (a record of `lines --backend` whose
+  time "at" is the index's `lines_at`, and a record of `export-isa --backend` with the pinned
+  index hashes) and with the screens Joey copied (step 8).
+* **L29. A look made from another folder after a Stage 0 job was sent** (check round 2, R7 and
+  R8). Once the text is adopted, every record of a look must be committed before the next
+  submission from any folder. Within one folder a look can only come before its Stage 0: `lines
+  --backend` is refused in a folder that records a submission, and `export-isa --backend` is
+  refused once a Stage 0 job has been sent. But `lines --backend --workdir` for another folder
+  still runs after a Stage 0 job was sent (it is the first step of a second attempt). Its record
+  then stops Stages 1 and 2 of the first folder until it is committed with the two git commands
+  that the command prints; one commit lifts it (seen in a probe of the documents' stage with the
+  tests' stand-in for the service). If that record is deleted before it is
+  committed, git cannot restore it, the message says so, and no command lifts the refusal: only
+  moving the folder whose session file lists the record out of `hardware_run/` does, and that is
+  decided with Claude. So this refusal can come after a paid Stage 0. The judgement of check
+  round 2 had taken a look to be possible only before Stage 0, so this case was not weighed
+  there (`SPEC.md`, 19.6). The rule that avoids it: once Stage 0 is sent, run `lines --backend`
+  in no folder until Stages 1 and 2 of the first folder are sent or given up; if it is run,
+  commit its record at once as it says; and delete nothing in `hardware_run/looks/`.
+  *The main session weighed the case on 15 December 2026 (UTC), after the fix, and left it as
+  built. Its reasons: the refusal holds a stage only until one commit, which the command itself
+  prints; a look at the day's calibration between two stages is a look that the committed record
+  should show before the next job is sent; and letting such looks pass the gate would weaken
+  that record for every run. The case of a record lost before its commit stays a limit: it needs
+  a look that `README_RUN.md` says not to make (step 8, "A look after adoption") and then the
+  loss of its file, and it is then settled by hand as said above, with the lost look written
+  into the report.*
+* **L30. An analysis refused while the export cannot be read back** (check round 2, R3).
+  `analyze-stage1` and `analyze-stage2` now refuse, as the Stage 0 analysis does, while the
+  export index that their own job or an earlier job of the folder was sent from is missing or
+  cannot be read back at the sha256 recorded with that job. Before, such an analysis wrote a
+  final result "NOT as pre-registered" that stood even after the file was put back. The message
+  names the git command that restores the export, and the same command then runs. What is left:
+  git restores only what was committed. The adoption commit of `README_RUN.md`, step 8 (`git add
+  -A`), commits the export folder; the gate itself does not require it. An export that was never
+  committed and is then lost cannot be restored, and the analyses of that folder stay refused,
+  as the Stage 0 analysis already did. A result that `fetch` refuses while the export cannot be
+  read back is still written as NO VERDICT with that line among its deviations (read in the
+  code; not changed, the judgement named the analyses only).
+* **L31. What `verify.sh`'s own checks do not see** (check round 2, X1, X2 and X4). `verify.sh`
+  now stops before its first step when a `__pycache__` folder or a `*.pyc` file lies under
+  `code/`, `checks/` or `tests/`; it takes no `GIT_*` variable from the caller; and its three
+  byte comparisons with round 1's commit fail when git holds a replace ref. It looks for nothing
+  else of that kind: not a compiled module or a folder that shadows a module under `checks/` or
+  `tests/` (under `code/` the step pins lists every file), and not the Python environment
+  itself. It reads round 1's bytes through git (`git cat-file`) and so rests on git's own object
+  store being intact, and on the git program found on PATH and on any program that git's own
+  configuration starts. The step fault-path does not re-derive the Stage 1 and Stage 2 parts of
+  the stored fault rehearsal: it holds them to each other and to the Stage 0 part, and a change
+  of a stored D that stays on its side of the tolerance is seen only by `code/su3faultpath.py
+  verify --full`, which is not part of `verify.sh`.
+
+## Part D. Round 2 (12 December 2026)
+
+Round 1 ended at Stage 0 on 12 December 2026: FAIL (as pre-registered), job dcemp4torb1c738u539g;
+Stages 1 and 2 were not sent. On line B, physical qubit 6 read unlike its calibration. Round 2 is
+the new attempt that round 1's Section 3 provides for, with its own pre-registration. It changes
+one thing: which two lines Stages 1 and 2 run on (six candidate lines are checked in one Stage 0
+job, and a rule fixed at adoption selects two). The binding specification is `SPEC.md`, section
+19. This is a device test; nothing in it bears on a Yang–Mills mass gap, on confinement or on SU(3)
+gauge theory.
+
+How round 2 was designed: three Claude (Anthropic) AI agents each proposed a design independently,
+a fourth analysed round 1's counts, and the main session (a further AI agent) merged them into a
+draft; three more AI agents reviewed the draft (the numbers of the check; an attack on the rules; a
+build plan checked against the code). The main session then wrote the binding design from the
+reviews and from Joey's answers below.
+
+### Joey's answers of 12 December 2026
+
+Given before any look at a ranking for round 2. His words are those the specification quotes.
+
+**O1. How many candidate lines.** Joey: "6 lines". Six candidate lines are ranked and checked at
+Stage 0. Meaning: Stage 0 on six lines costs about 35.6 s by the formula, against 13.2 s for round
+1's two; Stage 0 then fails only when five or six of the six fail the check. The reviews had
+compared four and six: on the stored snapshots both give at least two passing lines with chance 1;
+if lines fail independently with chance 0.4, at least two of six pass with chance 0.959 and at
+least two of four with 0.821 (computed; review of the numbers).
+
+**O2. What the check of a line is.** Joey: "Keep round 1's fix-ups". Meaning: the check of a line
+is round 1's Stage 0 rule applied to that line alone (every circuit with a certain outcome, other
+than the two known-answer circuits, has it as its most frequent outcome; every final readout error
+below 0.050). Round 1's three consequences stay in force, computed on the two selected lines: a
+weak look on a selected line makes Stage 1 run in its recorded form, or leaves Stage 2 without a
+verdict; a failing known-answer circuit on a selected line switches gate randomisation off. A line
+with an unreliable look can therefore be one of the two used, even when a later candidate had
+reliable looks. This was against the recommendation of the main session and of two of the three
+designers, who had proposed a strict check in which such a line is skipped; the attack on the rules
+also preferred the strict check. The strict variant is not built. What it would have given, as the attack on the
+rules put it: with spare lines the strict check would have made the consequences unreachable and kept
+Stage 2's chance of a verdict; under O2 a selected line with a weak look still leaves Stage 2
+without a verdict, as in round 1.
+
+**O3. The days between stages.** Joey: "Within 7 days", as in round 1. Each later stage is sent
+within 7 days of the fetch of the stage before it; later is the deviation "sent late". The attack
+on the rules had proposed 1 day. Round 2 adds, without a verdict, the time from the "finished" of
+the earlier job to the "running" of the later one, from the service's own timestamps.
+
+### The main session's choices (M1 to M6)
+
+Defaults chosen by the main session. Joey sees them before adoption; each can still be changed
+before adoption, which means changing the code and the texts first.
+
+**M1. A new folder and repository cloned from round 1.** `su3_plaquette_round2`, a clone of round
+1's repository at commit 2300201 with its remote removed; round 1's record moved aside into
+`round1_record/` in one commit of moves only. Reason: all three designers proposed it; round 1's
+folder and its record stay as they were; a push from round 2 cannot reach round 1's public
+repository by mistake (build plan B6).
+
+**M2. No threshold on the share of the certain outcome.** The merged draft had a fourth condition,
+that the certain outcome's share of a line's runs be at least some value S in every Stage 0
+circuit. The two reviewers who studied it split. The review of the numbers recommended S = 0.80:
+it rejects a line like round 1's line B and idle-flip faults from a flip rate of about 0.2, and in
+its simulation no faithful line and no redraw of round 1's line A failed it. The attack on the
+rules recommended leaving it out: any workable value lies between line B's 0.349 and line A's
+0.917 (corrected in attack round 1 from 0.354; line B's smallest share, read from round 1's
+counts, was 0.349 in `s0_mcm_flip_1`), so it would be chosen with round 1's data in view; the
+stored model predicts shares about 0.04 higher than line A really gave, so a value taken from the
+snapshots alone could reject a line like the one that was clean; and, in the reviewer's words,
+leaving it out opened no way to a wrongly favourable label because a line the threshold would
+remove "shows up as a FAIL" (corrected in attack round 1: in the review's simulation such a
+fault made a Stage 1 FAIL likelier and never a PASS likelier, but it does not rule out a PASS;
+L17). The main session did not adopt it, for those reasons and
+because Joey chose round 1's rule (O2). The shares are reported for every candidate, without a
+verdict (`SPEC.md`, 19, R17). The limit this leaves is L17.
+
+**M3. A tie for the most frequent outcome counts as not passing.** Round 1's text did not define a
+tie, and the code decided it by the order of the outcomes in the counts (attack F7, build plan B8).
+In round 1 the broken line passed two circuits by 349 runs to 326 and 354 to 327, so the question
+is not idle.
+
+**M4. The account's job list is read from a fixed time,** 2026-12-13T00:00:00Z, not from the
+adoption date. Reason (attack F2): with the start at the adoption date, a later adoption date in a
+new clone would move the window past a failed Stage 0 of round 2 itself, and a second Stage 0
+could then read "as pre-registered". Round 1's job (created 2026-12-12T15:47:31Z) lies before the
+fixed start. The runner refuses an adoption date before 2026-12-13. From 2026-12-13T00:00:00Z until
+round 2's results are committed, no other job is to be sent to this backend from this account.
+
+**M5. Fixed words on every verdict of round 2:** "round 2, a new attempt after round 1's Stage 0
+FAIL (job dcemp4torb1c738u539g, 12 December 2026)", written by the runner and not as a deviation.
+Reason (attack F3): round 1's adopted Section 3 requires that anything done after it ended be
+labelled as a new attempt; without these words a round 2 PASS would read "as pre-registered" with
+no word of round 1.
+
+**M6. A later Stage 0 in another folder is labelled as in round 1** ("not the first attempt"); no
+new refusal is added. Reason (build plan B9): the runner already labels it; a refusal would be a
+new code path, and a FAIL of round 2's Stage 0 ends round 2 under its own text.
+
+### What stayed open
+
+* **The backend.** These documents carry over round 1's choice, `ibm_marrakesh` (B2). The parameter
+  block names the backend at adoption. The choice stays Joey's until the lines step; his note of
+  13 December 2026 (below) names two more backends he can use.
+* **The adoption.** Not before 13 December 2026 (UTC). Before it: Joey reads the pre-registration
+  of round 2 and this part; `verify.sh` ends OK in the round 2 folder; every
+  place in the pre-registration marked as still to be filled before adoption is filled (the
+  runner's gate refuses an adopted text that still holds one).
+* **The public steps.** In round 1 the adopted text was pushed to GitHub 92 seconds before the
+  job was created, and no record with a DOI was made before the job (B8 had planned an upload of
+  the adopted package before any data). Source of the 92 seconds: GitHub's record of the push
+  (2026-12-12T15:45:59Z) against the job's creation at the service (2026-12-12T15:47:31Z), read on
+  12 December 2026 by the session that worked through round 1's steps with Joey; the package
+  itself holds only the job's time. For round 2, the push of the adopted text and, if Joey wants
+  one, a public record of the adopted plan come after adoption and before Stage 0, each his
+  decision at that moment (`README_RUN.md`); the runner does not check them.
+* **Backups.** Where the backup copies of round 2's run folder are kept (outside the package's
+  folder; round 1 used `math/quantum/su3_round1_backups`).
+* **A second attempt** after a result of round 2: a deviation, labelled "not the first attempt",
+  to be talked through first, as in round 1.
+* **Two honest paths closed by the fixes of attack round 1 (part C, L26).** A job of other work
+  recorded by mistake with `resolve-pending --id` leaves its stage unsendable in that folder, and
+  a result that `fetch` refuses is never fetched again. Whether that is acceptable is Joey's
+  decision before adoption. The main session's own view, written here as its view and not as
+  the decision: both closed paths are remote, and it accepts them. A job id of other work can
+  be recorded by mistake only if another job was created in the window of the submission, which
+  the round's own rule forbids (no other job on this backend from this account). And a result
+  that `fetch` refuses once is not fetched again so that no result is ever fetched until it
+  suits. The decision stays Joey's before adoption.
+* **The build of round 2 and its checks.** `SPEC.md`, 19.6, records the build stage by stage,
+  attack round 1, its fixes and the checks of those fixes. The pre-registration's Section 13 gets
+  the final account at adoption.
+
+Round 1's answers in part B that round 2 keeps unchanged: B3 (τ1 = 0.050), B4 (4,000 shots per
+circuit), B5 (Stage 2 is sent after a Stage 1 PASS or FAIL), B6 (the lessons and gates not met,
+accepted), B9 (no other work on the backend during the run; for round 2 from
+2026-12-13T00:00:00Z).
+
+### Joey's note of 13 December 2026
+
+Joey wrote, as typed: "we can use ibm_fez and Iibm_kingston servers also if we wan't to test
+multiple qpu's" (read here as ibm_fez and ibm_kingston). Recorded at his word. The backend of
+round 2 stays his choice until the lines step (`README_RUN.md`, step 5): it is the one backend that
+`lines --backend` and the export name, and the parameter block pins it at adoption. A run on
+another backend would be its own round, with its own pre-registration and its own adoption;
+nothing in round 2 runs on two backends (stages on different backends are a deviation, Section 10
+of the pre-registration).

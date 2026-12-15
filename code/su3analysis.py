@@ -1,4 +1,5 @@
-"""su3analysis.py -- counts to verdicts for the SU(3) one-plaquette device test, round 1 (SPEC.md section 5).
+"""su3analysis.py -- counts to verdicts for the SU(3) one-plaquette device test, round 1 (SPEC.md section 5), with
+round 2's Stage 0 rule on pinned candidate lines beside round 1's (ROUND 2 below).
 
 Every arm is a device test: its outcome on a perfect device is fixed by the circuit and computed beforehand
 (su3predict).  This module turns measured counts into readout-corrected numbers, compares them with those
@@ -99,6 +100,73 @@ Stage 0 (SPEC 5 with amendment 3): PASS iff, on each of the two layouts, raw cou
          consequence fires if it is below agreement_min (0.95, a parameter) on either layout (or has no value
          there): below it on q1 -> Stage 1 uses the recorded variants; below it on q0 or q1 -> Stage 2's
          looked arms (M, T) are dropped and Stage 2 is reported without a verdict.
+Stage 0 of round 2 (candidate lines; DESIGN_FINAL R6 to R9, BC3): used ONLY when params['candidates'] is given (see
+         ROUND 2 below); without it every result (JSON and text) is round 1's, byte for byte, the title line of
+         format_result included (RESULT_TITLE) unless params['round'] is given (see THE ROUND below).
+THE ROUND: params['round'] (optional; an integer of at least 1, else ValueError) puts result['round'] into the result
+         and format_result's title line becomes result_title(round) ('SU(3) one-plaquette device test, round 2' for
+         2); nothing else of the result depends on it.  A result without it carries no 'round' key and keeps round
+         1's title RESULT_TITLE (the stored study tables under rehearsal/ hold that line).  The runner of round 2
+         passes round 2 for every stage.
+
+ROUND 2: STAGE 0 ON PINNED CANDIDATE LINES (how the runner calls it)
+--------------------------------------------------------------------
+    params['candidates'] = [{'label': 'A', 'physical_qubits': [x, y, z], 'rank': 1}, {'label': 'B', ...}, ...]
+A list (never a dict) of the pinned candidate lines IN THE PINNED ORDER (the export's order: A, B, C, D, E, F in round
+2), each with its pinned physical qubits [x, y, z] as exported (the same list the job's layouts carry under
+'physical_qubits'); 'rank' is optional and only printed.  The number of candidates is the list's length (six in round
+2; any length of at least one is accepted).  Labels must be distinct non-empty strings, each line three distinct
+integers, and no qubit may be shared between two candidates; otherwise ValueError (a fault of the caller, not a
+verdict).  params['shots_sent_per_circuit'] (optional, default su3manifest.PARAMS['shots']['per_layout']['stage0'] =
+1000) is the number of runs sent per circuit per line; it must be an integer of at least 1 (not a bool, a float, a
+string or None), otherwise ValueError.  The data are the ordinary INPUT FORMAT, one layout per
+candidate, the layout NAME being the candidate's label and data['layouts'][label]['physical_qubits'] its physical
+qubits as recorded with the job (the runner writes them from the pinned export into counts.json at fetch).
+The rule, in this order (round 1's _stage0_result itself is unchanged and holds every threshold):
+  (1) the data set (R7): its layout names must be exactly the pinned labels (none missing, none extra or renamed) and
+      every label's physical_qubits must equal its pinned line; otherwise verdict FAIL, the reasons listed under
+      result['data_set_problems'] (and in 'problems'), and no line is selected;
+  (2) strict decoding (R6), on a COPY of the per-layout evaluations: a Stage 0 circuit decodes only if its expected
+      outcome has strictly more runs than every other outcome (a tie does not decode), the circuit is present, and it
+      has at least shots_sent_per_circuit runs (more are used); applied to all sixteen circuits (the known-answer
+      circuits too, where a failure only feeds consequence 3);
+  (3) each candidate alone: round 1's _stage0_result on that one layout (expected_layouts 1); "passes the check" is
+      its verdict PASS (and, for (1), the label is present with its pinned qubits);
+  (4) selected_lines = the first two candidates that pass, in the pinned order (never a sort, never the data's
+      order); empty when fewer than two pass or the data set fails (1);
+  (5) consequences: round 1's _stage0_result run on the two selected lines only (in pinned order); its three
+      consequences are taken as they are;
+  (6) verdict PASS when two lines are selected, else FAIL.
+A Stage 0 result with candidates keeps round 1's keys and adds: 'stage0_rule' ('round 2: pinned candidate lines'),
+'candidates' (one row per candidate in pinned order: label, rank, physical_qubits (pinned), physical_qubits_in_data,
+in_data, passes, reasons (why not; [] when it passes), rule (the single-line _stage0_result 'rule'), verdict_alone,
+readout (its readout rows), repeat_agreement ({'q0', 'q1', 'q0_by_prepared', 'q1_by_prepared'}), known_answer_ok,
+known_answer ({cid: {most_frequent, expected, decodes, tie, runs}}), circuits ({cid: {most_frequent, expected,
+runs, count_expected, count_other_max, tie, short, missing, decodes, share}} for the sixteen circuits; share = raw
+fraction of runs giving the certain outcome); a candidate missing from the data has rule, verdict_alone,
+repeat_agreement and known_answer_ok None and readout, known_answer and circuits empty), 'n_candidates', 'n_passed'
+and 'passed_lines' (pinned order) (both counted on each line's own numbers, whether or not the data set passes (1)),
+'not_passed_lines', 'passed_not_used' (passed the check and not selected; [] when the data set fails (1), since then
+no line can be used), 'selected_lines' (pinned order; [] when fewer than two are selected), 'data_set_ok',
+'data_set_problems', 'shots_sent_per_circuit'.  The decision is 'verdict' and 'selected_lines' alone: a caller must
+not read n_passed, passed_lines or passed_not_used as a selection.  Round 1's keys: 'decoding', 'stage0_rows',
+'readout_checks', 'repeat_agreement' are the tables of _stage0_result over every layout of the data (strict
+decoding), reported only; 'verdict' is the candidate verdict; 'rule' is the candidate rule's record, with THE KEYS
+kind, data_set_ok, n_candidates, n_passed, min_passed, selected_lines, failed_decodes (strict, every candidate,
+known-answer circuits included), readout_max, agreement_min, shots_sent_per_circuit, check, selection, verdict_rule
+and NO OTHERS: round 1's rule['decoding_ok'], rule['known_answer_ok'], rule['final_readout_ok'] and
+rule['known_answer_circuits'] do NOT exist in a result with candidates (a caller reading them gets a KeyError);
+each line's values of them are in candidates[i]['rule'] (round 1's rule on that line alone), and the selected
+lines' known-answer outcome is consequences['gate_randomisation'].
+'consequences' = {'stage1_variant', 'stage2_looked_arms', 'gate_randomisation', 'selected_lines', 'computed_on',
+'rule'}: with two lines selected, the first three are round 1's values on those two lines; with fewer than two,
+all three are None, selected_lines is [] and a 'note' says that Stages 1 and 2 are not sent and no consequence
+applies.  The runner must pass params['candidates'] for every Stage 0 analysis, validation and re-derivation (taken
+from the pinned export), refuse a Stage 0 analysis without it, and compare consequences['selected_lines'] as well as
+the three consequences and the verdict when it re-derives.  The first line of format_result is
+result_title(result.get('round')) + ' -- Stage %d analysis' for results of every stage, with and without candidates
+(plus the Stage 1 variant; run_su3._RESULT_HEAD is '\\n\\n' + result_title(2) + ' -- Stage %d analysis').
+
 Error bars (reported, never used in a rule): multinomial bootstrap over the shots of every circuit within each
 layout (calibration circuits included, so the readout matrices are resampled too), plus the between-layout
 spread |layout 1 - layout 2|.  These do not include randomisation-to-randomisation variance.
@@ -134,6 +202,10 @@ analyze_stage(stage, data, predictions=None, params=None) -> JSON-serialisable d
 format_result(result) -> str;  write_text(result, path);  write_json(result, path)
 correct_distribution(counts, registers, mats), readout_errors(stage, counts, specs), stage_rule(rows, tau)
 counts_from_register_bitstrings(bits_by_reg), counts_from_joined(counts, names), make_data(stage, layouts)
+round 2 (candidates): pinned_candidates(cands) -> normalised list (ValueError on a malformed list);
+shots_sent(params) -> int (ValueError unless an integer >= 1); lines_sentence(result) -> R17's sentence;
+constants RESULT_TITLE (round 1's title), TITLE_FORMAT, CANDIDATES_USED (2), STAGE0_CANDIDATE_RULE ('round 2: pinned
+candidate lines'); result_title(round=None) -> the title line's words (round 1's for None)
 """
 from __future__ import annotations
 
@@ -163,6 +235,32 @@ RULE_SLACK = 1e-12
 TAU_STATUS_ADOPTED = 'pre-registered value'
 DEFAULT_NBOOT = 200
 DEFAULT_SEED = 20261202
+# the first line of format_result is result_title(result) + ' -- Stage %d analysis'.  A result carries the round it
+# belongs to only when the caller passes it (params['round']; the runner of round 2 passes 2 for every stage); a
+# result without one is round 1's and keeps round 1's title, RESULT_TITLE, byte for byte (the stored study tables
+# under rehearsal/ hold it and verify.sh re-derives them).  run_su3._RESULT_HEAD and the first line of run_su3's
+# result head are built from TITLE_FORMAT through result_title (BC5, as corrected: no second copy of the words);
+# tests/test_analysis.py checks the coupling.
+TITLE_FORMAT = 'SU(3) one-plaquette device test, round %d'
+RESULT_TITLE = TITLE_FORMAT % 1
+
+
+def result_title(round_=None):
+    """The title of a result of the given round (an int of at least 1); round 1's title RESULT_TITLE for None."""
+    return RESULT_TITLE if round_ is None else TITLE_FORMAT % _round_of(round_)
+
+
+def _round_of(v):
+    """params['round'] checked: an int (not a bool) of at least 1, else ValueError."""
+    if isinstance(v, bool) or not isinstance(v, (int, np.integer)) or int(v) < 1:
+        raise ValueError("params['round'] must be an integer of at least 1, got %r" % (v,))
+    return int(v)
+
+
+# round 2, Stage 0 on pinned candidate lines (DESIGN_FINAL R7, R8): Stage 0 passes when at least this many candidates
+# pass the check, and Stages 1 and 2 run on the first this-many that pass, in the pinned order
+CANDIDATES_USED = 2
+STAGE0_CANDIDATE_RULE = 'round 2: pinned candidate lines'
 FRAMING = ('device test: every number is compared with the exact outcome of the circuit as built; '
            'nothing here bears on any property of the continuum theory')
 
@@ -735,6 +833,7 @@ def analyze_stage(stage, data, predictions=None, params=None):
     Returns a JSON-serialisable dict: scored table, verdict, readout, reported table, comparisons, problems."""
     p = default_params(stage)
     p.update(params or {})
+    rnd = None if p.get('round') is None else _round_of(p['round'])      # a fault of the caller: refused at once
     preds = predictions if predictions is not None else load_predictions(stage)
     problems = []
     if data.get('format', FORMAT) != FORMAT:
@@ -749,9 +848,19 @@ def analyze_stage(stage, data, predictions=None, params=None):
         if unknown:
             problems.append('layout %s: %d unknown circuit id(s) ignored: %s' % (name, len(unknown), ', '.join(unknown[:10])))
         layouts[name] = {cid: dict(v) for cid, v in c.items() if cid in specs}
-    layouts_ok = len(layouts) == p['expected_layouts']
-    if not layouts_ok:
-        problems.append('%d layout(s) given, %d expected' % (len(layouts), p['expected_layouts']))
+    cands = None
+    if stage == 0 and p.get('candidates') is not None:
+        # round 2 (BC3): the pinned candidates in pinned order; the layouts (and so the bootstrap's draws) follow it
+        cands = pinned_candidates(p['candidates'])
+        shots_sent(p)              # a fault of the caller is refused before any work
+        order = [c['label'] for c in cands if c['label'] in layouts] + [n for n in layouts if n not in
+                                                                         {c['label'] for c in cands}]
+        layouts = {n: layouts[n] for n in order}
+        layouts_ok = True          # the data set is judged by the candidate rule (R7), not by a count
+    else:
+        layouts_ok = len(layouts) == p['expected_layouts']
+        if not layouts_ok:
+            problems.append('%d layout(s) given, %d expected' % (len(layouts), p['expected_layouts']))
 
     if stage == 1:
         variant = p['stage1_variant']
@@ -802,7 +911,8 @@ def analyze_stage(stage, data, predictions=None, params=None):
 
     result = {
         'framing': FRAMING, 'stage': stage, 'variant': variant, 'layouts': list(layouts),
-        'physical_qubits': {n: lay.get('physical_qubits') for n, lay in data['layouts'].items()},
+        'physical_qubits': ({n: data['layouts'][n].get('physical_qubits') for n in layouts} if cands is not None
+                            else {n: lay.get('physical_qubits') for n, lay in data['layouts'].items()}),
         'params': {k: (list(v) if isinstance(v, tuple) else v) for k, v in p.items()},
         'prediction_sources': preds.get('source_files'),
         'shots': {n: {cid: ev['shots'].get(cid) for cid in specs if cid in ev['shots']} for n, ev in evals.items()},
@@ -811,6 +921,8 @@ def analyze_stage(stage, data, predictions=None, params=None):
                            for lab in ev['readout']} for n, ev in evals.items()},
         'bootstrap': boot_note,
     }
+    if rnd is not None:
+        result['round'] = rnd      # only with params['round']: a result without it is round 1's, unchanged
     if dropped_ids:
         reasons = []
         if stage == 2 and p['stage2_looked_dropped']:
@@ -820,7 +932,12 @@ def analyze_stage(stage, data, predictions=None, params=None):
                                                                  p.get('omitted_reason') or 'pre-registered consequence'))
         result['dropped_circuits'] = {'ids': dropped_ids, 'reason': '; '.join(reasons),
                                       'note': 'dropped by a pre-registered consequence: not missing, not a deviation'}
-    if stage == 0:
+    if stage == 0 and cands is not None:
+        res0 = _stage0_candidates_result(cands, evals, layouts, data['layouts'], specs, preds, p, sd)
+        problems.extend(res0['data_set_problems'])
+        problems.extend(res0.pop('_internal_problems'))
+        result.update(res0)
+    elif stage == 0:
         result.update(_stage0_result(evals, specs, preds, p, sd))
     else:
         dropped = stage == 2 and bool(p['stage2_looked_dropped'])
@@ -1104,6 +1221,239 @@ def _stage0_result(evals, specs, preds, p, sd):
 
 
 # ----------------------------------------------------------------------------------------------
+# Stage 0 of round 2: pinned candidate lines (DESIGN_FINAL R6 to R9, BC3).  Round 1's _stage0_result above is
+# unchanged; this rule calls it, on a strict copy of the evaluations, once per candidate and once on the two
+# selected lines.  No threshold is written here.
+# ----------------------------------------------------------------------------------------------
+def _is_int(x):
+    return isinstance(x, (int, np.integer)) and not isinstance(x, (bool, np.bool_))
+
+
+def pinned_candidates(cands):
+    """The pinned candidates of params['candidates'] as a list of {'label', 'physical_qubits', 'rank'} in the given
+    order.  ValueError when the list is not a non-empty list of such dicts with distinct labels and pairwise
+    disjoint lines of three distinct integers."""
+    if not isinstance(cands, (list, tuple)) or not cands:
+        raise ValueError('params["candidates"] must be a non-empty list of {"label", "physical_qubits"} in the pinned '
+                         'order, got %r' % (cands,))
+    out, seen, used = [], set(), {}
+    for c in cands:
+        if not isinstance(c, dict) or 'label' not in c or 'physical_qubits' not in c \
+                or set(c) - {'label', 'physical_qubits', 'rank'}:
+            raise ValueError('a candidate must be {"label", "physical_qubits"[, "rank"]}, got %r' % (c,))
+        lab, q = c['label'], c['physical_qubits']
+        if not isinstance(lab, str) or not lab:
+            raise ValueError('candidate label %r is not a non-empty string' % (lab,))
+        if lab in seen:
+            raise ValueError('candidate label %r is given twice' % lab)
+        if not isinstance(q, (list, tuple)) or len(q) != 3 or not all(_is_int(x) for x in q) or len(set(q)) != 3:
+            raise ValueError('candidate %s: physical_qubits %r is not three distinct integers' % (lab, q))
+        for x in q:
+            if int(x) in used:
+                raise ValueError('candidates %s and %s share physical qubit %d' % (used[int(x)], lab, int(x)))
+            used[int(x)] = lab
+        rank = c.get('rank')
+        if rank is not None and not _is_int(rank):
+            raise ValueError('candidate %s: rank %r is not an integer' % (lab, rank))
+        seen.add(lab)
+        out.append({'label': lab, 'physical_qubits': [int(x) for x in q],
+                    'rank': None if rank is None else int(rank)})
+    return out
+
+
+def shots_sent(p):
+    """params['shots_sent_per_circuit'] (default su3manifest's Stage 0 shots per layout, 1000) as an int; ValueError
+    unless it is an integer of at least 1 (a bool, a float, a string or None is refused: a value of 1 or less would
+    switch off R6's condition on the runs sent)."""
+    sent = p.get('shots_sent_per_circuit', MF.PARAMS['shots']['per_layout']['stage0'])
+    if not _is_int(sent) or int(sent) < 1:
+        raise ValueError('params["shots_sent_per_circuit"] must be an integer of at least 1, got %r' % (sent,))
+    return int(sent)
+
+
+def _same_qubits(given, pinned):
+    if not isinstance(given, (list, tuple)) or len(given) != len(pinned) or not all(_is_int(x) for x in given):
+        return False
+    return [int(x) for x in given] == list(pinned)
+
+
+def _canonical_key(key):
+    pk = Q.parse_key(key)
+    return ' '.join('%s=%s' % (r, pk[r]) for r in REG_ORDER if r in pk)
+
+
+def _strict_evals(evals, layouts, specs, sent):
+    """R6 on a COPY of the per-layout evaluations: a Stage 0 circuit with an expected outcome decodes only when it is
+    present, has at least `sent` runs, and its expected outcome has strictly more runs than any other outcome (a tie
+    does not decode).  Returns (strict evals, {layout: {cid: detail}}).  The input is not modified."""
+    out, detail = {}, {}
+    for lay, ev in evals.items():
+        raw = {cid: dict(q) for cid, q in ev['raw'].items()}
+        detail[lay] = {}
+        for cid, s in specs.items():
+            exp = s.meta.get('expected')
+            if exp is None:
+                continue
+            c = layouts.get(lay, {}).get(cid)
+            runs = float(sum(c.values())) if c else 0.0
+            missing = runs <= 0
+            agg = {}
+            for k, w in (c or {}).items():
+                kk = _canonical_key(k)
+                agg[kk] = agg.get(kk, 0.0) + float(w)
+            n_exp = agg.get(exp, 0.0)
+            n_other = max((w for k, w in agg.items() if k != exp), default=0.0)
+            short = (not missing) and runs < sent
+            tie = (not missing) and n_exp > 0 and n_exp == n_other
+            q = raw.get(cid)
+            dec = bool(q and q.get('decodes')) and (not missing) and (not short) and n_exp > n_other
+            if q is not None:
+                q['decodes'] = dec
+            detail[lay][cid] = {'most_frequent': q.get('most_frequent') if q else None, 'expected': exp,
+                                'runs': runs, 'count_expected': n_exp, 'count_other_max': n_other,
+                                'missing': missing, 'short': short, 'tie': tie, 'decodes': dec,
+                                'share': q.get('p_expected') if q else None}
+        out[lay] = dict(ev, raw=raw)
+    return out, detail
+
+
+def _check_reasons(alone, det, p, sent):
+    """Why a candidate did not pass round 1's rule alone, read from that rule's own outputs."""
+    reasons = []
+    for item in alone['rule']['failed_decodes']:
+        cid = item.split(' on ')[0]
+        if cid in KNOWN_ANSWER:
+            continue
+        d = det[cid]
+        if d['missing']:
+            reasons.append('%s missing (no runs)' % cid)
+        elif d['short']:
+            reasons.append('%s has %g runs, fewer than the %g sent' % (cid, d['runs'], sent))
+        elif d['tie']:
+            reasons.append('%s: a tie for the most frequent outcome (%g runs of %s and of another outcome)'
+                           % (cid, d['count_expected'], d['expected']))
+        else:
+            reasons.append('%s: most frequent outcome %s, expected %s' % (cid, d['most_frequent'], d['expected']))
+    for x in alone['readout_checks']:
+        if x.get('below_limit') is False:
+            if x['e0'] is None or x['e1'] is None:
+                reasons.append('final readout error of %s without a value' % x['bit'])
+            else:
+                reasons.append('final readout error of %s: e0 %.4f, e1 %.4f (both must be below %.3f)'
+                               % (x['bit'], x['e0'], x['e1'], p['readout_max']))
+    return reasons
+
+
+def _stage0_candidates_result(cands, evals, layouts, data_layouts, specs, preds, p, sd):
+    """Round 2's Stage 0 (BC3): the data set (R7), the strict copy (R6), the check of each candidate by round 1's
+    _stage0_result alone, the selection (R8), the consequences on the selected lines (R9), the verdict."""
+    labels = [c['label'] for c in cands]
+    sent = shots_sent(p)
+    internal = []
+    # (1) the data set
+    ds_problems, bad = [], {}
+    for c in cands:
+        lab = c['label']
+        if lab not in data_layouts:
+            ds_problems.append('candidate %s (pinned physical qubits %s) is missing from the data set'
+                               % (lab, c['physical_qubits']))
+            bad[lab] = 'missing from the data set'
+            continue
+        given = data_layouts[lab].get('physical_qubits')
+        if not _same_qubits(given, c['physical_qubits']):
+            ds_problems.append('layout %s has physical qubits %s, not its pinned line %s'
+                               % (lab, given, c['physical_qubits']))
+            bad[lab] = 'its physical qubits in the data (%s) are not its pinned line %s' % (given, c['physical_qubits'])
+    for name in data_layouts:
+        if name not in labels:
+            ds_problems.append('layout %r (physical qubits %s) is not one of the pinned candidates %s (a renamed or '
+                               'extra layout)' % (name, data_layouts[name].get('physical_qubits'), ', '.join(labels)))
+    data_set_ok = not ds_problems
+    # (2) strict decoding, on a copy
+    strict, detail = _strict_evals(evals, layouts, specs, sent)
+    # (3) each candidate alone, by round 1's rule
+    p1 = dict(p, expected_layouts=1)
+    rows, passed = [], []
+    for c in cands:
+        lab = c['label']
+        row = {'label': lab, 'rank': c['rank'], 'physical_qubits': c['physical_qubits'],
+               'physical_qubits_in_data': (data_layouts.get(lab) or {}).get('physical_qubits'),
+               'in_data': lab in strict}
+        if lab not in strict:
+            row.update(passes=False, reasons=[bad.get(lab, 'missing from the data set')], rule=None,
+                       verdict_alone=None, readout=[], repeat_agreement=None, known_answer_ok=None, known_answer={},
+                       circuits={})
+            rows.append(row)
+            continue
+        alone = _stage0_result({lab: strict[lab]}, specs, preds, p1, sd)
+        det = detail[lab]
+        reasons = _check_reasons(alone, det, p, sent)
+        ok_rule = alone['verdict'] == 'PASS'
+        if not ok_rule and not reasons:
+            reasons.append("round 1's Stage 0 rule on this line alone did not pass")
+        if lab in bad:
+            reasons.insert(0, bad[lab])
+        passes = ok_rule and lab not in bad
+        row.update(passes=passes, reasons=[] if passes else reasons, rule=alone['rule'],
+                   verdict_alone=alone['verdict'], readout=alone['readout_checks'],
+                   repeat_agreement=alone['repeat_agreement'][lab], known_answer_ok=alone['rule']['known_answer_ok'],
+                   known_answer={cid: {k: det[cid][k] for k in ('most_frequent', 'expected', 'decodes', 'tie', 'runs')}
+                                 for cid in KNOWN_ANSWER if cid in det},
+                   circuits=det)
+        rows.append(row)
+        if passes:
+            passed.append(lab)
+    # (4) the selection: the first two that pass, in the pinned order
+    selected = passed[:CANDIDATES_USED] if (data_set_ok and len(passed) >= CANDIDATES_USED) else []
+    # (5) the consequences: round 1's rule on the two selected lines only
+    if selected:
+        both = _stage0_result({lab: strict[lab] for lab in selected}, specs, preds,
+                              dict(p, expected_layouts=CANDIDATES_USED), sd)
+        if both['verdict'] != 'PASS':      # cannot happen: each passed alone on the same numbers
+            internal.append("round 1's rule on the selected lines %s did not pass although each passed alone: "
+                            "no selection" % ', '.join(selected))
+            selected = []
+    if selected:
+        cons = {k: both['consequences'][k] for k in ('stage1_variant', 'stage2_looked_arms', 'gate_randomisation')}
+        cons.update(selected_lines=list(selected),
+                    computed_on="round 1's Stage 0 rule run on the two selected lines only (%s); the numbers of the "
+                                "other candidates do not enter" % ', '.join(selected),
+                    rule=both['consequences']['rule'].replace('either layout', 'either selected line'))
+    else:
+        cons = {'stage1_variant': None, 'stage2_looked_arms': None, 'gate_randomisation': None,
+                'selected_lines': [], 'computed_on': 'no line selected',
+                'rule': 'computed on the two selected lines only; none were selected',
+                'note': 'Stage 0 did not pass: Stages 1 and 2 are not sent; no consequence applies'}
+    verdict = 'PASS' if selected else 'FAIL'
+    # round 1's tables over every layout of the data (strict decoding), reported only
+    pool = _stage0_result(strict, specs, preds, dict(p, expected_layouts=len(strict)), sd)
+    fails = ['%s on %s' % (cid, lab) for lab in strict for cid, d in detail[lab].items() if not d['decodes']]
+    not_passed = [lab for lab in labels if lab not in passed]
+    rule = {'kind': STAGE0_CANDIDATE_RULE, 'data_set_ok': data_set_ok, 'n_candidates': len(cands),
+            'n_passed': len(passed), 'min_passed': CANDIDATES_USED, 'selected_lines': list(selected),
+            'failed_decodes': fails, 'readout_max': p['readout_max'], 'agreement_min': p['agreement_min'],
+            'shots_sent_per_circuit': sent,
+            'check': ("round 1's Stage 0 rule on each candidate alone, from raw counts: every circuit with a certain "
+                      "outcome other than the two known-answer circuits has it as its most frequent outcome, "
+                      "strictly (a tie, a missing circuit or fewer runs than were sent do not count), and every "
+                      "final readout error of its three qubits, both kinds, is below %.2f (without a value: not)"
+                      % p['readout_max']),
+            'selection': ('the first %d candidates in the pinned order that pass the check; nothing else enters the '
+                          'choice' % CANDIDATES_USED),
+            'verdict_rule': ('PASS when at least %d candidates pass the check, on a data set holding exactly the pinned '
+                             'candidates with their pinned physical qubits; otherwise FAIL' % CANDIDATES_USED)}
+    return {'stage0_rule': STAGE0_CANDIDATE_RULE,
+            'decoding': pool['decoding'], 'stage0_rows': pool['stage0_rows'],
+            'readout_checks': pool['readout_checks'], 'repeat_agreement': pool['repeat_agreement'],
+            'consequences': cons, 'rule': rule, 'verdict': verdict,
+            'candidates': rows, 'n_candidates': len(cands), 'n_passed': len(passed),
+            'passed_lines': list(passed), 'not_passed_lines': not_passed,
+            'passed_not_used': [lab for lab in passed if lab not in selected] if data_set_ok else [],
+            'selected_lines': list(selected), 'data_set_ok': data_set_ok, 'data_set_problems': ds_problems,
+            'shots_sent_per_circuit': sent, '_internal_problems': internal}
+
+
+# ----------------------------------------------------------------------------------------------
 # output
 # ----------------------------------------------------------------------------------------------
 def _f(v, w=8, d=4):
@@ -1116,29 +1466,103 @@ def _f(v, w=8, d=4):
     return '%*s' % (w, v)
 
 
+def _names(labels):
+    return ', '.join(labels) if labels else 'none'
+
+
+def lines_sentence(res):
+    """R17: one sentence naming the lines used, the lines that passed and are not used, and those that did not pass.
+    When the data set is not the pinned candidates, it says that no line is used and names the lines whose own
+    numbers pass the check as lines that cannot be used."""
+    if not res['data_set_ok']:
+        return ('No line is used: the data set is not the pinned candidates (see above); Stage 0 FAIL, Stages 1 and 2 '
+                'are not sent; lines whose own numbers pass the check (none can be used): %s; lines that did not pass '
+                'the check: %s.' % (_names(res['passed_lines']), _names(res['not_passed_lines'])))
+    sel = res['selected_lines']
+    used = (' and '.join(sel) if sel else
+            'none (fewer than %d candidates passed the check; Stages 1 and 2 are not sent)' % CANDIDATES_USED)
+    return ('Lines used for Stages 1 and 2: %s; lines that passed the check and are not used: %s; lines that did not '
+            'pass the check: %s.' % (used, _names(res['passed_not_used']), _names(res['not_passed_lines'])))
+
+
+def _format_candidates(res):
+    """R17: the Stage 0 text of round 2 (pinned candidate lines)."""
+    L = ['VERDICT: %s' % res['verdict']]
+    r = res['rule']
+    L.append("  rule (round 2): each of the %d pinned candidate lines is checked alone by round 1's Stage 0 rule; "
+             'Stage 0 passes when at least %d pass the check; Stages 1 and 2 run on the first %d that pass, in the '
+             'pinned order, and nothing else enters the choice' % (r['n_candidates'], r['min_passed'], r['min_passed']))
+    L.append('  check: ' + r['check'] + '; %g runs were sent per circuit per line' % r['shots_sent_per_circuit'])
+    if not res['data_set_ok']:
+        L.append('  the data set is not the pinned candidates with their pinned physical qubits: FAIL')
+        for x in res['data_set_problems']:
+            L.append('    - ' + x)
+    if res['data_set_ok']:
+        L.append('  %d of %d candidates passed the check.' % (res['n_passed'], res['n_candidates']))
+    else:
+        L.append("  %d of %d candidates passed the check on their own numbers (n_passed is counted on each line's own "
+                 'numbers; the data set failed, so no line can be used).' % (res['n_passed'], res['n_candidates']))
+    L.append('  ' + lines_sentence(res))
+    c = res['consequences']
+    if res['selected_lines']:
+        L.append("  consequences (round 1's, computed on the selected lines %s only): Stage 1 variant %s; Stage 2 "
+                 'looked arms %s; gate randomisation %s' % (' and '.join(res['selected_lines']), c['stage1_variant'],
+                                                           c['stage2_looked_arms'], c['gate_randomisation']))
+    else:
+        L.append('  consequences: none (%s)' % c.get('note', 'no line selected'))
+    L.append('')
+    L.append('candidates (those that did not pass the check first, then those that passed; pinned order within each):')
+    rows = [x for x in res['candidates'] if not x['passes']] + [x for x in res['candidates'] if x['passes']]
+    for x in rows:
+        L.append('  %s  rank %s  physical qubits %s: %s' % (
+            x['label'], x['rank'] if x['rank'] is not None else '--', x['physical_qubits'],
+            ('passed the check' + (' (selected)' if x['label'] in res['selected_lines'] else ' (not used)')
+             if res['data_set_ok'] else
+             'passed the check on its own numbers (cannot be used: the data set is not the pinned candidates)')
+            if x['passes'] else 'did not pass the check: ' + '; '.join(x['reasons'])))
+        if not x['in_data']:
+            continue
+        L.append('     readout errors (e0 = P(1|0), e1 = P(0|1)): ' + '; '.join(
+            '%s %s/%s%s' % (y['bit'], _f(y['e0'], 0), _f(y['e1'], 0), ' (mid-run, reported only)' if y.get('note') else '')
+            for y in x['readout']))
+        a = x['repeat_agreement']
+        L.append('     repeat agreement of a look: q0 %s, q1 %s' % (_f(a['q0'], 0), _f(a['q1'], 0)))
+        L.append('     known-answer circuits: ' + ', '.join(
+            '%s %s' % (cid, 'ok' if k['decodes'] else ('FAILS (a tie)' if k['tie'] else 'FAILS'))
+            for cid, k in x['known_answer'].items()))
+        L.append('     share of the certain outcome: ' + ', '.join(
+            '%s %s' % (cid, _f(d['share'], 0)) for cid, d in x['circuits'].items()))
+    return L
+
+
 def format_result(res):
     """Plain-text tables of an analyze_stage() result."""
     L = []
     lays = res['layouts']
     st = res['stage']
-    L.append('SU(3) one-plaquette device test, round 1 -- Stage %d analysis%s' % (
+    L.append(result_title(res.get('round')) + ' -- Stage %d analysis%s' % (
         st, (' (Stage 1 variant: %s)' % res['variant']) if st == 1 else ''))
     L.append(res['framing'])
     L.append('layouts: %s' % ', '.join('%s %s' % (n, res['physical_qubits'].get(n) or '') for n in lays))
     L.append('')
-    if st == 0:
-        L.append('VERDICT: %s' % res['verdict'])
-        r = res['rule']
-        L.append('  decoding ok: %s; known-answer ok: %s; final readout below %.2f: %s' % (
-            r['decoding_ok'], r['known_answer_ok'], r['readout_max'], r['final_readout_ok']))
-        if r['failed_decodes']:
-            L.append('  failed decodes: ' + ', '.join(r['failed_decodes']))
-        c = res['consequences']
-        L.append('  consequences: Stage 1 variant %s; Stage 2 looked arms %s; gate randomisation %s' % (
-            c['stage1_variant'], c['stage2_looked_arms'], c['gate_randomisation']))
-        if c.get('note'):
-            L.append('  ' + c['note'])
+    if st == 0 and res.get('stage0_rule') == STAGE0_CANDIDATE_RULE:
+        L.extend(_format_candidates(res))
         L.append('')
+        L.append('tables of every layout of the data set (strict decoding; reported, the rule is above):')
+    if st == 0:
+        if res.get('stage0_rule') != STAGE0_CANDIDATE_RULE:
+            L.append('VERDICT: %s' % res['verdict'])
+            r = res['rule']
+            L.append('  decoding ok: %s; known-answer ok: %s; final readout below %.2f: %s' % (
+                r['decoding_ok'], r['known_answer_ok'], r['readout_max'], r['final_readout_ok']))
+            if r['failed_decodes']:
+                L.append('  failed decodes: ' + ', '.join(r['failed_decodes']))
+            c = res['consequences']
+            L.append('  consequences: Stage 1 variant %s; Stage 2 looked arms %s; gate randomisation %s' % (
+                c['stage1_variant'], c['stage2_looked_arms'], c['gate_randomisation']))
+            if c.get('note'):
+                L.append('  ' + c['note'])
+            L.append('')
         L.append('readout errors (raw, from the calibration circuits of this job):')
         L.append('  %-10s %-9s %8s %8s  %s' % ('layout', 'bit', 'e0', 'e1', 'below limit'))
         for x in res['readout_checks']:

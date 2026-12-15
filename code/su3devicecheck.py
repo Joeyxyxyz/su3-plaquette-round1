@@ -8,7 +8,8 @@ of the experiment is a device test: its outcome on a perfect device is fixed by 
 beforehand; this module asks how often a simulated device with the recorded error numbers passes the rules.
 
 SNAPSHOT (snapshot_from_backend)
-    A JSON-serialisable dict, for the six qubits of the two chosen lines and the couplers of those lines, holding
+    A JSON-serialisable dict, for the qubits of the given lines (round 1: two lines, six qubits; round 2: the six
+    candidate lines A to F, eighteen qubits) and the couplers of those lines, holding
     everything the rehearsal's error model (su3rehearse: Aer's NoiseModel.from_backend, the ALAP scheduler, the
     readout matrices) reads from a backend: dt and granularity; T1, T2 (and frequency, if given) of each qubit;
     every instruction the backend's target defines on those qubits and couplers, with its error and duration
@@ -20,12 +21,19 @@ SNAPSHOT (snapshot_from_backend)
     as null and listed under 'missing', never guessed.  No account identifier, instance or job is read or stored.
 
 PREDICTED REPEAT AGREEMENT (predicted_agreement; first-contact review, finding 10)
-    Per layout and model qubit (q1 on y, q0 on z): ((1-e0)^2 + e0^2 + (1-e1)^2 + e1^2)/2 with e0 = P(1|0), e1 =
+    Per layout of the snapshot (every candidate line, or the labels asked for) and model qubit (q1 on y, q0 on z): ((1-e0)^2 + e0^2 + (1-e1)^2 + e1^2)/2 with e0 = P(1|0), e1 =
     P(0|1), the mid-run and the final read alike (su3rehearse.model_agreement); flagged when below 0.97.  The
     Stage 0 threshold itself stays 0.95.
 
+EVERY PAIR OF CANDIDATE LINES (predict_passrate_pairs; round 2, DESIGN_FINAL R19)
+    The same simulation for each of the 15 pairs of the six candidate lines, in one table (format_pairs_report): each
+    line's exact distributions are computed once per readout model and stage and shared by its pairs, and each pair is
+    drawn with the seed predict_passrate uses, so a row equals predict_passrate(..., pair=that pair).  A line whose
+    numbers check_simulation_numbers refuses gets no figure in any of its pairs.  Information only: no rule reads it.
+
 PREDICTED PASS RATE (predict_passrate)
-    The device model is the rehearsal's own: su3rehearse.backend_from_snapshot rebuilds a target from the snapshot
+    For one pair of lines, given by their candidate labels (pair, default ('A', 'B'); round 2 may name any two
+    candidates of the snapshot and the export, such as ('A', 'C')).  The device model is the rehearsal's own: su3rehearse.backend_from_snapshot rebuilds a target from the snapshot
     and su3rehearse.Device builds Aer's noise model from it; each EXPORTED circuit of isa/<backend>/ (the files a
     pre-registration pins, checked against the sha256 of their index) is loaded, scheduled as the rehearsal
     schedules, and simulated exactly by su3rehearse.exact_distribution.  Shot noise and the rules are the pass-rate
@@ -56,17 +64,27 @@ REFUSAL BEFORE ANY SIMULATION (check_simulation_numbers; SPEC 12.13)
     missing; each qubit's 'readout_date' records the date of its readout numbers.
 
 API
-    snapshot_from_backend(backend, lines) -> dict           lines: [[x, y, z], [x, y, z]] or {'A': .., 'B': ..}
+    snapshot_from_backend(backend, lines) -> dict           lines: a list of 2 to 6 pairwise disjoint [x, y, z]
+                                                            (labelled A, B, ... in order) or a dict
+                                                            {label: [x, y, z]} with labels among CANDIDATE_LABELS
     load_snapshot(path) -> dict                             a snapshot file, or a lines.json holding one
                                                             under the key 'calibration'
-    predicted_agreement(snapshot, flag_below=0.97) -> dict
-    exported_distributions(snapshot, export_folder, stage, ids=None, asymmetric_readout=False) -> dict
-    simulation_numbers(snapshot, export_folder, stages) -> {'missing', 'broken', 'instructions', 'qubits'}
-    check_simulation_numbers(snapshot, export_folder, stages)   raises ValueError (see above)
+    predicted_agreement(snapshot, flag_below=0.97, labels=None) -> dict      labels None: every line of the snapshot
+    exported_distributions(snapshot, export_folder, stage, ids=None, asymmetric_readout=False, pair=('A', 'B'),
+                           labels=None) -> dict          labels: one or more candidate labels in place of the pair
+    simulation_numbers(snapshot, export_folder, stages, pair=('A', 'B')) -> {'missing', 'broken', 'instructions', 'qubits'}
+    check_simulation_numbers(snapshot, export_folder, stages, pair=('A', 'B'))   raises ValueError (see above)
     predict_passrate(snapshot, export_folder, shots=None, trials=10000, seed=None, asymmetric_readout=False,
-                     stages=(1, 2), log=None, keep_dists=False, readout=None) -> dict
+                     stages=(1, 2), log=None, keep_dists=False, readout=None, pair=('A', 'B')) -> dict
                      readout None = both models; result['rules'] = the averaged model's (as before),
                      result['rules_by_readout'] = {'averaged': .., 'separate': ..}
+    predict_passrate_pairs(snapshot, export_folder, shots=None, trials=10000, seed=None, stages=(1, 2), log=None,
+                           readout=None) -> dict        every pair of the snapshot's candidate lines (round 2, R19;
+                                                        15 pairs for six lines); each line simulated once and shared;
+                                                        every row equal to predict_passrate for that pair alone;
+                                                        information only
+    all_pairs(labels) -> [(a, b), ...]                  (A, B), (A, C), ..., (E, F)
+    format_pairs_report(result) -> str                  one table of every pair
     service_shots(per_line) -> (returned, copies, shots per copy)
     tau_at(D, target=0.95, step=0.005) -> smallest grid tolerance passing `target` of the trials (or None)
     format_report(result) -> str
@@ -98,6 +116,9 @@ import numpy as np
 import su3manifest as MF
 
 SNAPSHOT_FORMAT = 'su3devicecheck calibration snapshot 1'      # equal to su3rehearse.SNAPSHOT_FORMAT
+# round 2: the labels a snapshot's lines may carry, in rank order (the candidate lines), and the pair of lines a
+# pass-rate simulation uses when none is named (round 1's two lines)
+CANDIDATE_LABELS = ('A', 'B', 'C', 'D', 'E', 'F')
 LAYOUT_LABELS = ('A', 'B')
 AGREEMENT_FLAG = 0.97
 PASS_TARGET = 0.95
@@ -108,7 +129,7 @@ BROKEN_ERROR = 0.5                            # an error above this marks a gate
 READOUT_MODELS = ('averaged', 'separate')
 READOUT_LABELS = {'averaged': "averaged readout error (the stored study's model)",
                   'separate': 'the two kinds of readout error separately'}
-SNAPSHOT_NOTE = ('calibration numbers of the six qubits of the two chosen lines and their couplers, as the backend '
+SNAPSHOT_NOTE = ('calibration numbers of the qubits of the lines named under "lines" and their couplers, as the backend '
                  'object reported them; seconds for durations, T1 and T2; probabilities for errors; null = not given '
                  'by the backend (never guessed)')
 REPORT_HEADING = ('Simulation of a device with exactly the stored calibration numbers (the rehearsal\'s error model); '
@@ -135,12 +156,39 @@ def _num(v):
 
 
 def _lines(lines):
+    """{label: [x, y, z]} in CANDIDATE_LABELS order: a list of 2 to 6 lines is labelled A, B, ... in its order; a
+    dict keeps its labels, which must be among CANDIDATE_LABELS (at least two of them).  The lines must be lines of
+    three qubits, pairwise disjoint."""
     if isinstance(lines, dict):
-        lines = [lines[k] for k in LAYOUT_LABELS]
-    out = [[int(q) for q in ln] for ln in lines]
-    if len(out) != 2 or any(len(ln) != 3 for ln in out) or len({q for ln in out for q in ln}) != 6:
-        raise ValueError('two disjoint lines of three qubits are needed, got %s' % (lines,))
-    return out
+        if not set(lines) <= set(CANDIDATE_LABELS):
+            raise ValueError('line labels must be among %s, got %s' % (', '.join(CANDIDATE_LABELS), sorted(lines)))
+        labs = [k for k in CANDIDATE_LABELS if k in lines]
+        raw = [lines[k] for k in labs]
+    else:
+        raw = list(lines)
+        labs = list(CANDIDATE_LABELS[:len(raw)])
+    out = [[int(q) for q in ln] for ln in raw]
+    if not 2 <= len(out) <= len(CANDIDATE_LABELS) or any(len(ln) != 3 for ln in out) or \
+            len({q for ln in out for q in ln}) != 3 * len(out):
+        raise ValueError('from 2 to %d pairwise disjoint lines of three qubits are needed, got %s'
+                         % (len(CANDIDATE_LABELS), lines))
+    return dict(zip(labs, out))
+
+
+def _pair(pair, snapshot=None):
+    """The pair of candidate labels a pass-rate simulation uses: two different labels among CANDIDATE_LABELS, in
+    CANDIDATE_LABELS order; with a snapshot, both must be among its lines."""
+    pair = tuple(pair)
+    if len(pair) != 2 or len(set(pair)) != 2 or not set(pair) <= set(CANDIDATE_LABELS):
+        raise ValueError('a pair of two different candidate labels among %s is needed, got %s'
+                         % (', '.join(CANDIDATE_LABELS), list(pair)))
+    pair = tuple(k for k in CANDIDATE_LABELS if k in pair)
+    if snapshot is not None:
+        lost = [k for k in pair if k not in (snapshot.get('lines') or {})]
+        if lost:
+            raise ValueError('the calibration snapshot holds no line %s (it holds %s)' % (
+                ', '.join(lost), ', '.join(sorted(snapshot.get('lines') or {}))))
+    return pair
 
 
 def _key(qargs):
@@ -191,13 +239,13 @@ def _qubit_property(props, q, name):
 
 
 def snapshot_from_backend(backend, lines):
-    """The calibration snapshot of the six qubits of `lines` and their couplers (see the module docstring)."""
+    """The calibration snapshot of the qubits of `lines` and their couplers (see the module docstring)."""
     lines = _lines(lines)
     tgt = backend.target
     missing = []
-    six = [q for ln in lines for q in ln]
+    six = [q for ln in lines.values() for q in ln]          # every qubit of the lines (six in round 1, 18 in round 2)
     pairs = set()
-    for x, y, z in lines:
+    for x, y, z in lines.values():
         pairs |= {(x, y), (y, x), (y, z), (z, y)}
     props = _properties(backend)
     if props is None:
@@ -209,7 +257,7 @@ def snapshot_from_backend(backend, lines):
                 '%Y-%m-%dT%H:%M:%SZ'),
             'num_qubits': n, 'dt': _num(getattr(tgt, 'dt', None)),
             'granularity': int(getattr(tgt, 'granularity', 1) or 1),
-            'two_qubit_gate': None, 'lines': {lab: ln for lab, ln in zip(LAYOUT_LABELS, lines)},
+            'two_qubit_gate': None, 'lines': dict(lines),
             'qubits': {}, 'couplers': {}, 'instructions': {}, 'missing': missing}
     if snap['dt'] is None:
         missing.append('dt')
@@ -278,7 +326,7 @@ def snapshot_from_backend(backend, lines):
                 if e.get(k) is None:
                     missing.append('%s %s of qubit %d' % (g, label, q))
         snap['qubits'][str(q)] = d
-    for lab, (x, y, z) in zip(LAYOUT_LABELS, lines):
+    for lab, (x, y, z) in lines.items():
         cp = {}
         for name, (a, b) in (('x-y', (x, y)), ('y-z', (y, z))):
             ins = snap['instructions'].get(gate, {}) if gate else {}
@@ -324,12 +372,14 @@ def model_agreement(e0, e1):
     return ((1 - e0) ** 2 + e0 ** 2 + (1 - e1) ** 2 + e1 ** 2) / 2
 
 
-def predicted_agreement(snapshot, flag_below=AGREEMENT_FLAG):
-    """{'rows': [{layout, model_qubit, physical_qubit, e0, e1, agreement, flag}], 'any_flag', 'flag_below'}.
+def predicted_agreement(snapshot, flag_below=AGREEMENT_FLAG, labels=None):
+    """{'rows': [{layout, model_qubit, physical_qubit, e0, e1, agreement, flag}], 'any_flag', 'flag_below'}, for
+    every line of the snapshot in CANDIDATE_LABELS order (labels: only those).
     agreement is None (and flag None) where P(1|0) or P(0|1) is missing; 'agreement_averaged' is the same formula
     with the averaged readout error for both kinds (what the rehearsal's model gives), shown beside it."""
     rows = []
-    for lab in LAYOUT_LABELS:
+    have = snapshot['lines']
+    for lab in [k for k in CANDIDATE_LABELS if k in have and (labels is None or k in labels)]:
         x, y, z = snapshot['lines'][lab]
         for mq, q in (('q1', y), ('q0', z)):
             d = snapshot['qubits'].get(str(q), {})
@@ -374,33 +424,60 @@ def physical_circuit(qc, n):
     return out
 
 
-def _check_export_matches(idx, snapshot):
-    """The export index must name the snapshot's backend and lines; returns the lines."""
+def _check_export_matches(idx, snapshot, pair=LAYOUT_LABELS):
+    """The export index must name the snapshot's backend and, for the two labels of pair, the snapshot's lines;
+    returns those two lines {label: [x, y, z]}."""
+    return _export_lines(idx, snapshot, _pair(pair, snapshot))
+
+
+def _labels(labels, snapshot):
+    """One or more different candidate labels, all among the snapshot's lines, in CANDIDATE_LABELS order (the lines
+    whose exported files a simulation of every pair reads; R19)."""
+    labels = tuple(labels)
+    if not labels or len(set(labels)) != len(labels) or not set(labels) <= set(CANDIDATE_LABELS):
+        raise ValueError('one or more different candidate labels among %s are needed, got %s'
+                         % (', '.join(CANDIDATE_LABELS), list(labels)))
+    lost = [k for k in labels if k not in (snapshot.get('lines') or {})]
+    if lost:
+        raise ValueError('the calibration snapshot holds no line %s (it holds %s)' % (
+            ', '.join(lost), ', '.join(sorted(snapshot.get('lines') or {}))))
+    return tuple(k for k in CANDIDATE_LABELS if k in labels)
+
+
+def _export_lines(idx, snapshot, pair):
+    """_check_export_matches for any tuple of labels already checked (a pair, or the lines of every pair)."""
     if idx.get('backend') != snapshot['backend']:
         raise ValueError('the export is for %s, the calibration snapshot for %s' % (idx.get('backend'),
                                                                                    snapshot['backend']))
-    lines = {lab: [int(q) for q in idx['lines'][lab]] for lab in LAYOUT_LABELS}
-    if lines != {lab: [int(q) for q in snapshot['lines'][lab]] for lab in LAYOUT_LABELS}:
+    have = idx.get('lines') or {}
+    lost = [lab for lab in pair if lab not in have]
+    if lost:
+        raise ValueError('the export holds no line %s (it holds %s)' % (', '.join(lost), ', '.join(sorted(have))))
+    lines = {lab: [int(q) for q in have[lab]] for lab in pair}
+    if lines != {lab: [int(q) for q in snapshot['lines'][lab]] for lab in pair}:
         raise ValueError('the export uses lines %s, the calibration snapshot %s' % (lines, snapshot['lines']))
     return lines
 
 
 def exported_distributions(snapshot, export_folder, stage, ids=None, asymmetric_readout=False, backend=None,
-                           log=None):
+                           log=None, pair=LAYOUT_LABELS, labels=None):
     """{'lines', 'dists': {layout: {id: {key: p}}}, 'files', 'seconds'}: the exact noisy outcome probabilities of
-    every exported circuit of a stage (or of `ids`) under the snapshot's errors.  The index must name the
-    snapshot's backend and lines, and every file must have the sha256 its index records."""
+    every exported circuit of a stage (or of `ids`) on the two lines of pair under the snapshot's errors.  The index
+    must name the snapshot's backend and, for the pair, its lines, and every file must have the sha256 its index
+    records.  labels (R19): one or more candidate labels in place of the pair (each line is simulated on its own, so
+    a line's distributions do not depend on which other lines are simulated with it)."""
     import su3rehearse as R
     from qiskit import qasm3
     t0 = time.time()
     idx = read_index(export_folder, stage)
-    lines = _check_export_matches(idx, snapshot)
+    lines = (_check_export_matches(idx, snapshot, pair) if labels is None
+             else _export_lines(idx, snapshot, _labels(labels, snapshot)))
     be = backend or R.backend_from_snapshot(snapshot, asymmetric_readout)
     dev = R.Device(be, 'faithful')
     want = None if ids is None else set(ids)
-    out = {'lines': lines, 'dists': {lab: {} for lab in LAYOUT_LABELS}, 'files': {}}
+    out = {'lines': lines, 'dists': {lab: {} for lab in lines}, 'files': {}}
     for e in idx['circuits']:
-        if want is not None and e['id'] not in want:
+        if (want is not None and e['id'] not in want) or e['layout'] not in lines:
             continue
         path = os.path.join(export_folder, e['file'])
         with open(path, 'rb') as f:
@@ -413,7 +490,7 @@ def exported_distributions(snapshot, export_folder, stage, ids=None, asymmetric_
         out['dists'][e['layout']][e['id']] = R.exact_distribution(R.schedule(qc, be), layout, dev)
         out['files']['%s__%s' % (e['id'], e['layout'])] = e['sha256']
     if want is not None:
-        for lab in LAYOUT_LABELS:
+        for lab in lines:
             lost = want - set(out['dists'][lab])
             if lost:
                 raise ValueError('stage %d layout %s: not in the export: %s' % (stage, lab, sorted(lost)[:5]))
@@ -469,14 +546,16 @@ def _instructions_of(text):
     return out
 
 
-def simulation_numbers(snapshot, export_folder, stages, ids=None):
+def simulation_numbers(snapshot, export_folder, stages, ids=None, pair=LAYOUT_LABELS):
     """What the simulation of the exported circuits of `stages` reads from the snapshot, checked before anything is
     simulated (SPEC 12.13).  Returns {'missing': [...], 'broken': [...], 'instructions': {name: [qargs keys]},
     'qubits': [...]}: 'missing' names every number that is null or absent (the error and the length of every
     instruction the files use, on exactly the qubits and in exactly the direction they use it; T1, T2, both kinds of
     readout error, the averaged readout error and the measurement length of every qubit they touch; dt); 'broken'
     names every such error above BROKEN_ERROR (the value 1.0 is how a backend marks a gate that does not work).
-    ids: {stage: ids} (default: the circuits the pass-rate rules use, su3passrates.needed_ids)."""
+    ids: {stage: ids} (default: the circuits the pass-rate rules use, su3passrates.needed_ids).  pair: the two candidate
+    labels whose exported files are read (default A and B; round 2: the files of the other candidates are not
+    simulated, so their numbers are not asked for)."""
     import su3passrates as SP
     used = {}
     qubits = set()
@@ -484,7 +563,7 @@ def simulation_numbers(snapshot, export_folder, stages, ids=None):
         idx = read_index(export_folder, stage)
         want = set(ids[stage]) if ids and stage in ids else set(SP.needed_ids(stage))
         for e in idx['circuits']:
-            if e['id'] not in want:
+            if e['id'] not in want or e['layout'] not in pair:
                 continue
             with open(os.path.join(export_folder, e['file'])) as f:
                 for name, qa in _instructions_of(f.read()):
@@ -522,10 +601,10 @@ def simulation_numbers(snapshot, export_folder, stages, ids=None):
             'qubits': sorted(qubits)}
 
 
-def check_simulation_numbers(snapshot, export_folder, stages):
+def check_simulation_numbers(snapshot, export_folder, stages, pair=LAYOUT_LABELS):
     """Raise ValueError, naming them, if the snapshot lacks a number the simulation reads, or gives a gate or a read
     an error above BROKEN_ERROR (SPEC 12.13).  The runner turns the ValueError into a refusal; no figure is given."""
-    chk = simulation_numbers(snapshot, export_folder, stages)
+    chk = simulation_numbers(snapshot, export_folder, stages, pair=pair)
     msgs = []
     if chk['missing']:
         msgs.append('The calibration snapshot of %s lacks %d number(s) that the simulation of the exported circuits '
@@ -565,8 +644,9 @@ def service_shots(per_line):
 
 
 def predict_passrate(snapshot, export_folder, shots=None, trials=N_TRIALS, seed=None, asymmetric_readout=False,
-                     stages=(1, 2), log=None, keep_dists=False, readout=None):
-    """How often a device with exactly the snapshot's errors passes Stage 1 (looked and recorded form) at tau1 and
+                     stages=(1, 2), log=None, keep_dists=False, readout=None, pair=LAYOUT_LABELS):
+    """How often a device with exactly the snapshot's errors on the two lines of pair (candidate labels, default A
+    and B) passes Stage 1 (looked and recorded form) at tau1 and
     Stage 2 at tau2, at `shots` per logical circuit (default: the parameters' shots).  seed: None (derived from
     the snapshot), an int, or {stage: int}.  readout: the readout models simulated, a tuple of 'averaged' (the
     averaged error for both kinds, the stored study's model) and 'separate' (P(1|0) and P(0|1)); default both
@@ -579,66 +659,229 @@ def predict_passrate(snapshot, export_folder, shots=None, trials=N_TRIALS, seed=
     import su3analysis as A
     t0 = time.time()
     models = _readout_models(readout, asymmetric_readout)
+    pair = _pair(pair, snapshot)
     for stage in stages:                   # the export must be of this snapshot's backend and lines, first
-        _check_export_matches(read_index(export_folder, stage), snapshot)
-    check_simulation_numbers(snapshot, export_folder, stages)
+        _check_export_matches(read_index(export_folder, stage), snapshot, pair)
+    check_simulation_numbers(snapshot, export_folder, stages, pair)
     tol = MF.PARAMS['tolerances']
     taus = {'s1_look': float(tol['tau1']), 's1_recorded': float(tol['tau1']), 's2': float(tol['tau2'])}
     out = {'heading': REPORT_HEADING, 'backend': snapshot['backend'],
-           'calibration_time': snapshot.get('calibration_time'), 'lines': snapshot['lines'],
+           'calibration_time': snapshot.get('calibration_time'),
+           'lines': {lab: snapshot['lines'][lab] for lab in pair}, 'pair': list(pair),
            'export_folder': os.path.abspath(export_folder), 'trials': int(trials),
            'asymmetric_readout': models == ('separate',), 'readout_models': list(models), 'taus': taus,
            'rules': {}, 'rules_by_readout': {m: {} for m in models},
-           'agreement': predicted_agreement(snapshot), 'missing': list(snapshot.get('missing') or [])}
+           'agreement': predicted_agreement(snapshot, labels=pair), 'missing': list(snapshot.get('missing') or [])}
     if keep_dists:
         out['dists'] = {} if len(models) == 1 else {m: {} for m in models}
     for model in models:
         be = R.backend_from_snapshot(snapshot, model == 'separate')
         for stage in stages:
             S = int(shots or MF.PARAMS['shots']['per_logical_circuit']['stage%d' % stage])
-            if isinstance(seed, dict):
-                sd = int(seed[stage])
-            elif seed is not None:
-                sd = int(seed)
-            else:
-                sd = _default_seed(snapshot, stage, S, trials)
+            sd = _stage_seed(seed, snapshot, stage, S, trials)
             if log:
                 log('  readout model: %s' % READOUT_LABELS[model])
             ed = exported_distributions(snapshot, export_folder, stage, ids=SP.needed_ids(stage),
-                                        asymmetric_readout=model == 'separate', backend=be, log=log)
+                                        asymmetric_readout=model == 'separate', backend=be, log=log, pair=pair)
             if keep_dists:
                 (out['dists'] if len(models) == 1 else out['dists'][model])[stage] = ed['dists']
-            # the pass-rate study's sampling and rules (su3passrates.run_case, on these distributions)
-            forms = ('look', 'recorded') if stage == 1 else ('look',)
-            engs = {f: SP.Engine(stage, None, f) for f in forms}
-            circuits = sorted(set().union(*[set(e.circuits) for e in engs.values()]))
-            regs = {}
-            for e in engs.values():
-                regs.update(e.regs)
-            rng = np.random.default_rng(sd)
-            counts = SP.draw_counts(ed['dists'], regs, circuits, S // 2, trials, rng)
-            for f, eng in engs.items():
-                res = eng.evaluate(counts)
-                ex = eng.evaluate(SP.exact_freqs(ed['dists'], eng.regs, eng.circuits))
-                rule = 's2' if stage == 2 else 's1_' + f
-                s = SP.summarise_rule(res, eng.scored, trials, exact=[float(x) for x in ex['dev'][0]])
-                p = float(np.mean(res['D'] <= taus[rule] + A.RULE_SLACK))
-                se = math.sqrt(p * (1 - p) / trials)
-                s.update({'stage': stage, 'shots_per_logical_circuit': S, 'shots_per_line': S // 2,
-                          'service_shots_per_line': service_shots(S // 2)[0], 'seed': sd, 'tau': taus[rule],
-                          'readout_model': model, 'pass_at_tau': p, 'pass_at_tau_sd': se,
-                          # where no trial or every trial passed, the 95% bound of the rule of three
-                          'pass_at_tau_bound': (['below', 3.0 / trials] if p == 0.0 else
-                                                ['above', 1.0 - 3.0 / trials] if p == 1.0 else None),
-                          'within_sampling_error_of_95': bool(abs(p - PASS_TARGET) < 2 * se),
-                          'tau_grid_95': tau_at(res['D']),
-                          'D_exact': float(ex['D'][0]) if np.isfinite(ex['D'][0]) else None,
-                          'worst_exact': eng.scored[int(np.nanargmax(np.abs(ex['dev'][0])))]
-                          if np.isfinite(ex['D'][0]) else None})
-                out['rules_by_readout'][model][rule] = s
+            out['rules_by_readout'][model].update(_stage_rules(ed['dists'], stage, S, trials, sd, model, taus))
     out['rules'] = out['rules_by_readout'][models[0]]
     out['seconds'] = time.time() - t0
     return out
+
+
+def _stage_seed(seed, snapshot, stage, S, trials):
+    """The seed of a stage's draws: seed None (derived from the snapshot), an int, or {stage: int}."""
+    if isinstance(seed, dict):
+        return int(seed[stage])
+    if seed is not None:
+        return int(seed)
+    return _default_seed(snapshot, stage, S, trials)
+
+
+def _stage_rules(dists, stage, S, trials, sd, model, taus):
+    """{rule: summary} of one stage on the lines of dists ({label: {id: {key: p}}}, two lines): the pass-rate study's
+    sampling and rules (su3passrates.run_case, on these distributions), drawn with seed sd."""
+    import su3passrates as SP
+    import su3analysis as A
+    out = {}
+    forms = ('look', 'recorded') if stage == 1 else ('look',)
+    engs = {f: SP.Engine(stage, None, f) for f in forms}
+    circuits = sorted(set().union(*[set(e.circuits) for e in engs.values()]))
+    regs = {}
+    for e in engs.values():
+        regs.update(e.regs)
+    rng = np.random.default_rng(sd)
+    counts = SP.draw_counts(dists, regs, circuits, S // 2, trials, rng)
+    for f, eng in engs.items():
+        res = eng.evaluate(counts)
+        ex = eng.evaluate(SP.exact_freqs(dists, eng.regs, eng.circuits))
+        rule = 's2' if stage == 2 else 's1_' + f
+        s = SP.summarise_rule(res, eng.scored, trials, exact=[float(x) for x in ex['dev'][0]])
+        p = float(np.mean(res['D'] <= taus[rule] + A.RULE_SLACK))
+        se = math.sqrt(p * (1 - p) / trials)
+        s.update({'stage': stage, 'shots_per_logical_circuit': S, 'shots_per_line': S // 2,
+                  'service_shots_per_line': service_shots(S // 2)[0], 'seed': sd, 'tau': taus[rule],
+                  'readout_model': model, 'pass_at_tau': p, 'pass_at_tau_sd': se,
+                  # where no trial or every trial passed, the 95% bound of the rule of three
+                  'pass_at_tau_bound': (['below', 3.0 / trials] if p == 0.0 else
+                                        ['above', 1.0 - 3.0 / trials] if p == 1.0 else None),
+                  'within_sampling_error_of_95': bool(abs(p - PASS_TARGET) < 2 * se),
+                  'tau_grid_95': tau_at(res['D']),
+                  'D_exact': float(ex['D'][0]) if np.isfinite(ex['D'][0]) else None,
+                  'worst_exact': eng.scored[int(np.nanargmax(np.abs(ex['dev'][0])))]
+                  if np.isfinite(ex['D'][0]) else None})
+        out[rule] = s
+    return out
+
+
+# ----------------------------------------------------------------------------------------------
+# every pair of candidate lines (round 2, DESIGN_FINAL R19; information only)
+# ----------------------------------------------------------------------------------------------
+PAIRS_HEADING = ('Predicted pass rates of every pair of candidate lines (round 2, R19).  Information only: no rule of '
+                 'the pre-registration reads this table; the lines of Stages 1 and 2 are chosen by the check of Stage '
+                 '0 alone.')
+PAIRS_SHARING_NOTE = ('Each line\'s exact distributions are computed once per readout model and stage and shared by '
+                      'the pairs it is in (every exported file runs on its own line); every pair is drawn with the '
+                      'same seed, the seed a simulation of that pair alone uses (predict_passrate with pair=), so a '
+                      'row equals that simulation exactly.  The two lines of a pair are drawn one after the other in '
+                      'the order of their labels, so the draws of a common line are shared only where it is the first '
+                      'line of both pairs (A in (A, B) and in (A, C)); everywhere else they differ.')
+PAIRS_COLUMNS_NOTE = ('"D exact" is the largest distance of the infinite-shot two-line average from the prediction; '
+                      '"tau 95%" is the smallest tolerance on the 0.005 grid at which 95 of 100 trials pass ("none": '
+                      'no finite one).  A pass probability marked "~" lies less than twice its sampling error from '
+                      '0.95.')
+
+
+def all_pairs(labels):
+    """Every pair of labels, in the order (A, B), (A, C), ..., (E, F)."""
+    labels = tuple(labels)
+    return [(a, b) for i, a in enumerate(labels) for b in labels[i + 1:]]
+
+
+def predict_passrate_pairs(snapshot, export_folder, shots=None, trials=N_TRIALS, seed=None, stages=(1, 2), log=None,
+                           readout=None):
+    """predict_passrate for every pair of the snapshot's candidate lines (15 pairs for six lines; R19), both readout
+    models by default.  Each line's exact distributions are computed once per readout model and stage
+    (exported_distributions with labels=) and shared by its pairs; each pair is drawn with the seed predict_passrate
+    uses (it does not depend on the pair), so every row equals predict_passrate(..., pair=that pair).  A line whose
+    numbers check_simulation_numbers refuses gets no figure in any of its pairs, with the reason ('refused_lines');
+    ValueError when fewer than two lines are left, or when the export does not hold the snapshot's lines.  Returns
+    {'pairs': [{'pair', 'rules_by_readout' or 'refused'}], 'lines', 'labels', 'agreement', ...}; format_pairs_report
+    prints it."""
+    import su3rehearse as R
+    import su3passrates as SP
+    t0 = time.time()
+    models = _readout_models(readout, False)
+    labels = _labels([k for k in CANDIDATE_LABELS if k in (snapshot.get('lines') or {})], snapshot)
+    if len(labels) < 2:
+        raise ValueError('the calibration snapshot holds fewer than two candidate lines (%s)' % ', '.join(labels))
+    for stage in stages:                   # the export must be of this snapshot's backend and lines, first
+        _export_lines(read_index(export_folder, stage), snapshot, labels)
+    refused = {}
+    for lab in labels:
+        try:
+            check_simulation_numbers(snapshot, export_folder, stages, pair=(lab,))
+        except ValueError as e:
+            refused[lab] = str(e)
+    good = tuple(lab for lab in labels if lab not in refused)
+    if len(good) < 2:
+        raise ValueError('fewer than two candidate lines can be simulated: %s' % '  '.join(
+            'line %s: %s' % kv for kv in refused.items()))
+    tol = MF.PARAMS['tolerances']
+    taus = {'s1_look': float(tol['tau1']), 's1_recorded': float(tol['tau1']), 's2': float(tol['tau2'])}
+    rows = []
+    for pr in all_pairs(labels):
+        bad = [lab for lab in pr if lab in refused]
+        rows.append({'pair': list(pr), 'refused': ('line %s: its calibration numbers are refused (below)'
+                                                   % ' and '.join(bad)) if bad else None,
+                     'rules_by_readout': None if bad else {m: {} for m in models}})
+    out = {'heading': PAIRS_HEADING, 'backend': snapshot['backend'], 'calibration_time': snapshot.get('calibration_time'),
+           'lines': {lab: snapshot['lines'][lab] for lab in labels}, 'labels': list(labels),
+           'export_folder': os.path.abspath(export_folder), 'trials': int(trials), 'readout_models': list(models),
+           'taus': taus, 'pairs': rows, 'refused_lines': refused, 'seeds': {},
+           'agreement': predicted_agreement(snapshot, labels=labels), 'missing': list(snapshot.get('missing') or []),
+           'seconds_distributions': 0.0}
+    for model in models:
+        be = R.backend_from_snapshot(snapshot, model == 'separate')
+        for stage in stages:
+            S = int(shots or MF.PARAMS['shots']['per_logical_circuit']['stage%d' % stage])
+            sd = _stage_seed(seed, snapshot, stage, S, trials)
+            out['seeds'][str(stage)] = sd
+            if log:
+                log('  readout model: %s' % READOUT_LABELS[model])
+            ed = exported_distributions(snapshot, export_folder, stage, ids=SP.needed_ids(stage),
+                                        asymmetric_readout=model == 'separate', backend=be, log=log, labels=good)
+            out['seconds_distributions'] += ed['seconds']
+            for row in rows:
+                if row['refused'] is None:
+                    d = {lab: ed['dists'][lab] for lab in row['pair']}
+                    row['rules_by_readout'][model].update(_stage_rules(d, stage, S, trials, sd, model, taus))
+    out['seconds'] = time.time() - t0
+    return out
+
+
+def _pair_cell(s):
+    """'0.9572 +- 0.0020' (or the 95% bound), '~' when within twice the sampling error of 0.95."""
+    return _pass_cell(s) + (' ~' if s.get('within_sampling_error_of_95') else '')
+
+
+def format_pairs_report(r):
+    """One plain table of predict_passrate_pairs' result: per pair one row per readout model, with Stage 1 looked,
+    Stage 1 recorded and Stage 2 (pass probability +- sampling error, D exact, tau 95%)."""
+    names = (('s1_look', 'Stage 1 looked'), ('s1_recorded', 'Stage 1 recorded'), ('s2', 'Stage 2'))
+    first = next((row['rules_by_readout'] for row in r['pairs'] if row['rules_by_readout']), {})
+    one = next(iter(first.values()), {})
+    per_line = sorted({s['shots_per_line'] for s in one.values() if 'shots_per_line' in s}) or [2000]
+    ret = [service_shots(n) for n in per_line]
+    rules = [(k, n) for k, n in names if k in one]
+    L = [r['heading'], REPORT_HEADING,
+         SAMPLING_NOTE % ('/'.join('{:,}'.format(n) for n in per_line), '/'.join('{:,}'.format(x[0]) for x in ret),
+                          ret[0][1], ret[0][2]),
+         'backend %s, calibration %s; candidate lines %s; %d trials per figure.' % (
+             r['backend'], r.get('calibration_time') or 'time not given',
+             ', '.join('%s %s' % (lab, r['lines'][lab]) for lab in r['labels']), r['trials']),
+         'readout models: averaged = %s; separate = %s.' % (READOUT_LABELS['averaged'], READOUT_LABELS['separate']),
+         '']
+    cell = '%-22s %7s %7s'
+    L.insert(-1, 'shots per logical circuit: %s (half on each line of the pair).' % ', '.join(
+        '%s %s' % (n, '{:,}'.format(one[k]['shots_per_logical_circuit'])) for k, n in rules))
+    L.append('  %-6s %-9s ' % ('pair', 'readout') + '  '.join(
+        '%-38s' % ('%s (tau %.3f)' % (n, one[k]['tau'])) for k, n in rules))
+    L.append('  %-6s %-9s ' % ('', '') + '  '.join('%-38s' % (cell % ('pass +- sampling error', 'D exact', 'tau 95%'))
+                                                   for _k, _n in rules))
+    for row in r['pairs']:
+        tag = '%s, %s' % tuple(row['pair'])
+        if row['refused']:
+            L.append('  %-6s no figure: %s' % (tag, row['refused']))
+            continue
+        for i, m in enumerate(m for m in READOUT_MODELS if m in row['rules_by_readout']):
+            by = row['rules_by_readout'][m]
+            L.append('  %-6s %-9s ' % (tag if i == 0 else '', m) + '  '.join(
+                '%-38s' % (cell % (_pair_cell(by[k]), _f(by[k]['D_exact']),
+                                   _f(by[k]['tau_grid_95'], '%.3f') if by[k]['tau_grid_95'] is not None else 'none'))
+                for k, _n in rules))
+    L += ['', '  ' + PAIRS_COLUMNS_NOTE, '  ' + ERROR_COLUMN_NOTE, '  ' + PAIRS_SHARING_NOTE]
+    if len(r['readout_models']) > 1:
+        L.append('  ' + READOUT_NOTE)
+    ag = r['agreement']
+    L.append('')
+    L.append('  predicted repeat agreement of a look ((1-e0)^2 + e0^2 + (1-e1)^2 + e1^2)/2, marked * below %.2f:'
+             % ag['flag_below'])
+    for row in ag['rows']:
+        L.append('    layout %s %s (qubit %3d): P(1|0) %s  P(0|1) %s  agreement %s%s   (from the averaged error %s)' % (
+            row['layout'], row['model_qubit'], row['physical_qubit'], _f(row['e0']), _f(row['e1']),
+            _f(row['agreement']), ' *' if row['flag'] else ('  (missing)' if row['flag'] is None else ''),
+            _f(row['agreement_averaged'])))
+    if r.get('refused_lines'):
+        L.append('')
+        L.append('  lines without a figure (their calibration numbers are refused before any simulation):')
+        for lab, why in r['refused_lines'].items():
+            L.append('    line %s: %s' % (lab, why))
+    if r.get('missing'):
+        L.append('  not given by the backend (left out, not guessed): %s' % '; '.join(r['missing']))
+    return '\n'.join(x.rstrip() for x in L) + '\n'
 
 
 def _f(v, fmt='%.4f'):
@@ -662,8 +905,9 @@ def format_report(r):
     L = [r['heading'],
          SAMPLING_NOTE % ('/'.join('{:,}'.format(n) for n in per_line), '/'.join('{:,}'.format(x[0]) for x in ret),
                           ret[0][1], ret[0][2]),
-         'backend %s, calibration %s, lines A %s, B %s; %d trials per figure.' % (
-             r['backend'], r.get('calibration_time') or 'time not given', r['lines']['A'], r['lines']['B'],
+         'backend %s, calibration %s, lines %s; %d trials per figure.' % (
+             r['backend'], r.get('calibration_time') or 'time not given',
+             ', '.join('%s %s' % (lab, r['lines'][lab]) for lab in CANDIDATE_LABELS if lab in r['lines']),
              r['trials']),
          '',
          '    %-50s %-20s %9s  %s' % ('readout model in the simulation', 'pass probability', 'D exact',

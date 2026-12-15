@@ -1,0 +1,618 @@
+{
+ "backend": "fake_marrakesh",
+ "candidates": [
+  {
+   "label": "A",
+   "line": [
+    12,
+    13,
+    14
+   ],
+   "q1": 13,
+   "rank": 1
+  },
+  {
+   "label": "B",
+   "line": [
+    112,
+    111,
+    98
+   ],
+   "q1": 111,
+   "rank": 2
+  },
+  {
+   "label": "C",
+   "line": [
+    34,
+    35,
+    19
+   ],
+   "q1": 35,
+   "rank": 4
+  },
+  {
+   "label": "D",
+   "line": [
+    7,
+    6,
+    5
+   ],
+   "q1": 6,
+   "rank": 5
+  },
+  {
+   "label": "E",
+   "line": [
+    45,
+    46,
+    47
+   ],
+   "q1": 46,
+   "rank": 7
+  },
+  {
+   "label": "F",
+   "line": [
+    0,
+    1,
+    2
+   ],
+   "q1": 1,
+   "rank": 14
+  }
+ ],
+ "command": "run_su3.py rehearse --fake FakeMarrakesh --seed 20261202 [--fault QUBIT:0.3 ...]",
+ "exact_model": {
+  "lines": {
+   "A": [
+    12,
+    13,
+    14
+   ],
+   "B": [
+    112,
+    111,
+    98
+   ]
+  },
+  "name": "s1_g100_Ustep_n04:A",
+  "reference_corrected_difference": -0.007332,
+  "snapshot": "FakeMarrakesh",
+  "source": "rehearsal/summary_faithful.json (round 1's stored study, the exact model of the pass rates)",
+  "stage": 1
+ },
+ "fault_p01": 0.3,
+ "format": "su3faultpath summary 2",
+ "limits": [
+  "The simulator's local mode ignores gate randomisation and the idle pulses (dynamical decoupling): this rehearsal tests neither, and no offline rehearsal does.",
+  "The fault is a planted readout error of one qubit or of several; the simulation has no crosstalk, no drift and no other fault.",
+  "Every result of a rehearsal reads \"NOT as pre-registered\": it carries the deviations of a rehearsal and of the draft pre-registration, as round 1's rehearsals did.",
+  "The Stage 1 and Stage 2 verdicts of this rehearsal are one seeded draw, not evidence about pass rates.  Every rehearsal with the same --seed repeats the same random draws for the circuit in the same place of a job, whichever line it runs on.  So the same scored number is the worst of its stage in both scenarios above that reached Stages 1 and 2 (Stage 1: s1_g100_Ustep_n04:A after its correction by the reference arm; Stage 2: s2_g150_M:X; D and the worst number's difference are stored with each), and the Stage 1 FAIL of fault_q1_A rests on s1_g100_Ustep_n04:A alone.  That the same number is the worst in both does not come from a difference between the simulator's local mode and the exact model behind the predicted pass rates; that model puts the same Stage 1 number on lines A and B of this snapshot a little below its prediction (the line exact_model of this summary)."
+ ],
+ "re_derived_by_verify": "verify without --full re-derives the Stage 0 part of every scenario (Stage 0 verdict, label, candidates passed and why not, n of 6, selection, consequences, the lines Stage 0 ran on, the faults), the refusal of Stage 1 after the FAIL of faults_q1_A_to_E and every top-level field, and applies the expectations to the stored document; the Stage 1 and Stage 2 parts of clean and fault_q1_A are re-derived by verify --full only",
+ "scenarios": [
+  {
+   "fault_records": [],
+   "faults": [],
+   "name": "clean",
+   "stage0": {
+    "candidates": [
+     {
+      "label": "A",
+      "passes": true,
+      "physical_qubits": [
+       12,
+       13,
+       14
+      ],
+      "why_not": []
+     },
+     {
+      "label": "B",
+      "passes": true,
+      "physical_qubits": [
+       112,
+       111,
+       98
+      ],
+      "why_not": []
+     },
+     {
+      "label": "C",
+      "passes": true,
+      "physical_qubits": [
+       34,
+       35,
+       19
+      ],
+      "why_not": []
+     },
+     {
+      "label": "D",
+      "passes": true,
+      "physical_qubits": [
+       7,
+       6,
+       5
+      ],
+      "why_not": []
+     },
+     {
+      "label": "E",
+      "passes": true,
+      "physical_qubits": [
+       45,
+       46,
+       47
+      ],
+      "why_not": []
+     },
+     {
+      "label": "F",
+      "passes": true,
+      "physical_qubits": [
+       0,
+       1,
+       2
+      ],
+      "why_not": []
+     }
+    ],
+    "consequences": {
+     "computed_on": "round 1's Stage 0 rule run on the two selected lines only (A, B); the numbers of the other candidates do not enter",
+     "gate_randomisation": "on",
+     "rule": "repeat agreement = mean over mcm_prep0_k and mcm_prep1_k of the raw fraction of runs whose mid-run read equals the final read of qubit k, per layout; below 0.95 (or no value) on q1 on either selected line -> recorded variants in Stage 1; below 0.95 (or no value) on q0 or q1 on either selected line -> Stage 2 looked arms dropped, Stage 2 without a verdict; a known-answer circuit not decoding on some layout while every other deterministic circuit decodes on every layout -> gate randomisation off",
+     "selected_lines": [
+      "A",
+      "B"
+     ],
+     "stage1_variant": "look",
+     "stage2_looked_arms": "kept"
+    },
+    "label": "PASS (NOT as pre-registered), round 2, a new attempt after round 1's Stage 0 FAIL (job dcemp4torb1c738u539g, 12 December 2026)",
+    "n_candidates": 6,
+    "n_passed": 6,
+    "ran_on": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ],
+    "rehearsal_deviations": [
+     "rehearsal: local simulation of a stored snapshot, not a device result"
+    ],
+    "rehearsal_faults": [],
+    "selected_lines": [
+     "A",
+     "B"
+    ],
+    "sentences": [
+     "6 of 6 candidates passed the check.",
+     "Lines used for Stages 1 and 2: A and B; lines that passed the check and are not used: C, D, E, F; lines that did not pass the check: none."
+    ],
+    "verdict": "PASS"
+   },
+   "stage1": {
+    "D": 0.040821,
+    "beyond_tau": [],
+    "dropped_arms": [],
+    "gate_randomisation": "on",
+    "label": "PASS (NOT as pre-registered), round 2, a new attempt after round 1's Stage 0 FAIL (job dcemp4torb1c738u539g, 12 December 2026)",
+    "ran_on": [
+     "A",
+     "B"
+    ],
+    "rehearsal_faults": [],
+    "sent": true,
+    "tau": 0.05,
+    "ustep_difference": -0.040821,
+    "variant": "look",
+    "verdict": "PASS",
+    "worst": "s1_g100_Ustep_n04:A",
+    "worst_difference": -0.040821
+   },
+   "stage2": {
+    "D": 0.017251,
+    "beyond_tau": [],
+    "dropped_arms": [],
+    "gate_randomisation": "on",
+    "label": "PASS (NOT as pre-registered), round 2, a new attempt after round 1's Stage 0 FAIL (job dcemp4torb1c738u539g, 12 December 2026)",
+    "ran_on": [
+     "A",
+     "B"
+    ],
+    "rehearsal_faults": [],
+    "sent": true,
+    "tau": 0.04,
+    "variant": "look",
+    "verdict": "PASS",
+    "worst": "s2_g150_M:X",
+    "worst_difference": 0.017251
+   },
+   "what": "no fault"
+  },
+  {
+   "fault_records": [
+    {
+     "p01_simulated": 0.3,
+     "p01_stored_calibration": 0.005859375,
+     "qubit": 13,
+     "readout_error_ranking": 0.005126953125
+    }
+   ],
+   "faults": [
+    {
+     "candidate": "A",
+     "model_qubit": "q1",
+     "p01": 0.3,
+     "qubit": 13
+    }
+   ],
+   "name": "fault_q1_A",
+   "stage0": {
+    "candidates": [
+     {
+      "label": "A",
+      "passes": false,
+      "physical_qubits": [
+       12,
+       13,
+       14
+      ],
+      "why_not": [
+       "final readout error of fin1: e1 not below 0.050"
+      ]
+     },
+     {
+      "label": "B",
+      "passes": true,
+      "physical_qubits": [
+       112,
+       111,
+       98
+      ],
+      "why_not": []
+     },
+     {
+      "label": "C",
+      "passes": true,
+      "physical_qubits": [
+       34,
+       35,
+       19
+      ],
+      "why_not": []
+     },
+     {
+      "label": "D",
+      "passes": true,
+      "physical_qubits": [
+       7,
+       6,
+       5
+      ],
+      "why_not": []
+     },
+     {
+      "label": "E",
+      "passes": true,
+      "physical_qubits": [
+       45,
+       46,
+       47
+      ],
+      "why_not": []
+     },
+     {
+      "label": "F",
+      "passes": true,
+      "physical_qubits": [
+       0,
+       1,
+       2
+      ],
+      "why_not": []
+     }
+    ],
+    "consequences": {
+     "computed_on": "round 1's Stage 0 rule run on the two selected lines only (B, C); the numbers of the other candidates do not enter",
+     "gate_randomisation": "on",
+     "rule": "repeat agreement = mean over mcm_prep0_k and mcm_prep1_k of the raw fraction of runs whose mid-run read equals the final read of qubit k, per layout; below 0.95 (or no value) on q1 on either selected line -> recorded variants in Stage 1; below 0.95 (or no value) on q0 or q1 on either selected line -> Stage 2 looked arms dropped, Stage 2 without a verdict; a known-answer circuit not decoding on some layout while every other deterministic circuit decodes on every layout -> gate randomisation off",
+     "selected_lines": [
+      "B",
+      "C"
+     ],
+     "stage1_variant": "look",
+     "stage2_looked_arms": "kept"
+    },
+    "label": "PASS (NOT as pre-registered), round 2, a new attempt after round 1's Stage 0 FAIL (job dcemp4torb1c738u539g, 12 December 2026)",
+    "n_candidates": 6,
+    "n_passed": 5,
+    "ran_on": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ],
+    "rehearsal_deviations": [
+     "rehearsal: local simulation of a stored snapshot, not a device result",
+     "rehearsal: a readout fault was put into the simulation after the ranking and the export (qubit 13: P(0|1) 0.3); the ranking, the export and the calibration the runner reads show the stored snapshot (DESIGN_FINAL R18 (i))"
+    ],
+    "rehearsal_faults": [
+     [
+      13,
+      0.3
+     ]
+    ],
+    "selected_lines": [
+     "B",
+     "C"
+    ],
+    "sentences": [
+     "5 of 6 candidates passed the check.",
+     "Lines used for Stages 1 and 2: B and C; lines that passed the check and are not used: D, E, F; lines that did not pass the check: A."
+    ],
+    "verdict": "PASS"
+   },
+   "stage1": {
+    "D": 0.054305,
+    "beyond_tau": [
+     "s1_g100_Ustep_n04:A"
+    ],
+    "dropped_arms": [],
+    "gate_randomisation": "on",
+    "label": "FAIL (NOT as pre-registered), round 2, a new attempt after round 1's Stage 0 FAIL (job dcemp4torb1c738u539g, 12 December 2026)",
+    "ran_on": [
+     "B",
+     "C"
+    ],
+    "rehearsal_faults": [
+     [
+      13,
+      0.3
+     ]
+    ],
+    "sent": true,
+    "tau": 0.05,
+    "ustep_difference": -0.054305,
+    "variant": "look",
+    "verdict": "FAIL",
+    "worst": "s1_g100_Ustep_n04:A",
+    "worst_difference": -0.054305
+   },
+   "stage2": {
+    "D": 0.019626,
+    "beyond_tau": [],
+    "dropped_arms": [],
+    "gate_randomisation": "on",
+    "label": "PASS (NOT as pre-registered), round 2, a new attempt after round 1's Stage 0 FAIL (job dcemp4torb1c738u539g, 12 December 2026)",
+    "ran_on": [
+     "B",
+     "C"
+    ],
+    "rehearsal_faults": [
+     [
+      13,
+      0.3
+     ]
+    ],
+    "sent": true,
+    "tau": 0.04,
+    "variant": "look",
+    "verdict": "PASS",
+    "worst": "s2_g150_M:X",
+    "worst_difference": 0.019626
+   },
+   "what": "P(0|1) = 0.30 on q1 of candidate A, after the ranking and the export"
+  },
+  {
+   "fault_records": [
+    {
+     "p01_simulated": 0.3,
+     "p01_stored_calibration": 0.005859375,
+     "qubit": 13,
+     "readout_error_ranking": 0.005126953125
+    },
+    {
+     "p01_simulated": 0.3,
+     "p01_stored_calibration": 0.01171875,
+     "qubit": 111,
+     "readout_error_ranking": 0.00634765625
+    },
+    {
+     "p01_simulated": 0.3,
+     "p01_stored_calibration": 0.00439453125,
+     "qubit": 35,
+     "readout_error_ranking": 0.005859375
+    },
+    {
+     "p01_simulated": 0.3,
+     "p01_stored_calibration": 0.00341796875,
+     "qubit": 6,
+     "readout_error_ranking": 0.002685546875
+    },
+    {
+     "p01_simulated": 0.3,
+     "p01_stored_calibration": 0.0068359375,
+     "qubit": 46,
+     "readout_error_ranking": 0.006591796875
+    }
+   ],
+   "faults": [
+    {
+     "candidate": "A",
+     "model_qubit": "q1",
+     "p01": 0.3,
+     "qubit": 13
+    },
+    {
+     "candidate": "B",
+     "model_qubit": "q1",
+     "p01": 0.3,
+     "qubit": 111
+    },
+    {
+     "candidate": "C",
+     "model_qubit": "q1",
+     "p01": 0.3,
+     "qubit": 35
+    },
+    {
+     "candidate": "D",
+     "model_qubit": "q1",
+     "p01": 0.3,
+     "qubit": 6
+    },
+    {
+     "candidate": "E",
+     "model_qubit": "q1",
+     "p01": 0.3,
+     "qubit": 46
+    }
+   ],
+   "name": "faults_q1_A_to_E",
+   "stage0": {
+    "candidates": [
+     {
+      "label": "A",
+      "passes": false,
+      "physical_qubits": [
+       12,
+       13,
+       14
+      ],
+      "why_not": [
+       "final readout error of fin1: e1 not below 0.050"
+      ]
+     },
+     {
+      "label": "B",
+      "passes": false,
+      "physical_qubits": [
+       112,
+       111,
+       98
+      ],
+      "why_not": [
+       "final readout error of fin1: e1 not below 0.050"
+      ]
+     },
+     {
+      "label": "C",
+      "passes": false,
+      "physical_qubits": [
+       34,
+       35,
+       19
+      ],
+      "why_not": [
+       "final readout error of fin1: e1 not below 0.050"
+      ]
+     },
+     {
+      "label": "D",
+      "passes": false,
+      "physical_qubits": [
+       7,
+       6,
+       5
+      ],
+      "why_not": [
+       "final readout error of fin1: e1 not below 0.050"
+      ]
+     },
+     {
+      "label": "E",
+      "passes": false,
+      "physical_qubits": [
+       45,
+       46,
+       47
+      ],
+      "why_not": [
+       "final readout error of fin1: e1 not below 0.050"
+      ]
+     },
+     {
+      "label": "F",
+      "passes": true,
+      "physical_qubits": [
+       0,
+       1,
+       2
+      ],
+      "why_not": []
+     }
+    ],
+    "consequences": {
+     "computed_on": "no line selected",
+     "gate_randomisation": null,
+     "note": "Stage 0 did not pass: Stages 1 and 2 are not sent; no consequence applies",
+     "rule": "computed on the two selected lines only; none were selected",
+     "selected_lines": [],
+     "stage1_variant": null,
+     "stage2_looked_arms": null
+    },
+    "label": "FAIL (NOT as pre-registered), round 2, a new attempt after round 1's Stage 0 FAIL (job dcemp4torb1c738u539g, 12 December 2026)",
+    "n_candidates": 6,
+    "n_passed": 1,
+    "ran_on": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ],
+    "rehearsal_deviations": [
+     "rehearsal: local simulation of a stored snapshot, not a device result",
+     "rehearsal: a readout fault was put into the simulation after the ranking and the export (qubit 13: P(0|1) 0.3; qubit 111: P(0|1) 0.3; qubit 35: P(0|1) 0.3; qubit 6: P(0|1) 0.3; qubit 46: P(0|1) 0.3); the ranking, the export and the calibration the runner reads show the stored snapshot (DESIGN_FINAL R18 (i))"
+    ],
+    "rehearsal_faults": [
+     [
+      13,
+      0.3
+     ],
+     [
+      111,
+      0.3
+     ],
+     [
+      35,
+      0.3
+     ],
+     [
+      6,
+      0.3
+     ],
+     [
+      46,
+      0.3
+     ]
+    ],
+    "selected_lines": [],
+    "sentences": [
+     "1 of 6 candidates passed the check.",
+     "Lines used for Stages 1 and 2: none (fewer than 2 candidates passed the check; Stages 1 and 2 are not sent); lines that passed the check and are not used: F; lines that did not pass the check: A, B, C, D, E."
+    ],
+    "verdict": "FAIL"
+   },
+   "stage1": {
+    "refusal": "REFUSED: Stage 0 of round 2 read FAIL (1 of 6 candidates passed the check, job <job id>); round 2 ends here and Stages 1 and 2 are not sent (R7, R10). Nothing was sent. rehearsal: no next command is printed (look-again and the submissions are device commands; a rehearsal goes on only through rehearse)",
+    "refused": true,
+    "sent": false
+   },
+   "stage2": {
+    "sent": false
+   },
+   "what": "P(0|1) = 0.30 on q1 of each of candidates A, B, C, D and E, after the ranking and the export"
+  }
+ ],
+ "seed": 20261202,
+ "snapshot": "FakeMarrakesh"
+}

@@ -9,7 +9,8 @@ or through tests/run_all.py (about 4 minutes, most of it qiskit-ibm-runtime's lo
   test_predict ......... predict: the predictions regenerate to the stored files exactly
   test_params .......... params: deterministic bytes, the whole PARAMS block, code and prediction hashes, and
                          the pinned hashes of a backend export equal to the stored index hashes
-  test_lines ........... lines --fake: the ranking's two lines; a hand choice is labelled a deviation
+  test_lines ........... lines --fake: the ranking's six candidate lines (round 2); six lines by hand are labelled a
+                         deviation, any other number is refused
   test_check_prereg .... check-prereg on the package as it is: a verdict, and nothing written
   test_fallback_local .. the pre-registered fallback sampler, built with SPEC 6's options, runs Stage 0 circuits in
                          local mode and returns per-register data
@@ -23,14 +24,18 @@ or through tests/run_all.py (about 4 minutes, most of it qiskit-ibm-runtime's lo
                          of Stages 1 and 2 lies within 5 binomial standard deviations of its prediction (clean-
                          regeneration review, finding 5), and both stages pass
   test_lines_fake_and_predict_passrate  lines --fake --workdir stores the calibration snapshot and prints the predicted
-                         repeat agreement; predict-passrate reads it (SPEC 11.8)
+                         repeat agreement; predict-passrate reads it and prints one table of the 15 pairs of
+                         candidate lines, both readout models, which it also writes beside lines.json as
+                         passrate_pairs.txt and .json (SPEC 11.8, DESIGN_FINAL R19)
 Like test_runner_guards.py, this file runs under -I -B (check-prereg reports a run without them): started without
 them, it starts itself again with them.
 Device test only."""
 import contextlib
+import hashlib
 import io
 import json
 import os
+import re
 import shutil
 import socket
 import sys
@@ -97,7 +102,11 @@ def test_list():
     for st, var, n in ((0, 'look', 16), (1, 'look', 101), (1, 'recorded', 103), (1, 'all', 131), (2, 'look', 44)):
         out, err = run('list', '--stage', str(st), '--variant', var)
         assert err is None, err
-        assert '%d circuits' % n in out and 'both layouts: %d pubs' % (2 * n) in out, out[:300]
+        # round 2 (R5, R11): Stage 0 on the six candidate lines, Stages 1 and 2 on the two selected lines
+        want = 'the 6 candidate lines: %d pubs' % (6 * n) if st == 0 else 'the two selected lines: %d pubs' % (2 * n)
+        assert '%d circuits' % n in out and want in out, out[:300]
+    out, _ = run('list', '--stage', '0')
+    assert 'estimate for the job: 35.6 s (x1.5: 53.4 s)' in out, out[-200:]     # 96,000 shots (R13: 35.6 s)
     out, _ = run('list', '--stage', '2')
     assert 's2_g200_Nstepz_n04' in out and 'two-qubit 57' in out and 'two-qubit 113' in out
 
@@ -124,16 +133,29 @@ def test_params():
     for st in (0, 1, 2):
         e = doc['export']['stages'][str(st)]
         side = open(os.path.join(isa, 'index_stage%d.sha256' % st)).read().split()[0]
-        assert e['index_sha256'] == side and len(e['files']) == e['n_files'] == {0: 32, 1: 262, 2: 88}[st]
+        assert e['index_sha256'] == side and len(e['files']) == e['n_files'] == {0: 96, 1: 786, 2: 264}[st]
+        assert e['lines'] == {'A': [12, 13, 14], 'B': [112, 111, 98], 'C': [34, 35, 19], 'D': [7, 6, 5], 'E': [45, 46, 47], 'F': [0, 1, 2]}, e['lines']
     assert doc['sampler']['gate_twirling'] is True and doc['sampler']['measure_twirling'] is False
     assert R.sha256_file(a) in out
     # SPEC 12.9: the block beside the parameter file, printed last, then the line to quote, alone and last
     block = open(os.path.join(TMP, 'parameter_block.txt')).read()
-    assert block == R.parameter_block_text(doc) and out.endswith(block + 'parameters_su3_round1.json sha256: %s\n'
+    assert block == R.parameter_block_text(doc) and out.endswith(block + 'parameters_su3_round2.json sha256: %s\n'
                                                                   % R.sha256_file(b)), out[-300:]
     assert doc['export']['folder'] == R.rel_path(isa)                  # SPEC 12.3: relative to the package
     assert doc['launcher_sha256'] == R.sha256_file(os.path.join(ROOT, 'su3.sh'))     # SPEC 13.2
     assert 'lines chosen by: ranking' in block.split('\n')                           # SPEC 13.3
+    # round 2 (Part 3 of the design, BC1): the six lines in rank order and the new lines, and the round2 block
+    bl = block.split('\n')
+    i = bl.index('line A (x, y, z): 12, 13, 14')
+    assert bl[i:i + 6] == ['line A (x, y, z): 12, 13, 14', 'line B (x, y, z): 112, 111, 98',
+                           'line C (x, y, z): 34, 35, 19', 'line D (x, y, z): 7, 6, 5', 'line E (x, y, z): 45, 46, 47',
+                           'line F (x, y, z): 0, 1, 2'], bl[i:i + 6]
+    for ln in R.ROUND2_BLOCK_LINES:
+        assert ln in bl, ln
+    assert doc['round2'] == R.round2_block() and doc['round2']['candidate_labels'] == list('ABCDEF')
+    assert doc['round2']['n_candidates'] == 6 and doc['round2']['stage0_min_passing'] == 2
+    assert doc['round2']['job_list_start'] == '2026-12-13T00:00:00Z' and doc['round2']['round1']['job'] == \
+        'dcemp4torb1c738u539g'
     out, err = run('params', '--out', os.path.join(TMP, 'pc.json'))
     assert err is None and json.load(open(os.path.join(TMP, 'pc.json')))['backend'] is None
     _o, err = run('params', '--out', os.path.join(HW, 'p.json'))
@@ -142,11 +164,25 @@ def test_params():
 
 def test_lines():
     out, err = run('lines', '--fake', 'FakeMarrakesh')
-    assert err is None and 'chosen (ranking): A [12, 13, 14]  B [112, 111, 98]' in out, out
-    out, err = run('lines', '--fake', 'FakeMarrakesh', '--line', '112,111,98', '--line', '12,13,14')
-    assert err is None and 'chosen (hand (deviation))' in out, out
-    _o, err = run('lines', '--fake', 'FakeMarrakesh', '--line', '12,13,14', '--line', '13,14,15')
-    assert err and 'two disjoint lines' in err
+    assert err is None and ('recorded (ranking): A [12, 13, 14]  B [112, 111, 98]  C [34, 35, 19]  D [7, 6, 5]  '
+                            'E [45, 46, 47]  F [0, 1, 2]') in out, out
+    # R3: every candidate printed with its rank, and the agreement of the twelve model qubits
+    for lab, rank, line in (('A', 1, '[12, 13, 14]'), ('C', 4, '[34, 35, 19]'), ('F', 14, '[0, 1, 2]')):
+        assert '  %s  rank %3d  line %-16s' % (lab, rank, line) in out, (lab, out)
+    assert sum(1 for ln in out.splitlines() if ln.startswith('  layout ')) == 12, out
+    six = ['12,13,14', '112,111,98', '34,35,19', '7,6,5', '45,46,47', '0,1,2']
+    args = [x for ln in six for x in ('--line', ln)]
+    out, err = run('lines', '--fake', 'FakeMarrakesh', *args)
+    assert err is None and 'recorded (ranking)' in out, out          # the ranking's own six, in its order
+    swapped = six[1:2] + six[:1] + six[2:]
+    out, err = run('lines', '--fake', 'FakeMarrakesh', *[x for ln in swapped for x in ('--line', ln)])
+    assert err is None and 'recorded (hand (deviation)): A [112, 111, 98]  B [12, 13, 14]' in out, out
+    for n in (2, 5, 7):                   # fewer or more than six lines by hand: refused
+        lines = (six + ['20,21,22'])[:n]
+        _o, err = run('lines', '--fake', 'FakeMarrakesh', *[x for ln in lines for x in ('--line', ln)])
+        assert err and 'must be exactly 6 lines' in err and 'got %d' % n in err, (n, err)
+    _o, err = run('lines', '--fake', 'FakeMarrakesh', *[x for ln in six[:5] + ['13,14,15'] for x in ('--line', ln)])
+    assert err and 'must share no qubit' in err, err
     _o, err = run('lines', '--fake', 'FakeMarrakesh', '--line', '12,13', '--line', '13,14,15')
     assert err and 'three qubit numbers' in err
 
@@ -180,7 +216,7 @@ def test_export_and_rehearse():
         assert a == b, 'export-isa wrote other index bytes than the stored export (stage %d)' % st
         # SPEC 13.3: every index records how its lines were chosen
         assert json.load(open(os.path.join(out_isa, 'index_stage%d.json' % st)))['lines_chosen_by'] == 'ranking'
-    assert '382 files loaded back and checked' in out, out[-400:]
+    assert '1146 files loaded back and checked' in out, out[-400:]      # round 2: six candidate lines
     t_export = time.time() - t0
     wd = os.path.join(TMP, 'rehearsal')
     os.makedirs(os.path.join(wd, 'isa'))
@@ -190,22 +226,30 @@ def test_export_and_rehearse():
     assert err is None, (err, out[-1500:])
     summ = json.load(open(os.path.join(wd, 'rehearsal_summary.json')))
     s = R.load_session(wd)
-    assert s['local'] is True and s['lines'] == {'A': [12, 13, 14], 'B': [112, 111, 98]}
-    # SPEC 11.8: the rehearsal stores the snapshot's calibration of the six qubits in lines.json, as lines does
+    assert s['local'] is True and s['lines'] == {'A': [12, 13, 14], 'B': [112, 111, 98], 'C': [34, 35, 19], 'D': [7, 6, 5], 'E': [45, 46, 47], 'F': [0, 1, 2]}
+    # SPEC 11.8: the rehearsal stores the snapshot's calibration of the six lines in lines.json, as lines does
     lj = json.load(open(os.path.join(wd, 'lines.json')))
     assert lj['calibration']['backend'] == 'fake_marrakesh' and lj['calibration']['lines'] == s['lines']
-    assert len(lj['predicted_agreement']['rows']) == 4 and 'predicted repeat agreement of a look' in out
+    assert len(lj['predicted_agreement']['rows']) == 12 and 'predicted repeat agreement of a look' in out
+    assert [r['rank'] for r in lj['candidates']] == [1, 2, 4, 5, 7, 14]
     for k in (0, 1, 2):                                     # SPEC 11.7: every fetch wrote the raw result first
         assert s['job_stage%d' % k]['raw_result_sha256'] == R.sha256_file(os.path.join(wd, 'stage%d' % k,
                                                                                          'raw_result.json'))
         assert s['job_stage%d' % k]['preflight']['checks'][-1].startswith('RuntimeEncoder')
     assert s['validation']['verdict'] == 'PASS', s['validation']
+    # round 2: Stage 0 on the six candidate lines (ranks from lines.json), Stages 1 and 2 on the recorded selection
+    sel = s['validation']['selected_lines']
+    assert len(sel) == 2 and sel == [lab for lab in 'ABCDEF' if lab in sel] and s['validation']['n_candidates'] == 6
+    assert s['job_stage0']['candidate_ranks'] == dict(zip('ABCDEF', [1, 2, 4, 5, 7, 14]))
     for k, n in ((0, 16), (1, 101), (2, 44)):
         rec = s['job_stage%d' % k]
-        assert rec['local'] is True and rec['n_logical'] == n and rec['n_pubs'] == 2 * n
+        labs = list('ABCDEF') if k == 0 else sel
+        assert rec['local'] is True and rec['n_logical'] == n and rec['n_pubs'] == len(labs) * n
+        assert R.pub_labels(rec) == labs
         assert rec['options']['sampler'] == 'qiskit_ibm_runtime.SamplerV2' and rec['options']['default_shots'] == 200
         data = json.load(open(os.path.join(wd, 'stage%d' % k, 'counts.json')))
-        for lab in ('A', 'B'):
+        assert list(data['layouts']) == labs
+        for lab in labs:
             c = data['layouts'][lab]['counts']
             assert len(c) == n and all(sum(v.values()) == 200 for v in c.values())
         res = json.load(open(os.path.join(wd, 'stage%d' % k, 'result.json')))
@@ -218,7 +262,8 @@ def test_export_and_rehearse():
             assert not any('after a Stage 1 whose verdict does not open it' in d for d in devs), devs
             assert s['job_stage2']['stage2_after_stage1_not_passed'] is False
         txt = open(os.path.join(wd, 'stage%d' % k, 'result.txt')).read()
-        assert 'VERDICT: %s' % res['verdict_label'] in txt
+        assert 'VERDICT: %s' % res['verdict_label'] in txt and res['verdict_label'].endswith(', ' + R.ROUND2_LABEL)
+        assert txt.startswith('SU(3) one-plaquette device test, round 2 -- Stage %d\nround 1: ' % k) and res['round'] == 2
         assert (R.STAGE2_OWN_VERDICT in txt) == (k == 2), k       # SPEC 18: Stage 2's head says its verdict is its own
         if k:      # SPEC 12.12: a rehearsal keeps the draft's text beside the tolerance
             assert '(%s)' % MF.PARAMS['tolerances']['status'] in txt and 'pre-registered value' not in txt
@@ -291,7 +336,8 @@ def test_noise_free_numbers():
                 R.analyze(k, wd, nboot=0, z3=False)
         if k == 0:
             assert v['verdict'] == 'PASS' and v['final'] is True, v
-            assert v['consequences'] == dict(stage1_variant='look', stage2_looked_arms='kept', gate_randomisation='on')
+            assert v['consequences'] == dict(stage1_variant='look', stage2_looked_arms='kept', gate_randomisation='on',
+                                             selected_lines=['A', 'B'])
     worst = {}
     for k in (1, 2):
         preds = A.load_predictions(k, os.path.join(ROOT, 'predictions'))['circuits']
@@ -331,7 +377,14 @@ def test_lines_fake_and_predict_passrate():
     assert err is None, err
     assert 'predicted repeat agreement of a look' in out and 'layout A q1 (qubit  13)' in out, out
     doc = json.load(open(os.path.join(lf, 'lines.json')))
-    assert doc['calibration']['backend'] == 'fake_marrakesh' and doc['lines'] == {'A': [12, 13, 14], 'B': [112, 111, 98]}
+    assert doc['calibration']['backend'] == 'fake_marrakesh' and doc['lines'] == {'A': [12, 13, 14], 'B': [112, 111, 98], 'C': [34, 35, 19], 'D': [7, 6, 5], 'E': [45, 46, 47], 'F': [0, 1, 2]}
+    # R3: lines.json records the full ranking row of every candidate
+    assert [(r['label'], r['rank'], r['line']) for r in doc['candidates']] == [
+        ('A', 1, [12, 13, 14]), ('B', 2, [112, 111, 98]), ('C', 4, [34, 35, 19]), ('D', 5, [7, 6, 5]),
+        ('E', 7, [45, 46, 47]), ('F', 14, [0, 1, 2])]
+    for r in doc['candidates']:
+        assert set(r) >= {'rank', 'line', 'couplers', 'readout', 'mean_2q', 'mean_readout', 'score', 'excluded',
+                          'reasons'} and r['excluded'] is False, r
     assert doc['calibration']['lines'] == doc['lines'] and doc['local'] is True
     assert all(r['agreement'] is not None and not r['flag'] for r in doc['predicted_agreement']['rows'])
     _o, err = run('lines', '--fake', 'FakeMarrakesh', '--workdir', os.path.join(HW, 'x'))
@@ -339,10 +392,29 @@ def test_lines_fake_and_predict_passrate():
     out, err = run('predict-passrate', '--workdir', lf, '--isa', os.path.join(ROOT, 'isa', 'fake_marrakesh'),
                    '--trials', '200')
     assert err is None, (err, out[-800:])
-    # (progress lines go to stderr, which run() collects with stdout; the report itself starts with this line)
+    # (progress lines go to stderr, which run() collects with stdout; the report itself starts with these lines)
+    assert '\nPredicted pass rates of every pair of candidate lines (round 2, R19).  Information only: no rule' in \
+        '\n' + out, out[:600]
     assert '\nSimulation of a device with exactly the stored calibration numbers (the rehearsal\'s error model)' in \
         '\n' + out, out[:600]
-    assert 'Stage 1 looked' in out and 'Stage 2' in out and '200 trials' in out, out
+    assert 'Stage 1 looked (tau 0.050)' in out and 'Stage 1 recorded (tau 0.050)' in out and \
+        'Stage 2 (tau 0.040)' in out and '200 trials per figure' in out, out
+    # R19: the 15 pairs, each with both readout models, in one table; written beside lines.json
+    pairs = [(a, b) for i, a in enumerate('ABCDEF') for b in 'ABCDEF'[i + 1:]]
+    for a, b in pairs:
+        assert re.search(r'\n  %s, %s   averaged  \S.*\n {9}separate  \S' % (a, b), out), ((a, b), out[-3000:])
+    txt = open(os.path.join(lf, 'passrate_pairs.txt')).read()
+    assert txt.startswith('computed from ') and txt in out, (txt[:300], out[:300])
+    doc = json.load(open(os.path.join(lf, 'passrate_pairs.json')))
+    assert [tuple(r['pair']) for r in doc['pairs']] == pairs and doc['trials'] == 200
+    assert all(sorted(r['rules_by_readout']) == ['averaged', 'separate'] and
+               sorted(r['rules_by_readout']['averaged']) == ['s1_look', 's1_recorded', 's2'] for r in doc['pairs'])
+    # check round 2, R11: the note says what the gate reads; this table lies outside hardware_run/, where no command
+    # reads it
+    assert doc['note'] == ('information only (DESIGN_FINAL R19): no rule of the pre-registration uses these figures; no '
+                           'command reads this file (the gate reads only the lines_file_sha256 of the table beside '
+                           'hardware_run/lines.json)') and doc['lines_file_sha256'] == \
+        hashlib.sha256(open(os.path.join(lf, 'lines.json'), 'rb').read()).hexdigest()
 
 
 TESTS = [test_list, test_predict, test_params, test_lines, test_check_prereg, test_fallback_local,

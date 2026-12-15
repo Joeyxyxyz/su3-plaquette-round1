@@ -15,13 +15,16 @@ For the export folder as a whole:
              stage<k>/ (k = 0, 1, 2); inside stage<k>/ only the files the index lists (SPEC 12.14)
 For every stage k in 0, 1, 2:
   index      index_stage<k>.json has the sha256 recorded in index_stage<k>.sha256; it names this backend (the
-             folder's name) and stage k, optimisation level 1, the compiler seed 2026, two lines of three distinct
-             qubits with no qubit in common (SPEC 13.12), n_circuits and n_files that fit its entries; every
-             circuit id of predictions_stage<k>.json is in the index on both layouts A and B, and nothing else is;
+             folder's name) and stage k, optimisation level 1, the compiler seed 2026, exactly the six candidate
+             lines of round 2, labelled A to F (N_LINES and LAYOUTS below: this check's own constants, written from
+             the round 2 design, never read from the index it checks), each of three distinct qubits, no two with a
+             qubit in common (SPEC 13.12, pairwise), n_circuits and n_files that fit its entries; every
+             circuit id of predictions_stage<k>.json is in the index on each of the six layouts A to F once, and
+             nothing else is;
              every listed file exists; each entry's scored flag is the prediction's, and its logical hash too
              (except an idle control exported with another idle length than the predictions' own)
   idle       the idle length: idle_delay_ns = idle_delay_dt x dt_ns in both places of the index, and
-             idle_delay_dt is the longest measurement length of the model qubits of the two lines (from the
+             idle_delay_dt is the longest measurement length of the model qubits of the six lines (from the
              index's durations), rounded up to whole dt (at most 15 dt more, for a backend's granularity); an
              idle control's entry records that length, every other entry none
   sha256     each file's sha256 equals its index entry
@@ -44,7 +47,7 @@ For every stage k in 0, 1, 2:
              between two of the qubit's cz, reads or delays, barriers in between, at most four pulses
   layouts    for every circuit id, the operations on each of x, y, z (gate names, rz angles to 1e-12, reads with
              their classical bit, delays with their length, barriers with the qubits they cover, cz with its
-             partner) are the same in layout A and layout B, in the same order (SPEC 13.12)
+             partner) are the same in every layout B to F as in layout A, in the same order (SPEC 13.12)
   two-qubit  the number of cz equals the count derived from the circuit's id with TWO_QUBIT_TABLE, which is
              written below from section 3 of SPEC.md (not taken from the index), and equals the entry's
              two_qubit_gates
@@ -82,7 +85,11 @@ import numpy as np
 
 TOL = 1e-9
 KEY_TOL = 1e-12
-LAYOUTS = ('A', 'B')
+# round 2: the number of candidate lines and their labels, in order: this check's OWN constants (DESIGN_FINAL BC7),
+# never taken from the index it checks or from the package's code
+N_LINES = 6
+LAYOUTS = ('A', 'B', 'C', 'D', 'E', 'F')
+assert len(LAYOUTS) == N_LINES
 REG_ORDER = ('mid', 'fin', 'rec')
 SX = 0.5 * np.array([[1 + 1j, 1 - 1j], [1 - 1j, 1 + 1j]])
 X = np.array([[0, 1], [1, 0]], dtype=complex)
@@ -492,9 +499,17 @@ def index_errors(idx, backend_folder, stage):
         bad.append('the index names optimisation level %r, SPEC section 6 says 1' % idx.get('optimization_level'))
     if idx.get('seed') != SEED:
         bad.append('the index names compiler seed %r, the pinned seed is %d' % (idx.get('seed'), SEED))
-    la, lb = ([int(q) for q in idx['lines'][lab]] for lab in LAYOUTS)
-    if len(set(la)) != 3 or len(set(lb)) != 3 or set(la) & set(lb):
-        bad.append('the lines A %s and B %s are not two lines of three qubits with no qubit in common' % (la, lb))
+    named = idx.get('lines') if isinstance(idx.get('lines'), dict) else {}
+    if sorted(named) != sorted(LAYOUTS):
+        bad.append('the index names the lines %s, not the %d lines %s' % (sorted(named), N_LINES, ', '.join(LAYOUTS)))
+    got = {lab: [int(q) for q in named[lab]] for lab in LAYOUTS if lab in named}
+    for lab, ln in got.items():
+        if len(ln) != 3 or len(set(ln)) != 3:
+            bad.append('line %s %s is not a line of three different qubits' % (lab, ln))
+    for i, a in enumerate(LAYOUTS):
+        for b in LAYOUTS[i + 1:]:
+            if a in got and b in got and set(got[a]) & set(got[b]):
+                bad.append('the lines %s %s and %s %s have a qubit in common' % (a, got[a], b, got[b]))
     ids = {e['id'] for e in idx['circuits']}
     if idx.get('n_circuits') != len(ids) or idx.get('n_files') != len(idx['circuits']):
         bad.append('n_circuits %r / n_files %r do not fit the %d ids and %d entries'
@@ -509,8 +524,8 @@ def index_errors(idx, backend_folder, stage):
                 idx['idle_delay_ns'], du['idle_delay_ns'], idle_dt, dt_ns))
         by_line = {tuple(int(q) for q in d['line']): d for d in du['lines']}
         meas = []
-        for lab in LAYOUTS:
-            ln = tuple(int(q) for q in idx['lines'][lab])
+        for lab in [k for k in LAYOUTS if k in named]:
+            ln = tuple(int(q) for q in named[lab])
             d = by_line.get(ln)
             if d is None:
                 bad.append('the durations hold no line %s' % (list(ln),))
@@ -562,15 +577,16 @@ def check_stage(pkg, backend_folder, stage):
     bad, idle_dt = index_errors(idx, backend_folder, stage)
     for b in bad:
         fail('index_stage%d.json: %s' % (stage, b))
-    lines = {lab: [int(q) for q in idx['lines'][lab]] for lab in LAYOUTS}
+    lines = {lab: [int(q) for q in idx['lines'][lab]] for lab in LAYOUTS if lab in (idx.get('lines') or {})}
     seen = {}
     for e in idx['circuits']:
         seen.setdefault(e['id'], []).append(e['layout'])
     for cid in sorted(set(preds) | set(seen)):
         if cid not in preds:
             fail('%s is in the index but has no prediction' % cid)
-        elif sorted(seen.get(cid, [])) != list(LAYOUTS):
-            fail('%s is in the index on layouts %s, expected A and B once each' % (cid, sorted(seen.get(cid, []))))
+        elif sorted(seen.get(cid, [])) != sorted(LAYOUTS):
+            fail('%s is in the index on layouts %s, expected %s once each' % (cid, sorted(seen.get(cid, [])),
+                                                                            ', '.join(LAYOUTS)))
     by_layout = {}                         # id -> {layout: (qubit_sequences, (x, y, z))}
     listed = {e['file'] for e in idx['circuits']}
     sub = os.path.join(base, 'stage%d' % stage)
@@ -647,18 +663,20 @@ def check_stage(pkg, backend_folder, stage):
             fail('%s: distribution differs from the prediction by %.3g' % (name, d))
         if d >= res['worst_difference']:
             res['worst_difference'], res['worst_file'] = d, name
-    # SPEC 13.12: the same operations on each qubit in the two layouts, after renaming the qubits x, y, z
+    # SPEC 13.12: the same operations on each qubit in every layout as in layout A, after renaming the qubits x, y, z
     for cid, got in sorted(by_layout.items()):
         if set(got) != set(LAYOUTS):
             continue                       # a file that could not be read has failed above
-        for role in ('x', 'y', 'z'):
-            (sa, qa), (sb, qb) = got['A'], got['B']
-            i = first_difference(sa[role], sb[role])
-            if i is not None:
-                k = 'xyz'.index(role)
-                fail('%s: the operations on %s (qubit %d in layout A, %d in layout B) differ between the layouts '
-                     'from its operation %d on: %s in A, %s in B' % (
-                         cid, role, qa[k], qb[k], i + 1, _show(sa[role], i), _show(sb[role], i)))
+        for other in LAYOUTS[1:]:
+            for role in ('x', 'y', 'z'):
+                (sa, qa), (sb, qb) = got[LAYOUTS[0]], got[other]
+                i = first_difference(sa[role], sb[role])
+                if i is not None:
+                    k = 'xyz'.index(role)
+                    fail('%s: the operations on %s (qubit %d in layout %s, %d in layout %s) differ between the layouts '
+                         'from its operation %d on: %s in %s, %s in %s' % (
+                             cid, role, qa[k], LAYOUTS[0], qb[k], other, i + 1, _show(sa[role], i), LAYOUTS[0],
+                             _show(sb[role], i), other))
     return res
 
 

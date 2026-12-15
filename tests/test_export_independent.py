@@ -84,7 +84,7 @@ def test_stored_export_passes():
         assert res['status'] == 'PASS', (backend, failures(res)[:5], res['inventory_failures'])
         n = sum(r['n_files'] for r in res['stages'])
         worst = max(r['worst_difference'] for r in res['stages'])
-        assert n == 382 and worst < 1e-12, (backend, n, worst)
+        assert n == 1146 and worst < 1e-12, (backend, n, worst)      # round 2: six candidate lines
         print('  isa/%s: %d files, worst outcome difference %.1e' % (backend, n, worst))
 
 
@@ -101,7 +101,7 @@ def test_two_qubit_table():
             for e in idx['circuits']:
                 assert sum(EI.expected_blocks(st, e['id'])) == e['two_qubit_gates'], (backend, e['id'])
                 n += 1
-    assert n == 3 * 382
+    assert n == 3 * 1146
     assert EI.expected_blocks(1, 's1_g100_Lsteprec_n04') == [1, 1, 22, 22, 22, 22]
     assert EI.expected_blocks(2, 's2_g150_T_t06700') == [1, 3] and EI.expected_blocks(1, 's1_g100_Z3L_t00500') == [1, 2]
     for bad in ((1, 's1_g100_Lnew_t01000'), (1, 's1_g100_Ustep'), (0, 's0_walk_3'), (2, 's1_g100_U')):
@@ -200,11 +200,12 @@ def test_catches_planted_faults():
             res = run(pkg)
             fl = failures(res)
             assert res['status'] == 'FAIL' and any(expect in f for f in fl), (label, fl[:4])
-    # a missing file and an unlisted file
+    # a missing file and an unlisted file (round 2, BC7: the planted file carries a label beyond F, since C to F are
+    # the export's own candidate lines now)
     with copy_pkg() as pkg:
         os.remove(os.path.join(pkg, 'isa', BACKEND, 'stage2', 's2_g200_M__B.qasm'))
         shutil.copy(os.path.join(pkg, 'isa', BACKEND, 'stage2', 's2_g200_M__A.qasm'),
-                    os.path.join(pkg, 'isa', BACKEND, 'stage2', 's2_g200_M__C.qasm'))
+                    os.path.join(pkg, 'isa', BACKEND, 'stage2', 's2_g200_M__G.qasm'))
         fl = failures(run(pkg))
         assert any('listed but missing' in f for f in fl) and any('not listed in the index' in f for f in fl), fl
     # a predicted circuit absent from the index
@@ -284,7 +285,7 @@ def test_section_13_12_faults():
          'unsupported instruction: OPENQASM 3.0'),
         ('seed', [], lambda idx: idx.update(seed=7), 'compiler seed 7, the pinned seed is 2026'),
         ('seed missing', [], lambda idx: idx.pop('seed'), 'compiler seed None'),
-        ('lines share a qubit', [], lines_share, 'no qubit in common'),
+        ('lines share a qubit', [], lines_share, 'have a qubit in common'),
     ]
     for label, edits, idx_up, expect in cases:
         with copy_pkg() as pkg:
@@ -304,6 +305,56 @@ def test_section_13_12_faults():
         res = run(pkg)
         assert res['status'] == 'PASS', failures(res)[:4]
     print('  section 13.12 faults caught: %d kinds' % len(cases))
+
+
+def test_round2_six_lines():
+    """Round 2 (BC7): the number of lines and their labels are the check's own constants (not read from the index it
+    checks); exactly the six lines A to F, pairwise disjoint; every circuit once on each; every candidate's operations
+    compared with A's."""
+    assert EI.N_LINES == 6 and EI.LAYOUTS == ('A', 'B', 'C', 'D', 'E', 'F')
+    src = open(PATH).read()
+    assert "LAYOUTS = ('A', 'B', 'C', 'D', 'E', 'F')" in src and 'N_LINES = 6' in src
+    fl_ = 's1_g100_L_t01250__%s.qasm'
+
+    def keep_two(idx):                      # an index of round 1's two lines: the check does not follow it
+        idx['lines'] = {k: v for k, v in idx['lines'].items() if k in 'AB'}
+
+    def seventh(idx):                       # a line G beside A to F
+        idx['lines']['G'] = [900, 901, 902]
+
+    def c_shares_with_f(idx):               # two candidates other than A and B share a qubit
+        idx['lines']['C'] = idx['lines']['C'][:2] + [idx['lines']['F'][1]]
+    for label, idx_up, expect in (('two lines only', keep_two, "names the lines ['A', 'B'], not the 6 lines"),
+                                  ('a seventh line', seventh, 'not the 6 lines A, B, C, D, E, F'),
+                                  ('C and F share a qubit', c_shares_with_f, 'C [34, 35, 1] and F [0, 1, 2] have a qubit')):
+        with copy_pkg() as pkg:
+            rewrite(pkg, 1, fl_ % 'A', index_update=idx_up)
+            fl = failures(run(pkg))
+            assert any(expect in f for f in fl), (label, fl[:4])
+    # a file of layout E that differs from A's (each layout is compared with A's)
+    with copy_pkg() as pkg:
+        f = fl_ % 'E'
+        rewrite(pkg, 1, f, text_of(pkg, 1, f).replace('cz $47, $46;\n', 'cz $47, $46;\nx $47;\nx $47;\n', 1))
+        fl = failures(run(pkg))
+        assert any('in layout A' in x and 'in layout E' in x and 'differ between the layouts' in x for x in fl), fl[:4]
+    # an id missing on layout D, and an entry of a layout G with its file (listed in the index)
+    with copy_pkg() as pkg:
+        base = os.path.join(pkg, 'isa', BACKEND)
+        idx = json.load(open(os.path.join(base, 'index_stage0.json')))
+        idx['circuits'] = [e for e in idx['circuits'] if e['file'] != 'stage0/s0_all_zeros__D.qasm']
+        e = dict(next(e for e in idx['circuits'] if e['file'] == 'stage0/s0_all_zeros__A.qasm'), layout='G',
+                 file='stage0/s0_all_zeros__G.qasm')
+        idx['circuits'].append(e)
+        shutil.copy(os.path.join(base, 'stage0', 's0_all_zeros__A.qasm'), os.path.join(base, e['file']))
+        os.remove(os.path.join(base, 'stage0', 's0_all_zeros__D.qasm'))
+        with open(os.path.join(base, 'index_stage0.json'), 'w') as fh:
+            json.dump(idx, fh, indent=1, sort_keys=True)
+            fh.write('\n')
+        rewrite(pkg, 0, 's0_all_zeros__A.qasm')
+        fl = failures(run(pkg))
+        assert any("s0_all_zeros is in the index on layouts ['A', 'B', 'C', 'E', 'F', 'G'], expected A, B, C, D, E, F "
+                   "once each" in x for x in fl), fl[:4]
+        assert any('is not the index line of layout G' in x for x in fl), fl[:6]
 
 
 def test_angle_reader():

@@ -469,6 +469,150 @@ def test_report_format():
     print('  report: bounds, mark near 95%, labelled error, both readout rows, shots sentence')
 
 
+def test_round2_six_lines_and_pairs():
+    """Round 2 (BC2, R3): the snapshot covers the six candidate lines (eighteen qubits, the couplers of every line, the
+    predicted agreement of the twelve model qubits); where two lines are needed, an explicit pair of candidate labels
+    (default A and B) picks them; a pair the snapshot or the export does not hold, or lines that share a qubit, are
+    refused."""
+    be = backend('FakeMarrakesh')
+    six = [list(r['line']) for r in I.rank_lines(be)['candidates']]
+    s6 = json.loads(json.dumps(DC.snapshot_from_backend(be, six), allow_nan=False))
+    assert DC.CANDIDATE_LABELS == ('A', 'B', 'C', 'D', 'E', 'F') and DC.LAYOUT_LABELS == ('A', 'B')
+    assert s6['lines'] == dict(zip('ABCDEF', six)) and list(s6['lines']) == list('ABCDEF')
+    assert sorted(int(q) for q in s6['qubits']) == sorted(q for ln in six for q in ln) and len(s6['qubits']) == 18
+    assert sorted(s6['couplers']) == list('ABCDEF') and s6['missing'] == []
+    # a dict keeps its labels, in candidate order, whatever order it is given in
+    s_dict = DC.snapshot_from_backend(be, {'C': six[2], 'A': six[0]})
+    assert list(s_dict['lines']) == ['A', 'C']
+    # the two-line snapshot is the six-line one restricted to A and B (same numbers)
+    s2 = snapshot('FakeMarrakesh')
+    for q, d in s2['qubits'].items():
+        assert s6['qubits'][q] == d, q
+    ag = DC.predicted_agreement(s6)
+    assert [(r['layout'], r['model_qubit']) for r in ag['rows']] == [(lab, mq) for lab in 'ABCDEF' for mq in ('q1', 'q0')]
+    assert [r['physical_qubit'] for r in DC.predicted_agreement(s6, labels=('A', 'C'))['rows']] == [
+        six[0][1], six[0][2], six[2][1], six[2][2]]
+    for bad in ([six[0], [six[0][0], 99, 100]], six + [[200, 201, 202]], [six[0]], {'A': six[0], 'G': six[1]}):
+        try:
+            DC.snapshot_from_backend(be, bad)
+        except ValueError:
+            continue
+        raise AssertionError('lines %s were accepted' % (bad,))
+    # an explicit pair: the exported files of exactly those two lines, under their own labels
+    isa = os.path.join(ROOT, 'isa', 'fake_marrakesh')
+    ab = DC.exported_distributions(s6, isa, 0, ids=['s0_known_a', 's0_mcm_prep1_1'])
+    ac = DC.exported_distributions(s6, isa, 0, ids=['s0_known_a', 's0_mcm_prep1_1'], pair=('C', 'A'))
+    assert sorted(ab['dists']) == ['A', 'B'] and sorted(ac['dists']) == ['A', 'C']
+    assert ac['lines'] == {'A': six[0], 'C': six[2]} and ac['dists']['A'] == ab['dists']['A']
+    assert sorted(ac['files']) == ['s0_known_a__A', 's0_known_a__C', 's0_mcm_prep1_1__A', 's0_mcm_prep1_1__C']
+    for pair in (('A', 'A'), ('A',), ('A', 'G')):
+        try:
+            DC.exported_distributions(s6, isa, 0, ids=['s0_known_a'], pair=pair)
+        except ValueError:
+            continue
+        raise AssertionError('pair %s was accepted' % (pair,))
+    try:                                   # the two-line snapshot holds no line C
+        DC.exported_distributions(s2, isa, 0, ids=['s0_known_a'], pair=('A', 'C'))
+        raise AssertionError('a pair outside the snapshot was accepted')
+    except ValueError as e:
+        assert 'holds no line C' in str(e), e
+    # the pass rate of a pair other than A and B names that pair (one stage, few trials: the path, not the figure)
+    r = DC.predict_passrate(s6, isa, trials=100, stages=(2,), readout='averaged', pair=('B', 'D'))
+    assert r['pair'] == ['B', 'D'] and r['lines'] == {'B': six[1], 'D': six[3]}
+    assert [row['layout'] for row in r['agreement']['rows']] == ['B', 'B', 'D', 'D']
+    text = DC.format_report(r)
+    assert 'lines B %s, D %s; 100 trials per figure.' % (six[1], six[3]) in text, text[:600]
+    print('  six-line snapshot, the pair A,C and B,D, refusals')
+
+
+def test_round2_every_pair():
+    """R19: predict_passrate_pairs gives the 15 pairs of the six candidate lines in the order (A, B), (A, C), ...,
+    (E, F); each line's distributions are computed once and shared, and every row equals predict_passrate for that pair
+    alone, field by field (same seeds); the table names every pair and says it is information only; a line whose
+    numbers are refused gets no figure in its pairs (the others keep theirs); fewer than two simulable lines, or an
+    export of other lines, is refused.  One stage, one readout model and few trials: the path, not the figure."""
+    be = backend('FakeMarrakesh')
+    six = [list(r['line']) for r in I.rank_lines(be)['candidates']]
+    s6 = json.loads(json.dumps(DC.snapshot_from_backend(be, six), allow_nan=False))
+    isa = os.path.join(ROOT, 'isa', 'fake_marrakesh')
+    assert DC.all_pairs('ABCDEF') == [('A', 'B'), ('A', 'C'), ('A', 'D'), ('A', 'E'), ('A', 'F'), ('B', 'C'),
+                                      ('B', 'D'), ('B', 'E'), ('B', 'F'), ('C', 'D'), ('C', 'E'), ('C', 'F'),
+                                      ('D', 'E'), ('D', 'F'), ('E', 'F')]
+    t0 = time.time()
+    r = DC.predict_passrate_pairs(s6, isa, trials=100, stages=(2,), readout='averaged')
+    t_all = time.time() - t0
+    assert [tuple(row['pair']) for row in r['pairs']] == DC.all_pairs('ABCDEF') and r['labels'] == list('ABCDEF')
+    assert r['lines'] == dict(zip('ABCDEF', six)) and r['refused_lines'] == {}
+    assert [row['layout'] for row in r['agreement']['rows']] == [lab for lab in 'ABCDEF' for _ in (0, 1)]
+    for pr in (('A', 'B'), ('B', 'D'), ('E', 'F')):
+        one = DC.predict_passrate(s6, isa, trials=100, stages=(2,), readout='averaged', pair=pr)
+        row = [x for x in r['pairs'] if tuple(x['pair']) == pr][0]
+        a, b = row['rules_by_readout']['averaged']['s2'], one['rules_by_readout']['averaged']['s2']
+        assert json.dumps(a, sort_keys=True, default=str) == json.dumps(b, sort_keys=True, default=str), (pr, a, b)
+    text = DC.format_pairs_report(r)
+    assert text.startswith(DC.PAIRS_HEADING + '\n') and 'Information only: no rule' in text
+    assert 'candidate lines %s; 100 trials per figure.' % ', '.join(
+        '%s %s' % (lab, ln) for lab, ln in zip('ABCDEF', six)) in text, text[:900]
+    for pr in DC.all_pairs('ABCDEF'):
+        assert ('\n  %-6s averaged ' % ('%s, %s' % pr)) in text, (pr, text)
+    assert 'Stage 2 (tau 0.040)' in text and 'tau 95%' in text and 'Stage 1' not in text.split('readout models')[1]
+    # a line whose snapshot lacks a number the simulation reads: no figure in its pairs, the others are kept
+    bad = copy.deepcopy(s6)
+    bad['qubits'][str(six[5][1])]['prob_meas0_prep1'] = None
+    rb = DC.predict_passrate_pairs(bad, isa, trials=100, stages=(2,), readout='averaged')
+    assert sorted(rb['refused_lines']) == ['F'] and 'P(0|1) of qubit %d' % six[5][1] in rb['refused_lines']['F']
+    for row in rb['pairs']:
+        assert (row['refused'] is not None) == ('F' in row['pair']), row
+        if row['refused'] is None:
+            same = [x for x in r['pairs'] if x['pair'] == row['pair']][0]
+            assert row['rules_by_readout'] == same['rules_by_readout'], row['pair']
+    tb = DC.format_pairs_report(rb)
+    assert '  A, F   no figure: line F: its calibration numbers are refused (below)' in tb, tb
+    assert 'lines without a figure' in tb and '    line F: The calibration snapshot of fake_marrakesh lacks' in tb
+    # fewer than two simulable lines: refused
+    worse = copy.deepcopy(s6)
+    for ln in six[1:]:
+        worse['qubits'][str(ln[1])]['prob_meas0_prep1'] = None
+    try:
+        DC.predict_passrate_pairs(worse, isa, trials=100, stages=(2,), readout='averaged')
+        raise AssertionError('a snapshot with one simulable line was accepted')
+    except ValueError as e:
+        assert 'fewer than two candidate lines can be simulated' in str(e), e
+    # an export of other lines (the two-line snapshot's export names A and B only, the snapshot six): refused
+    other = copy.deepcopy(s6)
+    other['lines']['C'] = [six[2][2], six[2][1], six[2][0]]
+    try:
+        DC.predict_passrate_pairs(other, isa, trials=100, stages=(2,), readout='averaged')
+        raise AssertionError('an export of other lines was accepted')
+    except ValueError as e:
+        assert 'the export uses lines' in str(e), e
+    print('  15 pairs, rows equal to the single-pair simulation, a refused line; all pairs (one stage, one model, '
+          '100 trials) %.0f s' % t_all)
+
+
+def test_attack1_b8_pairs_sharing_note():
+    """Judgement B8 of attack round 1 (verify/F6): the note printed with the pairs table says exactly which draws are
+    shared.  The draws of the pairs (A, B), (A, C) and (B, C) with one seed, as _stage_rules makes them: A's are the
+    same in (A, B) and (A, C) (the first line of both); B's and C's differ between pairs."""
+    import numpy as np
+    import su3passrates as SP
+    assert 'shared only where it is the first line of both pairs (A in (A, B) and in (A, C)); everywhere else they ' \
+           'differ' in DC.PAIRS_SHARING_NOTE and 'share their draws for a common line' not in DC.PAIRS_SHARING_NOTE
+    regs = {'c0': {'fin': 2}, 'c1': {'fin': 2}}
+    keys = ('fin=00', 'fin=01', 'fin=10', 'fin=11')
+    dist = {'A': (0.9, 0.05, 0.03, 0.02), 'B': (0.8, 0.1, 0.06, 0.04), 'C': (0.95, 0.03, 0.01, 0.01)}
+    dists = {lab: {c: dict(zip(keys, p)) for c in regs} for lab, p in dist.items()}
+
+    def draw(pair):
+        return SP.draw_counts({lab: dists[lab] for lab in pair}, regs, sorted(regs), 1000, 200,
+                              np.random.default_rng(20261213))
+    ab, ac, bc = draw('AB'), draw('AC'), draw('BC')
+    assert all((ab['A'][c] == ac['A'][c]).all() for c in regs)
+    assert not all((ab['B'][c] == bc['B'][c]).all() for c in regs)
+    assert not all((ac['C'][c] == bc['C'][c]).all() for c in regs)
+    print('  the note says which draws are shared, and the draws bear it out')
+
+
 def main():
     order = ['test_snapshot_contents', 'test_snapshot_records_missing_numbers', 'test_predicted_agreement',
              'test_tau_grid', 'test_report_format', 'test_time_without_zone_marked',

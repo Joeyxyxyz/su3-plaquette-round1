@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# verify.sh -- one offline command that checks the SU(3) one-plaquette device test package, round 1.
+# verify.sh -- one offline command that checks the SU(3) one-plaquette device test package, round 2 (a clone of round 1's
+# repository at commit 230020186ce0 (2300201), with round 1's record moved aside into round1_record/).
 #
 #   bash verify.sh                 every step below
 #   bash verify.sh <step> ...      only the named steps (names in brackets below), e.g.  bash verify.sh passrates
@@ -7,11 +8,20 @@
 # The interpreter is the SU(2) round's pinned environment unless SU3_PY names another one:
 #   SU3_PY=/path/to/python bash verify.sh
 #
+# Before any step (judgement X2 of check round 2): when a __pycache__ folder or a *.pyc file lies under code/, checks/
+# or tests/, the script prints FAILED with the path, runs no step and ends with exit status 2: Python reads such byte
+# code in place of the source file (also under -B), so the steps would not be run by the files they compare.  The
+# runner's own gate refuses for the same reason (a __pycache__ folder under code/).
+#
 # Runs, in order:
 #   1. [tests]        tests/run_all.py: every plain-Python test file (offline)
-#   2. [evidence]     every entry of the parameter file's evidence_sha256 (preregistration/parameters_su3_round1.json)
+#   2. [evidence]     every entry of the parameter file's evidence_sha256 (preregistration/parameters_su3_round2.json)
 #                     against the sha256 of the file now present (a null entry: the file must be absent); no git
-#                     (SPEC 12.15)
+#                     (SPEC 12.15).  Also: a file in rehearsal/checkstudy/ or rehearsal/faultpath/ that the parameter
+#                     file does not pin by name (a file the study does not write) fails the step (judgement B6)
+#  2b. [pins]         the parameter file's code_sha256 (every file below code/), predictions_sha256 (predictions/*.json)
+#                     and launcher_sha256 (su3.sh) against the files now present, computed here, not by the runner;
+#                     no git (judgement B6 of attack round 1: the gate compares them too)
 #   3. [independent]  checks/predictions_independent.py: the separately written predictions, compared to 1e-9
 #                     (run through its main(write=False): it writes nothing), and its fresh output must equal the
 #                     stored checks/predictions_independent_output.json byte for byte (SPEC 12.15)
@@ -50,8 +60,58 @@
 #  11. [stage0-lines] rehearsal/stage0_agreement_lines.json recomputed from the stored snapshots (FakeMarrakesh,
 #                     FakeKingston, FakeAachen, FakeFez) by su3rehearse stage0-lines into the temporary folder; the
 #                     new file must equal the stored one byte for byte (SPEC 13.13)
+# Round 2 (these need the package's .git folder; DESIGN_FINAL R1, BC1, BC2, R18).  Steps 12 to 14 compare BYTES
+# themselves (judgement B4 of attack round 1): the sha256 of every file in the worktree against the sha256 of git's
+# blob of that file at commit 2300201, read with git cat-file; and each of them fails when anything could hide a change
+# from git: a .gitattributes file anywhere in the package, .git/info/attributes, a core.attributesFile setting, a
+# skip-worktree or assume-unchanged flag on any file of the index, or a replace ref (anything "git for-each-ref
+# refs/replace" lists).  The script's own git calls take no GIT_* variable from the caller and do not honour replace
+# refs (GIT_NO_REPLACE_OBJECTS=1, as the runner's git calls; judgement X1 of check round 2):
+#  12. [round1-record] round 1's record, moved aside unchanged: for each moved path (hardware_run/, isa/ibm_marrakesh/,
+#                     and preregistration/PREREGISTRATION_su3_round1.md, parameters_su3_round1.json and
+#                     parameter_block.txt), git's object id of <old path> at commit 2300201 equals that of
+#                     round1_record/<path> at HEAD; nothing under round1_record/ differs from HEAD (worktree or index);
+#                     no untracked file (ignored ones included) lies under round1_record/; and every file of
+#                     round1_record/ in the worktree has the bytes of <old path> at 2300201, and it holds no other file
+#  13. [frozen]       predictions/ and the five files code/su3models.py, su3circuits.py, su3predict.py, su3manifest.py
+#                     and su3quantities.py are byte-identical to commit 2300201 (every prediction file stores their
+#                     sha256 and the hash of su3manifest.PARAMS), compared by git and byte for byte against the blobs
+#                     of 2300201, and no other file (untracked or ignored) lies under predictions/
+#  14. [studies]      the stored studies of round 1 byte-identical to commit 2300201: no file of rehearsal/ that 2300201
+#                     holds is changed or gone (new files of round 2 may be added beside them), and code/su3rehearse.py
+#                     and code/su3passrates.py, which made them, are unchanged; by git and byte for byte
+#  15. [check-study]  rehearsal/checkstudy/study.json and study.txt recomputed by code/su3checkstudy.py verify (the six
+#                     candidates of the four stored snapshots, their exact Stage 0 distributions, 100,000 trials per
+#                     line, the cross-check against su3analysis's candidate rule, the caution from round1_record/) and
+#                     compared byte for byte (DESIGN_FINAL R18 (ii)); a file beside the two is flagged (judgement
+#                     B6); about 3.5 to 4.5 minutes
+#  16. [fault-path]   the stored whole-path rehearsal with planted readout faults (DESIGN_FINAL R18 (i)):
+#                     code/su3faultpath.py verify runs the runner's own "rehearse --fake FakeMarrakesh --seed 20261202"
+#                     with --stage 0 in three scenarios (no fault; P(0|1) = 0.30 on q1 of candidate A; on q1 of each of
+#                     A to E; the fault is put in after the ranking and the export), and after the FAIL of the third
+#                     the attempt at Stage 1; it compares the Stage 0 part of every scenario (verdict, label, which
+#                     candidates passed and why not, n of 6, selection, consequences, the lines Stage 0 ran on, the
+#                     faults), the refusal of Stage 1 and every top-level field (the limits, the command, the seed,
+#                     the snapshot, the exact model's figure, ...) with rehearsal/faultpath/summary.json, applies the
+#                     expected outcomes to the STORED document as well (every stage it holds), flags a file in
+#                     rehearsal/faultpath/ other than the two, and checks that summary.txt is the text of
+#                     summary.json (judgements B5, B6).  It does NOT re-derive the Stage 1 and Stage 2 parts
+#                     of the first two scenarios: "code/su3faultpath.py verify --full" does (every stage, both files
+#                     byte for byte; measured 575 s for the same work in "run" on 2026-12-12).  For those stored parts
+#                     it checks only that they agree with each other and with the Stage 0 part (judgement X4 of check
+#                     round 2: the label is the verdict with the words of the Stage 0 label after it, FAIL exactly
+#                     when a number lies beyond tau and D is above tau, the worst difference has the size of D, tau
+#                     is the stage's tolerance, the three stages expected to pass read PASS, variant, dropped arms,
+#                     gate randomisation and faults as Stage 0 fixed them); a change of D that stays on its side of
+#                     tau, with the worst difference following it (its sign is held to nothing), is seen by --full
+#                     only.  Local mode ignores gate
+#                     randomisation and the idle pulses, so this rehearsal tests neither.  Measured 199 s on 2026-12-12
+#                     (load average about 2)
 # and prints OK, or FAILED with the steps that failed.
 #
+# Run time (round 2): the six-line exports make step 5 about three times as long as below (about 3 to 4 minutes per
+# folder, measured 196 s each with the three run side by side on 2026-12-12) and step 6 about 8 s per folder; steps 12 to
+# 14 take under a second.  Round 1's measurements, as written then:
 # Run time: about 20 minutes on an idle 8-core laptop, an hour or more on a busy one (two reviews measured the
 # whole run at 17 and 69 minutes before steps 2, 3's comparison, the two further exports of step 5, step 6's
 # further folders and step 7's further models were added).  Measured step by step on 2026-12-02 on the 8-core
@@ -66,7 +126,8 @@
 # 2 min 50 s (load average 2 to 4).
 #
 # Nothing here contacts IBM or any network service, nothing is submitted, and no account file is created or
-# read: HOME points at a temporary folder for the whole run, every QISKIT_IBM_* variable is removed, and every
+# read: HOME points at a temporary folder for the whole run, every QISKIT_IBM_* and every GIT_* variable is removed
+# (GIT_NO_REPLACE_OBJECTS=1 is then set for the script's own git calls), and every
 # file written goes into that temporary folder, which is removed at the end; nothing is written into the
 # package.  Every arm of the package is a device test: its outcome on a perfect device is fixed by the circuit
 # and computed beforehand.
@@ -88,14 +149,21 @@ export HOME="$TMP/home"
 mkdir -p "$HOME"
 for v in $(env | sed -n 's/^\(QISKIT_IBM_[A-Za-z0-9_]*\)=.*/\1/p'); do unset "$v"; done
 export PYTHONDONTWRITEBYTECODE=1
+# git as the runner calls it (run_su3._git_env; judgement X1 of check round 2): no GIT_* variable of the caller reaches
+# a git call of this script (GIT_DIR, GIT_INDEX_FILE, GIT_CONFIG_* and the like could show git another repository,
+# index or setting), and replace refs are not honoured (with one, git shows another object under the name of a blob
+# or of commit 2300201, and the comparisons of steps 12 to 14 would read the replacement)
+for v in "${!GIT_@}"; do unset "$v"; done
+export GIT_NO_REPLACE_OBJECTS=1
 
 if [ ! -x "$PY" ]; then
     echo "FAILED: the interpreter $PY is not there (set SU3_PY to the pinned Python)"
     exit 2
 fi
 
-ALL_STEPS="tests evidence independent predict export export-independent passrates summaries thrown-away"
-ALL_STEPS="$ALL_STEPS z3-margins stage0-lines"
+ALL_STEPS="tests evidence pins independent predict export export-independent passrates summaries thrown-away"
+ALL_STEPS="$ALL_STEPS z3-margins stage0-lines round1-record frozen studies"
+ALL_STEPS="$ALL_STEPS check-study fault-path"
 WANT="${*:-$ALL_STEPS}"
 for w in $WANT; do
     case " $ALL_STEPS " in
@@ -122,15 +190,40 @@ step() {
 
 cd "$PKG" || { echo "FAILED: cannot enter $PKG"; exit 2; }
 
+# judgement X2 of check round 2: byte code beside the source.  Python reads a matching .pyc from a __pycache__ folder in
+# place of the source file, also under -B (which only stops the writing), so a step that imports the code, the checks
+# or the tests would run something else than the files that the steps evidence and pins compare.  As at the runner's
+# own gate (run_su3.interpreter_problems), nothing runs while one lies there.  (Every Python call of this script and
+# of the tests is started with -B, so the package's own commands leave none behind.)
+BYTEDIRS=()
+for v in code checks tests; do [ -e "$v" ] && BYTEDIRS+=("$v"); done        # a folder that is not there holds none
+: > "$TMP/bytecode.list"
+if [ ${#BYTEDIRS[@]} -ne 0 ] && ! find -H "${BYTEDIRS[@]}" -name __pycache__ -prune -print0 -o -name '*.pyc' -print0 \
+        > "$TMP/bytecode.list" 2> "$TMP/bytecode.err"; then
+    echo "FAILED: code/, checks/ and tests/ could not be searched for byte code ($(head -n 1 "$TMP/bytecode.err"));" \
+         "no step was run"
+    exit 2
+fi
+BYTECODE=()
+while IFS= read -r -d '' v; do BYTECODE+=("$v"); done < <(LC_ALL=C sort -z "$TMP/bytecode.list")
+if [ ${#BYTECODE[@]} -ne 0 ]; then
+    list="$(printf '%s, ' "${BYTECODE[@]:0:10}")"
+    list="${list%, }"
+    [ ${#BYTECODE[@]} -gt 10 ] && list="$list and $((${#BYTECODE[@]} - 10)) more"
+    echo "FAILED: a __pycache__ folder or a *.pyc file lies under code/, checks/ or tests/ ($list): remove it; byte" \
+         "code there could run instead of the committed source. No step was run"
+    exit 2
+fi
+
 step tests "tests/run_all.py" "$PY" -I -B tests/run_all.py
 
 # 2. the evidence the pre-registration quotes: every pinned sha256 against the file now present (no git needed)
 step evidence "evidence files against the parameter file's evidence_sha256" "$PY" -I -B -c '
 import hashlib, json, os, sys
-with open("preregistration/parameters_su3_round1.json") as f:
+with open("preregistration/parameters_su3_round2.json") as f:
     ev = json.load(f).get("evidence_sha256")
 if not isinstance(ev, dict) or not ev:
-    print("preregistration/parameters_su3_round1.json holds no evidence_sha256: nothing to compare")
+    print("preregistration/parameters_su3_round2.json holds no evidence_sha256: nothing to compare")
     sys.exit(1)
 bad = 0
 for rel, want in sorted(ev.items()):
@@ -152,9 +245,69 @@ for rel, want in sorted(ev.items()):
               "PRESENT although the parameter file records it as absent" if want is None else
               "DIFFERS from the sha256 the parameter file pins"))
 print("%d evidence files compared, %d differ" % (len(ev), bad))
+# judgement B6: the folders of the two stored studies of round 2 hold only the files the parameter file pins by name
+for fo in ("rehearsal/checkstudy", "rehearsal/faultpath"):
+    if os.path.isdir(fo):
+        for name in sorted(os.listdir(fo)):
+            if "%s/%s" % (fo, name) not in ev:
+                bad += 1
+                print("%s/%s: a file the study does not write (the parameter file pins no such file)" % (fo, name))
 if bad:
     print("An evidence file the pre-registration quotes has changed: find out why (the other steps of verify.sh "
           "re-derive most of them) before writing the parameter file again.")
+sys.exit(1 if bad else 0)
+'
+
+# 2b. the code, the predictions and the launcher the parameter file pins (judgement B6), computed here as the runner's
+# code_hashes, prediction_hashes and launcher_sha256 define them (SPEC 12.1, 13.2), without importing the runner
+step pins "code, predictions and launcher against the parameter file's code_sha256, predictions_sha256, launcher_sha256" \
+    "$PY" -I -B -c '
+import glob, hashlib, json, os, sys
+def sha(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for blk in iter(lambda: f.read(1 << 20), b""):
+            h.update(blk)
+    return h.hexdigest()
+with open("preregistration/parameters_su3_round2.json") as f:
+    doc = json.load(f)
+code = {}
+unreadable = []
+for root, dirs, files in os.walk("code", onerror=lambda e: unreadable.append(e.filename)):
+    dirs[:] = sorted(x for x in dirs if x != "__pycache__")
+    for name in sorted(files) + [x for x in dirs if os.path.islink(os.path.join(root, x))]:
+        p = os.path.join(root, name)
+        key = os.path.relpath(p, "code").replace(os.sep, "/")
+        if os.path.islink(p):
+            code[key] = "symbolic link to %s" % os.readlink(p)
+        elif os.path.isfile(p):
+            code[key] = sha(p)
+        else:
+            code[key] = "not a regular file"
+for u in unreadable:
+    code[os.path.relpath(u, "code").replace(os.sep, "/") + "/"] = "unreadable folder"
+preds = {os.path.basename(p): sha(p) for p in sorted(glob.glob("predictions/*.json"))}
+launcher = sha("su3.sh") if os.path.isfile("su3.sh") else None
+bad = 0
+for key, prefix, now in (("code_sha256", "code/", code), ("predictions_sha256", "predictions/", preds)):
+    pinned = doc.get(key)
+    if not isinstance(pinned, dict) or not pinned:
+        print("%s: the parameter file holds no %s" % (key, key))
+        bad += 1
+        continue
+    diff = sorted(n for n in set(pinned) | set(now) if pinned.get(n) != now.get(n))
+    for n in diff:
+        print("%s%s: %s" % (prefix, n, "MISSING (the parameter file pins it)" if n not in now else
+              "NOT PINNED by the parameter file" if n not in pinned else "DIFFERS from the sha256 the parameter file pins"))
+    bad += len(diff)
+    print("%s: %d files compared, %d differ" % (key, len(set(pinned) | set(now)), len(diff)))
+if doc.get("launcher_sha256") != launcher or launcher is None:
+    print("su3.sh: %s" % ("MISSING" if launcher is None else "DIFFERS from the launcher_sha256 the parameter file pins"))
+    bad += 1
+else:
+    print("launcher_sha256: su3.sh same as pinned")
+if bad:
+    print("A file the parameter file pins has changed: find out why before writing the parameter file again.")
 sys.exit(1 if bad else 0)
 '
 
@@ -394,6 +547,212 @@ print("rehearsal/stage0_agreement_lines.json: %s" % ("same as recomputed from %s
 sys.exit(0 if same else 1)
 ' "$TMP"
 
+# 12-14 (round 2): git comparisons with round 1's commit
+ROUND1_COMMIT=230020186ce0246d20d3e48d81fe5276757d3c25
+# no attributes file outside the package is read (judgement B4); one inside the package fails the steps (below)
+git_pkg() { git -C "$PKG" -c core.attributesFile=/dev/null "$@"; }
+need_git() {
+    if ! git_pkg rev-parse --verify --quiet "$ROUND1_COMMIT^{commit}" >/dev/null; then
+        echo "the package's git history does not hold round 1's commit $ROUND1_COMMIT (this step needs the .git folder)"
+        return 1
+    fi
+}
+# judgement B4: the bytes themselves.  Arguments: mode (exact: the worktree folder holds exactly the files of the
+# commit's folder; present: every file of the commit's folder is there unchanged, others may be added), then pairs
+# OLD=NEW (a path at commit 2300201 and the worktree path that must hold its bytes; a folder: every file below it).
+# Before comparing: refused when a .gitattributes file lies anywhere in the package, when .git/info/attributes
+# exists, when git is set to read another attributes file, or when any file of the index carries the skip-worktree
+# or assume-unchanged flag.
+bytes_check() {
+    "$PY" -I -B - "$ROUND1_COMMIT" "$@" <<'PYEOF'
+import hashlib, os, subprocess, sys
+commit, mode, pairs = sys.argv[1], sys.argv[2], sys.argv[3:]
+def git(*a, inp=None):
+    return subprocess.run(["git", "-c", "core.attributesFile=/dev/null"] + list(a), input=inp, capture_output=True)
+bad = 0
+# anything that could make git hide a change
+for root, dirs, files in os.walk("."):
+    dirs[:] = [d for d in dirs if not (root == "." and d == ".git")]
+    if ".gitattributes" in files:
+        print("%s: a .gitattributes file could hide a change from git; it is not part of the package" %
+              os.path.join(root, ".gitattributes")[2:])
+        bad += 1
+info = git("rev-parse", "--git-path", "info/attributes").stdout.decode().strip()
+if info and os.path.exists(info):
+    print("%s exists: it could hide a change from git" % info)
+    bad += 1
+cfg = subprocess.run(["git", "config", "--get", "core.attributesFile"], capture_output=True).stdout.decode().strip()
+if cfg:
+    print("git is set to read the attributes file %s (core.attributesFile): it could hide a change from git" % cfg)
+    bad += 1
+flags = [ln for ln in git("ls-files", "-v", "-z").stdout.decode().split("\0") if ln]
+hidden = [ln[2:] for ln in flags if ln[0] == "S" or ln[0].islower()]
+for h in hidden[:10]:
+    print("%s: carries git's skip-worktree or assume-unchanged flag, which hides a change from git" % h)
+bad += len(hidden)
+# judgement X1 of check round 2: a replace ref makes git show another object under the name of a blob, a tree or a
+# commit.  This script's git calls do not honour them (GIT_NO_REPLACE_OBJECTS=1, set at its top); one that exists
+# fails the step all the same, like the flags above
+refs = git("for-each-ref", "--format=%(refname)", "refs/replace")
+replaced = [ln for ln in refs.stdout.decode().splitlines() if ln.strip()]
+for r in replaced[:10]:
+    print("%s: a replace ref (git would show another object under that name); it could hide a change from git "
+          "(it is not part of the package; git replace -d %s removes it)" % (r, r.rsplit("/", 1)[-1]))
+bad += len(replaced)
+if refs.returncode:
+    print("git for-each-ref refs/replace failed: it cannot be said that git holds no replace ref")
+    bad += 1
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+n = 0
+for pair in pairs:
+    old, new = pair.split("=", 1)
+    ls = git("ls-tree", "-r", "-z", "--full-tree", commit, "--", old)
+    if ls.returncode:
+        print("%s: git cannot list it at %s" % (old, commit[:7]))
+        bad += 1
+        continue
+    entries = [e for e in ls.stdout.decode().split("\0") if e]
+    if not entries:
+        print("%s: not in commit %s" % (old, commit[:7]))
+        bad += 1
+        continue
+    want = {}
+    for e in entries:
+        meta, path = e.split("\t", 1)
+        want[path] = meta.split()[2]
+    blobs = git("cat-file", "--batch", inp="".join("%s\n" % b for b in want.values()).encode()).stdout
+    pos, content = 0, {}
+    for path, oid in want.items():
+        head_end = blobs.index(b"\n", pos)
+        size = int(blobs[pos:head_end].split()[2])
+        content[path] = blobs[head_end + 1:head_end + 1 + size]
+        pos = head_end + 1 + size + 1
+    seen = set()
+    for path, data in content.items():
+        wt = new + path[len(old):]
+        seen.add(os.path.normpath(wt))
+        n += 1
+        if os.path.islink(wt) or not os.path.isfile(wt):
+            print("%s: MISSING or not a regular file (2300201 holds %s)" % (wt, path))
+            bad += 1
+        else:
+            with open(wt, "rb") as f:
+                if sha(f.read()) != sha(data):
+                    print("%s: its bytes DIFFER from %s at 2300201" % (wt, path))
+                    bad += 1
+    if mode == "exact" and os.path.isdir(new):
+        for root, dirs, files in os.walk(new):
+            for fn in files:
+                p = os.path.normpath(os.path.join(root, fn))
+                if p not in seen:
+                    print("%s: a file that %s at 2300201 does not hold" % (p, old))
+                    bad += 1
+print("%d files compared byte for byte with commit 2300201 (sha256 of the worktree file against git's blob): %s" % (
+    n, "all the same" if not bad else "%d problem(s)" % bad))
+sys.exit(1 if bad else 0)
+PYEOF
+}
+
+round1_record_check() {
+    need_git || return 1
+    local bad=0 old new a b
+    for old in hardware_run isa/ibm_marrakesh preregistration/PREREGISTRATION_su3_round1.md \
+               preregistration/parameters_su3_round1.json preregistration/parameter_block.txt; do
+        new="round1_record/$old"
+        a="$(git_pkg rev-parse --verify --quiet "$ROUND1_COMMIT:$old")"
+        b="$(git_pkg rev-parse --verify --quiet "HEAD:$new")"
+        if [ -n "$a" ] && [ "$a" = "$b" ]; then
+            echo "$old (2300201) = $new (HEAD): ${a:0:12}"
+        else
+            echo "$old (2300201) ${a:-missing} DIFFERS from $new (HEAD) ${b:-missing}"
+            bad=1
+        fi
+    done
+    if git_pkg diff --quiet HEAD -- round1_record; then
+        echo "round1_record/: no change against HEAD (worktree and index)"
+    else
+        echo "round1_record/ DIFFERS from HEAD:"; git_pkg diff --stat HEAD -- round1_record | tail -n 5
+        bad=1
+    fi
+    local extra
+    extra="$(git_pkg ls-files --others -- round1_record)"
+    if [ -n "$extra" ]; then
+        echo "untracked files under round1_record/:"; echo "$extra" | head -n 5
+        bad=1
+    else
+        echo "round1_record/: no untracked file"
+    fi
+    bytes_check exact hardware_run=round1_record/hardware_run isa/ibm_marrakesh=round1_record/isa/ibm_marrakesh \
+        preregistration/PREREGISTRATION_su3_round1.md=round1_record/preregistration/PREREGISTRATION_su3_round1.md \
+        preregistration/parameters_su3_round1.json=round1_record/preregistration/parameters_su3_round1.json \
+        preregistration/parameter_block.txt=round1_record/preregistration/parameter_block.txt || bad=1
+    # nothing else under round1_record/ (the five moved paths only)
+    local other
+    other="$(find round1_record -mindepth 1 -maxdepth 1 ! -name hardware_run ! -name isa ! -name preregistration; \
+             find round1_record/isa -mindepth 1 -maxdepth 1 ! -name ibm_marrakesh 2>/dev/null; \
+             find round1_record/preregistration -mindepth 1 -maxdepth 1 ! -name PREREGISTRATION_su3_round1.md \
+                 ! -name parameters_su3_round1.json ! -name parameter_block.txt 2>/dev/null)"
+    if [ -n "$other" ]; then
+        echo "round1_record/ holds something round 1's record did not:"; echo "$other" | head -n 5
+        bad=1
+    fi
+    return $bad
+}
+step round1-record "round 1's record unchanged in round1_record/ (against commit 2300201)" round1_record_check
+
+frozen_check() {
+    need_git || return 1
+    local bad=0 extra
+    local files="predictions code/su3models.py code/su3circuits.py code/su3predict.py code/su3manifest.py code/su3quantities.py"
+    # shellcheck disable=SC2086
+    if git_pkg diff --quiet --no-renames "$ROUND1_COMMIT" -- $files; then
+        echo "predictions/ and the five frozen code files: byte-identical to 2300201"
+    else
+        # shellcheck disable=SC2086
+        echo "DIFFER from 2300201:"; git_pkg diff --no-renames --stat "$ROUND1_COMMIT" -- $files | tail -n 8
+        bad=1
+    fi
+    extra="$(git_pkg ls-files --others -- predictions)"
+    if [ -n "$extra" ]; then
+        echo "untracked files under predictions/:"; echo "$extra" | head -n 5
+        bad=1
+    fi
+    bytes_check exact predictions=predictions || bad=1
+    bytes_check present code/su3models.py=code/su3models.py code/su3circuits.py=code/su3circuits.py \
+        code/su3predict.py=code/su3predict.py code/su3manifest.py=code/su3manifest.py \
+        code/su3quantities.py=code/su3quantities.py || bad=1
+    return $bad
+}
+step frozen "predictions/ and the five frozen code files byte-identical to commit 2300201" frozen_check
+
+studies_check() {
+    need_git || return 1
+    local bad=0
+    # every file of rehearsal/ at 2300201: unchanged and present (lower-case a: additions are not listed)
+    if git_pkg diff --quiet --no-renames --diff-filter=a "$ROUND1_COMMIT" -- rehearsal code/su3rehearse.py \
+            code/su3passrates.py; then
+        echo "rehearsal/ (every file 2300201 holds), code/su3rehearse.py and code/su3passrates.py: byte-identical to 2300201"
+    else
+        echo "DIFFER from 2300201:"
+        git_pkg diff --no-renames --diff-filter=a --stat "$ROUND1_COMMIT" -- rehearsal code/su3rehearse.py \
+            code/su3passrates.py | tail -n 8
+        bad=1
+    fi
+    bytes_check present rehearsal=rehearsal code/su3rehearse.py=code/su3rehearse.py \
+        code/su3passrates.py=code/su3passrates.py || bad=1
+    return $bad
+}
+step studies "round 1's stored studies byte-identical to commit 2300201" studies_check
+
+# 15. round 2's stored study of the check of a line (DESIGN_FINAL R18 (ii)): recomputed and compared byte for byte
+step check-study "rehearsal/checkstudy/ re-derived (su3checkstudy verify)" "$PY" -I -B code/su3checkstudy.py verify
+
+# 16. round 2's whole-path rehearsal with planted readout faults (DESIGN_FINAL R18 (i)): the Stage 0 part of every
+# scenario and the refusal of Stage 1 after the FAIL re-derived and compared (the rehearsal folders go into $TMP)
+step fault-path "rehearsal/faultpath/ Stage 0 part re-derived (su3faultpath verify)" "$PY" -I -B code/su3faultpath.py \
+    verify --work "$TMP/faultpath"
+
 echo
 if [ ${#FAILED[@]} -ne 0 ]; then
     echo "FAILED: ${FAILED[*]}"
@@ -403,8 +762,10 @@ if [ "$WANT" != "$ALL_STEPS" ]; then
     echo "OK (only the steps: $WANT)"
     exit 0
 fi
-echo "OK: tests, evidence hashes, independent predictions and their stored output, predict comparison, export"
+echo "OK: tests, evidence hashes, the pinned code, predictions and launcher, independent predictions and their"
+echo "    stored output, predict comparison, export"
 echo "    verification and the independent export check on every stored export, stored pass rates of every device"
-echo "    model, rehearsal summaries, thrown-away output, the stored Z3 margins and the Stage 0 agreement of the"
-echo "    lines all pass"
+echo "    model, rehearsal summaries, thrown-away output, the stored Z3 margins, the Stage 0 agreement of the"
+echo "    lines, round 1's record, the frozen files, round 1's stored studies, round 2's study of the check and the"
+echo "    Stage 0 part of round 2's whole-path rehearsal with planted faults all pass"
 exit 0

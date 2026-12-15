@@ -269,8 +269,59 @@ def test_export_stage0():
         assert h2 == h
 
 
+def test_round2_candidates():
+    """Round 2 (R3, BC2): rank_lines keeps best, second and lines (two lines, round 1's) and adds 'candidates', the
+    greedy pairwise-disjoint rows in rank order: each is the first row of the ranking sharing no qubit with the rows
+    taken before it; the first two are best and second; as many as asked, fewer when no more exist."""
+    assert I.LAYOUT_LABELS == ('A', 'B', 'C', 'D', 'E', 'F') and I.N_CANDIDATES == 6
+    assert len(RK['lines']) == 2 and RK['lines'] == [tuple(RK['best']['line']), tuple(RK['second']['line'])]
+    cands = RK['candidates']
+    assert [r['rank'] for r in cands] == [1, 2, 4, 5, 7, 14], [r['rank'] for r in cands]
+    assert [r['line'] for r in cands] == [[12, 13, 14], [112, 111, 98], [34, 35, 19], [7, 6, 5], [45, 46, 47],
+                                          [0, 1, 2]]
+    assert cands[0] is RK['best'] and cands[1] is RK['second'] and not any(r['excluded'] for r in cands)
+    taken = set()
+    for r in cands:                         # greedy: no earlier row of the ranking was free of every line taken
+        for earlier in RK['table'][:r['rank'] - 1]:
+            assert earlier in cands or set(earlier['line']) & taken, (r['rank'], earlier['rank'])
+        assert not set(r['line']) & taken
+        taken |= set(r['line'])
+    # as many as asked; the default is six; on a small backend fewer, the ones put last included with their flag
+    assert [r['rank'] for r in I.rank_lines(BE, 3)['candidates']] == [1, 2, 4]
+    small = I.rank_lines(_synthetic_backend(), 6)['candidates']
+    assert 1 <= len(small) < 6 and len({q for r in small for q in r['line']}) == 3 * len(small)
+    assert [r['rank'] for r in small] == sorted(r['rank'] for r in small)
+
+
+def test_round2_export_six_lines():
+    """Round 2 (R4, BC6): export_stage takes from two to six pairwise disjoint lines and labels them A to F in the
+    order given; the files of A and B are byte-identical to a two-line export when the idle delay is equal; seven
+    lines, one line, or two lines sharing a qubit are refused."""
+    six = [r['line'] for r in RK['candidates']]
+    assert I.idle_delay_ns(BE, six) == DELAY
+    with tempfile.TemporaryDirectory() as d6, tempfile.TemporaryDirectory() as d2:
+        p6, _h6 = I.export_stage(0, BE, six, d6)
+        I.export_stage(0, BE, RK['lines'], d2)
+        idx = json.load(open(p6))
+        assert idx['lines'] == {lab: list(ln) for lab, ln in zip('ABCDEF', six)}
+        assert idx['n_circuits'] == 16 and idx['n_files'] == 96 == len(idx['circuits'])
+        for e in idx['circuits']:
+            assert e['line'] == idx['lines'][e['layout']] and e['file'].endswith('__%s.qasm' % e['layout'])
+            if e['layout'] in 'AB':
+                with open(os.path.join(d6, e['file']), 'rb') as f6, open(os.path.join(d2, e['file']), 'rb') as f2:
+                    assert f6.read() == f2.read(), e['file']
+    for bad in (six + [[3, 4, 5]], six[:1], [six[0], [14, 15, 16]]):
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                I.export_stage(0, BE, bad, d)
+            raise AssertionError('export_stage took %s' % (bad,))
+        except I.ISAError as e:
+            assert 'pairwise disjoint' in str(e) or 'coupled line' in str(e), e
+
+
 TESTS = [test_rank_lines, test_amendment4_orientation_directions_missing, test_pinned_table, test_every_circuit_transpiles_to_its_pin,
-         test_equivalence_and_qasm_roundtrip, test_idle_delay, test_checks_catch_changes, test_export_stage0]
+         test_equivalence_and_qasm_roundtrip, test_idle_delay, test_checks_catch_changes, test_export_stage0,
+         test_round2_candidates, test_round2_export_six_lines]
 
 if __name__ == '__main__':
     bad = 0

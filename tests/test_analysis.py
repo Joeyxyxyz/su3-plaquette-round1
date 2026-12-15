@@ -695,13 +695,581 @@ def test_tolerance_status_text():
     assert res['params']['tau_status'] == 'pre-registered value' and res['verdict'] == 'PASS'
 
 
+# ----------------------------------------------------------------------------------------------
+# round 2: Stage 0 on pinned candidate lines (DESIGN_FINAL R6 to R9, R17; BC3)
+# ----------------------------------------------------------------------------------------------
+import copy  # noqa: E402
+
+R1_STAGE0 = os.path.join(ROOT, 'round1_record', 'hardware_run', 'stage0')
+_R1 = {}
+# distinct physical qubits for constructed candidates (none shared with round 1's lines)
+QUBITS = {'A': [108, 107, 97], 'B': [7, 6, 5], 'C': [20, 21, 22], 'D': [30, 31, 32], 'E': [40, 41, 42],
+          'F': [50, 51, 52], 'G': [60, 61, 62]}
+
+
+def r1_counts():
+    """Round 1's stored Stage 0 counts (job dcemp4torb1c738u539g): line A [108, 107, 97] passes, line B [7, 6, 5]
+    has a final readout error of 0.305 on q1."""
+    if 'c' not in _R1:
+        with open(os.path.join(R1_STAGE0, 'counts.json')) as f:
+            _R1['c'] = json.load(f)
+    return copy.deepcopy(_R1['c'])
+
+
+def healthy():
+    return r1_counts()['layouts']['A']['counts']
+
+
+def broken():
+    return r1_counts()['layouts']['B']['counts']
+
+
+def cands(labels, ranks=True):
+    return [dict({'label': l, 'physical_qubits': list(QUBITS[l])}, **({'rank': i + 1} if ranks else {}))
+            for i, l in enumerate(labels)]
+
+
+def pool(spec, order=None):
+    """spec: [(label, counts)] in pinned order -> (data, candidates); order: the order of the layouts in the data."""
+    lay = {lab: {'physical_qubits': list(QUBITS[lab]), 'counts': c} for lab, c in spec}
+    names = order or [lab for lab, _ in spec]
+    return A.make_data(0, {n: lay[n] for n in names}), cands([lab for lab, _ in spec])
+
+
+def run_c(data, candidates, **params):
+    params.setdefault('nboot', 0)
+    params.setdefault('z3_comparison', False)
+    params['candidates'] = candidates
+    return A.analyze_stage(0, data, preds(0), params)
+
+
+def row(res, lab):
+    return [x for x in res['candidates'] if x['label'] == lab][0]
+
+
+def with_changes(counts, **changes):
+    c = copy.deepcopy(counts)
+    for cid, v in changes.items():
+        if v is None:
+            del c[cid]
+        else:
+            c[cid] = v
+    return c
+
+
+def agree_q1(n):
+    """prep0_1 at agreement 1, prep1_1 at n/1000: the line's q1 repeat agreement is (1 + n/1000)/2."""
+    return {'s0_mcm_prep0_1': {'mid=0 fin=00 rec=0': 1000},
+            's0_mcm_prep1_1': {'mid=1 fin=10 rec=0': n, 'mid=1 fin=00 rec=0': 1000 - n}}
+
+
+def agree_q0(n):
+    return {'s0_mcm_prep0_0': {'mid=0 fin=00 rec=0': 1000},
+            's0_mcm_prep1_0': {'mid=1 fin=01 rec=0': n, 'mid=1 fin=00 rec=0': 1000 - n}}
+
+
+def test_r2_round1_unchanged_without_candidates():
+    """BC3: without candidates analyze_stage is round 1's: replaying round 1's stored counts with the default
+    parameters gives round 1's stored result.json (every key the analysis writes) and the analysis text stored in
+    result.txt, title line included (the title changes only together with run_su3._RESULT_HEAD, BC5)."""
+    with open(os.path.join(R1_STAGE0, 'result.json')) as f:
+        stored = json.load(f)
+    res = A.analyze_stage(0, r1_counts(), preds(0))
+    for k in res:
+        assert res[k] == stored[k], k
+    assert set(stored) - set(res) == {'runner', 'verdict_label'}
+    assert 'candidates' not in res and 'stage0_rule' not in res and 'candidates' not in res['params']
+    with open(os.path.join(R1_STAGE0, 'result.txt')) as f:
+        txt = f.read()
+    body = txt[txt.index('\n\nSU(3) one-plaquette device test, round 1 -- Stage 0 analysis') + 2:]
+    # the runner formats the result as stored (result.json is written with sorted keys, so its tables follow that
+    # order); the text of the stored result is round 1's text, byte for byte, title line included
+    out = A.format_result(stored)
+    assert out.split('\n', 1)[1] == body.split('\n', 1)[1]
+    assert out == body
+    assert out.split('\n', 1)[0] == A.RESULT_TITLE + ' -- Stage 0 analysis'
+    assert A.RESULT_TITLE == 'SU(3) one-plaquette device test, round 1'
+    # round 1's own rule on the same counts: FAIL with recorded / dropped / on (as stored)
+    assert res['verdict'] == 'FAIL' and res['consequences']['stage1_variant'] == 'recorded'
+
+
+def test_r2_round1_replay_pool_of_two():
+    """Round 1's stored counts as a pool of two candidates: A passes the check, B does not (readout of q1): FAIL."""
+    data = r1_counts()
+    res = run_c(data, cands(['A', 'B']))
+    assert res['verdict'] == 'FAIL' and res['stage0_rule'] == A.STAGE0_CANDIDATE_RULE
+    assert res['data_set_ok'] and res['data_set_problems'] == []
+    assert row(res, 'A')['passes'] and row(res, 'A')['reasons'] == [] and row(res, 'A')['verdict_alone'] == 'PASS'
+    b = row(res, 'B')
+    assert not b['passes'] and len(b['reasons']) == 1 and 'fin1' in b['reasons'][0] and '0.3050' in b['reasons'][0]
+    assert abs(b['repeat_agreement']['q1'] - 0.7675) < 1e-12 and abs(row(res, 'A')['repeat_agreement']['q1'] - 0.987) < 1e-12
+    assert res['n_candidates'] == 2 and res['n_passed'] == 1 and res['selected_lines'] == []
+    assert res['passed_lines'] == ['A'] and res['not_passed_lines'] == ['B'] and res['passed_not_used'] == ['A']
+    c = res['consequences']
+    assert c['selected_lines'] == [] and c['stage1_variant'] is None and c['stage2_looked_arms'] is None \
+        and c['gate_randomisation'] is None and 'not sent' in c['note']
+    # every circuit decodes on both lines (strictly), so 'failed_decodes' is empty, as in round 1
+    assert res['rule']['failed_decodes'] == []
+    assert abs(b['circuits']['s0_mcm_prep1_1']['share'] - 0.354) < 1e-12
+    txt = A.format_result(res)
+    assert '1 of 2 candidates passed the check.' in txt
+    assert ('Lines used for Stages 1 and 2: none (fewer than 2 candidates passed the check; Stages 1 and 2 are not '
+            'sent); lines that passed the check and are not used: A; lines that did not pass the check: B.') in txt
+    assert txt.index('  B  rank 2  physical qubits [7, 6, 5]: did not pass') < txt.index('  A  rank 1  physical qubits')
+    assert json.loads(json.dumps(res, allow_nan=False)) == res
+
+
+def test_r2_round1_replay_pools_of_six():
+    """Round 1's lines inside constructed pools of six (the other four are round 1's line A on other qubits)."""
+    h, b = healthy(), broken()
+    data, cs = pool([('A', h), ('B', b), ('C', h), ('D', h), ('E', h), ('F', h)])
+    res = run_c(data, cs)
+    assert res['verdict'] == 'PASS' and res['selected_lines'] == ['A', 'C']
+    assert res['consequences']['selected_lines'] == ['A', 'C']
+    assert (res['consequences']['stage1_variant'], res['consequences']['stage2_looked_arms'],
+            res['consequences']['gate_randomisation']) == ('look', 'kept', 'on')     # B's 0.7675 does not enter
+    assert res['n_passed'] == 5 and res['not_passed_lines'] == ['B'] and res['passed_not_used'] == ['D', 'E', 'F']
+    txt = A.format_result(res)
+    assert '5 of 6 candidates passed the check.' in txt
+    assert ('Lines used for Stages 1 and 2: A and C; lines that passed the check and are not used: D, E, F; lines that '
+            'did not pass the check: B.') in txt
+    # the broken line first in the pinned order
+    data, cs = pool([('B', b), ('A', h), ('C', h), ('D', h), ('E', h), ('F', h)])
+    res = run_c(data, cs)
+    assert res['verdict'] == 'PASS' and res['selected_lines'] == ['A', 'C']
+    # five broken lines: FAIL
+    data, cs = pool([('A', b), ('B', b), ('C', b), ('D', h), ('E', b), ('F', b)])
+    res = run_c(data, cs)
+    assert res['verdict'] == 'FAIL' and res['passed_lines'] == ['D'] and res['selected_lines'] == []
+    assert '1 of 6 candidates passed the check.' in A.format_result(res)
+
+
+def _one(counts, **params):
+    """One line checked inside a pool with a healthy second line after it: (its row, the result)."""
+    data, cs = pool([('A', counts), ('B', healthy())])
+    res = run_c(data, cs, **params)
+    return row(res, 'A'), res
+
+
+def test_r2_check_readout_edges():
+    """R6 (b): a final readout error of 0.049 passes, exactly 0.050 and 0.051 do not, for e0 and e1, on q0, q1 and
+    the spare; no second copy of the limit (a changed readout_max moves the edge)."""
+    for k, ok in ((49, True), (50, False), (51, False)):
+        cases = [{'s0_cal_fin0': {'fin=00 rec=0': 1000 - k, 'fin=10 rec=0': k}},       # e0 of q1
+                 {'s0_cal_fin0': {'fin=00 rec=0': 1000 - k, 'fin=01 rec=0': k}},       # e0 of q0
+                 {'s0_cal_fin1': {'fin=11 rec=1': 1000 - k, 'fin=11 rec=0': k}},       # e1 of the spare
+                 {'s0_cal_fin1': {'fin=11 rec=1': 1000 - k, 'fin=01 rec=1': k}}]       # e1 of q1
+        for ch in cases:
+            r, res = _one(with_changes(healthy(), **ch))
+            assert r['passes'] is ok, (k, ch, r['reasons'])
+            assert res['verdict'] == ('PASS' if ok else 'FAIL')
+            if not ok:
+                assert len(r['reasons']) == 1 and 'final readout error' in r['reasons'][0], r['reasons']
+    r, _ = _one(with_changes(healthy(), s0_cal_fin0={'fin=00 rec=0': 960, 'fin=10 rec=0': 40}), readout_max=0.04)
+    assert not r['passes']
+
+
+def test_r2_check_tie_strict():
+    """R6 (a), M3: a tie for the most frequent outcome does not pass, whichever key comes first in the counts."""
+    for counts in ({'fin=10 rec=0': 500, 'fin=00 rec=0': 500}, {'fin=00 rec=0': 500, 'fin=10 rec=0': 500}):
+        r, res = _one(with_changes(healthy(), s0_walk_1=counts))
+        assert not r['passes'] and res['verdict'] == 'FAIL'
+        assert r['circuits']['s0_walk_1']['tie'] and not r['circuits']['s0_walk_1']['decodes']
+        assert any('tie' in x and 's0_walk_1' in x for x in r['reasons']), r['reasons']
+        assert 's0_walk_1 on A' in res['rule']['failed_decodes']
+    # one run more for the certain outcome: passes
+    r, _ = _one(with_changes(healthy(), s0_walk_1={'fin=00 rec=0': 499, 'fin=10 rec=0': 501}))
+    assert r['passes']
+    # the copy: the data given are not changed by the candidate rule
+    data, cs = pool([('A', with_changes(healthy(), s0_walk_1={'fin=10 rec=0': 500, 'fin=00 rec=0': 500})),
+                     ('B', healthy())])
+    before = copy.deepcopy(data)
+    run_c(data, cs)
+    assert data == before
+
+
+def test_r2_check_missing_and_short():
+    """R6: a circuit missing, or with fewer runs than were sent (1,000), does not pass; more runs are used."""
+    r, res = _one(with_changes(healthy(), s0_walk_0=None))
+    assert not r['passes'] and any('s0_walk_0 missing' in x for x in r['reasons']) and res['verdict'] == 'FAIL'
+    short = {'fin=01 rec=0': 985, 'fin=00 rec=0': 14}
+    r, _ = _one(with_changes(healthy(), s0_walk_0=short))
+    assert not r['passes'] and r['circuits']['s0_walk_0']['short']
+    assert any('fewer than the 1000 sent' in x for x in r['reasons']), r['reasons']
+    r, _ = _one(with_changes(healthy(), s0_walk_0={'fin=01 rec=0': 986, 'fin=00 rec=0': 14}))
+    assert r['passes']
+    r, _ = _one(with_changes(healthy(), s0_walk_0={'fin=01 rec=0': 1986, 'fin=00 rec=0': 14}))
+    assert r['passes']
+    # the number sent is a parameter
+    r, _ = _one(healthy(), shots_sent_per_circuit=1001)
+    assert not r['passes']
+    assert A.analyze_stage(0, pool([('A', healthy()), ('B', healthy())])[0], preds(0),
+                           {'nboot': 0, 'candidates': cands(['A', 'B'])})['shots_sent_per_circuit'] == 1000
+    assert MF.PARAMS['shots']['per_layout']['stage0'] == 1000
+    # a short known-answer circuit is not part of the check
+    r, _ = _one(with_changes(healthy(), s0_known_a={'mid=1 fin=11 rec=0': 900}))
+    assert r['passes'] and not r['known_answer_ok']
+
+
+def test_r2_check_readout_without_value():
+    """R6 (b): a readout error without a value does not pass."""
+    for cid in ('s0_cal_fin0', 's0_cal_fin1'):
+        r, _ = _one(with_changes(healthy(), **{cid: None}))
+        assert not r['passes']
+        assert any('without a value' in x for x in r['reasons']), r['reasons']
+    r, _ = _one(with_changes(healthy(), s0_cal_fin1={'fin=11 rec=1': 0}))
+    assert not r['passes'] and any('without a value' in x for x in r['reasons'])
+
+
+def test_r2_check_ignores_the_rest():
+    """R6: nothing else enters the check: not the known-answer circuits, not the repeat agreement, not the share of
+    the certain outcome."""
+    for ch in ({'s0_known_a': {'mid=0 fin=00 rec=0': 700, 'mid=1 fin=11 rec=0': 300}},
+               agree_q1(501), agree_q0(600),
+               {'s0_walk_1': {'fin=10 rec=0': 400, 'fin=00 rec=0': 300, 'fin=11 rec=0': 300}}):
+        r, res = _one(with_changes(healthy(), **ch))
+        assert r['passes'], (ch, r['reasons'])
+    r, _ = _one(with_changes(healthy(), s0_known_b={'mid=1 fin=10 rec=0': 500, 'mid=0 fin=00 rec=0': 500}))
+    assert r['passes'] and not r['known_answer_ok'] and r['known_answer']['s0_known_b']['tie']
+
+
+def test_r2_data_set():
+    """R7: Stage 0 is judged only on a data set holding exactly the pinned labels with their pinned lines."""
+    six = [(l, healthy()) for l in 'ABCDEF']
+    data, cs = pool(six)
+    assert run_c(data, cs)['verdict'] == 'PASS'
+
+    def fails(d, why):
+        res = run_c(d, cs)
+        assert res['verdict'] == 'FAIL' and not res['data_set_ok'] and res['selected_lines'] == []
+        assert res['consequences']['selected_lines'] == [] and res['consequences']['stage1_variant'] is None
+        assert any(why in x for x in res['data_set_problems']), res['data_set_problems']
+        assert any(why in x for x in res['problems'])
+        txt = A.format_result(res)
+        assert 'not the pinned candidates' in txt and why in txt
+        return res
+    d = copy.deepcopy(data)
+    del d['layouts']['F']
+    res = fails(d, 'candidate F (pinned physical qubits [50, 51, 52]) is missing')
+    assert not row(res, 'F')['passes'] and not row(res, 'F')['in_data']
+    d = copy.deepcopy(data)                                    # doubled under another name
+    d['layouts']['A2'] = copy.deepcopy(d['layouts']['A'])
+    fails(d, "layout 'A2'")
+    d = copy.deepcopy(data)                                    # doubled: F holds A's line
+    d['layouts']['F'] = copy.deepcopy(d['layouts']['A'])
+    res = fails(d, 'layout F has physical qubits [108, 107, 97], not its pinned line [50, 51, 52]')
+    assert not row(res, 'F')['passes']
+    d = copy.deepcopy(data)                                    # renamed
+    d['layouts']['G'] = d['layouts'].pop('F')
+    fails(d, "layout 'G'")
+    d = copy.deepcopy(data)                                    # an extra layout
+    d['layouts']['G'] = {'physical_qubits': QUBITS['G'], 'counts': healthy()}
+    fails(d, "layout 'G'")
+    d = copy.deepcopy(data)                                    # other physical qubits
+    d['layouts']['C']['physical_qubits'] = [20, 21, 23]
+    fails(d, 'layout C has physical qubits [20, 21, 23]')
+    d = copy.deepcopy(data)                                    # no physical qubits recorded
+    del d['layouts']['B']['physical_qubits']
+    fails(d, 'layout B has physical qubits None')
+    # the candidate list itself must be well formed (a fault of the caller, not a verdict)
+    for bad in ([], {'A': [1, 2, 3]}, [{'label': 'A', 'physical_qubits': [1, 2, 3]}] * 2,
+                [{'label': 'A', 'physical_qubits': [1, 2, 3]}, {'label': 'B', 'physical_qubits': [3, 4, 5]}],
+                [{'label': 'A', 'physical_qubits': [1, 2]}], [{'label': 'A', 'physical_qubits': [1, 1, 2]}],
+                [{'label': '', 'physical_qubits': [1, 2, 3]}], [{'label': 'A', 'qubits': [1, 2, 3]}]):
+        try:
+            run_c(data, bad)
+        except ValueError:
+            continue
+        raise AssertionError('accepted %r' % (bad,))
+
+
+def test_r2_selection():
+    """R8: the first two passing candidates in the pinned order; nothing else enters."""
+    h, b = healthy(), broken()
+    # fail, pass, fail, pass: the second and the fourth
+    data, cs = pool([('A', b), ('B', h), ('C', b), ('D', h)])
+    res = run_c(data, cs)
+    assert res['verdict'] == 'PASS' and res['selected_lines'] == ['B', 'D'] and res['passed_not_used'] == []
+    assert res['not_passed_lines'] == ['A', 'C']
+    assert 'Lines used for Stages 1 and 2: B and D; lines that passed the check and are not used: none; lines that ' \
+           'did not pass the check: A, C.' in A.format_result(res)
+    # all pass: the first two (two, three, four and six candidates)
+    for labs in ('AB', 'ABC', 'ABCD', 'ABCDEF'):
+        data, cs = pool([(l, h) for l in labs])
+        res = run_c(data, cs)
+        assert res['verdict'] == 'PASS' and res['selected_lines'] == ['A', 'B'] and res['n_candidates'] == len(labs)
+        assert res['passed_not_used'] == list(labs[2:])
+        assert '%d of %d candidates passed the check.' % (len(labs), len(labs)) in A.format_result(res)
+    # the layouts stored in another order: the same selection, the same numbers, the bootstrap included
+    spec = [('A', b), ('B', h), ('C', with_changes(h, **agree_q1(880))), ('D', h), ('E', b), ('F', h)]
+    data, cs = pool(spec)
+    rev, _ = pool(spec, order=list('FEDCBA'))
+    r1, r2 = run_c(data, cs, nboot=4), run_c(rev, cs, nboot=4)
+    assert list(rev['layouts']) == list('FEDCBA') and r2['layouts'] == list('ABCDEF')
+    assert r1['selected_lines'] == r2['selected_lines'] == ['B', 'C']
+    assert r1 == r2
+    assert r1['consequences']['stage1_variant'] == 'recorded'
+    # the pinned order is the candidates list's order, not a sort of the labels
+    data, cs = pool([('A', h), ('B', h), ('C', h)])
+    res = run_c(data, [cs[2], cs[0], cs[1]])
+    assert res['selected_lines'] == ['C', 'A'] and [x['label'] for x in res['candidates']] == ['C', 'A', 'B']
+    # better numbers on a later line change nothing: C reads perfectly, A and B pass with a poor look on B
+    perfect = {cid: {e['meta']['expected']: 1000} for cid, e in preds(0)['circuits'].items()}
+    data, cs = pool([('A', h), ('B', with_changes(h, **agree_q1(860))), ('C', perfect)])
+    res = run_c(data, cs)
+    assert res['selected_lines'] == ['A', 'B'] and res['passed_not_used'] == ['C']
+    assert res['consequences']['stage1_variant'] == 'recorded' and res['consequences']['stage2_looked_arms'] == 'dropped'
+    # exactly one passes; none passes: FAIL
+    for spec, n in (([('A', b), ('B', b), ('C', h), ('D', b)], 1), ([('A', b), ('B', b), ('C', b)], 0)):
+        data, cs = pool(spec)
+        res = run_c(data, cs)
+        assert res['verdict'] == 'FAIL' and res['n_passed'] == n and res['selected_lines'] == []
+        assert res['consequences']['stage1_variant'] is None and res['consequences']['gate_randomisation'] is None
+        assert 'consequences: none' in A.format_result(res)
+
+
+def test_r2_consequences_on_selected_lines():
+    """R9: round 1's three consequences, computed by round 1's code on the two selected lines only."""
+    h = healthy()
+
+    def cons(spec):
+        data, cs = pool(spec)
+        res = run_c(data, cs)
+        assert res['verdict'] == 'PASS'
+        c = res['consequences']
+        assert c['selected_lines'] == res['selected_lines']
+        return (c['stage1_variant'], c['stage2_looked_arms'], c['gate_randomisation']), res
+    assert cons([('A', h), ('B', h), ('C', h)])[0] == ('look', 'kept', 'on')
+    # q1 below 0.95 on a selected line: the recorded form (and the looked arms dropped)
+    for lab in 'AB':
+        spec = [(l, with_changes(h, **agree_q1(880)) if l == lab else h) for l in 'ABC']
+        got, res = cons(spec)
+        assert got == ('recorded', 'dropped', 'on'), (lab, got)
+        assert abs(row(res, lab)['repeat_agreement']['q1'] - 0.94) < 1e-12
+    # q0 below on a selected line: looked arms dropped, Stage 1 keeps the look
+    got, _ = cons([('A', h), ('B', with_changes(h, **agree_q0(890))), ('C', h)])
+    assert got == ('look', 'dropped', 'on')
+    # exactly 0.950 is not below
+    got, res = cons([('A', with_changes(h, **agree_q1(900))), ('B', with_changes(h, **agree_q0(900))), ('C', h)])
+    assert got == ('look', 'kept', 'on')
+    assert row(res, 'A')['repeat_agreement']['q1'] == 0.95 and row(res, 'B')['repeat_agreement']['q0'] == 0.95
+    got, _ = cons([('A', with_changes(h, **agree_q1(899))), ('B', h), ('C', h)])
+    assert got == ('recorded', 'dropped', 'on')
+    # a known-answer circuit failing, or tied, on a selected line: randomisation off
+    for ka in ({'s0_known_a': {'mid=0 fin=00 rec=0': 600, 'mid=1 fin=11 rec=0': 400}},
+               {'s0_known_b': {'mid=1 fin=10 rec=0': 500, 'mid=0 fin=00 rec=0': 500}},
+               {'s0_known_b': {'mid=0 fin=00 rec=0': 500, 'mid=1 fin=10 rec=0': 500}}):
+        got, _ = cons([('A', h), ('B', with_changes(h, **ka)), ('C', h)])
+        assert got == ('look', 'kept', 'off'), (ka, got)
+    # the same faults on a line that is not selected (C passes, after A and B), or that did not pass (B): no effect
+    fault = dict(agree_q1(700), **agree_q0(700))
+    fault['s0_known_a'] = {'mid=0 fin=00 rec=0': 600, 'mid=1 fin=11 rec=0': 400}
+    got, res = cons([('A', h), ('B', h), ('C', with_changes(h, **fault))])
+    assert got == ('look', 'kept', 'on') and row(res, 'C')['passes'] and res['passed_not_used'] == ['C']
+    not_passing = with_changes(h, **fault)
+    not_passing['s0_cal_fin0'] = {'fin=00 rec=0': 900, 'fin=10 rec=0': 100}
+    got, res = cons([('A', h), ('B', not_passing), ('C', h)])
+    assert got == ('look', 'kept', 'on') and not row(res, 'B')['passes'] and res['selected_lines'] == ['A', 'C']
+    assert "consequences (round 1's, computed on the selected lines A and C only)" in A.format_result(res)
+
+
+def test_r2_agreement_without_value_counts_as_below():
+    """R9: an agreement without a value on a selected line counts as below.  Through the candidate rule it cannot
+    arise (the agreement has no value only when a look circuit is missing or has no runs, and such a line fails the
+    check, so it is never selected); the consequences are round 1's _stage0_result, which counts it as below."""
+    h = healthy()
+    r, _ = _one(with_changes(h, s0_mcm_prep1_1=None))
+    assert not r['passes'] and r['repeat_agreement']['q1'] is None
+    p = dict(A.default_params(0), expected_layouts=2)
+    specs = {cid: A.SpecView(cid, 0, e) for cid, e in preds(0)['circuits'].items()}
+    ev = {n: A._layout_eval(0, h, specs, preds(0), A.STEP_REFERENCE_FLOOR) for n in ('A', 'C')}
+    del ev['C']['raw']['s0_mcm_prep0_0']
+    res = A._stage0_result(ev, specs, preds(0), p, {})
+    assert res['repeat_agreement']['C']['q0'] is None
+    assert res['consequences']['stage2_looked_arms'] == 'dropped' and res['consequences']['stage1_variant'] == 'look'
+
+
+def test_r2_text_and_serialise():
+    """R17's text: every candidate, those that did not pass first, with rank, qubits, why, the sixteen shares,
+    readout errors, repeat agreements and known-answer circuits; serialisable; no forbidden words."""
+    h, b = healthy(), broken()
+    data, cs = pool([('A', h), ('B', b), ('C', with_changes(h, s0_walk_0=None)), ('D', h), ('E', h), ('F', h)])
+    res = run_c(data, cs, nboot=3)
+    assert json.loads(json.dumps(res, allow_nan=False)) == res
+    # the runner writes result.json with sorted keys and formats what it stored: the order of the candidates, the
+    # selection and the sentence come from lists, so the text says the same
+    stored = json.loads(json.dumps(res, sort_keys=True))
+    txt_sorted = A.format_result(stored)
+    txt = A.format_result(res)
+    for t in (txt, txt_sorted):
+        assert ('Lines used for Stages 1 and 2: A and D; lines that passed the check and are not used: E, F; lines '
+                'that did not pass the check: B, C.') in t
+        assert t.index('\n  B  rank 2') < t.index('\n  C  rank 3') < t.index('\n  A  rank 1') < t.index('\n  F  rank 6')
+    assert txt.splitlines()[0] == A.RESULT_TITLE + ' -- Stage 0 analysis'
+    assert 'VERDICT: PASS' in txt and '4 of 6 candidates passed the check.' in txt
+    pos = [txt.index('\n  %s  rank %d  physical qubits %s: ' % (l, 'ABCDEF'.index(l) + 1, QUBITS[l])) for l in 'BCADEF']
+    assert pos == sorted(pos)
+    assert 's0_walk_0 missing (no runs)' in txt
+    assert txt.count('share of the certain outcome: ') == 6
+    line = [x for x in txt.splitlines() if 'share of the certain outcome' in x][0]
+    assert line.count(', ') == 15 and all(cid in line for cid in preds(0)['circuits'])
+    assert txt.count('known-answer circuits: s0_known_a ok, s0_known_b ok') == 6
+    assert txt.count('repeat agreement of a look: q0') == 6
+    assert ('Lines used for Stages 1 and 2: A and D; lines that passed the check and are not used: E, F; lines that '
+            'did not pass the check: B, C.') in txt
+    for w in ('mass gap', 'confinement', 'flux tube', 'gev', 'lean', 'verified', 'safe', 'reviewed', 'gauge theory'):
+        assert w not in txt.lower(), w
+    src = open(os.path.join(ROOT, 'code', 'su3analysis.py')).read().lower()
+    for w in ('verified', 'reviewed by'):
+        assert w not in src, w
+
+
+def test_r2_title_coupled_with_runner_head():
+    """BC5 as corrected after the specification (the stored study tables under rehearsal/ hold round 1's title line and
+    verify.sh re-derives them): a result carries its round only when params['round'] is given; such a result's first
+    line is result_title(round) and every other byte of its text is the text without the round; a result without a
+    round keeps round 1's title exactly.  run_su3._RESULT_HEAD is '\\n\\n' + the first line of format_result of a round 2
+    result (the runner passes round 2 for every stage; for Stage 1 the first line adds the variant after the mark), and
+    the head of the runner's result text begins with the same words: both built from su3analysis' constant, not
+    copied.  A bad round is refused.  The runner is imported (it does not import qiskit)."""
+    import run_su3 as R
+    assert A.TITLE_FORMAT == 'SU(3) one-plaquette device test, round %d' and A.RESULT_TITLE == A.TITLE_FORMAT % 1
+    assert A.result_title() == A.result_title(None) == A.RESULT_TITLE and A.result_title(1) == A.RESULT_TITLE
+    assert A.result_title(2) == 'SU(3) one-plaquette device test, round 2' and R.ROUND == 2
+    assert R._RESULT_HEAD == '\n\n' + A.result_title(2) + ' -- Stage %d analysis'
+    data, cs = pool([('A', healthy()), ('B', healthy())])
+    inputs = [(0, sampled_data(0, 500, 7), None), (1, sampled_data(1, 500, 7), None), (2, sampled_data(2, 500, 7), None),
+              (0, data, cs)]
+    for k, d, c in inputs:
+        plain = run(k, d, **({'candidates': c} if c else {}))
+        r2 = run(k, d, round=2, **({'candidates': c} if c else {}))
+        assert 'round' not in plain and r2['round'] == 2 and r2['params']['round'] == 2
+        assert {x: v for x, v in r2.items() if x not in ('round', 'params')} == {
+            x: v for x, v in plain.items() if x != 'params'}
+        t1, t2 = A.format_result(plain), A.format_result(r2)
+        first1, rest1 = t1.split('\n', 1)
+        first2, rest2 = t2.split('\n', 1)
+        assert rest1 == rest2 and first1 == first2.replace('round 2', 'round 1')
+        assert first1.startswith(A.RESULT_TITLE + ' -- Stage %d analysis' % k)
+        assert first2.startswith(A.result_title(2) + ' -- Stage %d analysis' % k)
+        if k == 1:
+            assert first2.startswith(A.result_title(2) + ' -- Stage 1 analysis (Stage 1 variant: ')
+        else:
+            assert R._RESULT_HEAD % k == '\n\n' + first2, (k, first2)
+        assert (R._RESULT_HEAD % k) in '\n\n' + t2 and (R._RESULT_HEAD % k) not in '\n\n' + t1
+        # the runner's own head of the result text starts with the same words (R16: and round 1's result next)
+        rec = {'id': 'j', 'backend': 'b', 'lines': {'A': [1, 2, 3], 'B': [4, 5, 6]},
+               'pubs': [['x', 'A', 'h'], ['x', 'B', 'h']]}
+        head = R._header(k, rec, [], R._label('PASS', []))
+        assert head.split('\n')[0] == A.result_title(2) + ' -- Stage %d' % k
+        assert head.split('\n')[1] == 'round 1: Stage 0 FAIL (as pre-registered), job dcemp4torb1c738u539g, 2026-12-12; ' \
+                                      'Stages 1 and 2 not sent'
+    for bad in (0, -1, True, 2.0, '2', [2]):
+        try:
+            run(0, data, candidates=cs, round=bad)
+            raise AssertionError('round %r accepted' % (bad,))
+        except ValueError as e:
+            assert "params['round']" in str(e)
+
+
+def test_r2_invalid_data_set_text():
+    """F2: six candidates whose own numbers pass, plus an extra layout G: FAIL; n_passed counts each line's own
+    numbers (6), but no line is used, passed_not_used is [] and the text does not say that good lines were left
+    unused."""
+    data, cs = pool([(l, healthy()) for l in 'ABCDEF'])
+    data['layouts']['G'] = {'physical_qubits': QUBITS['G'], 'counts': healthy()}
+    res = run_c(data, cs)
+    assert res['verdict'] == 'FAIL' and not res['data_set_ok'] and res['selected_lines'] == []
+    assert res['n_passed'] == 6 and res['passed_lines'] == list('ABCDEF') and res['passed_not_used'] == []
+    assert res['consequences']['selected_lines'] == [] and res['consequences']['stage1_variant'] is None
+    txt = A.format_result(res)
+    assert ('No line is used: the data set is not the pinned candidates (see above); Stage 0 FAIL, Stages 1 and 2 are '
+            'not sent; lines whose own numbers pass the check (none can be used): A, B, C, D, E, F; lines that did '
+            'not pass the check: none.') in txt
+    assert ("6 of 6 candidates passed the check on their own numbers (n_passed is counted on each line's own numbers; "
+            'the data set failed, so no line can be used).') in txt
+    assert '6 of 6 candidates passed the check.' not in txt and 'not used' not in txt and '(selected)' not in txt
+    assert 'Lines used for Stages 1 and 2' not in txt and 'fewer than 2' not in txt
+    assert txt.count('passed the check on its own numbers (cannot be used: the data set is not the pinned '
+                     'candidates)') == 6
+    assert A.lines_sentence(res) in txt
+    # a wrong-qubits candidate in an otherwise healthy pool: it does not pass, the others pass alone, none is used
+    d2, _ = pool([(l, healthy()) for l in 'ABCDEF'])
+    d2['layouts']['C']['physical_qubits'] = [20, 21, 23]
+    res = run_c(d2, cs)
+    assert res['verdict'] == 'FAIL' and res['passed_lines'] == list('ABDEF') and res['not_passed_lines'] == ['C']
+    assert res['passed_not_used'] == [] and res['selected_lines'] == []
+    assert ('lines whose own numbers pass the check (none can be used): A, B, D, E, F; lines that did not pass the '
+            'check: C.') in A.format_result(res)
+    # a valid data set keeps the earlier wording
+    data, cs = pool([('A', healthy()), ('B', broken())])
+    assert ('Lines used for Stages 1 and 2: none (fewer than 2 candidates passed the check; Stages 1 and 2 are not '
+            'sent)') in A.format_result(run_c(data, cs))
+
+
+def test_r2_shots_sent_checked():
+    """F4: params['shots_sent_per_circuit'] must be an integer of at least 1; anything else is a ValueError (a value
+    of 1 or less would switch off R6's condition on the runs sent)."""
+    data, cs = pool([('A', healthy()), ('B', healthy())])
+    for bad in (None, '1000', 1000.0, True, False, 0, 1 - 2, np.float64(1000)):
+        try:
+            run_c(data, cs, shots_sent_per_circuit=bad)
+        except ValueError as e:
+            assert 'shots_sent_per_circuit' in str(e)
+            continue
+        raise AssertionError('accepted %r' % (bad,))
+    for good in (1000, np.int64(1000)):
+        res = run_c(data, cs, shots_sent_per_circuit=good)
+        assert res['verdict'] == 'PASS' and res['shots_sent_per_circuit'] == 1000
+        assert type(res['shots_sent_per_circuit']) is int and type(res['rule']['shots_sent_per_circuit']) is int
+    # 1 is accepted and is what it says: a circuit holding one run is then not short
+    one = with_changes(healthy(), s0_all_zeros={'fin=00 rec=0': 1})
+    r, _ = _one(one, shots_sent_per_circuit=1)
+    assert not r['circuits']['s0_all_zeros']['short']
+    r, _ = _one(one)
+    assert r['circuits']['s0_all_zeros']['short'] and not r['passes']
+    assert A.shots_sent({}) == 1000
+    # without candidates the parameter is not read (round 1's path, unchanged)
+    assert run(0, exact_data(0), shots_sent_per_circuit=None)['verdict'] in ('PASS', 'FAIL')
+
+
+def test_r2_rule_keys():
+    """F5: result['rule'] of a Stage 0 result with candidates has exactly the documented keys; round 1's
+    decoding_ok, known_answer_ok, final_readout_ok and known_answer_circuits are not there, and are in each
+    candidate's own rule; the docstring says so."""
+    data, cs = pool([('A', healthy()), ('B', healthy()), ('C', broken())])
+    res = run_c(data, cs)
+    assert set(res['rule']) == {'kind', 'data_set_ok', 'n_candidates', 'n_passed', 'min_passed', 'selected_lines',
+                                'failed_decodes', 'readout_max', 'agreement_min', 'shots_sent_per_circuit', 'check',
+                                'selection', 'verdict_rule'}
+    for x in res['candidates']:
+        assert {'decoding_ok', 'known_answer_ok', 'final_readout_ok', 'known_answer_circuits'} <= set(x['rule'])
+    assert set(res['consequences']) == {'stage1_variant', 'stage2_looked_arms', 'gate_randomisation',
+                                        'selected_lines', 'computed_on', 'rule'}
+    doc = ' '.join(A.__doc__.split())
+    assert ("rule['known_answer_circuits'] do NOT exist in a result with candidates" in doc and
+            'readout_max, agreement_min, shots_sent_per_circuit, check, selection, verdict_rule and NO OTHERS' in doc)
+    # round 1's result keys are all kept
+    r1 = run(0, exact_data(0))
+    assert set(r1) - {'problems', 'verdict_note'} <= set(res)
+
+
+TESTS_R2 = [test_r2_round1_unchanged_without_candidates, test_r2_round1_replay_pool_of_two,
+            test_r2_round1_replay_pools_of_six, test_r2_check_readout_edges, test_r2_check_tie_strict,
+            test_r2_check_missing_and_short, test_r2_check_readout_without_value, test_r2_check_ignores_the_rest,
+            test_r2_data_set, test_r2_selection, test_r2_consequences_on_selected_lines,
+            test_r2_agreement_without_value_counts_as_below, test_r2_text_and_serialise,
+            test_r2_title_coupled_with_runner_head, test_r2_invalid_data_set_text, test_r2_shots_sent_checked,
+            test_r2_rule_keys]
+
+
 TESTS = [test_a_readout_roundtrip_exact, test_a_correct_distribution_direct, test_b_shot_noise,
          test_c_reference_correction_removes_damping, test_d_missing_circuit_fails,
          test_e_rule_edges_constructed_rows, test_e_rule_edges_end_to_end, test_e_stage0_limits_and_consequences,
          test_e_stage0_amendment3, test_stage2_dropped_looked_arms, test_f_omitted_idle_arms, test_f_z3_comparison,
          test_runs_without_qiskit, test_converters, test_specview_matches_circuits, test_outputs_serialise,
          test_layouts_not_two_no_verdict, test_docstring_states_contrast_rule_and_x_formula,
-         test_scored_lists_match_manifest, test_tolerance_status_text]
+         test_scored_lists_match_manifest, test_tolerance_status_text] + TESTS_R2
 
 if __name__ == '__main__':
     bad = 0

@@ -37,7 +37,9 @@ Amendments after the first independent review (SPEC 11), each from a reviewer's 
       unlocks; a first record made after a change is not final and is replaced by the next run without one;
       test_i_carried_deviations_and_found_job: the deviations of the unlocking record are carried, once
   (j) 11.2 which job counts ......... test_j_other_folders: the reviewer's second folder is labelled (confirmation
-      screen, job record, analysis); unreadable sessions count, rehearsals, ended jobs and later jobs do not
+      screen, job record, analysis); unreadable sessions count, ended jobs and later jobs do not; a session there that
+      says it is a rehearsal counts like any other (check round 2, R1: the runner never writes a rehearsal under
+      hardware_run/)
       test_j_hardware_run_itself: a session in hardware_run/ itself is named "hardware_run/ itself", not "."
   (k) 11.3 ended jobs ............... test_k_ended_job_frees_the_stage: ERROR moves the record to ended_stage0,
       frees the stage and opens the fallback; CANCELLED frees it without the fallback; listed as information
@@ -111,6 +113,16 @@ Stage 2 after a Stage 1 FAIL (SPEC 18, Joey's decision of 11 December 2026): (zz
       preregistered (a Stage 1 FAIL NOT as pre-registered carries its deviations into Stage 2),
       test_zzz_stage1_no_verdict_from_its_counts (a NO VERDICT from one layout keeps Stage 2 locked),
       test_zzz_rehearsal_after_a_stage1_verdict (the rehearsal's stop rule after Stage 1, both settings)
+Check round 2 (15 December 2026), group R of its judgement: test_check2_r1_* to test_check2_r12_* (a session marked as a
+      rehearsal under hardware_run/; a new export while no Stage 0 job was sent; an export that cannot be read back at an
+      analysis; information lines in the stored results; messages that follow the records; a result in every list of the
+      session; the commit of a look made after adoption; the looks that other sessions list; the record of a look before
+      anything of it is shown; the table's warning, way back and note; the honest continuation after a wrong job id)
+Round 2 (DESIGN_FINAL.txt): test_round2_* .  Stage 0 on six candidate lines (stage RUN-2a): labels and heads, a clean
+      selection, line A failing the check, five failing, a selection edited by hand.  Stages 1 and 2 on the selection
+      (stage RUN-2b): whole flows with the selections (A,B), (A,C), (B,C) and (C,D); round 1's consequences computed on
+      the selected lines only; R12's lock and deviation on other lines; no substitution and a resend after an ended
+      job; R14's gap and R17's readout lines; the findings F1 to F4 of the check of RUN-2a
 The system's answer about the clock comes through the hook R._STATE['clock_query'] (CLOCK['answer'], 'yes' unless a
 case sets it), and su3.sh of the temporary package finds the pinned Python through a stand-in su2hq_round1/ beside it
 whose .venv is a symbolic link to the real environment (neighbour_venv).
@@ -167,6 +179,16 @@ import su3manifest as MF  # noqa: E402
 # SPEC 13.2: the runner's guarded commands refuse unless Python was started on code/run_su3.py; here this test file is
 # the program, so the tests declare the runner's file through the documented hook (test_w_main_program tests the check)
 R._STATE['main'] = R.__file__
+# R16: every verdict label of round 2 is round 1's words followed by the fixed words of round 2 (R.ROUND2_LABEL)
+R2 = ', ' + R.ROUND2_LABEL
+# Round 2, BC8: the production constants (adoption not before 2026-12-13, the job list read from 2026-12-13T00:00:00Z)
+# would make every case depend on the day it runs (the build ran on 12 December).  They are checked here, then the
+# cases run with earlier values set by the test itself; test_round2_fixed_job_list_start_and_draft_date tests the
+# production values with the date hook R._STATE['today'].
+PROD_DRAFTED, PROD_JOB_LIST_START = R.DRAFTED, R.JOB_LIST_START
+assert PROD_DRAFTED == datetime.date(2026, 12, 13) and PROD_JOB_LIST_START == '2026-12-13T00:00:00Z'
+R.DRAFTED = datetime.date(2026, 12, 2)
+R.JOB_LIST_START = '2026-12-01T00:00:00Z'
 # SPEC 15.1: the system's answer to "is the clock synchronised?" comes through the documented hook, so that a case does
 # not depend on this computer's clock service (test_y_clock_is_noticed_and_labelled tests the call itself)
 CLOCK = {'answer': 'yes'}
@@ -214,6 +236,35 @@ def commit_all(msg='update'):
     git(PKG, 'commit', '-q', '--allow-empty', '-m', msg)
 
 
+def git_typed(command):
+    """One git command as the owner would type it in the package folder (run through the shell, with this test's git
+    identity and no global or system configuration); returns what it printed."""
+    env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
+    env.update(GIT_CONFIG_GLOBAL='/dev/null', GIT_CONFIG_NOSYSTEM='1', GIT_AUTHOR_NAME='guard-test',
+               GIT_AUTHOR_EMAIL='guard-test@example.invalid', GIT_COMMITTER_NAME='guard-test',
+               GIT_COMMITTER_EMAIL='guard-test@example.invalid')
+    r = subprocess.run(command, shell=True, cwd=PKG, capture_output=True, text=True, env=env)
+    assert r.returncode == 0, (command, r.stdout, r.stderr)
+    return r.stdout + r.stderr
+
+
+def commit_looks_as_printed(out):
+    """Check round 2, R7: under an adopted text every 'lines --backend' (and 'export-isa --backend') prints, with the
+    record of its look, the two git commands that commit that record.  This runs them exactly as printed (two per
+    record in out) and returns the records' package-relative names."""
+    cmds = [ln.strip() for ln in out.split('\n') if ln.startswith('  git add -- ') or ln.startswith('  git commit -m ')]
+    assert cmds and len(cmds) % 2 == 0, out
+    names = []
+    for add, commit in zip(cmds[::2], cmds[1::2]):
+        name = shlex.split(add)[-1]
+        assert name.startswith('hardware_run/looks/') and add == 'git add -- %s' % name and \
+            commit == 'git commit -m "%s" -- %s' % (R.LOOK_COMMIT_MESSAGE, name), (add, commit)
+        git_typed(add)
+        git_typed(commit)
+        names.append(name)
+    return names
+
+
 TODAY = datetime.datetime.now(datetime.timezone.utc).date().isoformat()   # SPEC 13.6: a UTC date; never "sent late"
 
 
@@ -232,7 +283,7 @@ def prereg_text(status=None, quote=None, extra='', block=None):
     psha = R.sha256_file(R.params_path()) if quote is None else quote
     block = block_of_present_params() if block is None else block
     return ('# SU(3) one-plaquette device test, round 1: pre-registration (test copy)\n\n%s\n\n'
-            'Device test.\n\nparameters_su3_round1.json sha256: %s\n\n```\n%s```\n%s' % (status, psha, block, extra))
+            'Device test.\n\nparameters_su3_round2.json sha256: %s\n\n```\n%s```\n%s' % (status, psha, block, extra))
 
 
 def write_params(isa='fake_marrakesh'):
@@ -712,11 +763,11 @@ def test_a_gate_passes_when_adopted_and_committed():
 
 
 def test_a_gate_refusals():
-    pre = 'preregistration/PREREGISTRATION_su3_round1.md'
+    pre = 'preregistration/PREREGISTRATION_su3_round2.md'
     cases = [
         (prereg_text('Status: DRAFT').encode(), True, 'it is a DRAFT'),
         (prereg_text(quote='0' * 64).encode(), True, 'the pre-registration quotes'),
-        (prereg_text().replace('parameters_su3_round1.json sha256', 'params hash').encode(), True, 'must quote'),
+        (prereg_text().replace('parameters_su3_round2.json sha256', 'params hash').encode(), True, 'must quote'),
         (prereg_text('Status: ADOPTED 2026-11-30 by Test Person').encode(), True, 'is not a date from'),
         (prereg_text('Status: ADOPTED 2099-01-01 by Test Person').encode(), True,          # SPEC 16.7
          'its adoption date 2099-01-01 lies in the future by this computer\'s clock (today\'s UTC date is %s). Check the '
@@ -751,7 +802,7 @@ def test_a_gate_code_predictions_parameters():
     doc = json.loads(open(R.params_path()).read())
     doc['parameters'] = dict(doc['parameters'], step_reference_floor=0.03)
     b = R.params_bytes(doc)
-    with edited('preregistration/parameters_su3_round1.json', b, commit=False):
+    with edited('preregistration/parameters_su3_round2.json', b, commit=False):
         open(R.prereg_path(), 'w').write(prereg_text(quote=R.sha256_bytes(b)))
         commit_all('stale parameters')
         pr = gate()
@@ -775,7 +826,7 @@ def test_a_gate_code_predictions_parameters():
 
 def test_a_submission_refused_at_the_gate_before_the_service():
     wd = device_wd()
-    with edited('preregistration/PREREGISTRATION_su3_round1.md', prereg_text('Status: DRAFT').encode(), commit=True):
+    with edited('preregistration/PREREGISTRATION_su3_round2.md', prereg_text('Status: DRAFT').encode(), commit=True):
         with stubs(svc=None, wd=wd):                       # reaching the service fails the case
             refused_with(lambda: R.submit_stage(0, wd), 'the pre-registration gate does not allow')
     assert not R._pending(R.load_session(wd), 0) and not R._job(R.load_session(wd), 0)
@@ -841,8 +892,8 @@ def test_c_confirmation():
     submit_refused(Svc(), 'not submitted', typed='YES ')
     submit_refused(Svc(), 'not submitted', eof=True)
     assert len(CTX['runs']) == n0
-    e, e2 = R.estimate_seconds(32 * 1000)
-    assert abs(e - (2 + 0.35e-3 * 32000)) < 1e-12 and abs(e2 - 1.5 * e) < 1e-12
+    e, e2 = R.estimate_seconds(96 * 1000)
+    assert abs(e - (2 + 0.35e-3 * 96000)) < 1e-12 and abs(e2 - 1.5 * e) < 1e-12
     out = io.StringIO()
     wd = device_wd()
     with stubs(svc=Svc(), wd=wd, typed='no'), contextlib.redirect_stdout(out):
@@ -852,9 +903,15 @@ def test_c_confirmation():
             pass
     shown = out.getvalue()
     CAPTURED.write(shown)
-    for text in ('backend   fake_marrakesh', 'A %s' % index_lines()['A'], 'stage     0', '16 logical x 2 layouts = 32',
-                 '1000 per circuit and layout, 32000 in all', '13.2 s', 'x1.5: 19.8 s', 'plan      open'):
+    # round 2 (R5, R13): one job on the six candidate lines, each with its qubits; 96 circuits; the estimate; the whole
+    # round's figures
+    for text in ['backend   fake_marrakesh', 'stage     0', 'one job, the 6 candidate lines A, B, C, D, E, F',
+                 '16 logical x 6 lines = 96', '1000 per circuit and line, 96000 in all', '35.6 s', 'x1.5: 53.4 s',
+                 'plan      open', 'round     the whole round (R13): Stage 0 on the 6 candidate lines 35.6 s + Stage 1 in '
+                 'its recorded form on two lines 146.2 s + Stage 2 on two lines 63.6 s = 245.4 s; x1.5 = 368.1 s; the '
+                 'time left covers it'] + ['  line %s    %s\n' % (lab, index_lines()[lab]) for lab in 'ABCDEF']:
         assert text in shown, (text, shown)
+    assert shown.index('line A ') < shown.index('line B ') < shown.index('line F ')
 
 
 # ------------------------------------------------------------------------------------------------
@@ -869,7 +926,7 @@ def test_d_pending_marker_and_one_job():
         msg = refused_with(lambda: R.submit_stage(0, wd), 'the pending marker stays')
     assert 'could not be read' in msg and 'resolve-pending --stage 0 --none --workdir %s' % R.rel_path(wd) in msg, msg
     s = R.load_session(wd)
-    assert R._pending(s, 0) and not R._job(s, 0) and len(R._pending(s, 0)['pubs']) == 32
+    assert R._pending(s, 0) and not R._job(s, 0) and len(R._pending(s, 0)['pubs']) == 96
     assert R._pending(s, 0)['failure']['classified'] == 'unknown' and not s.get('refused_stage0')
     svc = Svc()
     # (changed in the review-2 fix round, SPEC 12.6: the id must be a job the service returns)
@@ -1007,20 +1064,40 @@ def stage2_lock(requires_pass):
         MF.PARAMS['stage_locks'] = saved
 
 
+def pinned_record(k, labels, jid, variant='look'):
+    """A job record of Stage k on the lines labels whose pubs are exactly the pinned list of the stage (attack round 1,
+    A4: R12 compares them): every circuit of the stage in its form, line by line, with the hashes of the export index of
+    isa/fake_marrakesh, n_pubs, n_logical and the export it names."""
+    idx = 'index_stage%d.json' % k
+    ph = MF.pinned_hashes(os.path.join(PKG, 'isa', 'fake_marrakesh', idx), verify_files=False)
+    ids = R.stage_ids(k, variant)
+    pubs = [[cid, lab, ph['circuits']['%s__%s' % (cid, lab)]['sha256']] for cid in ids for lab in labels]
+    return dict(id=jid, backend='fake_marrakesh', lines=index_lines(), pubs=pubs, n_pubs=len(pubs), n_logical=len(ids),
+                variant=variant, dropped_arms=[], omitted_arms=[],
+                export=dict(folder='isa/fake_marrakesh', index_file=idx, index_sha256=ph['index_sha256']))
+
+
 def test_d_locks():
     base = dict(instance=CRN, backend='fake_marrakesh', lines=index_lines(), lines_chosen_by='ranking', local=False)
-    j0 = dict(id='j0', backend='fake_marrakesh', lines=index_lines())
-    j1 = dict(id='j1', backend='fake_marrakesh', lines=index_lines())
+    # round 2 (R8, R12; stage RUN-2b): the records show the lines each job ran on in their pubs (Stage 0 on the six
+    # candidates, Stage 1 on the selection), and the validation records the selection in both places
+    # attack round 1, A4: R12 also compares the pubs with the pinned list of the stage, so the records hold it
+    j0 = pinned_record(0, 'ABCDEF', 'j0')
+    j1 = pinned_record(1, 'AB', 'j1')
     # (changed in the review-1 fix round: records carry final=True, which SPEC 11.1 requires to unlock)
     v_pass = dict(verdict='PASS', job_id='j0', consequences=dict(stage1_variant='look', stage2_looked_arms='kept',
-                                                                   gate_randomisation='on'), local=False, final=True)
+                                                                   gate_randomisation='on', selected_lines=['A', 'B']),
+                  selected_lines=['A', 'B'], local=False, final=True)
 
     def lock(k, **extra):
         wd = device_wd(dict(base, **extra))
         with stubs(svc=Svc(), wd=wd, typed='no'):       # past every lock, the case ends at the typed answer
             return refusal(lambda: R.submit_stage(k, wd))
     assert 'locked until Stage 0 is validated with a PASS' in lock(1)
-    assert 'locked until Stage 0 is validated with a PASS' in lock(1, job_stage0=j0, validation=dict(v_pass, verdict='FAIL'))
+    # attack round 1, A12: after a final Stage 0 FAIL of the folder's job, the refusal says that round 2 has ended
+    assert 'Stage 0 of round 2 read FAIL' in lock(1, job_stage0=j0, validation=dict(v_pass, verdict='FAIL'))
+    assert 'locked until Stage 0 is validated with a PASS' in lock(1, job_stage0=j0, validation=dict(
+        v_pass, verdict='FAIL', final=False))
     assert 'does not belong' in lock(1, job_stage0=dict(j0, id='other'), validation=v_pass)
     assert "rehearsal's validation does not unlock" in lock(1, job_stage0=j0, validation=dict(v_pass, local=True))
     an_ok = dict(job_id='j1', verdict='PASS', local=False, final=True)
@@ -1067,9 +1144,9 @@ def test_d_locks():
     assert "rehearsal's Stage 1 analysis does not unlock" in lock(2, job_stage0=j0, validation=v_pass, job_stage1=j1,
                                                                  analysis_stage1=dict(an_fail, local=True))
     # Stage 0 still needs its own PASS for Stage 2 (a Stage 0 FAIL ends the round)
-    assert any('locked until Stage 0 is validated with a PASS' in x for x in R.lock_problems(
-        2, dict(base, job_stage0=j0, validation=dict(v_pass, verdict='FAIL'), job_stage1=j1, analysis_stage1=an_fail),
-        False))
+    assert any('Stage 0 of round 2 read FAIL' in x and 'round 2 ends here and Stages 1 and 2 are not sent' in x
+               for x in R.lock_problems(2, dict(base, job_stage0=j0, validation=dict(v_pass, verdict='FAIL'),
+                                                job_stage1=j1, analysis_stage1=an_fail), False))
     # --continue-after-fail: in a rehearsal (local) only, Stage 2 also after a Stage 1 without a verdict; never for a
     # device job
     loc = dict(base, local=True, job_stage0=j0, validation=dict(v_pass, local=True), job_stage1=j1,
@@ -1095,6 +1172,27 @@ def test_d_locks():
         assert any('require a Stage 1 PASS' in x for x in R.lock_problems(2, dev, False, allow_after_fail=True))
     assert 'Stage 0 job ran on' in lock(1, job_stage0=dict(j0, lines={'A': [1, 2, 3], 'B': [4, 5, 6]}), validation=v_pass)
     assert 'this folder is a rehearsal folder' in lock(0, local=True)
+    # round 2 (R8, R9, R12; stage RUN-2b): a PASS without a selection or without round 1's consequences, a Stage 0
+    # job not on exactly the six candidates, a Stage 1 job not on exactly the selection: each locks
+    ok2 = dict(base, job_stage0=j0, validation=v_pass, job_stage1=j1, analysis_stage1=an_pass)
+    assert R.lock_problems(2, ok2, False) == []
+    for v, want in ((dict(v_pass, selected_lines=['A', 'C']), 'records no selection of two candidate lines'),
+                    ({kk: vv for kk, vv in v_pass.items() if kk != 'selected_lines'}, 'records no selection'),
+                    (dict(v_pass, consequences=dict(v_pass['consequences'], gate_randomisation=None)),
+                     "not round 1's three consequences with their values (R9)"),
+                    (dict(v_pass, consequences=dict(v_pass['consequences'], stage1_variant='strict')),
+                     "not round 1's three consequences with their values (R9)")):
+        assert want in lock(1, job_stage0=j0, validation=v), (v, want)
+        assert any(want in x for x in R.lock_problems(2, dict(ok2, validation=v), False)), v
+    for pubs in (j0['pubs'][:5], j0['pubs'][::-1] + [['s0_x', 'G', 'h']], []):
+        msg = lock(1, job_stage0=dict(j0, pubs=pubs), validation=v_pass)
+        assert 'Stage 1 is locked: the Stage 0 job ran on lines' in msg and 'not on exactly the six pinned candidate ' \
+            'lines A, B, C, D, E, F (R12)' in msg, msg
+    for pubs, ran in ((j1['pubs'][:1], 'A'), ([['s1_x', 'A', 'h'], ['s1_x', 'C', 'h']], 'A and C'),
+                      (j1['pubs'] + [['s1_x', 'C', 'h']], 'A and B and C')):
+        assert R.lock_problems(2, dict(ok2, job_stage1=dict(j1, pubs=pubs)), False) == [
+            'Stage 2 is locked: the Stage 1 job ran on lines %s, not on exactly the recorded selection, A and B (R8, '
+            'R12)' % ran], pubs
 
 
 # ------------------------------------------------------------------------------------------------
@@ -1125,11 +1223,11 @@ def rewrite(folder, key, new_text, fix_index=True):
             f.write('%s  index_stage%d.json\n' % (R.sha256_file(idx_p), stage))
 
 
-def sent_check(folder, pinned_from=None, stage=0, lines=None):
+def sent_check(folder, pinned_from=None, stage=0, lines=None, labels=R.CANDIDATES):
     _b, rec = R.export_record(pinned_from or folder)
     ids = R.stage_ids(stage)
     return refusal(lambda: R.load_sent_circuits(stage, ids, rec, R.Path(folder), 'fake_marrakesh',
-                                                lines or index_lines()))
+                                                lines or index_lines(), labels))
 
 
 def test_e_sent_circuits():
@@ -1160,12 +1258,27 @@ def test_e_sent_circuits():
         msg = sent_check(d)
         assert msg is not None and want in msg, (name, msg)
     assert 'the pinned export used lines' in sent_check(good, lines={'A': [1, 2, 3], 'B': [4, 5, 6]})
+    for lab in ('B', 'F'):         # round 2: every candidate line's pinned files are checked when Stage 0 sends them
+        _b, rec = R.export_record(good)
+        rec['stages']['0']['files']['s0_walk_0__%s' % lab] = '0' * 64
+        assert 'not its pinned' in refusal(lambda: R.load_sent_circuits(0, R.stage_ids(0), rec, R.Path(good),
+                                                                        'fake_marrakesh', index_lines(), R.CANDIDATES))
+    # a selection of two lines loads those two only (Stages 1 and 2 on the recorded selection, BC4)
     _b, rec = R.export_record(good)
-    rec['stages']['0']['files']['s0_walk_0__B'] = '0' * 64
-    assert 'not its pinned' in refusal(lambda: R.load_sent_circuits(0, R.stage_ids(0), rec, R.Path(good),
-                                                                    'fake_marrakesh', index_lines()))
+    got = R.load_sent_circuits(1, R.stage_ids(1), rec, R.Path(good), 'fake_marrakesh', index_lines(), ['B', 'D'])
+    assert [lab for _c, lab, _q, _h in got[:4]] == ['B', 'D', 'B', 'D'] and len(got) == 2 * len(R.stage_ids(1))
     assert 'is for fake_marrakesh, and this job would go to ibm_x' in refusal(
-        lambda: R.load_sent_circuits(0, R.stage_ids(0), R.export_record(good)[1], R.Path(good), 'ibm_x', index_lines()))
+        lambda: R.load_sent_circuits(0, R.stage_ids(0), R.export_record(good)[1], R.Path(good), 'ibm_x', index_lines(),
+                                     R.CANDIDATES))
+    # the lines to send must be distinct lines of the folder; there is no default list of labels
+    for bad in ([], ['A', 'A'], ['A', 'G']):
+        assert 'are not distinct lines of this folder' in sent_check(good, labels=bad), bad
+    try:
+        R.load_sent_circuits(0, R.stage_ids(0), R.export_record(good)[1], R.Path(good), 'fake_marrakesh', index_lines())
+        raise AssertionError('load_sent_circuits ran without the lines to send')
+    except TypeError:
+        pass
+    assert not hasattr(R, 'LAYOUTS')
 
 
 # ------------------------------------------------------------------------------------------------
@@ -1194,7 +1307,7 @@ def test_f_device_flow():
     run_stage(wd, svc, 2)
     runs = CTX['runs'][n0:]
     assert [r['stage'] for r in runs] == [0, 1, 2], 'one job per stage'
-    for r, n, shots in zip(runs, (32, 202, 88), (1000, 2000, 2000)):
+    for r, n, shots in zip(runs, (96, 202, 88), (1000, 2000, 2000)):
         assert len(r['pubs']) == n and all(p[1] is None and p[2] == shots for p in r['pubs'])
         o = r['sampler'].options
         assert (o.twirling.enable_gates, o.twirling.enable_measure, o.dynamical_decoupling.enable,
@@ -1210,14 +1323,43 @@ def test_f_device_flow():
             assert key in rec, (k, key)
         # SPEC 12.3: package-relative paths in the record
         assert rec['export']['folder'] == 'isa/fake_marrakesh' and rec['preregistration']['parameters_file'] == \
-            'preregistration/parameters_su3_round1.json', (rec['export'], rec['preregistration'])
+            'preregistration/parameters_su3_round2.json', (rec['export'], rec['preregistration'])
         assert rec['preregistration']['status'] == 'ADOPTED' and rec['preregistration']['problems'] == []
         assert rec['export']['index_sha256'] == R.export_record(os.path.join(PKG, 'isa', 'fake_marrakesh'))[1]['stages'][str(k)]['index_sha256']
         assert rec['usage'] == 7.5 and rec['plan']['plan'] == 'open' and rec['local'] is False
         assert rec['code_sha256']['run_su3.py'] == R.sha256_file(os.path.join(PKG, 'code', 'run_su3.py'))
         assert 'instance' not in rec and CRN not in json.dumps(rec['metrics']) and R.MASK in json.dumps(rec['metrics'])
-        assert all(len(p) == 3 and p[1] in 'AB' for p in rec['pubs'])
+        # round 2 (R5, R8, BC4): Stage 0 on the six candidates, Stages 1 and 2 on the recorded selection (A, B here)
+        assert all(len(p) == 3 for p in rec['pubs']) and R.pub_labels(rec) == (list('ABCDEF') if k == 0 else ['A', 'B'])
+        assert rec['lines'] == index_lines()                          # the job's 'lines' stays the whole pinned pool
+        assert sorted(rec['calibration_at_submission']['lines']) == (list('ABCDEF') if k == 0 else ['A', 'B'])
+        assert len(rec['calibration_at_submission']['qubits']) == (18 if k == 0 else 6)
+        assert (rec['whole_round_estimate'] is not None) == (k == 0)
     assert s['validation']['verdict'] == 'PASS' and s['validation']['deviations'] == []
+    v = s['validation']
+    assert v['selected_lines'] == ['A', 'B'] and v['n_passed'] == 6 and v['n_candidates'] == 6 and v['data_set_ok']
+    assert v['consequences'] == dict(stage1_variant='look', stage2_looked_arms='kept', gate_randomisation='on',
+                                     selected_lines=['A', 'B'])
+    assert [x['label'] for x in v['candidates']] == list('ABCDEF') and all(x['passes'] for x in v['candidates'])
+    assert s['job_stage0']['whole_round_estimate']['checked'] is True
+    assert abs(s['job_stage0']['whole_round_estimate']['with_margin_s'] - 368.1) < 1e-6
+    d0 = json.load(open(os.path.join(wd, 'stage0', 'counts.json')))
+    assert list(d0['layouts']) == list('ABCDEF') and all(d0['layouts'][lab]['physical_qubits'] == index_lines()[lab]
+                                                         for lab in 'ABCDEF')
+    r0 = json.load(open(os.path.join(wd, 'stage0', 'result.json')))
+    assert r0['round'] == 2 and r0['selected_lines'] == ['A', 'B'] and r0['params']['shots_sent_per_circuit'] == 1000
+    assert [c['label'] for c in r0['params']['candidates']] == list('ABCDEF')
+    # R16: the head of every result text: round 2's title, round 1's result, the lines the job ran on, the label
+    for k in R.STAGES:
+        head = open(os.path.join(wd, 'stage%d' % k, 'result.txt')).read().split('\n')
+        assert head[0] == 'SU(3) one-plaquette device test, round 2 -- Stage %d' % k, head[:3]
+        assert head[1] == 'round 1: Stage 0 FAIL (as pre-registered), job dcemp4torb1c738u539g, 2026-12-12; Stages 1 ' \
+                          'and 2 not sent', head[:3]
+        labs = 'ABCDEF' if k == 0 else 'AB'
+        assert ('lines %s (' % '  '.join('%s %s' % (lab, index_lines()[lab]) for lab in labs)) in head[3], head[3]
+        assert head[4] == 'VERDICT: PASS (as pre-registered), round 2, a new attempt after round 1\'s Stage 0 FAIL (job ' \
+                          'dcemp4torb1c738u539g, 12 December 2026)', head[4]
+        assert ('\n\nSU(3) one-plaquette device test, round 2 -- Stage %d analysis' % k) in '\n'.join(head)
     # SPEC 13.4: a clean account: the look at the whole job list was read and shows nothing unrecorded
     assert s['ledger']['read'] is True and s['ledger']['unrecorded'] == [], s['ledger']
     assert s['job_stage0']['export']['lines_chosen_by'] == 'ranking'                  # SPEC 13.3, from the index
@@ -1233,12 +1375,12 @@ def test_f_device_flow():
     assert joint['stage'] == 'both' and json.load(open(os.path.join(wd, 'stage2', 'result.json')))['z3_joint_comparison'] == joint
     for k in (1, 2):
         res = json.load(open(os.path.join(wd, 'stage%d' % k, 'result.json')))
-        assert res['verdict'] == 'PASS' and res['verdict_label'] == 'PASS (as pre-registered)', res['verdict_label']
+        assert res['verdict'] == 'PASS' and res['verdict_label'] == ('PASS (as pre-registered)' + R2), res['verdict_label']
         assert res['runner']['deviations'] == []
         txt = open(os.path.join(wd, 'stage%d' % k, 'result.txt')).read()
-        assert 'VERDICT: PASS (as pre-registered)' in txt
+        assert ('VERDICT: PASS (as pre-registered)' + R2) in txt
         data = json.load(open(os.path.join(wd, 'stage%d' % k, 'counts.json')))
-        assert data['format'] == 'su3-counts-1' and set(data['layouts']) == {'A', 'B'}
+        assert data['format'] == 'su3-counts-1' and list(data['layouts']) == ['A', 'B']
     with stubs(svc=svc, wd=wd):
         refused_with(lambda: R.submit_stage(1, wd), 'already records a Stage 1 job')
         refused_with(lambda: R.fetch(1, wd), 'were fetched already')
@@ -1257,12 +1399,12 @@ def test_f_device_flow():
         changed = glob.glob(os.path.join(wd, 'stage1', 'result.changed-*.json'))
         assert len(changed) == 1 and os.path.exists(changed[0][:-5] + '.txt'), changed
         res = json.load(open(changed[0]))
-        assert res['verdict_label'] == 'PASS (NOT as pre-registered)' and res['runner']['final'] is False
+        assert res['verdict_label'] == ('PASS (NOT as pre-registered)' + R2) and res['runner']['final'] is False
         assert any('code changed since the submission: su3models.py' in d for d in res['runner']['deviations'])
         assert {'kind': 'code_changed', 'text': 'code changed since the submission: su3models.py'} in \
             res['runner']['deviation_records']
         assert open(os.path.join(wd, 'stage1', 'result.json'), 'rb').read() == first
-        assert 'VERDICT: PASS (as pre-registered)' in open(os.path.join(wd, 'stage1', 'result.txt')).read()
+        assert ('VERDICT: PASS (as pre-registered)' + R2) in open(os.path.join(wd, 'stage1', 'result.txt')).read()
         # Stage 2 the same, and the joint Z3 comparison of the run before stays (a mark shows any rewrite)
         zp = os.path.join(wd, 'z3_joint_comparison.json')
         open(zp, 'w').write('{"mark": "written by the run before"}\n')
@@ -1279,6 +1421,12 @@ def test_f_device_flow():
     R.save_session(wd, s)
     with stubs(svc=svc, wd=wd):
         assert refusal(main_('analyze-stage2', '--workdir', wd)) is None
+    # attack round 1, A9: Stage 2's final result stands, so this run writes nothing and says so (it shows the deviation)
+    assert 'NOTHING WAS WRITTEN' in LAST_OUT[0] and '  deviation: lines chosen by hand, not by the ranking' in \
+        LAST_OUT[0], LAST_OUT[0]
+    os.remove(os.path.join(wd, 'stage2', 'result.json'))         # a missing result.json is written again
+    with stubs(svc=svc, wd=wd):
+        assert refusal(main_('analyze-stage2', '--workdir', wd)) is None
     res = json.load(open(os.path.join(wd, 'stage2', 'result.json')))
     assert 'NOT as pre-registered' in res['verdict_label'] and 'lines chosen by hand, not by the ranking' in res['runner']['deviations']
     # changed counts are refused
@@ -1287,20 +1435,60 @@ def test_f_device_flow():
     refused_with(main_('analyze-stage2', '--workdir', wd), 'differs from the counts fetched')
 
 
+class ShortOne(StubJob):
+    """A result in which one pub (circuit cid on line lab) came back with one run fewer than sent."""
+    target = ('s0_walk_0', 'E')
+
+    def result(self):
+        return results(ideal_pub(cid, self.stage, self.shots - (1 if (cid, lab) == self.target else 0))
+                       for cid, lab, _h in self.meta)
+
+
 def test_f_fetch_checks():
-    wd = device_wd()
+    """R10 (round 2): a Stage 0 result that fetch refuses (a pub missing, a circuit with fewer runs than sent) leaves Stage
+    0 NO VERDICT for all candidates: recorded, never fetched again, never validated, Stage 0 not sent again, Stage 1
+    locked, status says so (changed from round 1's test, where fetch could be run again on the same job: R10 makes the
+    refusal final, so each case has its own folder).  A job ended without results frees the stage; more runs than sent
+    are used."""
     svc = Svc()
-    with stubs(svc=svc, wd=wd):
-        assert refusal(lambda: R.submit_stage(0, wd)) is None
-    jid = R._job(R.load_session(wd), 0)['id']
-    good = svc.made[jid]
-    short = StubJob(jid, good.meta[:-1], 0, 1000)
-    svc.made[jid] = short
-    with stubs(svc=svc, wd=wd):
-        refused_with(lambda: R.fetch(0, wd), 'returned 31 results')
-    svc.made[jid] = StubJob(jid, good.meta, 0, 999)
-    with stubs(svc=svc, wd=wd):
-        refused_with(lambda: R.fetch(0, wd), 'returned 999 shots')
+
+    def sent_folder():
+        wd = device_wd()
+        with stubs(svc=svc, wd=wd):
+            assert refusal(lambda: R.submit_stage(0, wd)) is None
+        jid = R._job(R.load_session(wd), 0)['id']
+        return wd, jid, svc.made[jid]
+    for case in ('missing', 'short'):
+        wd, jid, good = sent_folder()
+        if case == 'missing':
+            svc.made[jid] = StubJob(jid, good.meta[:-1], 0, 1000)
+            want = 'returned 95 results'
+        else:
+            svc.made[jid] = ShortOne(jid, good.meta, 0, 1000)
+            want = 's0_walk_0__E returned 999 shots, the job sent 1000'
+        with stubs(svc=svc, wd=wd):
+            msg = refused_with(lambda: R.fetch(0, wd), want)
+        assert 'Stage 0 reads NO VERDICT for all 6 candidate lines (R10)' in msg and 'Stage 0 is not sent again' in msg
+        assert 'look-again' in msg, msg
+        rec = R._job(R.load_session(wd), 0)
+        assert want in rec['counts_refused'][0]['why'] and not rec.get('counts_sha256') and rec['raw_result_sha256']
+        assert not os.path.exists(os.path.join(wd, 'stage0', 'counts.json'))
+        svc.made[jid] = good                     # even a whole result now: the refusal stands
+        with stubs(svc=svc, wd=wd):
+            refused_with(lambda: R.fetch(0, wd), 'was refused at the fetch of')
+            refused_with(lambda: R.submit_stage(0, wd), 'already records a Stage 0 job')
+            for argv in (('validate',), ('analyze-stage0',)):
+                m = refused_with(main_(*argv, '--workdir', wd), 'NO VERDICT for all 6 candidate lines (R10)')
+                assert 'fetch refused the result of job %s' % jid in m, m
+            # attack round 1, A12: the refusal says that round 2 ended at Stage 0
+            refused_with(lambda: R.submit_stage(1, wd), 'Stage 0 of round 2 reads NO VERDICT (fetch refused the result')
+            assert refusal(main_('status', '--workdir', wd)) is None
+        assert 'Stage 0: job %s sent' % jid in LAST_OUT[0] and 'fetch refused the result: NO VERDICT for all ' \
+            'candidates, round 2 ends (R10)' in LAST_OUT[0], LAST_OUT[0]
+        assert LAST_OUT[0].splitlines()[0].startswith('round 1: Stage 0 FAIL (as pre-registered)')
+        s = R.load_session(wd)
+        assert not s.get('validation') and len(s['job_stage0']['counts_refused']) == 1
+    wd, jid, good = sent_folder()
 
     class Failed(StubJob):
         def result(self):
@@ -1316,6 +1504,11 @@ def test_f_fetch_checks():
     assert not R._job(s, 0) and s['ended_stage0'][0]['id'] == jid
     assert CRN not in json.dumps(s['ended_stage0'][0].get('error', '')) and R.MASK in s['ended_stage0'][0]['error']
     assert not os.path.exists(os.path.join(wd, 'stage0', 'counts.json')) and CRN not in msg
+    # R10: a job ended without results may be sent again in the same folder, on the same six candidates
+    with stubs(svc=svc, wd=wd):
+        assert refusal(lambda: R.submit_stage(0, wd)) is None
+    again = R._job(R.load_session(wd), 0)
+    assert again['id'] != jid and R.pub_labels(again) == list('ABCDEF') and len(again['pubs']) == 96
     # more shots than sent (the sampler rounding up to whole randomisations: 1000 -> 1024) are accepted and recorded
     wd2 = device_wd()
     with stubs(svc=svc, wd=wd2):
@@ -1327,7 +1520,10 @@ def test_f_fetch_checks():
     data = json.load(open(os.path.join(wd2, 'stage0', 'counts.json')))
     assert data['returned_shots']['min'] == data['returned_shots']['max'] == 1024
     assert data['returned_shots']['sent_per_pub'] == 1000
-    assert all(sum(v.values()) == 1024 for v in data['layouts']['A']['counts'].values())
+    assert all(sum(v.values()) == 1024 for lab in 'ABCDEF' for v in data['layouts'][lab]['counts'].values())
+    with stubs(svc=svc, wd=wd2):
+        assert refusal(main_('validate', '--workdir', wd2)) is None     # more runs than sent are used (R6, R10)
+    assert R.load_session(wd2)['validation']['selected_lines'] == ['A', 'B']
 
 
 def test_g_masking_and_save_account():
@@ -1433,8 +1629,13 @@ def test_h_options():
     with stubs(svc=svc, wd=wd):
         assert refusal(main_('validate', '--workdir', wd)) is None
     v = R.load_session(wd)['validation']
+    # round 2 (the owner's answer O2, R6, R9): the check of a line is round 1's Stage 0 rule on that line alone, which
+    # the poor looks and the failing known-answer circuits do not fail, so every candidate passes, A and B are used, and
+    # round 1's three consequences, computed on A and B, follow them (the review's older plan, "such a line is not used",
+    # was the strict variant the owner did not choose)
     assert v['verdict'] == 'PASS' and v['consequences'] == dict(stage1_variant='recorded', stage2_looked_arms='dropped',
-                                                                gate_randomisation='off'), v
+                                                                gate_randomisation='off', selected_lines=['A', 'B']), v
+    assert v['n_passed'] == 6 and v['selected_lines'] == ['A', 'B']
     n0 = len(CTX['runs'])
     run_stage(wd, svc, 1)
     run_stage(wd, svc, 2)
@@ -1515,7 +1716,7 @@ def test_i_lock_bypass_by_reanalysis():
     assert json.load(open(os.path.join(wd, 'stage0', 'result.json')))['verdict'] == 'FAIL'
     assert len(glob.glob(os.path.join(wd, 'stage0', 'result.changed-*.json'))) == 2
     with stubs(svc=svc, wd=wd):
-        refused_with(lambda: R.submit_stage(1, wd), 'locked until Stage 0 is validated with a PASS')
+        refused_with(lambda: R.submit_stage(1, wd), 'Stage 0 of round 2 read FAIL')     # attack round 1, A12
     # Stage 1: the reviewer's sequence (FAIL, edited re-analysis, revert) no longer unlocks Stage 2
     wd = device_wd()
     submit_fetch(wd, svc, 0)
@@ -1533,7 +1734,7 @@ def test_i_lock_bypass_by_reanalysis():
     assert R.load_session(wd)['analysis_stage1'] == a1
     assert open(os.path.join(wd, 'stage1', 'result.json'), 'rb').read() == first
     ch = json.load(open(glob.glob(os.path.join(wd, 'stage1', 'result.changed-*.json'))[0]))
-    assert ch['verdict_label'] == 'PASS (NOT as pre-registered)' and ch['runner']['final'] is False
+    assert ch['verdict_label'] == ('PASS (NOT as pre-registered)' + R2) and ch['runner']['final'] is False
     # SPEC 18: the final record still reads FAIL; under the setting of SPEC amendment 6 it keeps Stage 2 locked; under
     # the package's setting a final FAIL opens Stage 2 (the whole path: test_zzz_stage2_after_a_stage1_fail)
     assert R.load_session(wd)['analysis_stage1'] == a1
@@ -1608,7 +1809,7 @@ def test_i_carried_deviations_and_found_job():
     run_stage(wd, svc, 1)
     res1 = json.load(open(os.path.join(wd, 'stage1', 'result.json')))
     carried = 'the Stage 0 validation that unlocked this stage was NOT as pre-registered: ' + hand
-    assert res1['runner']['deviations'] == [carried] and res1['verdict_label'] == 'PASS (NOT as pre-registered)'
+    assert res1['runner']['deviations'] == [carried] and res1['verdict_label'] == ('PASS (NOT as pre-registered)' + R2)
     assert res1['runner']['deviation_records'] == [{'kind': 'unlocked_by', 'text': carried}]
     a1 = R.load_session(wd)['analysis_stage1']
     assert a1['final'] is True and a1['deviations'] == [carried]
@@ -1648,12 +1849,19 @@ def test_j_other_folders():
     run_stage(y, svc, 1)
     res = json.load(open(os.path.join(y, 'stage1', 'result.json')))
     note1 = 'not the first attempt of Stage 1: 1 earlier under hardware_run/ (%s)' % folder_name(x)
-    assert res['verdict_label'] == 'PASS (NOT as pre-registered)' and note1 in res['runner']['deviations']
+    assert res['verdict_label'] == ('PASS (NOT as pre-registered)' + R2) and note1 in res['runner']['deviations']
     assert {'kind': 'not_first_attempt', 'text': note1} in res['runner']['deviation_records']
     # a folder that is not counted at submission (deleted since) still counts from the record at analysis
     s = R.load_session(y)
     s['job_stage1']['earlier_attempts'] = ['gone-since']
     R.save_session(y, s)
+    note2 = 'not the first attempt of Stage 1: 2 earlier under hardware_run/ (%s)' % ', '.join(
+        sorted(['gone-since', folder_name(x)]))
+    with stubs(svc=svc, wd=y):
+        assert refusal(main_('analyze-stage1', '--workdir', y)) is None
+    # attack round 1, A9: the final record stands, so this run writes nothing and says so; it shows the deviation
+    assert 'NOTHING WAS WRITTEN' in LAST_OUT[0] and '  deviation: ' + note2 in LAST_OUT[0], LAST_OUT[0]
+    os.remove(os.path.join(y, 'stage1', 'result.json'))          # a missing result.json is written again
     with stubs(svc=svc, wd=y):
         assert refusal(main_('analyze-stage1', '--workdir', y)) is None
     res = json.load(open(os.path.join(y, 'stage1', 'result.json')))
@@ -1672,12 +1880,16 @@ def test_j_other_folders():
     R.save_session(os.path.join(hw, 'pending'), dict(base, job_stage1_pending=dict(started_utc='2000-01-01T00:00:00Z')))
     R.save_session(os.path.join(hw, 'deep', 'er'), dict(base, job_stage1=dict(id='d', sent_utc='2000-01-01T00:00:00Z')))
     ref = '2098-01-01T00:00:00Z'                 # after every job of this run, before the folder 'later'
+    # check round 2, R1 (this case pinned the opposite before): the session that says it is a rehearsal (local) lies
+    # under hardware_run/, where the runner never writes one, so it is judged by the rule of a device session and counts
     got = R.earlier_attempts(1, y, ref)
-    assert got == sorted(['deep/er', folder_name(x), 'no-time', 'pending', 'unreadable']), got
+    assert got == sorted(['deep/er', folder_name(x), 'no-time', 'pending', 'rehearsal-like', 'unreadable']), got
     assert 'later' in R.earlier_attempts(1, y, None) and 'later' in R.earlier_attempts(1, y, '2099-01-01T00:00:00Z')
     got = R.earlier_attempts(1, x, ref)
-    assert got == sorted(['deep/er', folder_name(y), 'no-time', 'pending', 'unreadable']), got
-    assert R.earlier_attempts(1, x, '2000-01-01T00:00:00Z') == sorted(['deep/er', 'no-time', 'pending', 'unreadable'])
+    assert got == sorted(['deep/er', folder_name(y), 'no-time', 'pending', 'rehearsal-like', 'unreadable']), got
+    assert R.earlier_attempts(1, x, '2000-01-01T00:00:00Z') == sorted(['deep/er', 'no-time', 'pending', 'rehearsal-like',
+                                                                       'unreadable'])
+    assert 'ended-only' not in R.earlier_attempts(1, y, None)
     # the session contents of other folders are never printed: only names reach the console
     with stubs(svc=svc, wd=y):
         refusal(main_('analyze-stage1', '--workdir', y))
@@ -1745,7 +1957,7 @@ def test_k_ended_job_frees_the_stage():
     rec = R._job(R.load_session(wd), 0)
     assert rec['options']['kind'] == 'fallback' and rec['ended_before'][0]['id'] == jid
     res = json.load(open(os.path.join(wd, 'stage0', 'result.json')))
-    assert res['runner']['deviations'] == [] and res['verdict_label'] == 'PASS (as pre-registered)'
+    assert res['runner']['deviations'] == [] and res['verdict_label'] == ('PASS (as pre-registered)' + R2)
     assert any('ended without results: job %s' % jid in i for i in res['runner']['information'])
     txt = open(os.path.join(wd, 'stage0', 'result.txt')).read()
     assert 'information (not deviations):' in txt and jid in txt
@@ -2118,7 +2330,7 @@ def test_n_interpreter_and_pycache():
             assert 'Python was not started with -I and -B' in LAST_OUT[0], LAST_OUT[0]
             # the check comes first: before the pre-registration gate of a submission, and before lines and export-isa
             # look at the folder (each of which would refuse for its own reason here)
-            with edited('preregistration/PREREGISTRATION_su3_round1.md', prereg_text('Status: DRAFT').encode(),
+            with edited('preregistration/PREREGISTRATION_su3_round2.md', prereg_text('Status: DRAFT').encode(),
                         commit=True):
                 with stubs(svc=None, wd=wd):
                     refused_with(lambda: R.submit_stage(0, wd), 'Python was not started with -I and -B')
@@ -2179,8 +2391,8 @@ def test_n_symlinks():
         os.symlink('prereg_real', pre)
         commit_all('linked folder')
         pr = gate()
-        assert any('PREREGISTRATION_su3_round1.md is or lies below a symbolic link (preregistration)' in p for p in pr), pr
-        assert any('parameters_su3_round1.json is or lies below a symbolic link (preregistration)' in p for p in pr), pr
+        assert any('PREREGISTRATION_su3_round2.md is or lies below a symbolic link (preregistration)' in p for p in pr), pr
+        assert any('parameters_su3_round2.json is or lies below a symbolic link (preregistration)' in p for p in pr), pr
     finally:
         if os.path.islink(pre):
             os.remove(pre)
@@ -2189,7 +2401,7 @@ def test_n_symlinks():
         git(PKG, 'reset', '-q', '--hard', head)
     assert gate() == []
     # the files themselves links (to committed copies beside them)
-    for f, name in ((R.prereg_path(), 'PREREGISTRATION_su3_round1.md'), (R.params_path(), 'parameters_su3_round1.json')):
+    for f, name in ((R.prereg_path(), 'PREREGISTRATION_su3_round2.md'), (R.params_path(), 'parameters_su3_round2.json')):
         f = str(f)
         copy = f + '.copy'
         try:
@@ -2231,7 +2443,9 @@ def test_n_lines_backend_plan_usage_calibration():
     assert doc['plan'] == {'plan': 'open', 'pricing_type': 'free'} and doc['usage']['remaining_s'] == 480
     assert doc['usage']['limit_s'] == 600 and doc['usage']['consumed_s'] == 120
     assert doc['calibration']['format'] == DC.SNAPSHOT_FORMAT and doc['calibration_error'] is None
-    assert doc['calibration']['lines'] == doc['lines'] == index_lines() and len(doc['predicted_agreement']['rows']) == 4
+    # round 2: the calibration of the six candidate lines, the agreement of their twelve model qubits
+    assert doc['calibration']['lines'] == doc['lines'] == index_lines() and len(doc['predicted_agreement']['rows']) == 12
+    assert sorted(doc['lines']) == list('ABCDEF') and len(doc['calibration']['qubits']) == 18
     s = R.load_session(wd)
     assert s['plan_at_lines']['plan'] == 'open' and s['usage_at_lines']['remaining_s'] == 480
     assert CRN not in json.dumps(doc) and 'instance_id' not in json.dumps(doc)
@@ -2241,7 +2455,8 @@ def test_n_lines_backend_plan_usage_calibration():
 
     def worse(backend, lines):
         snap = real(backend, lines)
-        snap['qubits'][str(lines[0][1])]['prob_meas0_prep1'] = 0.04
+        first = lines['A'] if isinstance(lines, dict) else lines[0]
+        snap['qubits'][str(first[1])]['prob_meas0_prep1'] = 0.04
         return snap
     DC.snapshot_from_backend = worse
     wd2 = device_wd(dict(instance=CRN))
@@ -2278,18 +2493,30 @@ def test_n_lines_backend_plan_usage_calibration():
 def test_n_time_left_and_stage0_usage():
     fresh_hw()
     n0 = len(CTX['runs'])
-    # Stage 0: 13.2 s, x1.5 = 19.8 s.  Below that, refused before the screen; nothing sent, no marker
+    # Stage 0 on six lines: 35.6 s, x1.5 = 53.4 s.  Below that, refused before the screen; nothing sent, no marker
     msg = submit_refused(Svc(usage=dict(usage_limit_seconds=600, usage_consumed_seconds=590, usage_remaining_seconds=10)),
                          'is below 1.5 x the estimate of this job')
-    assert '10.0 s as the service reports it' in msg and '19.8 s' in msg and 'type yes' not in LAST_OUT[0], msg
-    submit_refused(Svc(usage=dict(usage_remaining_seconds=19.7)), 'is below 1.5 x the estimate')
+    assert '10.0 s as the service reports it' in msg and '53.4 s' in msg and 'type yes' not in LAST_OUT[0], msg
+    submit_refused(Svc(usage=dict(usage_remaining_seconds=53.3)), 'is below 1.5 x the estimate of this job')
+    # R13: the time left must also cover 1.5 x the whole round (35.6 + 146.2 + 63.6 = 245.4 s; x1.5 = 368.1 s), on
+    # both sides of the limit: enough for Stage 0 alone is not enough
+    for left in (53.5, 200.0, 368.0):     # (53.4 itself reads below 1.5 x 35.6 in floating point: refused above)
+        msg = submit_refused(Svc(usage=dict(usage_remaining_seconds=left)), 'is below 1.5 x the estimate of the whole '
+                             'round (R13: Stage 0 on the 6 candidate lines 35.6 s + Stage 1 in its recorded form on two '
+                             'lines 146.2 s + Stage 2 on two lines 63.6 s = 245.4 s; x1.5 = 368.1 s)')
+        assert '%.1f s as the service reports it' % left in msg and 'type yes' not in LAST_OUT[0], msg
     assert len(CTX['runs']) == n0
-    # exactly enough: shown on the screen, and the prompt follows
-    wd = device_wd()
-    with stubs(svc=Svc(usage=dict(usage_remaining_seconds=19.8)), wd=wd, typed='no'):
-        assert refusal(lambda: R.submit_stage(0, wd)) == 'not submitted (nothing was sent)'
-    assert '  time left 19.8 s left on the instance, as the service reports it' in LAST_OUT[0], LAST_OUT[0]
-    # cannot be read: a note before yes, and the submission goes ahead
+    # exactly enough (and just above): shown on the screen, and the prompt follows
+    for left in (368.1, 368.2):
+        wd = device_wd()
+        with stubs(svc=Svc(usage=dict(usage_remaining_seconds=left)), wd=wd, typed='no'):
+            assert refusal(lambda: R.submit_stage(0, wd)) == 'not submitted (nothing was sent)'
+        assert '  time left %.1f s left on the instance, as the service reports it' % left in LAST_OUT[0], LAST_OUT[0]
+        assert '= 245.4 s; x1.5 = 368.1 s; the time left covers it' in LAST_OUT[0], LAST_OUT[0]
+    # later stages keep their own check (1.5 x their own estimate): the whole round's figure is Stage 0's alone
+    assert R.whole_round_problem(dict(read=True, remaining_s=368.0)) and not R.whole_round_problem(
+        dict(read=True, remaining_s=368.2)) and not R.whole_round_problem(dict(read=False, remaining_s=None))
+    # cannot be read: a note before yes, and the submission goes ahead (round 1's rule; R13: the screen says so)
     for svc in (Svc(usage_error=RuntimeError('usage endpoint down')), Svc(usage={'usage_consumed_seconds': 5}),
                 Svc(usage={'usage_remaining_seconds': 'lots'})):
         wd = device_wd()
@@ -2298,8 +2525,11 @@ def test_n_time_left_and_stage0_usage():
         shown = LAST_OUT[0]
         note = 'NOTE      the time left on the instance cannot be read'
         assert note in shown and shown.index(note) < shown.index('type yes'), shown
+        assert 'without the check of the whole round (R13)' in shown and 'x1.5 = 368.1 s; the time left cannot be ' \
+            'read, so this is not checked; the submission goes ahead (as in round 1)' in shown, shown
         rec = R._job(R.load_session(wd), 0)
         assert rec['usage_before']['read'] is False and rec['usage_before']['error']
+        assert rec['whole_round_estimate']['checked'] is False
     assert CRN not in json.dumps(rec['usage_before'])
     # Stage 0's recorded usage beside its estimate on the Stage 1 and Stage 2 screens
     fresh_hw()
@@ -2316,14 +2546,16 @@ def test_n_time_left_and_stage0_usage():
         with stubs(svc=svc, wd=wd, typed='no'):
             assert refusal(lambda: R.submit_stage(k, wd)) == 'not submitted (nothing was sent)'
         return LAST_OUT[0]
-    out = screen(1, 25.0)
-    assert 'Stage 0 usage: estimate 13.2 s, recorded usage 25.0 s (1.89 x the estimate)' in out, out
+    out = screen(1, 60.0)
+    assert 'Stage 0 usage: estimate 35.6 s, recorded usage 60.0 s (1.69 x the estimate)' in out, out
+    assert 'the whole round (R13)' not in out             # a later stage keeps its own check alone
     assert 'WARNING: Stage 0 used more than 1.5 times its estimate' in out and out.index('WARNING') < out.index('type yes')
     # the other readings, line by line (each Stage 1 screen loads 202 circuits, so they are checked without one)
     s = R.load_session(wd)
     for usage0, want, warn in (
-            (7.5, 'Stage 0 usage: estimate 13.2 s, recorded usage 7.5 s (0.57 x the estimate)', False),
-            (19.7, 'recorded usage 19.7 s (1.49 x the estimate)', False),
+            (7.5, 'Stage 0 usage: estimate 35.6 s, recorded usage 7.5 s (0.21 x the estimate)', False),
+            (53.0, 'recorded usage 53.0 s (1.49 x the estimate)', False),
+            (53.5, 'recorded usage 53.5 s (1.50 x the estimate)', True),
             (0, 'recorded usage 0 s (the service may not have finished counting; run: bash su3.sh usage --stage 0)',
              False),
             ('unavailable: RuntimeError', 'recorded usage unavailable: RuntimeError (run: bash su3.sh usage --stage 0)',
@@ -2337,7 +2569,7 @@ def test_n_time_left_and_stage0_usage():
     R.save_session(wd, s)
     run_stage(wd, svc, 1)
     out = screen(2)
-    assert 'Stage 0 usage: estimate 13.2 s, recorded usage 7.5 s' in out
+    assert 'Stage 0 usage: estimate 35.6 s, recorded usage 7.5 s' in out
     fresh_hw()
 
 
@@ -2351,7 +2583,7 @@ def test_n_preflight():
     shown = LAST_OUT[0]
     assert ("pre-flight the library's checks passed (validate_classical_registers, validate_no_dd_with_dynamic_circuits, "
             "validate_rzz_pubs, validate_isa_circuits, check_faulty, RuntimeEncoder (the request body as bytes)); the "
-            "request body is 0.02 MB") in shown, shown
+            "request body is 0.05 MB") in shown, shown              # round 2: 96 pubs (six candidate lines)
     assert shown.index('pre-flight') < shown.index('type yes')
     n0 = len(CTX['runs'])
     # each check failing: refused, naming the check, with nothing sent and no marker
@@ -2419,32 +2651,46 @@ def test_n_preflight():
 
 
 def test_n_raw_result_and_usage():
+    """SPEC 11.7: the raw result on disk before any check, a second fetch, usage --stage.  (Round 2, R10: a Stage 0
+    result that fetch refuses is final, NO VERDICT, test_f_fetch_checks; attack round 1, A3: at every stage.  The second
+    fetch of a result is therefore shown after a fetch interrupted once the raw result was on disk.)"""
     from qiskit_ibm_runtime import RuntimeDecoder
     fresh_hw()
     svc = Svc()
     wd = device_wd()
-    fetch = main_('fetch', '--stage', '0', '--workdir', wd)
-    usage = main_('usage', '--stage', '0', '--workdir', wd)
+    run_stage(wd, svc, 0)
+    fetch = main_('fetch', '--stage', '1', '--workdir', wd)
+    usage = main_('usage', '--stage', '1', '--workdir', wd)
     with stubs(svc=svc, wd=wd):
-        assert refusal(lambda: R.submit_stage(0, wd)) is None
-        refused_with(usage, 'is not fetched yet: run bash su3.sh fetch --stage 0 --workdir %s first' % R.rel_path(wd))
-    jid = R._job(R.load_session(wd), 0)['id']
+        assert refusal(lambda: R.submit_stage(1, wd)) is None
+        refused_with(usage, 'is not fetched yet: run bash su3.sh fetch --stage 1 --workdir %s first' % R.rel_path(wd))
+    jid = R._job(R.load_session(wd), 1)['id']
     good = svc.made[jid]
-    svc.made[jid] = StubJob(jid, good.meta, 0, 999)            # fewer shots than sent: the conversion refuses
-    raw = os.path.join(wd, 'stage0', 'raw_result.json')
-    with stubs(svc=svc, wd=wd):
-        msg = refused_with(fetch, 'returned 999 shots')
-    assert 'The raw result is kept in stage0/raw_result.json' in msg and 'fetch may be run again' in msg, msg
-    rec = R._job(R.load_session(wd), 0)
-    first = rec['raw_result_sha256']
-    assert first == R.sha256_file(raw) and not rec.get('counts_sha256') and rec['raw_results_before'] == []
-    dec = json.loads(open(raw).read(), cls=RuntimeDecoder)
-    assert len(dec) == 32 and dec[0].data.fin.num_shots == 999
-    # the same result again: written again and said to be identical
-    with stubs(svc=svc, wd=wd):
-        refused_with(fetch, 'returned 999 shots')
-    assert 'identical to the raw result stored at an earlier fetch' in LAST_OUT[0], LAST_OUT[0]
-    assert not glob.glob(os.path.join(wd, 'stage0', 'raw_result.earlier-*'))
+    svc.made[jid] = StubJob(jid, good.meta, 1, 1999)           # another result than the full one below
+    raw = os.path.join(wd, 'stage1', 'raw_result.json')
+    # attack round 1, A3: a result that fetch refuses is final at every stage (test_attack1_a3_refused_fetch_in_stages_
+    # 1_and_2), so the second fetch of a result is shown after a fetch interrupted once the raw result was on disk
+    real = R.counts_from_result
+
+    def interrupted(*a, **kw):
+        raise KeyboardInterrupt
+    R.counts_from_result = interrupted
+    try:
+        with stubs(svc=svc, wd=wd):
+            msg = refused_with(fetch, 'interrupted')
+        rec = R._job(R.load_session(wd), 1)
+        first = rec['raw_result_sha256']
+        assert first == R.sha256_file(raw) and not rec.get('counts_sha256') and rec['raw_results_before'] == []
+        assert not rec.get('counts_refused')
+        dec = json.loads(open(raw).read(), cls=RuntimeDecoder)
+        assert len(dec) == 202 and dec[0].data.fin.num_shots == 1999
+        # the same result again: written again and said to be identical
+        with stubs(svc=svc, wd=wd):
+            refused_with(fetch, 'interrupted')
+        assert 'identical to the raw result stored at an earlier fetch' in LAST_OUT[0], LAST_OUT[0]
+    finally:
+        R.counts_from_result = real
+    assert not glob.glob(os.path.join(wd, 'stage1', 'raw_result.earlier-*'))
     # the full result: the earlier raw file is kept beside it, listed; nothing is reused silently
     good.u = 0                                                 # the service has not finished counting
     svc.made[jid] = good
@@ -2452,29 +2698,29 @@ def test_n_raw_result_and_usage():
         assert refusal(fetch) is None
     out = LAST_OUT[0]
     assert 'the raw result of an earlier fetch differs and is kept as raw_result.earlier-' in out, out
-    assert ('usage reads 0: the service may not have finished counting; later, run: bash su3.sh usage --stage 0 '
+    assert ('usage reads 0: the service may not have finished counting; later, run: bash su3.sh usage --stage 1 '
             '--workdir %s' % R.rel_path(wd)) in out, out
-    rec = R._job(R.load_session(wd), 0)
-    earlier = glob.glob(os.path.join(wd, 'stage0', 'raw_result.earlier-*.json'))
+    rec = R._job(R.load_session(wd), 1)
+    earlier = glob.glob(os.path.join(wd, 'stage1', 'raw_result.earlier-*.json'))
     assert len(earlier) == 1 and R.sha256_file(earlier[0]) == first
     assert [r['file'] for r in rec['raw_results_before']] == [os.path.basename(earlier[0])]
     assert rec['raw_results_before'][0]['sha256'] == first and rec['raw_result_sha256'] == R.sha256_file(raw) != first
     # RuntimeDecoder reads the stored raw result back to the same counts the runner stored
     dec = json.loads(open(raw).read(), cls=RuntimeDecoder)
-    again = json.loads(json.dumps(R.counts_from_result(0, rec, dec)))
-    stored = json.load(open(os.path.join(wd, 'stage0', 'counts.json')))
-    assert again['layouts'] == stored['layouts'] and stored['returned_shots']['min'] == 1000
+    again = json.loads(json.dumps(R.counts_from_result(1, rec, dec)))
+    stored = json.load(open(os.path.join(wd, 'stage1', 'counts.json')))
+    assert again['layouts'] == stored['layouts'] and stored['returned_shots']['min'] == 2000
     # usage --stage reads usage and metrics again and changes nothing else
-    before = R._job(R.load_session(wd), 0)
+    before = R._job(R.load_session(wd), 1)
     good.u = 12.5
     with stubs(svc=svc, wd=wd):
         assert refusal(usage) is None
     assert 'usage 12.5 s (it read 0 before)' in LAST_OUT[0], LAST_OUT[0]
-    after = R._job(R.load_session(wd), 0)
+    after = R._job(R.load_session(wd), 1)
     assert after['usage'] == 12.5 and R.UTC_RE.fullmatch(after['usage_read_utc'])
     keep = ('usage', 'metrics', 'usage_read_utc')
     assert {k: v for k, v in after.items() if k not in keep} == {k: v for k, v in before.items() if k not in keep}
-    jr = json.load(open(os.path.join(wd, 'stage0', 'job_record.json')))
+    jr = json.load(open(os.path.join(wd, 'stage1', 'job_record.json')))
     assert jr['usage'] == 12.5 and CRN not in json.dumps(jr) and R.MASK in json.dumps(jr['metrics'])
     with stubs(svc=svc, wd=wd):
         assert refusal(main_('status', '--workdir', wd)) is None
@@ -2483,8 +2729,8 @@ def test_n_raw_result_and_usage():
     del svc.made[jid]
     with stubs(svc=svc, wd=wd):
         refused_with(usage, 'NOT READ: the service returned no job')
-        refused_with(main_('usage', '--stage', '1', '--workdir', wd), 'records no Stage 1 job')
-    assert R._job(R.load_session(wd), 0)['usage'] == 12.5
+        refused_with(main_('usage', '--stage', '2', '--workdir', wd), 'records no Stage 2 job')
+    assert R._job(R.load_session(wd), 1)['usage'] == 12.5
     fresh_hw()
 
 
@@ -2617,7 +2863,9 @@ def test_n_evidence_pinned():
         for rel in ('rehearsal/passrates/study.json', 'rehearsal/passrates/tables.txt', 'rehearsal/z3/times_search.json',
                     'rehearsal/summary_faithful.txt', 'rehearsal/stage0_agreement_lines.json',
                     'checks/thrown_away_output.json', 'checks/thrown_away_output.txt',
-                    'checks/predictions_independent_output.json'):
+                    'checks/predictions_independent_output.json', 'rehearsal/checkstudy/study.json',
+                    'rehearsal/checkstudy/study.txt', 'rehearsal/faultpath/summary.json',
+                    'rehearsal/faultpath/summary.txt'):
             with edited(rel, b'{"evidence": "changed"}\n', commit=True):
                 pr = gate()
                 assert any('differs from what this code writes now (keys: evidence_sha256)' in p for p in pr), (rel, pr)
@@ -2656,19 +2904,19 @@ def test_n_evidence_pinned():
 # (o) the guards the first review found untested (runner-guards review, finding 12)
 # ------------------------------------------------------------------------------------------------
 def test_o_gate_details():
-    pre = 'preregistration/PREREGISTRATION_su3_round1.md'
+    pre = 'preregistration/PREREGISTRATION_su3_round2.md'
     psha = R.sha256_file(R.params_path())
     for data, text in (
             (prereg_text().replace('Device test.', 'Device test. <!-- a hidden note -->').encode(), 'HTML comment'),
-            (prereg_text(extra='the parameters (parameters_su3_round1.json): %s\n' % psha).encode(),
-             'another line names parameters_su3_round1.json with a hash in another form'),
-            (prereg_text(extra='parameters_su3_round1.json sha256: %s\n' % psha).encode(), 'found 2')):
+            (prereg_text(extra='the parameters (parameters_su3_round2.json): %s\n' % psha).encode(),
+             'another line names parameters_su3_round2.json with a hash in another form'),
+            (prereg_text(extra='parameters_su3_round2.json sha256: %s\n' % psha).encode(), 'found 2')):
         with edited(pre, data, commit=True):
             pr = gate()
             assert any(text in p for p in pr), (text, pr)
     # a parameter file that names no backend, committed and quoted: check-prereg is NOT READY (and a submission refused)
     b = R.params_bytes(R.build_params_doc(None))
-    with edited('preregistration/parameters_su3_round1.json', b), \
+    with edited('preregistration/parameters_su3_round2.json', b), \
             edited('preregistration/parameter_block.txt', R.parameter_block_text(R.build_params_doc(None)).encode()):
         open(R.prereg_path(), 'w').write(prereg_text(quote=R.sha256_bytes(b)))
         commit_all('no backend')
@@ -2676,7 +2924,7 @@ def test_o_gate_details():
         assert 'names no backend export' in LAST_OUT[0] and 'parameters %s' % R.sha256_bytes(b)[:12] in LAST_OUT[0]
         assert 'backend: none (draft)' in open(R.prereg_path()).read()
         assert [p for p in R.prereg_problems(None, os.path.join(PKG, 'hardware_run', 'gate'))[1]] == [
-            'parameters_su3_round1.json names no backend export: write it with bash su3.sh params --isa isa/<backend>']
+            'parameters_su3_round2.json names no backend export: write it with bash su3.sh params --isa isa/<backend>']
         submit_refused(Svc(), 'names no backend export')
     assert gate() == []
     assert refusal(main_('check-prereg', '--workdir', os.path.join(PKG, 'hardware_run', 'gate'))) is None
@@ -2732,9 +2980,9 @@ def test_o_deviation_texts():
     submit_fetch(wd, svc, 0)
     analyse = main_('analyze-stage0', '--workdir', wd)
     for rel, text in (('predictions/predictions_stage0.json', 'prediction files changed since the submission'),
-                      ('preregistration/PREREGISTRATION_su3_round1.md',
+                      ('preregistration/PREREGISTRATION_su3_round2.md',
                        'the pre-registration file changed since the submission'),
-                      ('preregistration/parameters_su3_round1.json',
+                      ('preregistration/parameters_su3_round2.json',
                        'the parameter file changed (or is missing) since the submission')):
         p = os.path.join(PKG, rel)
         orig = open(p, 'rb').read()
@@ -2758,6 +3006,9 @@ def test_o_deviation_texts():
         else:
             s['job_stage0'][field] = value
         R.save_session(wd, s)
+        # attack round 1, A9: analyze-stage0 writes result.json only where there is none (it records nothing)
+        if os.path.exists(os.path.join(wd, 'stage0', 'result.json')):
+            os.remove(os.path.join(wd, 'stage0', 'result.json'))
         try:
             with stubs(svc=svc, wd=wd):
                 assert refusal(analyse) is None
@@ -2767,7 +3018,11 @@ def test_o_deviation_texts():
             R.save_session(wd, s)
         res = json.load(open(os.path.join(wd, 'stage0', 'result.json')))
         assert any(d.startswith(text) for d in res['runner']['deviations']), (field, res['runner']['deviations'])
-        assert res['verdict_label'].endswith('(NOT as pre-registered)')
+        assert res['verdict_label'].endswith(('(NOT as pre-registered)' + R2))
+    with stubs(svc=svc, wd=wd):
+        assert refusal(analyse) is None                 # A9: nothing written, and it says so
+    assert 'NOTHING WAS WRITTEN: analyze-stage0 records nothing' in LAST_OUT[0], LAST_OUT[0]
+    os.remove(os.path.join(wd, 'stage0', 'result.json'))
     with stubs(svc=svc, wd=wd):
         assert refusal(analyse) is None
     assert json.load(open(os.path.join(wd, 'stage0', 'result.json')))['runner']['deviations'] == []
@@ -2935,7 +3190,7 @@ def test_p_shadowing_module_after_sending():
         # opens Stage 2 with its own label "FAIL (as pre-registered)" and nothing of the planted module carried
         with stage2_lock(True):
             refused_with(lambda: R.submit_stage(2, wd), 'require a Stage 1 PASS')
-    assert a1['label'] == 'FAIL (as pre-registered)' and a1['deviations'] == [], a1
+    assert a1['label'] == ('FAIL (as pre-registered)' + R2) and a1['deviations'] == [], a1
     assert R.lock_problems(2, R.load_session(wd), False) == [] and R.rederive_problems(2, R.load_session(wd), wd) == []
     fresh_hw()
 
@@ -2976,7 +3231,7 @@ def test_q_one_set_of_files():
         with stubs(svc=svc, wd=wd):
             msg = refused_with(lambda: R.submit_stage(1, wd), 'differ from those the first job of this folder')
         for text in ('the pre-registration', 'the parameter file', 'the code (su3manifest.py)', '(Stage 0, started',
-                     'so nothing was sent', 'git checkout %s -- ' % head[:12], 'preregistration/PREREGISTRATION_su3_round1.md',
+                     'so nothing was sent', 'git checkout %s -- ' % head[:12], 'preregistration/PREREGISTRATION_su3_round2.md',
                      'code/su3manifest.py', 'a new set of files means a new attempt in a new folder'):
             assert text in msg, (text, msg)
         assert not R._pending(R.load_session(wd), 1) and not R._job(R.load_session(wd), 1)
@@ -3282,9 +3537,12 @@ def test_t_lines_fixed_by_the_export():
         msg = refused_with(main_('lines', '--backend', 'fake_marrakesh', '--workdir', wd, '--line', '13,12,11',
                                  '--line', '34,35,19'), 'the lines are fixed by the pinned export')
         assert 'move that export folder away first' in msg
-        a, b = index_lines()['A'], index_lines()['B']
-        assert refusal(main_('lines', '--backend', 'fake_marrakesh', '--workdir', wd, '--line',
-                             ','.join(map(str, a)), '--line', ','.join(map(str, b)))) is None
+        # round 2: the export's six lines given by hand, in its order, are the pinned export (not a deviation); its
+        # first two alone are other lines
+        six = [x for lab in 'ABCDEF' for x in ('--line', ','.join(map(str, index_lines()[lab])))]
+        assert refusal(main_('lines', '--backend', 'fake_marrakesh', '--workdir', wd, *six)) is None
+        refused_with(main_('lines', '--backend', 'fake_marrakesh', '--workdir', wd, *six[:4]),
+                     'the lines are fixed by the pinned export')
     assert R.load_session(wd)['lines_chosen_by'] == 'pinned export (isa/fake_marrakesh), chosen by ranking'
     # a pinned line that the backend no longer couples is refused, with nothing recorded
     import su3isa as I
@@ -3305,8 +3563,15 @@ def test_t_lines_fixed_by_the_export():
     s['lines'] = {'A': [13, 12, 11], 'B': [34, 35, 19]}
     R.save_session(wd, s)
     refused_with(main_('check-prereg', '--workdir', wd), 'NOT READY')
-    assert ('this folder records lines A [13, 12, 11] B [34, 35, 19], and the pinned export (isa/fake_marrakesh) uses'
+    assert ('this folder records lines A [13, 12, 11]  B [34, 35, 19], and the pinned export (isa/fake_marrakesh) uses'
             in LAST_OUT[0]) and 'run bash su3.sh lines --backend fake_marrakesh in this folder' in LAST_OUT[0]
+    # round 2: a folder holding the export's first two lines only, or the six with two swapped, does not match either
+    for other in ({k: v for k, v in index_lines().items() if k in 'AB'},
+                  dict(index_lines(), C=index_lines()['D'], D=index_lines()['C'])):
+        s['lines'] = other
+        R.save_session(wd, s)
+        refused_with(main_('check-prereg', '--workdir', wd), 'NOT READY')
+        assert 'and the pinned export (isa/fake_marrakesh) uses A ' in LAST_OUT[0], LAST_OUT[0]
     # without an export the command ranks, and points to the export step
     isa = os.path.join(PKG, 'isa', 'fake_marrakesh')
     away = os.path.join(TMP_ROOT, 'isa_away')
@@ -3316,7 +3581,7 @@ def test_t_lines_fixed_by_the_export():
         with stubs(svc=Svc(), wd=wd2):
             assert refusal(main_('lines', '--backend', 'fake_marrakesh', '--workdir', wd2)) is None
         out = LAST_OUT[0]
-        assert ' paths, ' in out and 'chosen (ranking)' in out, out
+        assert ' paths, ' in out and 'recorded (ranking)' in out, out
         assert 'Next: README_RUN.md step 6 (bash su3.sh export-isa --backend fake_marrakesh' in out, out
         assert 'then step 7 (bash su3.sh params --isa isa/fake_marrakesh)' in out, out
     finally:
@@ -3337,12 +3602,14 @@ def test_t_calibration_and_late_stages():
     shown = LAST_OUT[0]
     days = (datetime.datetime.now(datetime.timezone.utc).date() - datetime.date.fromisoformat(TODAY)).days
     for text in ('age       %d day(s) after the adoption date %s, both UTC dates (not more than 14 days)' % (days, TODAY),
-                 'calibration the calibration of the six qubits was taken now'):
+                 'calibration the calibration of the 18 qubits of lines A, B, C, D, E, F was taken now'):
         assert text in shown and shown.index(text) < shown.index('type yes'), (text, shown)
     run_stage(wd, svc, 0)
     rec = R._job(R.load_session(wd), 0)
     assert rec['calibration_at_submission']['format'] == DC.SNAPSHOT_FORMAT and rec['calibration_at_submission_error'] is None
-    assert rec['calibration_at_submission']['lines'] == index_lines() and rec['age_at_submission'].startswith('%d day(s)' % days)
+    # the lines the job runs on (round 2: Stage 0 on all six candidate lines, eighteen qubits)
+    assert rec['calibration_at_submission']['lines'] == index_lines() and \
+        rec['age_at_submission'].startswith('%d day(s)' % days)
     txt = open(os.path.join(wd, 'stage0', 'result.txt')).read()
     assert 'calibration at submission: taken' in txt
     res = json.load(open(os.path.join(wd, 'stage0', 'result.json')))
@@ -3374,7 +3641,8 @@ def test_t_calibration_and_late_stages():
     s['job_stage0'] = dict(s['job_stage0'], fetched_utc='2026-12-03T00:00:00Z')
     late, _r = kinds(1, sent_utc='2026-12-10T00:00:01Z', stage=1, variant='look')
     # SPEC 13.6 (third attack, finding 8): one second past the limit no longer reads '7.0 day(s) ... (limit 7 days)'
-    assert [d['text'] for d in late] == ['sent late: 7 day(s) 0 h 0 min after the Stage 0 job was fetched at '
+    # attack round 1, A15 (locks/L5): one second late reads with its seconds, not '7 day(s) 0 h 0 min'
+    assert [d['text'] for d in late] == ['sent late: 7 day(s) 0 h 0 min 1 s after the Stage 0 job was fetched at '
                                          '2026-12-03T00:00:00Z UTC (more than 7 days)'], late
     assert kinds(1, sent_utc='2026-12-10T00:00:00Z', stage=1, variant='look')[0] == []
     # the screen of a late Stage 1 says so before yes
@@ -3414,7 +3682,7 @@ def test_u_parameter_block():
     assert refusal(main_('params', '--isa', os.path.join(PKG, 'isa', 'fake_marrakesh'), '--out', outp)) is None
     lines = LAST_OUT[0].rstrip('\n').split('\n')
     blk = R.parameter_block_lines(json.load(open(outp)))
-    assert lines[-1] == 'parameters_su3_round1.json sha256: %s' % R.sha256_file(outp), lines[-3:]
+    assert lines[-1] == 'parameters_su3_round2.json sha256: %s' % R.sha256_file(outp), lines[-3:]
     assert lines[-1 - len(blk):-1] == blk
     assert open(os.path.join(TMP_ROOT, 'params-out', 'parameter_block.txt')).read() == '\n'.join(blk) + '\n'
     for want in ('backend: fake_marrakesh', 'line A (x, y, z): %s' % ', '.join(map(str, index_lines()['A'])),
@@ -3433,25 +3701,39 @@ def test_u_parameter_block():
                  'software: qiskit 2.6.1, qiskit-aer 0.18.2, qiskit-ibm-runtime 0.51.0, numpy 2.5.4, scipy 1.18.1'):
         assert want in blk, want
     assert blk[0] == R.BLOCK_BEGIN and blk[-1] == R.BLOCK_END and len(set(blk)) == len(blk)
+    # round 2 (DESIGN_FINAL Part 3): 'round: 2' and round 1's result first; the six lines in rank order; after 'lines
+    # chosen by', the candidate count, the check, the minimum of 2, the selection and the fixed start of the job list
+    assert blk[1:4] == ['round: 2', 'round 1: Stage 0 FAIL (as pre-registered), job dcemp4torb1c738u539g, 2026-12-12; '
+                        'Stages 1 and 2 not sent', 'backend: fake_marrakesh'], blk[:4]
+    assert blk[4:10] == ['line %s (x, y, z): %s' % (lab, ', '.join(map(str, index_lines()[lab]))) for lab in 'ABCDEF']
+    assert blk[10:16] == ['lines chosen by: ranking', 'candidate lines checked at Stage 0: 6',
+                          'check of a line: round 1\'s Stage 0 rule on that line alone (a tie is not a most frequent '
+                          'outcome)', 'Stage 0 passes when at least this many candidates pass the check: 2',
+                          'lines of Stages 1 and 2: the first two candidates in the order above that pass the check',
+                          'the account\'s job list is read from: 2026-12-13T00:00:00Z'], blk[10:16]
+    assert tuple(blk[1:3]) + tuple(blk[11:16]) == R.ROUND2_BLOCK_LINES
     with stage2_lock(True):      # SPEC 18: the line reads the setting; under that of SPEC amendment 6 it reads yes
         assert 'Stage 2 only after a Stage 1 pass: yes' in R.parameter_block_lines(json.load(open(outp)))
     draft = R.parameter_block_lines(R.build_params_doc(None))
-    assert draft[1:5] == ['backend: none (draft)', 'line A (x, y, z): none (draft)', 'line B (x, y, z): none (draft)',
-                          'lines chosen by: none (draft)']                                       # SPEC 13.3
+    assert draft[3:11] == ['backend: none (draft)'] + ['line %s (x, y, z): none (draft)' % lab for lab in 'ABCDEF'] + [
+        'lines chosen by: none (draft)']                                                         # SPEC 13.3
     # the gate
-    pre = 'preregistration/PREREGISTRATION_su3_round1.md'
+    pre = 'preregistration/PREREGISTRATION_su3_round2.md'
     good = prereg_text()
     block = block_of_present_params()
     assert gate() == []
     for text, want in (
             (good.replace('tau1: 0.050', 'tau1: 0.200'),
-             'first at its line 6: the text reads "tau1: 0.200", the code writes "tau1: 0.050"'),
+             'first at its line 17: the text reads "tau1: 0.200", the code writes "tau1: 0.050"'),
             (good.replace('optimisation level: 1\n', ''), 'the text reads "Stage 2 only after a Stage 1 pass: no", the '
                                                           'code writes "optimisation level: 1"'),
             (good.replace(R.BLOCK_BEGIN + '\n', ''), 'exactly once'),
             (good + '\n```\n' + block + '```\n', 'exactly once'),
             (good + '\nBackend: none\nyet. The pass rates: not yet\n   computed.\n',
-             'still holds the draft\'s words "Backend: none yet" and "not yet computed"')):
+             'still holds the draft\'s words "Backend: none yet" and "not yet computed"'),
+            # round 2 (RUN-3b): a place of the draft still to be filled, its token broken over two lines
+            (good + '\nBackend and lines: [[TO FILL BEFORE\n  ADOPTION: the backend]].\n',
+             'still holds the draft\'s words "[[TO FILL BEFORE ADOPTION"')):
         with edited(pre, text.encode(), commit=True):
             pr = gate()
             assert any(want in p for p in pr), (want, pr)
@@ -3540,7 +3822,7 @@ def test_w_locks_rederive_the_verdict():
         _ok(main_('analyze-stage1', '--workdir', wd))
     s = R.load_session(wd)
     assert s['analysis_stage1']['verdict'] == 'FAIL' and s['analysis_stage1']['final'] is True
-    s['analysis_stage1'] = dict(s['analysis_stage1'], verdict='PASS', label='PASS (as pre-registered)')
+    s['analysis_stage1'] = dict(s['analysis_stage1'], verdict='PASS', label=('PASS (as pre-registered)' + R2))
     R.save_session(wd, s)
     with stubs(svc=svc, wd=wd):
         msg = refused_with(lambda: R.submit_stage(2, wd), 'Stage 2 stays locked')
@@ -3557,12 +3839,25 @@ def test_w_locks_rederive_the_verdict():
         _ok(main_('validate', '--workdir', wd))
     s = R.load_session(wd)
     assert s['validation']['verdict'] == 'FAIL'
-    s['validation'] = dict(s['validation'], verdict='PASS')
+    fail = s['validation']
+    s['validation'] = dict(fail, verdict='PASS')
+    R.save_session(wd, s)
+    # round 2 (stage RUN-2b): such a record holds no selection and no consequences, and the locks say so first (R8, R9)
+    with stubs(svc=svc, wd=wd):
+        refused_with(lambda: R.submit_stage(1, wd), 'Stage 1 is locked: the Stage 0 validation records no selection of '
+                                                    'two candidate lines')
+    # with a selection and consequences written in as well, the re-derivation refuses it
+    s = R.load_session(wd)
+    s['validation'] = dict(fail, verdict='PASS', selected_lines=['A', 'B'], consequences=dict(
+        stage1_variant='look', stage2_looked_arms='kept', gate_randomisation='on', selected_lines=['A', 'B']))
     R.save_session(wd, s)
     with stubs(svc=svc, wd=wd):
-        refused_with(lambda: R.submit_stage(1, wd), 'the Stage 0 validation records other results than this code '
-                                                    'computes from the stored Stage 0 counts: verdict (recorded PASS, '
-                                                    'computed FAIL)')
+        msg = refused_with(lambda: R.submit_stage(1, wd), 'the Stage 0 validation records other results than this code '
+                                                          'computes from the stored Stage 0 counts: ')
+    for text in ('verdict (recorded PASS, computed FAIL)', "selected_lines (recorded ['A', 'B'], computed [])",
+                 'Nothing was sent'):
+        assert text in msg, (text, msg)
+    assert not R._job(R.load_session(wd), 1) and not R._pending(R.load_session(wd), 1)
     # an honest Stage 0 PASS; each consequence changed in the record alone is named; the stored counts must be those
     # fetched (sha256); an honest record unlocks, and Stage 2 the same with Stage 1's D (a folder of its own, so that the
     # jobs above are no earlier attempts of it)
@@ -3602,7 +3897,7 @@ def test_w_locks_rederive_the_verdict():
     assert R.rederive_problems(2, R.load_session(wd), wd) == []
     print('  SPEC 13.1: re-deriving Stage 0 and Stage 1 before a Stage 2 submission took %.1f s' % (R.time.time() - t0))
     run_stage(wd, svc, 2)
-    assert json.load(open(os.path.join(wd, 'stage2', 'result.json')))['verdict_label'] == 'PASS (as pre-registered)'
+    assert json.load(open(os.path.join(wd, 'stage2', 'result.json')))['verdict_label'] == ('PASS (as pre-registered)' + R2)
     fresh_hw()
 
 
@@ -3648,18 +3943,18 @@ def test_w_lines_chosen_pinned_with_the_export():
         for st in R.STAGES:
             idx = json.load(open(os.path.join(isa, 'index_stage%d.json' % st)))
             assert idx['lines_chosen_by'] == 'ranking' and idx['lines_at'] == '2026-12-03T07:00:00Z', idx
+        # judgement B2: the export is recorded among the looks with its time and index hashes
+        ex = [(p, d) for p, d, _x in R.read_looks() if d and d['look'] == 'export']
+        assert len(ex) == 1 and ex[0][1]['index_sha256'] == {str(st): R.sha256_file(os.path.join(
+            isa, 'index_stage%d.json' % st)) for st in R.STAGES} and ex[0][1]['lines'] == pinned_lines, ex
+        assert ex[0][1]['backend'] == 'fake_marrakesh' and ex[0][1]['export_folder'] == 'isa/fake_marrakesh'
+        assert R.load_session(m)['looks'][-1]['file'] == R.rel_path(ex[0][0])
+        first_export = ex[0][0].read_bytes()
         shutil.rmtree(isa)
+        # round 2: six lines by hand (the ranking's six candidates with A and B swapped: not the ranking's order)
         rk = I.rank_lines(BE)
-        ranked = [list(x) for x in rk['lines']]
-        pick = []
-        for r in rk['table']:
-            ln = [int(q) for q in r['line']] if not isinstance(r['line'], str) else [
-                int(q) for q in r['line'].replace('-', ' ').split()]
-            if ln in ranked or any(set(ln) & set(p) for p in pick + ranked):
-                continue
-            pick.append(ln)
-            if len(pick) == 2:
-                break
+        ranked = [list(r['line']) for r in rk['candidates']]
+        pick = [ranked[1], ranked[0]] + ranked[2:]
         wd = device_wd(dict(instance=CRN))
         args = ['lines', '--backend', 'fake_marrakesh', '--workdir', wd]
         for ln in pick:
@@ -3672,6 +3967,10 @@ def test_w_lines_chosen_pinned_with_the_export():
         for st in R.STAGES:
             idx = json.load(open(os.path.join(isa, 'index_stage%d.json' % st)))
             assert idx['lines_chosen_by'] == 'hand (deviation)' and idx['lines_at'] == R.load_session(wd)['lines_at']
+        # judgement B2: a second export is a second record; the first is kept as it was
+        ex = [(p, d) for p, d, _x in R.read_looks() if d and d['look'] == 'export']
+        assert len(ex) == 2 and ex[0][0].read_bytes() == first_export and ex[1][1]['chosen_by'] == 'hand (deviation)'
+        assert [d['look'] for _p, d, _x in R.read_looks()] == ['export', 'lines', 'export'], R.read_looks()
         write_params()
         R.Path(R.prereg_path()).write_text(prereg_text())
         commit_all('adopted with the hand-chosen lines pinned')
@@ -3680,10 +3979,14 @@ def test_w_lines_chosen_pinned_with_the_export():
             _ok(main_('lines', '--backend', 'fake_marrakesh', '--workdir', wd))
         assert 'its index records how its lines were chosen: by hand (a deviation)' in LAST_OUT[0], LAST_OUT[0]
         assert R.load_session(wd)['lines_chosen_by'] == 'pinned export (isa/fake_marrakesh), chosen by hand (deviation)'
+        # check round 2, R7 (adapted): this look was made after adoption, so its record is committed before a
+        # submission, with the two git commands the command printed; until then the gate names it
+        assert len(gate(wd)) == 1 and 'a look made after adoption, is not committed' in gate(wd)[0], gate(wd)
+        commit_looks_as_printed(LAST_OUT[0])
         assert gate(wd) == [], gate(wd)
         run_stage(wd, svc, 0)
         v = R.load_session(wd)['validation']
-        assert v['label'] == 'PASS (NOT as pre-registered)' and v['deviations'] == [
+        assert v['label'] == ('PASS (NOT as pre-registered)' + R2) and v['deviations'] == [
             'lines chosen by hand, not by the ranking'], v
         # read from the pinned export the job was sent from, whatever the folder's session says
         s = R.load_session(wd)
@@ -3693,8 +3996,10 @@ def test_w_lines_chosen_pinned_with_the_export():
         shutil.rmtree(isa, ignore_errors=True)
         shutil.move(away, isa)
         git(PKG, 'reset', '-q', '--hard', head)
-    assert gate() == [] and 'lines chosen by: ranking' in block_of_present_params().split('\n')
+    # check round 2, R8 (adapted: fresh_hw moved before the gate is asked): the reset took the committed records of the
+    # looks away, and the gate reads the looks that every session under hardware_run/ lists
     fresh_hw()
+    assert gate() == [] and 'lines chosen by: ranking' in block_of_present_params().split('\n')
 
 
 def test_w_ledger_of_the_whole_job_list():
@@ -3720,7 +4025,7 @@ def test_w_ledger_of_the_whole_job_list():
     assert 'WARNING   job list: the account shows 1 job(s) on fake_marrakesh since' in LAST_OUT[0] and lost in \
         LAST_OUT[0], LAST_OUT[0]
     call = svc.job_list_calls[-1]
-    since = datetime.datetime.fromisoformat(TODAY).replace(tzinfo=datetime.timezone.utc)      # SPEC 14.5
+    since = R._parse_utc(R.JOB_LIST_START)          # round 2 (R15): the fixed start (SPEC 14.5 used the adoption date)
     assert (call['limit'], call['pending'], call['backend_name'], call['created_after']) == (
         None, None, 'fake_marrakesh', since), call
     run_stage(b, svc, 0)
@@ -3777,10 +4082,10 @@ def test_w_ledger_of_the_whole_job_list():
     # (SPEC 14.1: the job the list showed unrecorded stays listed once seen; it was not this folder's)
     assert [d['kind'] for d in R.load_session(b)['validation']['deviation_records']] == ['not_first_attempt',
                                                                                         'unrecorded_job']
-    # the window starts at the adoption date of the folder's first job (SPEC 14.5), not of the present text
+    # round 2 (R15): the window starts at the fixed JOB_LIST_START, whatever adoption date the folder records
     n = len(svc.job_list_calls)
-    R.ledger_look(svc, dict(backend='fake_marrakesh', folder_files=dict(adopted_date='2026-12-02')), b)
-    assert svc.job_list_calls[n]['created_after'] == datetime.datetime(2026, 12, 2, tzinfo=datetime.timezone.utc)
+    R.ledger_look(svc, dict(backend='fake_marrakesh', folder_files=dict(adopted_date='2026-12-20')), b)
+    assert svc.job_list_calls[n]['created_after'] == R._parse_utc(R.JOB_LIST_START)
     # refused for a rehearsal folder, and guarded like the other commands that contact the service
     refused_with(main_('look-again', '--stage', '0', '--workdir', os.path.join(TMP_ROOT, 'elsewhere')),
                  'works in hardware_run/')
@@ -3791,7 +4096,7 @@ def test_w_gate_reads_the_block_a_reader_sees():
     """SPEC 13.5 (third attack, finding 5): an HTML comment anywhere (also a block only inside a comment after line 30);
     a decoy block whose marker lines differ by a zero-width space or a doubled space; a block outside a fenced code
     block: each is refused."""
-    pre = 'preregistration/PREREGISTRATION_su3_round1.md'
+    pre = 'preregistration/PREREGISTRATION_su3_round2.md'
     good = prereg_text()
     blk = block_of_present_params()
     assert gate() == []
@@ -4116,7 +4421,7 @@ def test_x_labels_follow_the_latest_look():
         assert 'WARNING: job %s was created at' % lost in LAST_OUT[0], LAST_OUT[0]
         _ok(main_('validate', '--workdir', wd))
     v = R.load_session(wd)['validation']
-    assert v['label'] == 'PASS (NOT as pre-registered)' and [d['kind'] for d in v['deviation_records']] == [
+    assert v['label'] == ('PASS (NOT as pre-registered)' + R2) and [d['kind'] for d in v['deviation_records']] == [
         'orphan_job'] and lost in v['deviations'][0], v
     # finding 1, a longer lag: Stage 0 is validated as pre-registered; the job shows at the Stage 1 submission
     fresh_hw()
@@ -4127,7 +4432,7 @@ def test_x_labels_follow_the_latest_look():
     with stubs(svc=svc, wd=wd):
         _ok(main_('fetch', '--stage', '0', '--workdir', wd))
         _ok(main_('validate', '--workdir', wd))
-    assert _labels(wd, 0)[:2] == ('PASS (as pre-registered)',) * 2
+    assert _labels(wd, 0)[:2] == (('PASS (as pre-registered)' + R2),) * 2
     before = _labels(wd, 0)[3]
     lag['on'] = False
     with stubs(svc=svc, wd=wd):
@@ -4135,7 +4440,7 @@ def test_x_labels_follow_the_latest_look():
         assert '  WARNING   job list: the account shows 1 job(s) on fake_marrakesh' in LAST_OUT[0], LAST_OUT[0]
         _ok(main_('fetch', '--stage', '1', '--workdir', wd))
         _ok(main_('analyze-stage1', '--workdir', wd))
-    assert ('Stage 0: the label is now PASS (NOT as pre-registered) (it was PASS (as pre-registered))' in LAST_OUT[0]
+    assert (('Stage 0: the label is now PASS (NOT as pre-registered)%s (it was PASS (as pre-registered)%s)' % (R2, R2)) in LAST_OUT[0]
             and 'written again: the session record, stage0/validation.json, stage0/result.json, stage0/result.txt'
             in LAST_OUT[0]), LAST_OUT[0]
     run_stage(wd, svc, 2)
@@ -4144,16 +4449,16 @@ def test_x_labels_follow_the_latest_look():
                 lost, R._utc_text(svc.made[lost].created)))
     for k in R.STAGES:
         lab, res_lab, head, res = _labels(wd, k)
-        assert res_lab == 'PASS (NOT as pre-registered)' and lab in (None, res_lab), (k, lab, res_lab)
-        assert 'VERDICT: PASS (NOT as pre-registered)' in head and want in head and res['runner']['deviations'] == [want], \
+        assert res_lab == ('PASS (NOT as pre-registered)' + R2) and lab in (None, res_lab), (k, lab, res_lab)
+        assert ('VERDICT: PASS (NOT as pre-registered)' + R2) in head and want in head and res['runner']['deviations'] == [want], \
             (k, head, res['runner']['deviations'])
-    assert json.load(open(os.path.join(wd, 'stage0', 'validation.json')))['label'] == 'PASS (NOT as pre-registered)'
+    assert json.load(open(os.path.join(wd, 'stage0', 'validation.json')))['label'] == ('PASS (NOT as pre-registered)' + R2)
     assert _numbers(_labels(wd, 0)[3]) == _numbers(before)
     assert R.load_session(wd)['validation']['final'] is True
     # validate after Stage 1 was sent: no refusal, no new analysis, only the labels
     with stubs(svc=svc, wd=wd):
         _ok(main_('validate', '--workdir', wd))
-    assert 'so Stage 0 is not analysed again and its verdict stands' in LAST_OUT[0], LAST_OUT[0]
+    assert 'so Stage 0 is not analysed again and its verdict and selection stand' in LAST_OUT[0], LAST_OUT[0]
     # finding 3: the list cannot be read at fetch, validate runs first, the list stays unreadable through Stage 1; a
     # later look-again reads a clean list: 'could not be read' leaves every stage
     fresh_hw()
@@ -4165,7 +4470,7 @@ def test_x_labels_follow_the_latest_look():
     with stubs(svc=svc, wd=wd):
         _ok(main_('fetch', '--stage', '0', '--workdir', wd))
         _ok(main_('validate', '--workdir', wd))
-    assert R.load_session(wd)['validation']['label'] == 'PASS (NOT as pre-registered)'
+    assert R.load_session(wd)['validation']['label'] == ('PASS (NOT as pre-registered)' + R2)
     # a later look that reads the list (a submission's screen answered no), then validate again: the final record
     # stands, and its label follows that look
     svc.job_list_error = None
@@ -4173,7 +4478,7 @@ def test_x_labels_follow_the_latest_look():
         refused_with(lambda: R.submit_stage(1, wd), 'not submitted')
     with stubs(svc=svc, wd=wd):
         _ok(main_('validate', '--workdir', wd))
-    assert 'the final record of' in LAST_OUT[0] and _labels(wd, 0)[:2] == ('PASS (as pre-registered)',) * 2, LAST_OUT[0]
+    assert 'the final record of' in LAST_OUT[0] and _labels(wd, 0)[:2] == (('PASS (as pre-registered)' + R2),) * 2, LAST_OUT[0]
     svc.job_list_error = RuntimeError('job list unavailable (network)')
     with stubs(svc=svc, wd=wd):
         _ok(lambda: R.submit_stage(1, wd))
@@ -4182,15 +4487,15 @@ def test_x_labels_follow_the_latest_look():
         _ok(main_('analyze-stage1', '--workdir', wd))
     for k in (0, 1):
         lab, res_lab, head, _r = _labels(wd, k)
-        assert lab == res_lab == 'PASS (NOT as pre-registered)' and 'could not be read' in head, (k, lab, head)
+        assert lab == res_lab == ('PASS (NOT as pre-registered)' + R2) and 'could not be read' in head, (k, lab, head)
     before = [_labels(wd, k)[3] for k in (0, 1)]
     svc.job_list_error = None
     with stubs(svc=svc, wd=wd):
         _ok(main_('look-again', '--workdir', wd))
-    assert 'Stage 1: the label is now PASS (as pre-registered) (it was PASS (NOT as pre-registered))' in LAST_OUT[0]
+    assert ('Stage 1: the label is now PASS (as pre-registered)%s (it was PASS (NOT as pre-registered)%s)' % (R2, R2)) in LAST_OUT[0]
     for k in (0, 1):
         lab, res_lab, head, res = _labels(wd, k)
-        assert lab == res_lab == 'PASS (as pre-registered)' and 'could not be read' not in head and \
+        assert lab == res_lab == ('PASS (as pre-registered)' + R2) and 'could not be read' not in head and \
             'deviations from the pre-registration' not in head and _numbers(res) == _numbers(before[k]), (k, lab, head)
     # a result with a deviation of another kind keeps it (and the line carried into Stage 1 keeps only that)
     fresh_hw()
@@ -4217,10 +4522,10 @@ def test_x_labels_follow_the_latest_look():
     with stubs(svc=svc, wd=wd):
         _ok(main_('validate', '--workdir', wd))
     hand = 'the job id was recorded by hand after an interrupted submission (resolve-pending)'
-    assert 'Stage 0: the label stays PASS (NOT as pre-registered)' in LAST_OUT[0], LAST_OUT[0]
+    assert ('Stage 0: the label stays PASS (NOT as pre-registered)' + R2) in LAST_OUT[0], LAST_OUT[0]
     assert _labels(wd, 0)[3]['runner']['deviations'] == [hand] and R.load_session(wd)['validation']['deviations'] == [hand]
     carried = 'the Stage 0 validation that unlocked this stage was NOT as pre-registered: ' + hand
-    assert _labels(wd, 1)[3]['runner']['deviations'] == [carried] and _labels(wd, 1)[1] == 'PASS (NOT as pre-registered)'
+    assert _labels(wd, 1)[3]['runner']['deviations'] == [carried] and _labels(wd, 1)[1] == ('PASS (NOT as pre-registered)' + R2)
     assert R.load_session(wd)['analysis_stage1']['deviations'] == [carried]
     fresh_hw()
 
@@ -4312,17 +4617,61 @@ def test_x_resolve_pending_cannot_dead_end():
 
 
 def test_x_whole_list_from_the_adoption_date():
-    """SPEC 14.5 (fourth pass, finding 4): a job of the same backend from the evening before the adoption date is not a
-    deviation; the look starts at 00:00 UTC of the adoption date."""
+    """SPEC 14.5 (fourth pass, finding 4), as changed by round 2 (R15): a job of the same backend from before the fixed
+    start of the job list (JOB_LIST_START) is not a deviation; the look starts at that time, not at the adoption date."""
     fresh_hw()
     svc = Svc()
-    day = datetime.date.fromisoformat(TODAY)
-    midnight = datetime.datetime(day.year, day.month, day.day, tzinfo=datetime.timezone.utc)
-    svc.made['su2-round-job'] = StubJob('su2-round-job', [], 0, 1, created=midnight - datetime.timedelta(hours=3))
+    start = R._parse_utc(R.JOB_LIST_START)
+    svc.made['round1-job'] = StubJob('round1-job', [], 0, 1, created=start - datetime.timedelta(hours=3))
     wd = device_wd()
     run_stage(wd, svc, 0)
-    assert R.load_session(wd)['validation']['label'] == 'PASS (as pre-registered)'
-    assert svc.job_list_calls[-1]['created_after'] == midnight, svc.job_list_calls[-1]
+    assert R.load_session(wd)['validation']['label'] == ('PASS (as pre-registered)' + R2)
+    assert svc.job_list_calls[-1]['created_after'] == start, svc.job_list_calls[-1]
+    fresh_hw()
+
+
+def test_round2_fixed_job_list_start_and_draft_date():
+    """Round 2 (R15, BC8), with the production constants: the account's job list is read from 2026-12-13T00:00:00Z
+    whatever the adoption date (a later adoption date does not move it, an earlier one neither), so round 1's job
+    (created 2026-12-12T15:47:31Z) lies before it and a job of 13 December inside it; an adoption dated 2026-12-12 is
+    refused and one dated 2026-12-13 accepted.  The date is set through R._STATE['today'] (no dependence on the day the
+    test runs)."""
+    fresh_hw()
+    saved = R.DRAFTED, R.JOB_LIST_START
+    R.DRAFTED, R.JOB_LIST_START = PROD_DRAFTED, PROD_JOB_LIST_START
+    try:
+        start = datetime.datetime(2026, 12, 13, tzinfo=datetime.timezone.utc)
+        assert R.job_list_start() == start
+        svc = Svc()
+        svc.made['dcemp4torb1c738u539g'] = StubJob('dcemp4torb1c738u539g', [], 0, 1, created=datetime.datetime(
+            2026, 12, 12, 15, 47, 31, tzinfo=datetime.timezone.utc))
+        svc.made['a-job-of-13-december'] = StubJob('a-job-of-13-december', [], 0, 1, created=datetime.datetime(
+            2026, 12, 13, 9, 0, 0, tzinfo=datetime.timezone.utc))
+        wd = device_wd()
+        for adopted in ('2026-12-13', '2026-12-20', '2027-01-05', None):
+            ff = dict(adopted_date=adopted) if adopted else {}
+            n = len(svc.job_list_calls)
+            look = R.ledger_look(svc, dict(backend='fake_marrakesh', folder_files=ff), wd)
+            assert svc.job_list_calls[n]['created_after'] == start, (adopted, svc.job_list_calls[n])
+            assert look['since'] == '2026-12-13T00:00:00Z' and look['read'] is True, look
+            assert [o['id'] for o in look['unrecorded']] == ['a-job-of-13-december'], look
+        # the adoption date: not before DRAFTED (2026-12-13), not after today (the hook)
+        pre = 'preregistration/PREREGISTRATION_su3_round2.md'
+        R._STATE['today'] = lambda: datetime.date(2026, 12, 14)
+        for day, want in (('2026-12-12', 'is not a date from 2026-12-13'), ('2026-12-13', None), ('2026-12-14', None),
+                          ('2026-12-15', 'lies in the future by this computer\'s clock')):
+            with edited(pre, prereg_text('Status: ADOPTED %s by Test Person' % day).encode(), commit=True):
+                info = R.read_prereg()
+                if want is None:
+                    assert info['status'] == 'ADOPTED' and info['adopted_date'] == day, (day, info['problems'])
+                else:
+                    assert info['status'] == 'unreadable' and any(want in p for p in info['problems']), (day, info)
+        R._STATE['today'] = lambda: datetime.date(2026, 12, 12)       # the build's day: 13 December is in the future
+        with edited(pre, prereg_text('Status: ADOPTED 2026-12-13 by Test Person').encode(), commit=True):
+            assert any('lies in the future' in p for p in R.read_prereg()['problems'])
+    finally:
+        R._STATE['today'] = None
+        R.DRAFTED, R.JOB_LIST_START = saved
     fresh_hw()
 
 
@@ -4355,9 +4704,14 @@ def test_x_smaller_points():
         refused_with(main_('look-again', '--workdir', device_wd(dict(instance=CRN))), 'records no backend')
     # lines after adoption, and predict-passrate --lines
     lw = device_wd(dict(instance=CRN))
+    head_x = git(PKG, 'rev-parse', 'HEAD').stdout.strip()
     with stubs(svc=Svc(), wd=lw):
         _ok(main_('lines', '--backend', 'fake_marrakesh', '--workdir', lw))
+        # check round 2, R7 (adapted): a look made after adoption is committed before a submission, with the two git
+        # commands printed with its record (a submission follows below, in another folder)
+        commit_looks_as_printed(LAST_OUT[0])
         _ok(main_('lines', '--backend', 'fake_marrakesh', '--workdir', lw))
+    commit_looks_as_printed(LAST_OUT[0])
     dated = glob.glob(os.path.join(lw, 'lines-*Z.json'))
     assert len(dated) == 1 and 'bash su3.sh predict-passrate --lines %s;' % R.rel_path(dated[0]) in LAST_OUT[0] and \
         'for this calibration (' not in LAST_OUT[0], LAST_OUT[0]
@@ -4394,6 +4748,7 @@ def test_x_smaller_points():
     assert 'lines_at' not in json.load(open(os.path.join(ex, 'index_stage0.json')))
     assert json.load(open(os.path.join(ex, 'index_stage1.json')))['lines_at'] == '2026-12-03T08:00:00Z'
     R.export_record(ex)
+    git(PKG, 'reset', '-q', '--hard', head_x)          # the two commits of the looks of this case are taken back
     fresh_hw()
 
 
@@ -4504,7 +4859,7 @@ def test_y_clock_is_noticed_and_labelled():
     assert s['job_stage0']['clock_at_submission']['synchronised'] is False and \
         s['job_stage0']['clock_at_submission']['answer'] == 'no', s['job_stage0']['clock_at_submission']
     # SPEC 16.2: a submission made while the clock was not reported synchronised is a deviation of its stage
-    assert s['validation']['label'] == 'PASS (NOT as pre-registered)' and s['validation']['deviations'] == [
+    assert s['validation']['label'] == ('PASS (NOT as pre-registered)' + R2) and s['validation']['deviations'] == [
         'a submission of Stage 0 was made while this computer did not report its clock as synchronised'], s['validation']
     c = s['clock_checks']
     assert len(c) == 1 and c[0]['differs'] is False and abs(c[0]['seconds']) <= 5 and c[0]['local_from'] == 'sent_utc', c
@@ -4530,7 +4885,7 @@ def test_y_clock_is_noticed_and_labelled():
             _ok(main_('validate', '--workdir', wd))
         v = R.load_session(wd)['validation']
         if hours > 1:
-            assert v['label'] == 'PASS (NOT as pre-registered)' and v['final'] is True, v
+            assert v['label'] == ('PASS (NOT as pre-registered)' + R2) and v['final'] is True, v
             assert 'clock_differs' in [d['kind'] for d in v['deviation_records']], v
             assert ('this computer\'s clock and the service\'s differed by 780 minutes when Stage 0 was sent; a look at '
                     'the job list may have missed a job') in v['deviations'], v['deviations']
@@ -4540,7 +4895,7 @@ def test_y_clock_is_noticed_and_labelled():
             assert 'clock: the service\'s creation time of the Stage 0 job and this computer\'s time of sending differ ' \
                 'by 13 h 0 min' in LAST_OUT[0], LAST_OUT[0]
         else:
-            assert v['label'] == 'PASS (as pre-registered)' and v['deviations'] == [], v
+            assert v['label'] == ('PASS (as pre-registered)' + R2) and v['deviations'] == [], v
     # a difference found at Stage 1's fetch reaches Stage 0, analysed earlier, once, and stays once at every later look
     fresh_hw()
     svc = Svc()
@@ -4556,7 +4911,7 @@ def test_y_clock_is_noticed_and_labelled():
     clock = ['this computer\'s clock and the service\'s differed by 120 minutes when Stage 1 was sent; a look at the job '
              'list may have missed a job']
     assert R.load_session(wd)['validation']['deviations'] == clock and _labels(wd, 0)[3]['runner']['deviations'] == \
-        clock and _labels(wd, 0)[1] == 'PASS (NOT as pre-registered)', R.load_session(wd)['validation']
+        clock and _labels(wd, 0)[1] == ('PASS (NOT as pre-registered)' + R2), R.load_session(wd)['validation']
     Behind.H = 0
     # the edges of the tolerance, the --id record's wider window, and a comparison that cannot be made
     wd = device_wd()
@@ -4631,12 +4986,12 @@ def test_y_result_files_agree():
             assert refusal(main_('look-again', '--workdir', wd)) == 'interrupted'
     finally:
         R.write_json = real_json
-    assert 'VERDICT: PASS (NOT as pre-registered)' in _labels(wd, 0)[2] and _labels(wd, 0)[1] == 'PASS (as pre-registered)'
+    assert ('VERDICT: PASS (NOT as pre-registered)' + R2) in _labels(wd, 0)[2] and _labels(wd, 0)[1] == ('PASS (as pre-registered)' + R2)
     with stubs(svc=svc, wd=wd):
         _ok(main_('look-again', '--workdir', wd))
     for k in (0, 1):
         lab, res_lab, head, _r = _labels(wd, k)
-        assert lab == res_lab == 'PASS (NOT as pre-registered)' and 'VERDICT: PASS (NOT as pre-registered)' in head, k
+        assert lab == res_lab == ('PASS (NOT as pre-registered)' + R2) and ('VERDICT: PASS (NOT as pre-registered)' + R2) in head, k
         have, built = _result_text(wd, k)
         assert have == built, k
     # the fifth pass's interruption at the first write of result.txt: the next relabel writes both
@@ -4665,7 +5020,7 @@ def test_y_result_files_agree():
         _ok(main_('analyze-stage1', '--workdir', wd))
     for k in (0, 1):
         lab, res_lab, head, _r = _labels(wd, k)
-        assert lab == res_lab == 'PASS (NOT as pre-registered)' and 'VERDICT: PASS (NOT as pre-registered)' in head, k
+        assert lab == res_lab == ('PASS (NOT as pre-registered)' + R2) and ('VERDICT: PASS (NOT as pre-registered)' + R2) in head, k
         assert _result_text(wd, k)[0] == _result_text(wd, k)[1], k
     # result.txt cut short in its head (the fifth pass's s4), cut short in its body, and missing
     fresh_hw()
@@ -4679,7 +5034,7 @@ def test_y_result_files_agree():
     with stubs(svc=svc, wd=wd):
         _ok(main_('look-again', '--workdir', wd))
     have, built = _result_text(wd, 0)
-    assert have == built and 'VERDICT: PASS (NOT as pre-registered)' in have and len(have) > len(full) // 2, have[:400]
+    assert have == built and ('VERDICT: PASS (NOT as pre-registered)' + R2) in have and len(have) > len(full) // 2, have[:400]
     for cut in (have[:len(have) - 200], None):
         if cut is None:
             os.remove(tp)
@@ -4711,7 +5066,7 @@ def test_y_copy_of_a_folder():
         _ok(main_('validate', '--workdir', wd))
     v = R.load_session(wd)['validation']
     name = folder_name(wd) + '-backup'
-    assert v['label'] == 'PASS (as pre-registered)' and v['final'] is True and v['deviations'] == [], v
+    assert v['label'] == ('PASS (as pre-registered)' + R2) and v['final'] is True and v['deviations'] == [], v
     assert 'a copy of this folder: %s' % name in _labels(wd, 0)[3]['runner']['information']
     # a folder with another job id, started and sent earlier, is an earlier attempt (SPEC 17.1: its Stage 0 job carries
     # an id that this folder does not hold)
@@ -4731,8 +5086,8 @@ def test_y_copy_of_a_folder():
         _ok(main_('validate', '--workdir', wd))
         _ok(main_('look-again', '--workdir', wd))
     run_stage(wd, svc, 1)
-    assert R.load_session(wd)['validation']['label'] == 'PASS (as pre-registered)'
-    assert _labels(wd, 1)[1] == 'PASS (as pre-registered)' and _labels(wd, 1)[3]['runner']['deviations'] == []
+    assert R.load_session(wd)['validation']['label'] == ('PASS (as pre-registered)' + R2)
+    assert _labels(wd, 1)[1] == ('PASS (as pre-registered)' + R2) and _labels(wd, 1)[3]['runner']['deviations'] == []
     fresh_hw()
 
 
@@ -4741,7 +5096,8 @@ def test_y_windows_have_ends():
     ends fifteen minutes after the folder's own latest submission (SPEC 16.4), and a later job is information only; a job the
     list showed before the folder recorded it by --id stays a deviation until fetch has found its result; the attacker's
     stuck sequence (a job of other work recorded by --id) ends with the record moved to wrongly_recorded_stage1, the
-    marker back as it was, a deviation for Stage 1, and a folder that goes on to a labelled result."""
+    marker back as it was, a deviation for Stage 1; attack round 1, A2: since other-work returned a result, which is
+    stored, the marker stays, Stage 1 is not sent again in that folder, and every result of the folder says so."""
     # --none: a job 14 minutes after the marker refuses, one an hour after it does not
     fresh_hw()
     svc = Svc()
@@ -4780,7 +5136,7 @@ def test_y_windows_have_ends():
                 R._utc_text(svc.made['su2-next-week'].created))) in LAST_OUT[0], LAST_OUT[0]
     assert 'cannot be this' not in LAST_OUT[0], LAST_OUT[0]
     for k in (0, 1):
-        assert _labels(wd, k)[:2] == ('PASS (as pre-registered)',) * 2, k
+        assert _labels(wd, k)[:2] == (('PASS (as pre-registered)' + R2),) * 2, k
     led = R.load_session(wd)['ledger']
     assert [o['id'] for o in led['later']] == ['su2-next-week'] and led['unrecorded'] == [], led
     info = R.information(1, R._job(R.load_session(wd), 1), R.load_session(wd))
@@ -4800,17 +5156,20 @@ def test_y_windows_have_ends():
     with stubs(svc=svc, wd=wd):
         _ok(main_('look-again', '--workdir', wd))
         refused_with(main_('resolve-pending', '--stage', '1', '--none', '--workdir', wd), 'other-work')
-    assert _labels(wd, 0)[:2] == ('PASS (NOT as pre-registered)',) * 2
+    assert _labels(wd, 0)[:2] == (('PASS (NOT as pre-registered)' + R2),) * 2
     with stubs(svc=svc, wd=wd):
         _ok(main_('resolve-pending', '--stage', '1', '--id', 'other-work', '--workdir', wd))
         _ok(main_('look-again', '--workdir', wd))           # recorded by hand, not yet fetched: still a deviation
-    assert _labels(wd, 0)[:2] == ('PASS (NOT as pre-registered)',) * 2
+    assert _labels(wd, 0)[:2] == (('PASS (NOT as pre-registered)' + R2),) * 2
     assert 'other-work' in _labels(wd, 0)[3]['runner']['deviations'][0]
     with stubs(svc=svc, wd=wd):
         msg = refused_with(main_('fetch', '--stage', '1', '--workdir', wd), 'is not this submission\'s job')
+    # attack round 1, A2 (and A1 at every stage): other-work returned a result, which is stored, so the next step is no
+    # longer resolve-pending --none
     assert ('REFUSED: job other-work, recorded by hand with resolve-pending --id, is not this submission\'s job (the job '
             'returned 0 results' in msg and 'the pending marker of %s UTC is back as it was' % marker['started_utc'] in msg
-            and 'bash su3.sh resolve-pending --stage 1 --none --workdir %s' % R.rel_path(wd) in msg), msg
+            and 'show this message to Claude: job other-work returned a result, so the marker stays and Stage 1 is not '
+            'sent again in this folder' in msg and '--none' not in msg), msg
     s = R.load_session(wd)
     assert R._pending(s, 1) == marker and not R._job(s, 1), R._pending(s, 1)
     assert [r['id'] for r in s['wrongly_recorded_stage1']] == ['other-work']
@@ -4819,16 +5178,18 @@ def test_y_windows_have_ends():
     with stubs(svc=svc, wd=wd):
         _ok(main_('status', '--workdir', wd))
         assert 'recorded by hand and found not to be this submission\'s job: job other-work' in LAST_OUT[0], LAST_OUT[0]
-        _ok(main_('resolve-pending', '--stage', '1', '--none', '--workdir', wd))
-    run_stage(wd, svc, 1)
-    r1 = _labels(wd, 1)[3]['runner']['deviation_records']
-    # other-work also lies in the window of the cleared marker, so fetch stored it as an orphan of Stage 1
-    assert _labels(wd, 1)[1] == 'PASS (NOT as pre-registered)' and [d['kind'] for d in r1] == [
-        'wrongly_recorded', 'orphan_job', 'unlocked_by'], r1
-    assert r1[0]['text'].startswith('a job id recorded by hand was not this submission\'s job: job other-work'), r1
-    assert _labels(wd, 0)[:2] == ('PASS (NOT as pre-registered)',) * 2
+        refused_with(main_('resolve-pending', '--stage', '1', '--none', '--workdir', wd), 'returned a result, which is '
+                                                                                          'stored')
+        refused_with(lambda: R.submit_stage(1, wd), 'was never recorded as sent')
+        _ok(main_('look-again', '--workdir', wd))
+    s = R.load_session(wd)
+    assert R._pending(s, 1) == marker and not R._job(s, 1) and not s.get('cleared_pending_stage1')
+    res0 = _labels(wd, 0)[3]
+    assert _labels(wd, 0)[:2] == (('PASS (NOT as pre-registered)' + R2),) * 2
+    assert any(d['kind'] == R.RETURNED_RESULT_KIND and 'Stage 1 job other-work' in d['text']
+               for d in res0['runner']['deviation_records']), res0['runner']['deviation_records']
     # other registers, with the right number of results, are "not this job" too
-    rec = R._job(R.load_session(wd), 1)
+    rec = R._pending(R.load_session(wd), 1)
     try:
         R.counts_from_result(1, rec, [types.SimpleNamespace(data={'other': None})] * len(rec['pubs']))
         raise AssertionError('counts_from_result accepted other registers')
@@ -4908,7 +5269,7 @@ def test_y_attackers_tests():
         refused_with(lambda: R.submit_stage(1, wd), 'not submitted')     # its screen's look sees 'other'
     with stubs(svc=svc, wd=wd):
         _ok(main_('analyze-stage0', '--workdir', wd))
-    assert R.load_session(wd)['validation']['label'] == 'PASS (NOT as pre-registered)', R.load_session(wd)['validation']
+    assert R.load_session(wd)['validation']['label'] == ('PASS (NOT as pre-registered)' + R2), R.load_session(wd)['validation']
     fresh_hw()
 
 
@@ -4940,11 +5301,11 @@ def test_z_clock_uses_the_whole_time_of_sending():
         assert 'WARNING: the service created job' not in LAST_OUT[0], LAST_OUT[0]
         _ok(main_('validate', '--workdir', wd))
     v = R.load_session(wd)['validation']
-    assert v['label'] == 'PASS (as pre-registered)' and v['deviations'] == [], v
+    assert v['label'] == ('PASS (as pre-registered)' + R2) and v['deviations'] == [], v
     assert 'the answer to the Stage 0 submission came 8 minutes after the service created the job' in \
         _labels(wd, 0)[3]['runner']['information'], _labels(wd, 0)[3]['runner']['information']
     run_stage(wd, svc, 1)
-    assert _labels(wd, 1)[1] == 'PASS (as pre-registered)', _labels(wd, 1)[3]['runner']['deviations']
+    assert _labels(wd, 1)[1] == ('PASS (as pre-registered)' + R2), _labels(wd, 1)[3]['runner']['deviations']
 
     def check(rec, created):
         job = types.SimpleNamespace(creation_date=R._parse_utc(created))
@@ -5002,9 +5363,9 @@ def test_z_clock_not_synchronised_is_labelled():
             _ok(main_('validate', '--workdir', wd))
             _ok(main_('look-again', '--workdir', wd))
         v = R.load_session(wd)['validation']
-        assert v['label'] == 'PASS (NOT as pre-registered)' and v['final'] is True and want in v['deviations'], (case, v)
+        assert v['label'] == ('PASS (NOT as pre-registered)' + R2) and v['final'] is True and want in v['deviations'], (case, v)
         assert {'kind': 'clock_not_synchronised', 'text': want} in v['deviation_records'], v['deviation_records']
-        assert _labels(wd, 0)[1] == 'PASS (NOT as pre-registered)' and want in _labels(wd, 0)[3]['runner']['deviations']
+        assert _labels(wd, 0)[1] == ('PASS (NOT as pre-registered)' + R2) and want in _labels(wd, 0)[3]['runner']['deviations']
         run_stage(wd, svc, 1)
         assert want in _labels(wd, 1)[3]['runner']['deviations'][-1], _labels(wd, 1)[3]['runner']['deviations']
     # a clean run, the clock reported synchronised: no deviation
@@ -5013,7 +5374,7 @@ def test_z_clock_not_synchronised_is_labelled():
     wd = device_wd()
     run_stage(wd, svc, 0)
     v = R.load_session(wd)['validation']
-    assert v['label'] == 'PASS (as pre-registered)' and v['deviations'] == [], v
+    assert v['label'] == ('PASS (as pre-registered)' + R2) and v['deviations'] == [], v
     assert R.load_session(wd)['job_stage0']['clock_at_submission']['synchronised'] is True
     # a difference found at Stage 0's fetch: the Stage 1 screen shows it again
     with stubs(svc=svc, wd=wd, typed='no'):
@@ -5072,7 +5433,7 @@ def test_z_hand_recorded_job_that_ended():
         _ok(main_('look-again', '--workdir', wd))
     v = R.load_session(wd)['validation']
     kinds = [d['kind'] for d in v['deviation_records']]
-    assert v['label'] == 'PASS (NOT as pre-registered)' and kinds == ['ended_by_hand', 'unrecorded_job'], v
+    assert v['label'] == ('PASS (NOT as pre-registered)' + R2) and kinds == ['ended_by_hand', 'unrecorded_job'], v
     assert v['deviations'][0].startswith('a job id recorded by hand ended without results; it cannot be checked to be '
                                          'this submission\'s job: job other-work (recorded '), v['deviations']
     assert 'other-work' in v['deviations'][1] and not R.is_changed(v['deviation_records'])
@@ -5100,7 +5461,7 @@ def test_z_whole_list_window_is_this_folders():
     with stubs(svc=svc, wd=wd):
         _ok(main_('look-again', '--workdir', wd))
     for k in (0, 1):
-        assert _labels(wd, k)[:2] == ('PASS (as pre-registered)',) * 2, (k, _labels(wd, k)[3]['runner']['deviations'])
+        assert _labels(wd, k)[:2] == (('PASS (as pre-registered)' + R2),) * 2, (k, _labels(wd, k)[3]['runner']['deviations'])
     led = R.load_session(wd)['ledger']
     assert [o['id'] for o in led['later']] == ['su2-after-the-run'] and led['unrecorded'] == [], led
     # a later submission record of this folder moves its window past the job: SPEC 17.2, the look classifies afresh and
@@ -5136,7 +5497,7 @@ def test_z_copies_of_a_folder():
         _ok(main_('fetch', '--stage', '0', '--workdir', wd))
         _ok(main_('validate', '--workdir', wd))
     v = R.load_session(wd)['validation']
-    assert v['label'] == 'PASS (as pre-registered)' and v['deviations'] == [], v
+    assert v['label'] == ('PASS (as pre-registered)' + R2) and v['deviations'] == [], v
     assert 'a copy of this folder: %s-backup' % folder_name(wd) in _labels(wd, 0)[3]['runner']['information']
     # s3b: the copy holds a job that ended since
     fresh_hw()
@@ -5152,7 +5513,7 @@ def test_z_copies_of_a_folder():
         _ok(main_('fetch', '--stage', '0', '--workdir', wd))
         _ok(main_('validate', '--workdir', wd))
     v = R.load_session(wd)['validation']
-    assert v['label'] == 'PASS (as pre-registered)' and v['deviations'] == [], v
+    assert v['label'] == ('PASS (as pre-registered)' + R2) and v['deviations'] == [], v
     # SPEC 17.1: the same first job's record with a record this folder does not hold (of another stage): not a copy, and
     # no Stage 0 earlier attempt; the same records without the record of the first job: a copy (the Stage 0 job id)
     s = R.load_session(wd)
@@ -5190,10 +5551,12 @@ def test_z_wrongly_recorded_job_not_recorded_again():
         _ok(main_('resolve-pending', '--stage', '0', '--id', 'other-work', '--workdir', wd))
         msg = refused_with(main_('fetch', '--stage', '0', '--workdir', wd), 'is not this submission\'s job')
     w = R.rel_path(wd)
+    # attack round 1, A2: the job returned a result (stored), so --none is no longer the next step
     assert ('Next: do not record job other-work again. Look in your account\'s job list for another job on fake_marrakesh '
             'created near %s UTC. If there is one, run: bash su3.sh resolve-pending --stage 0 --id <its id> --workdir %s, '
-            'then bash su3.sh fetch --stage 0 --workdir %s. If no other job lies near the marker, run: bash su3.sh '
-            'resolve-pending --stage 0 --none --workdir %s' % (started, w, w, w)) in msg, msg
+            'then bash su3.sh fetch --stage 0 --workdir %s. If no other job lies near the marker, show this message to '
+            'Claude: job other-work returned a result, so the marker stays and Stage 0 is not sent again in this folder'
+            % (started, w, w)) in msg, msg
     with stubs(svc=svc, wd=wd):
         msg = refused_with(main_('resolve-pending', '--stage', '0', '--id', 'other-work', '--workdir', wd),
                            'so it is not recorded again')
@@ -5261,7 +5624,7 @@ def test_z_attackers_tests():
         _ok(main_('look-again', '--workdir', wd))
     with open(tp) as f:
         txt = f.read()
-    assert 'VERDICT: PASS (NOT as pre-registered)' in txt and txt.endswith('a line the runner did not write\n'), txt[-300:]
+    assert ('VERDICT: PASS (NOT as pre-registered)' + R2) in txt and txt.endswith('a line the runner did not write\n'), txt[-300:]
     # M30
     fresh_hw()
     svc = Svc()
@@ -5320,7 +5683,7 @@ def test_zz_second_attempt_from_a_restored_backup():
     with stubs(svc=svc, wd=a):
         _ok(main_('fetch', '--stage', '1', '--workdir', a))
         _ok(main_('analyze-stage1', '--workdir', a))
-    assert _labels(a, 1)[:2] == ('FAIL (as pre-registered)',) * 2
+    assert _labels(a, 1)[:2] == (('FAIL (as pre-registered)' + R2),) * 2
     b = os.path.join(PKG, 'hardware_run', 'attempt2')
     shutil.copytree(backup, b)
     shutil.rmtree(backup)
@@ -5335,10 +5698,10 @@ def test_zz_second_attempt_from_a_restored_backup():
         _ok(main_('analyze-stage1', '--workdir', b))
         _ok(main_('look-again', '--workdir', b))
     lab, res_lab, head, res = _labels(b, 1)
-    assert lab == res_lab == 'PASS (NOT as pre-registered)' and res['runner']['deviations'] == [want], (lab, res['runner'])
-    assert 'VERDICT: PASS (NOT as pre-registered)' in head and want in head, head
+    assert lab == res_lab == ('PASS (NOT as pre-registered)' + R2) and res['runner']['deviations'] == [want], (lab, res['runner'])
+    assert ('VERDICT: PASS (NOT as pre-registered)' + R2) in head and want in head, head
     assert not [i for i in res['runner']['information'] if 'a copy of this folder' in i], res['runner']['information']
-    assert _labels(b, 0)[:2] == ('PASS (as pre-registered)',) * 2 and _labels(b, 0)[3]['runner']['deviations'] == []
+    assert _labels(b, 0)[:2] == (('PASS (as pre-registered)' + R2),) * 2 and _labels(b, 0)[3]['runner']['deviations'] == []
     sb = R.load_session(b)
     assert 'a copy of this folder: %s' % folder_name(a) in R.information(0, R._job(sb, 0), sb, b)
     assert not [i for i in R.information(1, R._job(sb, 1), sb, b) if 'a copy of this folder' in i]
@@ -5349,7 +5712,7 @@ def test_zz_second_attempt_from_a_restored_backup():
     # A's Stage 1 was first: it keeps its label, and attempt2 is no earlier attempt of it
     with stubs(svc=svc, wd=a):
         _ok(main_('look-again', '--workdir', a))
-    assert _labels(a, 1)[:2] == ('FAIL (as pre-registered)',) * 2 and _labels(a, 1)[3]['runner']['deviations'] == []
+    assert _labels(a, 1)[:2] == (('FAIL (as pre-registered)' + R2),) * 2 and _labels(a, 1)[3]['runner']['deviations'] == []
     assert R.earlier_attempts(1, a, R._job(R.load_session(a), 1)['sent_utc']) == []
     fresh_hw()
 
@@ -5375,11 +5738,11 @@ def test_zz_backup_inside_hardware_run_used_by_mistake():
             _ok(main_('fetch', '--stage', '1', '--workdir', two))
             _ok(main_('analyze-stage1', '--workdir', two))
         lab, res_lab, _h, res = _labels(two, 1)
-        assert lab == res_lab == 'PASS (NOT as pre-registered)' and res['runner']['deviations'] == [want], \
+        assert lab == res_lab == ('PASS (NOT as pre-registered)' + R2) and res['runner']['deviations'] == [want], \
             (first, lab, res['runner']['deviations'])
         with stubs(svc=svc, wd=one):
             _ok(main_('look-again', '--workdir', one))
-        assert _labels(one, 1)[:2] == ('PASS (as pre-registered)',) * 2 and \
+        assert _labels(one, 1)[:2] == (('PASS (as pre-registered)' + R2),) * 2 and \
             _labels(one, 1)[3]['runner']['deviations'] == [], (first, _labels(one, 1)[3]['runner'])
         s1 = R.load_session(one)
         assert R.earlier_attempts(1, one, R._job(s1, 1)['sent_utc']) == [], first
@@ -5387,7 +5750,7 @@ def test_zz_backup_inside_hardware_run_used_by_mistake():
             sx = R.load_session(x)
             assert 'a copy of this folder: %s' % folder_name(y) in R.information(0, R._job(sx, 0), sx, x), (first, x)
             assert not [i for i in R.information(1, R._job(sx, 1), sx, x) if 'a copy' in i], (first, x)
-            assert _labels(x, 0)[:2] == ('PASS (as pre-registered)',) * 2, (first, x)
+            assert _labels(x, 0)[:2] == (('PASS (as pre-registered)' + R2),) * 2, (first, x)
     fresh_hw()
 
 
@@ -5424,8 +5787,8 @@ def test_zz_job_between_two_stages():
         assert [o['id'] for o in led['later']] == [name] and led['unrecorded'] == [], led
         with stubs(svc=svc, wd=wd):
             _ok(main_('validate', '--workdir', wd))
-        assert _labels(wd, 0)[:2] == ('PASS (as pre-registered)',) * 2 and _kinds(wd, 0) == [], _kinds(wd, 0)
-        assert R.load_session(wd)['validation']['label'] == 'PASS (as pre-registered)'
+        assert _labels(wd, 0)[:2] == (('PASS (as pre-registered)' + R2),) * 2 and _kinds(wd, 0) == [], _kinds(wd, 0)
+        assert R.load_session(wd)['validation']['label'] == ('PASS (as pre-registered)' + R2)
         # yes: the same row; fetch's look after the wait lists the job as unrecorded
         with stubs(svc=svc, wd=wd):
             _ok(lambda: R.submit_stage(1, wd))
@@ -5436,7 +5799,7 @@ def test_zz_job_between_two_stages():
             _ok(main_('analyze-stage1', '--workdir', wd))
         led = R.load_session(wd)['ledger']
         assert [o['id'] for o in led['unrecorded']] == [name] and led['later'] == [], led
-        assert _labels(wd, 0)[:2] == ('PASS (NOT as pre-registered)',) * 2
+        assert _labels(wd, 0)[:2] == (('PASS (NOT as pre-registered)' + R2),) * 2
         run_stage(wd, svc, 2)
         with stubs(svc=svc, wd=wd):
             _ok(main_('look-again', '--workdir', wd))
@@ -5444,7 +5807,7 @@ def test_zz_job_between_two_stages():
                'was seen: %s, created %s UTC; it may be an earlier attempt or unrelated work' % (name, R._utc_text(created)))
         for k in R.STAGES:
             lab, res_lab, head, res = _labels(wd, k)
-            assert res_lab == 'PASS (NOT as pre-registered)' and lab in (None, res_lab), (name, k, lab, res_lab)
+            assert res_lab == ('PASS (NOT as pre-registered)' + R2) and lab in (None, res_lab), (name, k, lab, res_lab)
             assert 'unrecorded_job' in _kinds(wd, k) and dev in res['runner']['deviations'] and dev in head, \
                 (name, k, res['runner']['deviations'])
             assert not [i for i in res['runner']['information'] if name in i], res['runner']['information']
@@ -5520,8 +5883,8 @@ def test_zz_hand_recorded_job_that_ended_in_stage1():
         _ok(main_('analyze-stage1', '--workdir', wd))
         _ok(main_('look-again', '--workdir', wd))
     k1, k0 = _kinds(wd, 1), _kinds(wd, 0)
-    assert _labels(wd, 1)[1] == 'PASS (NOT as pre-registered)' and 'ended_by_hand' in k1 and 'unrecorded_job' in k1, k1
-    assert k0 == ['unrecorded_job'] and _labels(wd, 0)[:2] == ('PASS (NOT as pre-registered)',) * 2, k0
+    assert _labels(wd, 1)[1] == ('PASS (NOT as pre-registered)' + R2) and 'ended_by_hand' in k1 and 'unrecorded_job' in k1, k1
+    assert k0 == ['unrecorded_job'] and _labels(wd, 0)[:2] == (('PASS (NOT as pre-registered)' + R2),) * 2, k0
     assert 'other-work' in _labels(wd, 0)[3]['runner']['deviations'][0]
     d = [x for x in _labels(wd, 1)[3]['runner']['deviation_records'] if x['kind'] == 'ended_by_hand'][0]
     assert d['text'].startswith('a job id recorded by hand ended without results; it cannot be checked to be this '
@@ -5561,7 +5924,7 @@ def test_zz_copies_recognised_through_stage1_records():
             _ok(main_('fetch', '--stage', '1', '--workdir', wd))
             _ok(main_('analyze-stage1', '--workdir', wd))
         lab, res_lab, _h, res = _labels(wd, 1)
-        assert lab == res_lab == 'PASS (as pre-registered)' and res['runner']['deviations'] == [], (case, res['runner'])
+        assert lab == res_lab == ('PASS (as pre-registered)' + R2) and res['runner']['deviations'] == [], (case, res['runner'])
         assert 'a copy of this folder: %s-backup' % folder_name(wd) in res['runner']['information'], res['runner']
         copies = []
         assert R.earlier_attempts(1, wd, None, copies=copies) == [] and copies == [folder_name(wd) + '-backup'], copies
@@ -5631,7 +5994,7 @@ def test_zz_adoption_date_tomorrow():
     gate with the message to check the clock and wait; today passes (test_a_gate_passes_when_adopted_and_committed)."""
     today = datetime.datetime.now(datetime.timezone.utc).date()
     tomorrow = (today + datetime.timedelta(days=1)).isoformat()
-    pre = 'preregistration/PREREGISTRATION_su3_round1.md'
+    pre = 'preregistration/PREREGISTRATION_su3_round2.md'
     with edited(pre, prereg_text('Status: ADOPTED %s by Test Person' % tomorrow).encode(), commit=True):
         pr = gate()
     want = ('its adoption date %s lies in the future by this computer\'s clock (today\'s UTC date is %s). Check the clock: '
@@ -5656,7 +6019,7 @@ def _stage1_fail(wd, svc):
     with stubs(svc=svc, wd=wd):
         _ok(main_('analyze-stage1', '--workdir', wd))
     a1 = R.load_session(wd)['analysis_stage1']
-    assert a1['verdict'] == 'FAIL' and a1['final'] is True and a1['label'] == 'FAIL (as pre-registered)', a1
+    assert a1['verdict'] == 'FAIL' and a1['final'] is True and a1['label'] == ('FAIL (as pre-registered)' + R2), a1
     return a1
 
 
@@ -5686,15 +6049,15 @@ def test_zzz_stage2_after_a_stage1_fail():
         assert rec2['stage2_after_stage1_not_passed'] is False and rec2['local'] is False, rec2
         assert rec2['preregistration']['problems'] == [] and rec2['earlier_attempts'] == []
         lab, res_lab, head, res = _labels(wd, 2)
-        assert res['verdict'] == want2 and res_lab == '%s (as pre-registered)' % want2, res_lab
+        assert res['verdict'] == want2 and res_lab == ('%s (as pre-registered)' % want2 + R2), res_lab
         assert res['runner']['deviations'] == [] and res['runner']['deviation_records'] == [], res['runner']
-        assert 'VERDICT: %s (as pre-registered)' % want2 in head, head
+        assert ('VERDICT: %s (as pre-registered)' % want2 + R2) in head, head
         # the head of Stage 2's result says that its verdict is its own and that there is no overall PASS (fix round of
         # 12 December 2026); the heads of Stages 0 and 1 do not carry that line
         assert R.STAGE2_OWN_VERDICT in head and 'no overall PASS' in R.STAGE2_OWN_VERDICT, head
         assert not any(R.STAGE2_OWN_VERDICT in _labels(wd, j)[2] for j in (0, 1))
-        assert _labels(wd, 1)[:2] == ('FAIL (as pre-registered)',) * 2
-        assert _labels(wd, 0)[:2] == ('PASS (as pre-registered)',) * 2
+        assert _labels(wd, 1)[:2] == (('FAIL (as pre-registered)' + R2),) * 2
+        assert _labels(wd, 0)[:2] == (('PASS (as pre-registered)' + R2),) * 2
         assert s['analysis_stage1'] == a1, 'the Stage 1 record changed'
         # the joint comparison with Z3 is not made after a Stage 1 FAIL; each stage's own comparison is
         assert Z3_CALLS[z0:] == [1, 2], Z3_CALLS[z0:]
@@ -5708,7 +6071,7 @@ def test_zzz_stage2_after_a_stage1_fail():
             _ok(main_('analyze-stage1', '--workdir', wd))
             _ok(main_('look-again', '--workdir', wd))
         assert R.load_session(wd)['analysis_stage1'] == a1
-        assert _labels(wd, 2)[1] == '%s (as pre-registered)' % want2
+        assert _labels(wd, 2)[1] == ('%s (as pre-registered)' % want2 + R2)
     fresh_hw()
 
 
@@ -5738,9 +6101,9 @@ def test_zzz_stage2_needs_a_final_stage1_verdict():
         refused_with(lambda: R.submit_stage(2, wd), 'Stage 1 analysis was made after a change')
         _ok(main_('analyze-stage1', '--workdir', wd))
     a1 = R.load_session(wd)['analysis_stage1']
-    assert a1['verdict'] == 'FAIL' and a1['final'] is True and a1['label'] == 'FAIL (as pre-registered)', a1
+    assert a1['verdict'] == 'FAIL' and a1['final'] is True and a1['label'] == ('FAIL (as pre-registered)' + R2), a1
     s = R.load_session(wd)
-    s['analysis_stage1'] = dict(a1, verdict='NO VERDICT', label='NO VERDICT (as pre-registered)')
+    s['analysis_stage1'] = dict(a1, verdict='NO VERDICT', label=('NO VERDICT (as pre-registered)' + R2))
     R.save_session(wd, s)
     calls = len(svc.job_list_calls)
     with stubs(svc=svc, wd=wd):
@@ -5763,7 +6126,7 @@ def test_zzz_stage2_needs_a_final_stage1_verdict():
     s = R.load_session(wd)
     honest = s['analysis_stage1']
     assert honest['verdict'] == 'PASS', honest
-    s['analysis_stage1'] = dict(honest, verdict='FAIL', label='FAIL (as pre-registered)')
+    s['analysis_stage1'] = dict(honest, verdict='FAIL', label=('FAIL (as pre-registered)' + R2))
     R.save_session(wd, s)
     with stubs(svc=svc, wd=wd):
         msg = refused_with(lambda: R.submit_stage(2, wd), 'Stage 2 stays locked')
@@ -5794,7 +6157,7 @@ def test_zzz_stage2_after_a_stage1_fail_and_a_second_attempt():
         run_stage(b, svc, 1)
         not_first1 = 'not the first attempt of Stage 1: 1 earlier under hardware_run/ (%s)' % folder_name(a)
         lab, res_lab, _h, res = _labels(b, 1)
-        assert lab == res_lab == 'PASS (NOT as pre-registered)' and res['runner']['deviations'] == [not_first1], \
+        assert lab == res_lab == ('PASS (NOT as pre-registered)' + R2) and res['runner']['deviations'] == [not_first1], \
             (first, res['runner']['deviations'])
         order = (a, b) if first == 'A' else (b, a)
         for wd in order:
@@ -5805,14 +6168,14 @@ def test_zzz_stage2_after_a_stage1_fail_and_a_second_attempt():
             _ok(main_('look-again', '--workdir', b))
         la, kb = _labels(a, 2)[1], _kinds(b, 2)
         lb = _labels(b, 2)[1]
-        assert lb == 'PASS (NOT as pre-registered)' and 'unlocked_by' in kb, (first, lb, kb)
+        assert lb == ('PASS (NOT as pre-registered)' + R2) and 'unlocked_by' in kb, (first, lb, kb)
         if first == 'A':
-            assert la == 'PASS (as pre-registered)' and _kinds(a, 2) == [], (first, la, _kinds(a, 2))
+            assert la == ('PASS (as pre-registered)' + R2) and _kinds(a, 2) == [], (first, la, _kinds(a, 2))
             assert 'not_first_attempt' in kb, (first, kb)
         else:
-            assert la == 'PASS (NOT as pre-registered)' and _kinds(a, 2) == ['not_first_attempt'], (first, la, _kinds(a, 2))
+            assert la == ('PASS (NOT as pre-registered)' + R2) and _kinds(a, 2) == ['not_first_attempt'], (first, la, _kinds(a, 2))
             assert 'not_first_attempt' not in kb, (first, kb)
-        assert _labels(a, 1)[:2] == ('FAIL (as pre-registered)',) * 2 and _labels(a, 0)[1] == 'PASS (as pre-registered)'
+        assert _labels(a, 1)[:2] == (('FAIL (as pre-registered)' + R2),) * 2 and _labels(a, 0)[1] == ('PASS (as pre-registered)' + R2)
         # the joint comparison: made in B (its Stage 1 reads PASS), not in A
         assert os.path.exists(os.path.join(b, 'z3_joint_comparison.json'))
         assert not glob.glob(os.path.join(a, 'z3_joint_comparison*'))
@@ -5841,7 +6204,7 @@ def test_zzz_between_a_stage1_fail_and_stage2():
     assert row in LAST_OUT[0] and '  WARNING   job list: ' in LAST_OUT[0], LAST_OUT[0]
     with stubs(svc=svc, wd=wd):
         _ok(main_('look-again', '--workdir', wd))
-    assert _labels(wd, 1)[:2] == ('FAIL (as pre-registered)',) * 2 and _labels(wd, 0)[1] == 'PASS (as pre-registered)'
+    assert _labels(wd, 1)[:2] == (('FAIL (as pre-registered)' + R2),) * 2 and _labels(wd, 0)[1] == ('PASS (as pre-registered)' + R2)
     with stubs(svc=svc, wd=wd):
         _ok(lambda: R.submit_stage(2, wd))
         assert row in LAST_OUT[0], LAST_OUT[0]
@@ -5850,7 +6213,7 @@ def test_zzz_between_a_stage1_fail_and_stage2():
         _ok(main_('look-again', '--workdir', wd))
     for k, want in ((0, 'PASS'), (1, 'FAIL'), (2, 'PASS')):
         lab, res_lab, head, res = _labels(wd, k)
-        assert res_lab == '%s (NOT as pre-registered)' % want and lab in (None, res_lab), (k, lab, res_lab)
+        assert res_lab == ('%s (NOT as pre-registered)' % want + R2) and lab in (None, res_lab), (k, lab, res_lab)
         assert 'unrecorded_job' in _kinds(wd, k) and 'other-work' in head, (k, _kinds(wd, k))
     # (2)
     fresh_hw()
@@ -5898,8 +6261,8 @@ def test_zzz_between_a_stage1_fail_and_stage2():
     rec = dict(R._job(R.load_session(wd), 1), id='x', stage=2, dropped_arms=[], sent_utc='2026-12-10T00:00:01Z',
                preregistration=dict(R._job(R.load_session(wd), 1)['preregistration']))
     late = [d for d in R.deviation_records(2, rec, s, wd) if d['kind'] == 'sent_late']
-    assert [d['text'] for d in late] == ['sent late: 7 day(s) 0 h 0 min after the Stage 1 job was fetched at '
-                                         '2026-12-03T00:00:00Z UTC (more than 7 days)'], late
+    assert [d['text'] for d in late] == ['sent late: 7 day(s) 0 h 0 min 1 s after the Stage 1 job was fetched at '
+                                         '2026-12-03T00:00:00Z UTC (more than 7 days)'], late      # A15
     fresh_hw()
 
 
@@ -5926,7 +6289,7 @@ def test_zzz_carried_from_a_stage1_fail_not_as_preregistered():
         _ok(main_('analyze-stage1', '--workdir', b))
     not_first1 = 'not the first attempt of Stage 1: 1 earlier under hardware_run/ (%s)' % folder_name(a)
     lab1, res_lab1, _h, res1 = _labels(b, 1)
-    assert lab1 == res_lab1 == 'FAIL (NOT as pre-registered)' and res1['runner']['deviations'] == [not_first1], \
+    assert lab1 == res_lab1 == ('FAIL (NOT as pre-registered)' + R2) and res1['runner']['deviations'] == [not_first1], \
         (lab1, res1['runner']['deviations'])
     a1 = R.load_session(b)['analysis_stage1']
     assert a1['final'] is True and a1['verdict'] == 'FAIL', a1
@@ -5935,10 +6298,10 @@ def test_zzz_carried_from_a_stage1_fail_not_as_preregistered():
         _ok(main_('look-again', '--workdir', b))
     carried = 'the Stage 1 analysis that unlocked this stage was NOT as pre-registered: %s' % not_first1
     lab2, res_lab2, head2, res2 = _labels(b, 2)
-    assert res_lab2 == 'PASS (NOT as pre-registered)' and _kinds(b, 2) == ['unlocked_by'], (res_lab2, _kinds(b, 2))
+    assert res_lab2 == ('PASS (NOT as pre-registered)' + R2) and _kinds(b, 2) == ['unlocked_by'], (res_lab2, _kinds(b, 2))
     assert res2['runner']['deviations'] == [carried] and carried in head2, res2['runner']['deviations']
-    assert 'VERDICT: PASS (NOT as pre-registered)' in head2 and R.STAGE2_OWN_VERDICT in head2, head2
-    assert _labels(a, 1)[:2] == ('FAIL (as pre-registered)',) * 2
+    assert ('VERDICT: PASS (NOT as pre-registered)' + R2) in head2 and R.STAGE2_OWN_VERDICT in head2, head2
+    assert _labels(a, 1)[:2] == (('FAIL (as pre-registered)' + R2),) * 2
     assert not glob.glob(os.path.join(b, 'z3_joint_comparison*'))       # B's Stage 1 reads FAIL: no joint comparison
     fresh_hw()
 
@@ -6008,7 +6371,8 @@ def test_zzz_rehearsal_after_a_stage1_verdict():
         R.analyze = lambda k, w, nboot=None, z3=True: calls.append(('analyze', k)) or {
             'verdict': verdict1 if k == 1 else 'PASS'}
         a = argparse.Namespace(fake='FakeStandIn', workdir=wd, stage=None, line=None, seed=None, nboot=10, no_z3=True,
-                               continue_after_fail=flag, sampler='primary', shots=200, no_verify_export=True)
+                               continue_after_fail=flag, sampler='primary', shots=200, no_verify_export=True,
+                               fault=None)
         out = io.StringIO()
         try:
             with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
@@ -6034,6 +6398,2554 @@ def test_zzz_rehearsal_after_a_stage1_verdict():
         for n, f in saved.items():
             setattr(R, n, f)
         shutil.rmtree(wd, ignore_errors=True)
+
+
+# ------------------------------------------------------------------------------------------------
+# round 2: Stage 0 on six candidate lines, the check of each line, the selection, R10, R13, R16 (stage RUN-2a)
+# ------------------------------------------------------------------------------------------------
+class FaultyLines(StubJob):
+    """Stage 0 counts with a fault on named candidate lines (faults: {label: kind}, set on a subclass by faulty()):
+    'readout': three runs in ten of s0_cal_fin1 read q1 as 0 (e1 of fin1 0.30, as round 1's line B read), so the line
+    fails the check on the readout limit alone; 'tie': s0_walk_0 reads its certain outcome in exactly half the runs and
+    one other outcome in the other half (a tie: not a most frequent outcome, R6)."""
+    faults = {}
+
+    def result(self):
+        out = []
+        for cid, lab, _h in self.meta:
+            sizes = json.load(open(os.path.join(PKG, 'predictions', 'predictions_stage0.json')))['circuits'][cid]['registers']
+            d = ideal_pub(cid, 0, self.shots).data
+            regs = {r: getattr(d, r).get_bitstrings() for r in sizes}
+            kind = self.faults.get(lab)
+            if kind == 'readout' and cid == 's0_cal_fin1':
+                regs['fin'] = [('0' + b[1:]) if i < 3 * self.shots // 10 else b for i, b in enumerate(regs['fin'])]
+            if kind == 'tie' and cid == 's0_walk_0':
+                regs['fin'] = [('00' if i < self.shots // 2 else b) for i, b in enumerate(regs['fin'])]
+            out.append(pub_result(regs, sizes))
+        return results(out)
+
+
+def faulty(faults):
+    return type('Faulty', (FaultyLines,), {'faults': dict(faults)})
+
+
+def _round1_first(out):
+    assert out.splitlines()[0] == 'round 1: Stage 0 FAIL (as pre-registered), job dcemp4torb1c738u539g, 2026-12-12; ' \
+        'Stages 1 and 2 not sent', out[:300]
+
+
+def test_round2_labels_and_heads():
+    """R16: one constant for the fixed words; every label keeps round 1's words and adds them; the title words come
+    from su3analysis (BC5 as corrected); round 1's result is the first line of status and validate."""
+    assert R.ROUND2_LABEL == ('round 2, a new attempt after round 1\'s Stage 0 FAIL (job dcemp4torb1c738u539g, 12 '
+                              'December 2026)')
+    for v in ('PASS', 'FAIL', 'NO VERDICT'):
+        assert R._label(v, []) == '%s (as pre-registered), %s' % (v, R.ROUND2_LABEL)
+        assert R._label(v, ['x']) == '%s (NOT as pre-registered), %s' % (v, R.ROUND2_LABEL)
+    src = open(os.path.join(ROOT, 'code', 'run_su3.py')).read()
+    assert src.count('a new attempt after round 1') == 1 and src.count("if devs else 'as pre-registered'") == 1
+    # the title words of the result texts are su3analysis' own (no second copy in the runner)
+    assert 'device test, round 1 -- ' not in src and 'device test, round 2 -- ' not in src and ' -- Stage %d analysis' \
+        in src and src.count('A.result_title(') == 3
+    assert R.ROUND1_LINE == 'round 1: ' + R.ROUND1_RESULT and R._RESULT_HEAD == '\n\n' + A.result_title(2) + \
+        ' -- Stage %d analysis'
+    assert R.analysis_params(1, {})['round'] == R.analysis_params(2, {})['round'] == 2
+    wd = device_wd()
+    assert refusal(main_('status', '--workdir', wd)) is None
+    _round1_first(LAST_OUT[0])
+
+
+def test_round2_stage0_clean_selection():
+    """R5 to R9, R17: a clean Stage 0 on the six candidates selects A and B; validate prints every candidate, 'n of 6',
+    R17's sentence and the consequences; status says the same; look-again works when only Stage 0 was sent, fetched
+    and validated; a Stage 0 analysis is never made without the six pinned candidates (BC3)."""
+    fresh_hw()
+    svc = Svc()
+    wd = device_wd()
+    submit_fetch(wd, svc, 0)
+    with stubs(svc=svc, wd=wd):
+        assert refusal(main_('validate', '--workdir', wd)) is None
+    out = LAST_OUT[0]
+    _round1_first(out)
+    for text in ['6 of 6 candidates passed the check.', 'Lines used for Stages 1 and 2: A and B; lines that passed the '
+                 'check and are not used: C, D, E, F; lines that did not pass the check: none.',
+                 "consequences (round 1's, on the selected lines A and B only): Stage 1 variant look; Stage 2 looked "
+                 'arms kept; gate randomisation on', 'Stages 1 and 2 run on lines A and B and on no other line. Next: '
+                 'bash su3.sh submit-stage1 --workdir %s' % R.rel_path(wd)] + [
+            '  candidate %s (rank --, qubits %s): passed the check (%s)' % (
+                lab, index_lines()[lab], 'selected' if lab in 'AB' else 'not used') for lab in 'ABCDEF']:
+        assert text in out, (text, out)
+    v = R.load_session(wd)['validation']
+    assert v['selected_lines'] == v['consequences']['selected_lines'] == ['A', 'B'] and v['verdict'] == 'PASS'
+    assert v['label'] == R._label('PASS', [])
+    with stubs(svc=svc, wd=wd):
+        assert refusal(main_('status', '--workdir', wd)) is None
+    out = LAST_OUT[0]
+    _round1_first(out)
+    assert '6 of 6 candidates passed the check; selected lines: A and B' in out and 'round 2 ends' not in out, out
+    with stubs(svc=svc, wd=wd):
+        assert refusal(main_('look-again', '--workdir', wd)) is None
+    assert 'look-again: every job on fake_marrakesh since' in LAST_OUT[0], LAST_OUT[0]
+    assert R.load_session(wd)['validation']['label'] == R._label('PASS', [])
+    # BC3: never without the six pinned candidates, in the pinned order
+    s = R.load_session(wd)
+    data, rec = R.stored_counts(0, wd, s)
+    preds = A.load_predictions(0, str(R.predictions_dir()))
+    good = R.analysis_params(0, rec, nboot=0, z3=False)
+    assert [c['label'] for c in good['candidates']] == list('ABCDEF') and good['shots_sent_per_circuit'] == 1000
+    assert [c['physical_qubits'] for c in good['candidates']] == [index_lines()[lab] for lab in 'ABCDEF']
+    for bad in ({k: v for k, v in good.items() if k != 'candidates'}, dict(good, candidates=None),
+                dict(good, candidates=good['candidates'][::-1]), dict(good, candidates=good['candidates'][:5]),
+                dict(good, candidates=good['candidates'][:2])):
+        refused_with(lambda: R.analyze_with_rule(0, data, preds, bad), 'a Stage 0 analysis is made only with the six '
+                                                                        'pinned candidate lines A, B, C, D, E, F')
+    for lines in ({k: v for k, v in index_lines().items() if k in 'AB'}, dict(index_lines(), F=index_lines()['A'])):
+        refused_with(lambda: R.stage0_candidates(dict(rec, lines=lines)), 'a Stage 0 analysis is made only on the six '
+                                                                          'pinned candidate lines')
+    refused_with(lambda: R.analysis_params(0, dict(rec, shots_per_layout=None)), 'holds no number of runs sent')
+    keep = dict(s['job_stage0'])
+    s['job_stage0']['lines'] = {k: v for k, v in index_lines().items() if k in 'AB'}
+    R.save_session(wd, s)
+    with stubs(svc=svc, wd=wd):
+        refused_with(main_('analyze-stage0', '--workdir', wd), 'a Stage 0 analysis is made only on the six pinned')
+    s = R.load_session(wd)
+    s['job_stage0'] = keep
+    R.save_session(wd, s)
+    fresh_hw()
+
+
+def test_round2_stage0_a_fails_readout():
+    """R6, R8, R9, BC4: line A fails the check on the readout limit alone (as round 1's line B did): B and C are
+    selected; Stages 1 and 2 are sent on B and C only, their counts hold B and C (store_counts does not read A), and
+    both read PASS as pre-registered; Stage 2 refuses a Stage 1 job record that names other lines."""
+    fresh_hw()
+    svc = Svc()
+    wd = device_wd()
+    submit_fetch(wd, svc, 0, faulty({'A': 'readout'}))
+    with stubs(svc=svc, wd=wd):
+        assert refusal(main_('validate', '--workdir', wd)) is None
+    out = LAST_OUT[0]
+    assert '5 of 6 candidates passed the check.' in out and 'Lines used for Stages 1 and 2: B and C; lines that passed ' \
+        'the check and are not used: D, E, F; lines that did not pass the check: A.' in out, out
+    assert out.index('candidate A (') < out.index('candidate B ('), out          # those that did not pass first
+    v = R.load_session(wd)['validation']
+    assert v['verdict'] == 'PASS' and v['selected_lines'] == ['B', 'C'] and v['n_passed'] == 5
+    a = [x for x in v['candidates'] if x['label'] == 'A'][0]
+    assert a['passes'] is False and any('readout' in r and 'fin1' in r for r in a['reasons']), a
+    n0 = len(CTX['runs'])
+    run_stage(wd, svc, 1)
+    run_stage(wd, svc, 2)
+    s = R.load_session(wd)
+    for k in (1, 2):
+        rec = s['job_stage%d' % k]
+        assert R.pub_labels(rec) == ['B', 'C'] and sorted(rec['calibration_at_submission']['lines']) == ['B', 'C']
+        data = json.load(open(os.path.join(wd, 'stage%d' % k, 'counts.json')))
+        assert list(data['layouts']) == ['B', 'C'] and data['layouts']['C']['physical_qubits'] == index_lines()['C']
+        res = json.load(open(os.path.join(wd, 'stage%d' % k, 'result.json')))
+        assert res['verdict'] == 'PASS' and res['verdict_label'] == R._label('PASS', []), res['verdict_label']
+        assert res['layouts'] == ['B', 'C'] and res['round'] == 2
+        head = open(os.path.join(wd, 'stage%d' % k, 'result.txt')).read().split('\n')
+        assert 'lines B %s  C %s (' % (index_lines()['B'], index_lines()['C']) in head[3], head[3]
+    assert len(CTX['runs']) == n0 + 2
+    # R12 (Stage 2 on exactly the Stage 1 job's lines): a record of Stage 1 on other lines is refused
+    wd2 = device_wd()
+    submit_fetch(wd2, svc, 0, faulty({'A': 'readout'}))
+    with stubs(svc=svc, wd=wd2):
+        _ok(main_('validate', '--workdir', wd2))
+    run_stage(wd2, svc, 1)
+    s = R.load_session(wd2)
+    s['job_stage1']['pubs'] = [[c, {'B': 'A', 'C': 'B'}[lab], h] for c, lab, h in s['job_stage1']['pubs']]
+    R.save_session(wd2, s)
+    with stubs(svc=svc, wd=wd2):
+        refused_with(lambda: R.submit_stage(2, wd2), 'Stage 2 is locked: the Stage 1 job ran on lines A and B, not on '
+                                                     'exactly the recorded selection, B and C (R8, R12)')
+    # and past the locks, stage_labels refuses the same record by itself
+    refused_with(lambda: R.stage_labels(2, R.load_session(wd2)), 'the Stage 1 job ran on lines A and B, and the '
+                                                                 'recorded selection is B and C')
+    assert not R._job(R.load_session(wd2), 2) and not R._pending(R.load_session(wd2), 2)
+    fresh_hw()
+
+
+def test_round2_stage0_five_fail():
+    """R7, R10: five candidates fail the check (on the readout limit, or on a tie for the most frequent outcome): Stage 0
+    FAIL as pre-registered with no selection and no consequence; Stage 1 is refused; validate and status send the owner
+    to look-again; look-again works after the FAIL."""
+    fresh_hw()
+    svc = Svc()
+    wd = device_wd()
+    submit_fetch(wd, svc, 0, faulty({'B': 'readout', 'C': 'tie', 'D': 'readout', 'E': 'tie', 'F': 'readout'}))
+    with stubs(svc=svc, wd=wd):
+        assert refusal(main_('validate', '--workdir', wd)) is None
+    out = LAST_OUT[0]
+    _round1_first(out)
+    for text in ('validate: Stage 0 %s' % R._label('FAIL', []), '1 of 6 candidates passed the check.',
+                 'Lines used for Stages 1 and 2: none (fewer than 2 candidates passed the check; Stages 1 and 2 are not '
+                 'sent); lines that passed the check and are not used: A; lines that did not pass the check: B, C, D, '
+                 'E, F.', 'Stage 0 did not pass: round 2 ends here; Stages 1 and 2 are not sent (R7). Next: bash su3.sh '
+                 'look-again --workdir %s' % R.rel_path(wd), 'consequences: none'):
+        assert text in out, (text, out)
+    v = R.load_session(wd)['validation']
+    assert v['verdict'] == 'FAIL' and v['selected_lines'] == [] and v['n_passed'] == 1 and v['final'] is True
+    assert v['consequences'] == dict(stage1_variant=None, stage2_looked_arms=None, gate_randomisation=None,
+                                     selected_lines=[])
+    c = {x['label']: x for x in v['candidates']}
+    assert any('tie' in r for r in c['C']['reasons']) and any('readout' in r for r in c['B']['reasons']), c
+    with stubs(svc=svc, wd=wd):
+        # attack round 1, A12 (fullrun/F2): the refusal says that round 2 has ended, that nothing was sent, and what next
+        msg = refused_with(lambda: R.submit_stage(1, wd), 'REFUSED: Stage 0 of round 2 read FAIL (1 of 6 candidates '
+                                                          'passed the check, job ')
+        assert 'round 2 ends here and Stages 1 and 2 are not sent (R7, R10). Nothing was sent. Next: bash su3.sh ' \
+            'look-again --workdir %s' % R.rel_path(wd) in msg and 'locked until' not in msg, msg
+        refused_with(lambda: R.submit_stage(0, wd), 'already records a Stage 0 job')
+        assert refusal(main_('status', '--workdir', wd)) is None
+    out = LAST_OUT[0]
+    _round1_first(out)
+    assert 'Stage 0 did not pass: round 2 ends here' in out and 'did not pass: B (' in out, out
+    with stubs(svc=svc, wd=wd):
+        assert refusal(main_('look-again', '--workdir', wd)) is None
+    assert 'look-again: every job on fake_marrakesh since' in LAST_OUT[0], LAST_OUT[0]
+    txt = open(os.path.join(wd, 'stage0', 'result.txt')).read()
+    assert txt.split('\n')[4] == 'VERDICT: ' + R._label('FAIL', []) and '1 of 6 candidates passed the check.' in txt
+    # a constructed record that says PASS without a selection opens nothing either (R8 and R9: locked)
+    s = R.load_session(wd)
+    s['validation'] = dict(v, verdict='PASS')
+    R.save_session(wd, s)
+    with stubs(svc=svc, wd=wd):
+        msg = refused_with(lambda: R.submit_stage(1, wd), 'the Stage 0 validation records no selection of two candidate '
+                                                          'lines in the pinned order')
+    assert "not round 1's three consequences with their values (R9)" in msg, msg
+    # ... nor with a selection and consequences written in (re-derived from the stored counts: FAIL)
+    s = R.load_session(wd)
+    s['validation'] = dict(v, verdict='PASS', selected_lines=['A', 'B'], consequences=dict(
+        stage1_variant='look', stage2_looked_arms='kept', gate_randomisation='on', selected_lines=['A', 'B']))
+    R.save_session(wd, s)
+    with stubs(svc=svc, wd=wd):
+        refused_with(lambda: R.submit_stage(1, wd), 'verdict (recorded PASS, computed FAIL)')
+    assert not R._job(R.load_session(wd), 1) and not R._pending(R.load_session(wd), 1)
+    fresh_hw()
+
+
+def test_round2_selection_edited_by_hand():
+    """R8: before each later submission the selection is worked out again from the stored Stage 0 counts; a validation
+    record whose selected_lines was edited (in either place, or both) refuses the next submission."""
+    fresh_hw()
+    svc = Svc()
+    wd = device_wd()
+    run_stage(wd, svc, 0)
+    honest = R.load_session(wd)['validation']
+    for sel in (['A', 'C'], ['B', 'C'], ['B', 'A'], ['A'], [], ['A', 'B', 'C'], ['A', 'G']):
+        s = R.load_session(wd)
+        s['validation'] = dict(honest, selected_lines=sel, consequences=dict(honest['consequences'], selected_lines=sel))
+        R.save_session(wd, s)
+        with stubs(svc=svc, wd=wd):
+            if sel in (['A', 'C'], ['B', 'C']):
+                # a well-formed selection that is not the one the counts give: the re-derivation refuses
+                msg = refused_with(lambda: R.submit_stage(1, wd), 'Stage 1 stays locked')
+                assert "selected_lines (recorded %s, computed ['A', 'B'])" % sel in msg, (sel, msg)
+            else:
+                # not two candidates in the pinned order: no selection is recorded, and the lock says so first (R8)
+                msg = refused_with(lambda: R.submit_stage(1, wd), 'Stage 1 is locked: the Stage 0 validation records no '
+                                                                  'selection of two candidate lines in the pinned order')
+                assert 'selected_lines %s' % sel in msg, (sel, msg)
+    for one in ('top', 'consequences'):
+        s = R.load_session(wd)
+        s['validation'] = (dict(honest, selected_lines=['A', 'C']) if one == 'top' else
+                           dict(honest, consequences=dict(honest['consequences'], selected_lines=['A', 'C'])))
+        R.save_session(wd, s)
+        with stubs(svc=svc, wd=wd):
+            # the two places disagree: no selection is recorded (R8), and the lock names both
+            msg = refused_with(lambda: R.submit_stage(1, wd), 'Stage 1 is locked: the Stage 0 validation records no '
+                                                              'selection of two candidate lines')
+        assert ("(selected_lines ['A', 'C'], under its consequences ['A', 'B']" if one == 'top' else
+                "(selected_lines ['A', 'B'], under its consequences ['A', 'C']") in msg, msg
+        # past the locks, the re-derivation refuses the same record
+        msg = refused_with(lambda: (_ for _ in ()).throw(SystemExit(
+            '; '.join(R.rederive_problems(1, R.load_session(wd), wd)) or None)), 'records other results')
+        assert "(recorded ['A', 'C'], computed ['A', 'B'])" in msg, msg
+    s = R.load_session(wd)                      # a record without a selection (an older form) opens nothing
+    s['validation'] = {k: v for k, v in honest.items() if k != 'selected_lines'}
+    R.save_session(wd, s)
+    with stubs(svc=svc, wd=wd):
+        refused_with(lambda: R.submit_stage(1, wd), "the Stage 0 validation records no selection of two candidate lines "
+                                                    "in the pinned order (selected_lines None, under its consequences "
+                                                    "['A', 'B']; R8)")
+    assert "selected_lines (validation record) (recorded None, computed ['A', 'B'])" in '; '.join(
+        R.rederive_problems(1, R.load_session(wd), wd))
+    assert not R._job(R.load_session(wd), 1) and not R._pending(R.load_session(wd), 1)
+    assert R.recorded_selection({'validation': honest}) == ['A', 'B']
+    for bad in (dict(honest, selected_lines=['B', 'A'], consequences=dict(honest['consequences'], selected_lines=['B', 'A'])),
+                dict(honest, selected_lines=['A', 'G'], consequences=dict(honest['consequences'], selected_lines=['A', 'G'])),
+                dict(honest, selected_lines=['A', 'B'], consequences=dict(honest['consequences'], selected_lines=['A']))):
+        assert R.recorded_selection({'validation': bad}) is None, bad
+    s = R.load_session(wd)
+    s['validation'] = honest
+    R.save_session(wd, s)
+    assert R.rederive_problems(1, R.load_session(wd), wd) == []
+    fresh_hw()
+
+
+# ------------------------------------------------------------------------------------------------
+# round 2: Stages 1 and 2 on the two selected lines; R9, R12, R14, R17; the checker's findings F1 to F5 (stage RUN-2b)
+# ------------------------------------------------------------------------------------------------
+class LinesJob(StubJob):
+    """Stage 0 counts with faults on named candidate lines, each a kind or a tuple of kinds (set on a subclass by
+    lines_job()): FaultyLines' 'readout' and 'tie'; 'q1look' and 'q0look': the look's mid bit flipped in a fifth of the
+    runs of the repeat-agreement circuits of q1 (s0_mcm_prep*_1) or q0 (s0_mcm_prep*_0), an agreement of 0.8 there with
+    every most frequent outcome still right (round 1's rule per line passes it); 'known': both known-answer circuits read
+    wrong (the check does not use them, R6).  Stages 1 and 2: 'fin1_e1_6': on that line every final read of q1 that is 1
+    reads 0 in six runs of a hundred (a readout error of 0.06 that the job's own calibration circuits see and the readout
+    correction undoes)."""
+    faults = {}
+
+    def kinds(self, lab):
+        k = self.faults.get(lab)
+        return set(k) if isinstance(k, tuple) else ({k} if k else set())
+
+    def result(self):
+        out = []
+        flip = lambda b: ''.join('1' if c == '0' else '0' for c in b)      # noqa: E731
+        for cid, lab, _h in self.meta:
+            sizes = json.load(open(os.path.join(PKG, 'predictions', 'predictions_stage%d.json' % self.stage)))[
+                'circuits'][cid]['registers']
+            d = ideal_pub(cid, self.stage, self.shots).data
+            regs = {r: getattr(d, r).get_bitstrings() for r in sizes}
+            kinds = self.kinds(lab)
+            if self.stage == 0:
+                if 'readout' in kinds and cid == 's0_cal_fin1':
+                    regs['fin'] = [('0' + b[1:]) if i < 3 * self.shots // 10 else b for i, b in enumerate(regs['fin'])]
+                if 'tie' in kinds and cid == 's0_walk_0':
+                    regs['fin'] = [('00' if i < self.shots // 2 else b) for i, b in enumerate(regs['fin'])]
+                for q in (0, 1):
+                    if 'q%dlook' % q in kinds and cid in ('s0_mcm_prep0_%d' % q, 's0_mcm_prep1_%d' % q):
+                        regs['mid'] = [flip(b) if i < self.shots // 5 else b for i, b in enumerate(regs['mid'])]
+                if 'known' in kinds and cid in ('s0_known_a', 's0_known_b'):
+                    regs['fin'] = [flip(b) for b in regs['fin']]
+            elif 'fin1_e1_6' in kinds and 'fin' in regs:
+                ones = [i for i, b in enumerate(regs['fin']) if b[0] == '1']
+                hit = set(ones[:round(0.06 * len(ones))])
+                regs['fin'] = [('0' + b[1:]) if i in hit else b for i, b in enumerate(regs['fin'])]
+            out.append(pub_result(regs, sizes))
+        return results(out)
+
+
+def lines_job(faults, times=None):
+    """A LinesJob class with the given faults, and with the service's timestamps (times: {stage: {'finished', 'running'}};
+    None: StubJob's own, which hold no "finished")."""
+    attrs = {'faults': dict(faults)}
+    if times is not None:
+        attrs['metrics'] = lambda self: {'timestamps': dict(times.get(self.stage) or {})}
+    return type('Lines', (LinesJob,), attrs)
+
+
+def lines_sampler(job_cls):
+    """A StubSampler whose jobs are of class job_cls (Stages 1 and 2 included, so that their results and metrics follow
+    it)."""
+    class _S(StubSampler):
+        def run(self, pubs):
+            job = StubSampler.run(self, pubs)
+            j = job_cls(job.jid, job.meta, job.stage, job.shots)
+            if CTX['svc'] is not None:
+                CTX['svc'].made[j.jid] = j
+            return j
+    return _S
+
+
+def flow_stage(wd, svc, k, job_cls, kind='primary'):
+    """Submit, fetch and validate or analyse Stage k with the jobs of job_cls; returns the submission's screen."""
+    with stubs(svc=svc, wd=wd, sampler=lines_sampler(job_cls)):
+        assert refusal(lambda: R.submit_stage(k, wd, kind=kind)) is None, LAST_OUT[0][-2000:]
+        screen = LAST_OUT[0]
+        assert refusal(main_('fetch', '--stage', str(k), '--workdir', wd)) is None, LAST_OUT[0][-2000:]
+        assert refusal(main_('validate' if k == 0 else 'analyze-stage%d' % k, '--workdir', wd)) is None, \
+            LAST_OUT[0][-2000:]
+    return screen
+
+
+SELECTION_CASES = ((('A', 'B'), {}), (('A', 'C'), {'B': 'readout'}), (('B', 'C'), {'A': 'readout'}),
+                   (('C', 'D'), {'A': 'readout', 'B': 'tie'}))
+
+
+def test_round2_whole_flows_by_selection():
+    """R8, R11, R12, R16, BC4: complete flows from Stage 0 to Stage 2 with the selections (A,B), (A,C), (B,C) and (C,D),
+    each from Stage 0 counts in which the lines before the selection fail the check: every stage reads 'as
+    pre-registered' with the fixed words of round 2; Stages 1 and 2 are sent, counted, calibrated, shown and reported on
+    exactly the two selected lines with their letters; no deviation; status names them."""
+    lines = index_lines()
+    for sel, faults in SELECTION_CASES:
+        fresh_hw()
+        svc = Svc()
+        wd = device_wd()
+        job = lines_job(faults)
+        flow_stage(wd, svc, 0, job)
+        v = R.load_session(wd)['validation']
+        assert v['verdict'] == 'PASS' and v['selected_lines'] == list(sel) and v['final'] is True, (sel, v)
+        assert v['label'] == 'PASS (as pre-registered)' + R2, v['label']
+        for k in (1, 2):
+            screen = flow_stage(wd, svc, k, job)
+            assert 'about to submit Stage %d (one job, the 2 selected lines %s and %s):' % ((k,) + sel) in screen, screen
+            assert 'circuits  %d logical x 2 lines' % (101 if k == 1 else 44) in screen, screen
+            for lab in 'ABCDEF':
+                assert ('  line %s    %s' % (lab, lines[lab]) in screen) == (lab in sel), (lab, screen)
+            assert '  selection lines %s and %s: the first two candidates in the pinned order that passed the check' % \
+                sel in screen, screen
+        s = R.load_session(wd)
+        assert s['analysis_stage1']['label'] == 'PASS (as pre-registered)' + R2
+        for k in (0, 1, 2):
+            rec = s['job_stage%d' % k]
+            want = list('ABCDEF') if k == 0 else list(sel)
+            assert R.pub_labels(rec) == want and rec['lines'] == lines, (k, R.pub_labels(rec))
+            assert sorted(rec['calibration_at_submission']['lines']) == want, rec['calibration_at_submission']['lines']
+            data = json.load(open(os.path.join(wd, 'stage%d' % k, 'counts.json')))
+            assert list(data['layouts']) == want and all(data['layouts'][x]['physical_qubits'] == lines[x] for x in want)
+            res = json.load(open(os.path.join(wd, 'stage%d' % k, 'result.json')))
+            assert res['verdict'] == 'PASS' and res['verdict_label'] == 'PASS (as pre-registered)' + R2, \
+                (sel, k, res['verdict_label'], res['runner']['deviations'])
+            assert res['runner']['deviations'] == [] and res['round'] == 2 and res['layouts'] == want
+            head = open(os.path.join(wd, 'stage%d' % k, 'result.txt')).read().split('\n')
+            assert head[0] == A.result_title(2) + ' -- Stage %d' % k and head[1] == R.ROUND1_LINE, head[:2]
+            assert head[3].startswith('job %s on fake_marrakesh, lines %s (' % (rec['id'], '  '.join(
+                '%s %s' % (x, lines[x]) for x in want))), head[3]
+            assert head[4] == 'VERDICT: PASS (as pre-registered)' + R2, head[4]
+            if k:
+                rep = res['runner']['reported']
+                assert len(rep) == 3 and rep[0] == res['runner']['stage_gap']['text'] and 'reported, no verdict:' in head
+                assert sorted(res['runner']['selected_lines_readout']['lines']) == list(sel)
+                assert all('none is 0.050 or more' in x for x in rep[1:]), rep
+        with stubs(svc=svc, wd=wd):
+            assert refusal(main_('status', '--workdir', wd)) is None
+        out = LAST_OUT[0]
+        _round1_first(out)
+        for k in (1, 2):
+            assert 'Stage %d: job %s sent %s on lines %s, counts fetched' % (
+                k, s['job_stage%d' % k]['id'], s['job_stage%d' % k]['sent_utc'], ', '.join(sel)) in out, out
+        assert 'selected lines: %s and %s' % sel in out, out
+    fresh_hw()
+
+
+def test_round2_consequences_under_a_selection():
+    """R9 (the owner's answer O2): round 1's three consequences, computed on the two selected lines only, drive Stages 1
+    and 2, here with the selection A and C (B fails the check): an agreement of q1 below 0.95 on C -> the recorded form
+    of Stage 1 on both A and C, and Stage 2's looked arms dropped, Stage 2 without a verdict; q0 below on C -> Stage 1
+    looked, Stage 2 without a verdict; the known-answer circuits failing on C -> gate randomisation off for Stages 1 and
+    2, and the fallback refused (round 1's rule); the same faults on D, which is not selected -> no effect."""
+    cases = (({'C': 'q1look'}, dict(stage1_variant='recorded', stage2_looked_arms='dropped', gate_randomisation='on')),
+             ({'C': 'q0look'}, dict(stage1_variant='look', stage2_looked_arms='dropped', gate_randomisation='on')),
+             ({'C': 'known'}, dict(stage1_variant='look', stage2_looked_arms='kept', gate_randomisation='off')),
+             ({'D': ('q1look', 'q0look', 'known')}, dict(stage1_variant='look', stage2_looked_arms='kept',
+                                                         gate_randomisation='on')))
+    for extra, want in cases:
+        fresh_hw()
+        svc = Svc()
+        wd = device_wd()
+        job = lines_job(dict(extra, B='readout'))
+        flow_stage(wd, svc, 0, job)
+        v = R.load_session(wd)['validation']
+        assert v['verdict'] == 'PASS' and v['selected_lines'] == ['A', 'C'], v
+        assert v['consequences'] == dict(want, selected_lines=['A', 'C']), (extra, v['consequences'])
+        assert R.stage_plan(1, R.load_session(wd))[:3] == (want['stage1_variant'], [], want['gate_randomisation'] == 'on')
+        if want['gate_randomisation'] == 'off':
+            # round 1's rule: the fallback cannot carry a stage with gate randomisation off.  A primary Stage 1 job that
+            # ended in ERROR opens the fallback; it is refused all the same, and nothing is sent; the primary is sent
+            # again below, on A and C
+            with stubs(svc=svc, wd=wd, sampler=lines_sampler(job)):
+                assert refusal(lambda: R.submit_stage(1, wd)) is None
+                swap_job(svc, wd, 1, EndedJob)
+                refused_with(lambda: R.fetch(1, wd), 'ended without results')
+                n1 = len(CTX['runs'])
+                msg = refused_with(lambda: R.submit_stage(1, wd, kind='fallback'), 'cannot carry a job with gate '
+                                                                                     'randomisation off')
+            assert 'Nothing was sent' in msg and len(CTX['runs']) == n1
+            assert not R._pending(R.load_session(wd), 1) and not R._job(R.load_session(wd), 1)
+            assert R.stage_plan(2, R.load_session(wd))[2] is False
+        n0 = len(CTX['runs'])
+        flow_stage(wd, svc, 1, job)
+        s = R.load_session(wd)
+        r1 = CTX['runs'][n0]
+        n_logical = len(R.stage_ids(1, want['stage1_variant']))
+        assert s['job_stage1']['variant'] == want['stage1_variant'] and R.pub_labels(s['job_stage1']) == ['A', 'C']
+        assert len(r1['pubs']) == 2 * n_logical and s['job_stage1']['n_pubs'] == 2 * n_logical
+        assert r1['sampler'].options.twirling.enable_gates is (want['gate_randomisation'] == 'on')
+        assert s['job_stage1']['gate_randomisation'] == want['gate_randomisation']
+        res1 = json.load(open(os.path.join(wd, 'stage1', 'result.json')))
+        assert res1['runner']['deviations'] == [] and res1['verdict_label'].endswith('(as pre-registered)' + R2), res1[
+            'verdict_label']
+        if want['stage1_variant'] == 'recorded':
+            assert 'rec0 e0' in res1['runner']['reported'][1], res1['runner']['reported']
+        n0 = len(CTX['runs'])
+        flow_stage(wd, svc, 2, job)
+        s = R.load_session(wd)
+        r2 = CTX['runs'][n0]
+        dropped = want['stage2_looked_arms'] == 'dropped'
+        assert s['job_stage2']['dropped_arms'] == (['M', 'T'] if dropped else []) and R.pub_labels(s['job_stage2']) == [
+            'A', 'C']
+        assert len(r2['pubs']) == 2 * (44 - (10 if dropped else 0)), len(r2['pubs'])
+        assert r2['sampler'].options.twirling.enable_gates is (want['gate_randomisation'] == 'on')
+        res2 = json.load(open(os.path.join(wd, 'stage2', 'result.json')))
+        assert res2['verdict'] == ('NO VERDICT' if dropped else 'PASS'), res2['verdict']
+        assert res2['runner']['deviations'] == [] and res2['verdict_label'] == '%s (as pre-registered)%s' % (
+            res2['verdict'], R2)
+    fresh_hw()
+
+
+def _plant(wd, k, mapping):
+    """Rewrite the pub labels of the Stage k job record (mapping: old label -> new) in the session file: a record that
+    shows the job on other lines than those it was sent on."""
+    s = R.load_session(wd)
+    s['job_stage%d' % k]['pubs'] = [[c, mapping.get(lab, lab), h] for c, lab, h in s['job_stage%d' % k]['pubs']]
+    R.save_session(wd, s)
+
+
+def test_round2_other_lines_refused_and_labelled():
+    """R12, lock and deviation alike, with the selection A and C: a Stage 0 job record that does not show the six
+    candidates locks Stages 1 and 2 and labels Stage 0; a Stage 1 record on other lines than the selection locks Stage 2
+    and its analysis reads NOT as pre-registered; a Stage 2 record on other lines than the Stage 1 job's reads NOT as
+    pre-registered; no command takes lines for Stage 1 or 2."""
+    fresh_hw()
+    svc = Svc()
+    job = lines_job({'B': 'readout'})
+    for cmd_ in ('submit-stage1', 'submit-stage2'):
+        assert refusal(main_(cmd_, '--line', '1,2,3')) is not None and 'unrecognized arguments: --line' in LAST_OUT[0]
+    # Stage 0 recorded on five lines (F's pubs relabelled E) before the fetch: attack round 1, A4: the record names
+    # circuits on line E twice, so fetch refuses the result (NO VERDICT, the round ends) and the result carries R12's
+    # deviation; Stage 1 is refused
+    wd = device_wd()
+    with stubs(svc=svc, wd=wd, sampler=lines_sampler(job)):
+        assert refusal(lambda: R.submit_stage(0, wd)) is None
+    _plant(wd, 0, {'F': 'E'})
+    with stubs(svc=svc, wd=wd):
+        refused_with(main_('fetch', '--stage', '0', '--workdir', wd), 'more than once, so the counts of a circuit')
+    res0 = json.load(open(os.path.join(wd, 'stage0', 'result.json')))
+    assert res0['verdict'] == 'NO VERDICT' and res0['verdict_label'] == 'NO VERDICT (NOT as pre-registered)' + R2
+    assert any(d['kind'] == 'stage_lines' and 'the Stage 0 job ran on lines A, B, C, D, E, not on exactly the six '
+               'pinned candidate lines A, B, C, D, E, F (R12)' == d['text'] for d in res0['runner']['deviation_records'])
+    with stubs(svc=svc, wd=wd):
+        refused_with(lambda: R.submit_stage(1, wd), 'Stage 0 of round 2 reads NO VERDICT')
+    assert not R._job(R.load_session(wd), 1) and not R._pending(R.load_session(wd), 1)
+    # planted after a clean Stage 0: Stage 0's label follows at the next analysis, and Stage 1 is locked even with the
+    # validation that stands (PASS on A and B), or one that says PASS on A and C
+    wd = device_wd()
+    flow_stage(wd, svc, 0, job)
+    _plant(wd, 0, {'F': 'E'})
+    s = R.load_session(wd)
+    texts = R.deviations(0, s['job_stage0'], s, wd)
+    assert 'the Stage 0 job ran on lines A, B, C, D, E, not on exactly the six pinned candidate lines A, B, C, D, E, F ' \
+        '(R12)' in texts, texts
+    for v in (s['validation'], dict(s['validation'], verdict='PASS', selected_lines=['A', 'C'], consequences=dict(
+            stage1_variant='look', stage2_looked_arms='kept', gate_randomisation='on', selected_lines=['A', 'C']))):
+        s = R.load_session(wd)
+        s['validation'] = v
+        R.save_session(wd, s)
+        with stubs(svc=svc, wd=wd):
+            refused_with(lambda: R.submit_stage(1, wd), 'Stage 1 is locked: the Stage 0 job ran on lines A, B, C, D, E, '
+                                                        'not on exactly the six pinned candidate lines')
+    assert not R._job(R.load_session(wd), 1) and not R._pending(R.load_session(wd), 1)
+    # Stage 1 recorded on A and B while the selection is A and C
+    wd = device_wd()
+    flow_stage(wd, svc, 0, job)
+    with stubs(svc=svc, wd=wd, sampler=lines_sampler(job)):
+        assert refusal(lambda: R.submit_stage(1, wd)) is None
+        assert refusal(main_('fetch', '--stage', '1', '--workdir', wd)) is None
+    assert R.pub_labels(R._job(R.load_session(wd), 1)) == ['A', 'C']
+    _plant(wd, 1, {'C': 'B'})
+    with stubs(svc=svc, wd=wd):
+        assert refusal(main_('analyze-stage1', '--workdir', wd)) is None
+        refused_with(lambda: R.submit_stage(2, wd), 'Stage 2 is locked: the Stage 1 job ran on lines A and B, not on '
+                                                    'exactly the recorded selection, A and C (R8, R12)')
+    res1 = json.load(open(os.path.join(wd, 'stage1', 'result.json')))
+    assert res1['verdict_label'] == '%s (NOT as pre-registered)%s' % (res1['verdict'], R2), res1['verdict_label']
+    assert 'the Stage 1 job ran on lines A and B, not on exactly the recorded selection, A and C (R8, R12)' in \
+        res1['runner']['deviations'], res1['runner']['deviations']
+    assert not R._job(R.load_session(wd), 2) and not R._pending(R.load_session(wd), 2)
+    # Stage 2 recorded on other lines than the Stage 1 job's
+    wd = device_wd()
+    for k in (0, 1):
+        flow_stage(wd, svc, k, job)
+    with stubs(svc=svc, wd=wd, sampler=lines_sampler(job)):
+        assert refusal(lambda: R.submit_stage(2, wd)) is None
+        assert refusal(main_('fetch', '--stage', '2', '--workdir', wd)) is None
+    _plant(wd, 2, {'C': 'D'})
+    with stubs(svc=svc, wd=wd):
+        assert refusal(main_('analyze-stage2', '--workdir', wd)) is None
+    res2 = json.load(open(os.path.join(wd, 'stage2', 'result.json')))
+    assert res2['verdict_label'] == '%s (NOT as pre-registered)%s' % (res2['verdict'], R2), res2['verdict_label']
+    assert 'the Stage 2 job ran on lines A and D, not on exactly the lines of the Stage 1 job, A and C (R12)' in \
+        res2['runner']['deviations'], res2['runner']['deviations']
+    # the Stage 1 record planted on other lines after Stage 2 was analysed: Stage 2 carries it as an earlier stage's
+    _plant(wd, 2, {'D': 'C'})
+    _plant(wd, 1, {'C': 'E'})
+    s = R.load_session(wd)
+    texts = R.deviations(2, s['job_stage2'], s, wd)
+    assert 'an earlier stage: the Stage 1 job ran on lines A and E, not on exactly the recorded selection, A and C ' \
+        '(R8, R12)' in texts and 'the Stage 2 job ran on lines A and C, not on exactly the lines of the Stage 1 job, A ' \
+        'and E (R12)' in texts, texts
+    fresh_hw()
+
+
+class _FaultyCheck:
+    """backend.check_faulty as an IBMBackend has it, reporting the qubits of one line faulty."""
+
+    def __init__(self, qubits):
+        self.qubits = set(qubits)
+
+    def __call__(self, circuit):
+        used = {circuit.find_bit(q).index for ins in circuit.data for q in ins.qubits}
+        if used & self.qubits:
+            raise ValueError('faulty qubit(s) %s used' % sorted(used & self.qubits))
+
+
+def test_round2_no_substitution_and_resend():
+    """R8 (no substitution), R10/SPEC 11.3, R9: with the selection A and C, a selected line that cannot be used (a qubit
+    reported faulty at the checks before yes; too little time left) leaves Stage 1 not sent, and no other candidate is
+    sent in its place; a Stage 1 job that ended without results is sent again on A and C (primary, then the fallback
+    after an ERROR, without the idle controls); Stage 2 follows on A and C."""
+    fresh_hw()
+    svc = Svc()
+    wd = device_wd()
+    job = lines_job({'B': 'readout'})
+    flow_stage(wd, svc, 0, job)
+    n0 = len(CTX['runs'])
+    BE.check_faulty = _FaultyCheck(index_lines()['C'])
+    try:
+        with stubs(svc=svc, wd=wd, sampler=lines_sampler(job)):
+            msg = refused_with(lambda: R.submit_stage(1, wd), 'the pre-flight check check_faulty failed')
+    finally:
+        del BE.check_faulty
+    assert 'Nothing was sent' in msg and len(CTX['runs']) == n0
+    s = R.load_session(wd)
+    assert not R._job(s, 1) and not R._pending(s, 1) and R.stage_labels(1, s) == ['A', 'C']
+    low = Svc(usage=dict(usage_limit_seconds=600, usage_consumed_seconds=599, usage_remaining_seconds=1.0,
+                         usage_limit_reached=False))
+    with stubs(svc=low, wd=wd, sampler=lines_sampler(job)):
+        refused_with(lambda: R.submit_stage(1, wd), 'is below 1.5 x the estimate of this job')
+    assert len(CTX['runs']) == n0 and not R._job(R.load_session(wd), 1)
+    # a Stage 1 job that ended without results (ERROR): sent again on A and C; the fallback is open after the ERROR
+    with stubs(svc=svc, wd=wd, sampler=lines_sampler(job)):
+        assert refusal(lambda: R.submit_stage(1, wd)) is None
+        first = swap_job(svc, wd, 1, EndedJob)
+        refused_with(lambda: R.fetch(1, wd), 'ended without results')
+        assert refusal(lambda: R.submit_stage(1, wd, kind='fallback')) is None
+        assert refusal(main_('fetch', '--stage', '1', '--workdir', wd)) is None
+        assert refusal(main_('analyze-stage1', '--workdir', wd)) is None
+    s = R.load_session(wd)
+    rec = s['job_stage1']
+    assert s['ended_stage1'][0]['id'] == first and R.pub_labels(s['ended_stage1'][0]) == ['A', 'C']
+    assert rec['options']['kind'] == 'fallback' and R.pub_labels(rec) == ['A', 'C'] and rec['omitted_arms'] == ['I']
+    assert all(x['stage'] == 1 for x in CTX['runs'][n0:]) and len(CTX['runs']) == n0 + 2
+    res1 = json.load(open(os.path.join(wd, 'stage1', 'result.json')))
+    assert res1['runner']['deviations'] == [] and res1['verdict_label'] == 'PASS (as pre-registered)' + R2, (
+        res1['verdict_label'], res1['runner']['deviations'])
+    assert any('ended without results: job %s' % first in i for i in res1['runner']['information'])
+    flow_stage(wd, svc, 2, job)
+    s = R.load_session(wd)
+    assert R.pub_labels(s['job_stage2']) == ['A', 'C']
+    res2 = json.load(open(os.path.join(wd, 'stage2', 'result.json')))
+    assert res2['verdict_label'] == 'PASS (as pre-registered)' + R2 and res2['layouts'] == ['A', 'C']
+    fresh_hw()
+
+
+TIMES = {0: {'running': '2026-12-02T09:00:00.000000Z', 'finished': '2026-12-02T09:00:19.250000Z'},
+         1: {'running': '2026-12-02T11:30:24.250000Z', 'finished': '2026-12-02T11:45:00Z'},
+         2: {'running': '2026-12-03T11:45:00+00:00', 'finished': '2026-12-03T11:50:00Z'}}
+
+
+def test_round2_reported_gap_and_readout():
+    """R14: every Stage 1 and Stage 2 result reports the time from the service's "finished" of the earlier stage's job
+    to the "running" of this job, from the service's timestamps ('not given' when one is missing); R17: the final
+    readout errors of the two selected lines from that job's own calibration circuits, with the flag where one is 0.050
+    or more; neither changes a verdict or the label."""
+    fresh_hw()
+    svc = Svc()
+    wd = device_wd()
+    job = lines_job({'B': 'readout', 'C': 'fin1_e1_6'}, times=TIMES)
+    for k in (0, 1, 2):
+        flow_stage(wd, svc, k, job)
+    for k, gap in ((1, '2 h 30 min 5 s'), (2, '24 h 0 min 0 s')):
+        res = json.load(open(os.path.join(wd, 'stage%d' % k, 'result.json')))
+        g = res['runner']['stage_gap']
+        assert g['seconds'] == {1: 9005.0, 2: 86400.0}[k] and g['previous_stage'] == k - 1, g
+        assert g['text'] == ('time from the "finished" of the Stage %d job %s (%s) to the "running" of this job (%s), '
+                             'the service\'s timestamps: %s (R14; reported, no verdict)' % (
+                                 k - 1, g['previous_job'], TIMES[k - 1]['finished'], TIMES[k]['running'], gap)), g['text']
+        ro = res['runner']['selected_lines_readout']
+        assert sorted(ro['lines']) == ['A', 'C'] and ro['flag_at'] == 0.05
+        assert ro['lines']['A']['flagged'] == [] and len(ro['lines']['C']['flagged']) == 1, ro
+        assert ro['lines']['C']['flagged'][0].startswith('fin1 e1 0.06'), ro
+        txt = open(os.path.join(wd, 'stage%d' % k, 'result.txt')).read()
+        head = txt.split('\n')
+        i = head.index('reported, no verdict:')
+        assert head[i + 1] == '  - ' + g['text'] and head[i + 2].startswith('  - final readout errors of line A %s' %
+                                                                            index_lines()['A'])
+        assert head[i + 3].startswith('  - final readout errors of line C %s' % index_lines()['C']), head[i + 3]
+        assert 'FLAG (fin1 e1 0.06' in head[i + 3] and 'a line that passed the check at Stage 0 read worse in this ' \
+            'job; the flag changes no verdict' in head[i + 3], head[i + 3]
+        assert head[i + 2].endswith('none is 0.050 or more (R17; reported, no verdict)'), head[i + 2]
+        # the flag changes no verdict and no label (the readout correction undoes the 0.06 the calibration saw)
+        assert res['verdict'] == 'PASS' and res['verdict_label'] == 'PASS (as pre-registered)' + R2, res['verdict_label']
+        assert res['runner']['deviations'] == []
+    # 'not given' when a timestamp is missing (StubJob's metrics hold no "finished"), or cannot be read
+    s = R.load_session(wd)
+    s['job_stage0']['metrics'] = {'timestamps': {'running': '2026-12-02T09:00:00Z'}}
+    s['job_stage1']['metrics'] = {'timestamps': {'running': 'yesterday', 'finished': '2026-12-02T11:45:00Z'}}
+    g1 = R.stage_gap(1, s, s['job_stage1'])
+    assert g1['seconds'] is None and g1['text'].endswith('the service\'s timestamps: not given (the "finished" of the '
+                                                         'Stage 0 job and the "running" of this job are missing or cannot '
+                                                         'be read) (R14; reported, no verdict)'), g1['text']
+    s['job_stage1']['metrics'] = 'unavailable: RuntimeError'
+    s['job_stage2']['metrics'] = {}
+    g2 = R.stage_gap(2, s, s['job_stage2'])
+    assert '(not given) to the "running" of this job (not given)' in g2['text'] and g2['seconds'] is None, g2['text']
+    # R17 with a value missing: flagged as having no value
+    ro = R.selected_lines_readout(2, s, s['job_stage2'], {'readout': {'A': {'fin0': {'e0': 0.01, 'e1': 0.0499},
+                                                                              'fin1': {'e0': 0.05, 'e1': 0.01}}}})
+    assert ro['lines']['A']['flagged'] == ['fin1 e0 0.0500'] and ro['lines']['C']['flagged'] == [
+        'fin0 e0 without a value', 'fin0 e1 without a value', 'fin1 e0 without a value', 'fin1 e1 without a value'], ro
+    fresh_hw()
+
+
+def test_round2_checker_findings_f1_to_f4():
+    """The check of RUN-2a: F1, a Stage 0 analysis takes the candidates' qubits from the pinned export the job was sent
+    from (a job record whose lines differ from it, or an export that is gone or changed, is refused); F2, a Stage 0
+    result that fetch refuses is written as a result (NO VERDICT for every candidate, R16's label and head) and follows
+    the job list like any other; F3, validate after a change names the record that stands and its lines; F4, a time left
+    just below a limit reads as below it."""
+    fresh_hw()
+    svc = Svc()
+    # F1
+    wd = device_wd()
+    flow_stage(wd, svc, 0, lines_job({}))
+    s = R.load_session(wd)
+    rec = s['job_stage0']
+    lines = index_lines()
+    swapped = dict(lines, A=lines['B'], B=lines['A'])
+    for bad in (dict(rec, lines=swapped), dict(rec, export=dict(rec['export'], index_sha256='0' * 64)),
+                dict(rec, export=dict(rec['export'], folder='isa/elsewhere')), {k: v for k, v in rec.items() if k != 'export'}):
+        msg = refused_with(lambda: R.analysis_params(0, bad, wd=wd), 'REFUSED: ')
+        assert ('the pinned export it was sent from names' in msg if bad.get('lines') == swapped else
+                'takes the six candidate lines from the pinned export the job was sent from' in msg), msg
+    s['job_stage0'] = dict(rec, lines=swapped)
+    s['lines'] = swapped
+    R.save_session(wd, s)
+    with stubs(svc=svc, wd=wd):
+        refused_with(main_('analyze-stage0', '--workdir', wd), 'the pinned export it was sent from names A %s' % lines['A'])
+    # F2 (in a folder of its own: another folder's Stage 0 would make it 'not the first attempt')
+    fresh_hw()
+    svc = Svc()                    # and a service account of its own (the first folder's job would be unrecorded)
+    wd = device_wd()
+    with stubs(svc=svc, wd=wd):
+        assert refusal(lambda: R.submit_stage(0, wd)) is None
+        swap_job(svc, wd, 0, ShortOne)
+        refused_with(lambda: R.fetch(0, wd), 'Stage 0 reads NO VERDICT for all 6 candidate lines (R10)')
+    out = LAST_OUT[0]
+    res = json.load(open(os.path.join(wd, 'stage0', 'result.json')))
+    assert res['verdict'] == 'NO VERDICT' and res['verdict_label'] == 'NO VERDICT (as pre-registered)' + R2, res
+    assert 'Stage 0: NO VERDICT (as pre-registered)' + R2 in out, out
+    assert [c['label'] for c in res['candidates']] == list('ABCDEF') and {c['verdict'] for c in res['candidates']} == {
+        'NO VERDICT'} and res['selected_lines'] == [] and 's0_walk_0__E returned 999' in res['fetch_refused']['why']
+    txt = open(os.path.join(wd, 'stage0', 'result.txt')).read()
+    head = txt.split('\n')
+    assert head[0] == A.result_title(2) + ' -- Stage 0' and head[1] == R.ROUND1_LINE and head[4] == 'VERDICT: ' + \
+        res['verdict_label'], head[:5]
+    assert '\n\n' + A.result_title(2) + ' -- Stage 0 analysis: none (fetch refused the result)\n' in txt
+    assert 'no line was checked and none is selected; round 2 ends here' in txt and 'A %s: NO VERDICT' % lines['A'] in txt
+    with stubs(svc=svc, wd=wd):
+        refused_with(main_('validate', '--workdir', wd), 'no Stage 0 counts: fetch refused the result')
+    # the label follows the job list: an unrecorded job makes it NOT as pre-registered, as any result
+    svc.made['someone-elses-job'] = StubJob('someone-elses-job', [], 0, 1)
+    with stubs(svc=svc, wd=wd):
+        assert refusal(main_('look-again', '--workdir', wd)) is None
+    res = json.load(open(os.path.join(wd, 'stage0', 'result.json')))
+    assert res['verdict_label'] == 'NO VERDICT (NOT as pre-registered)' + R2, res['verdict_label']
+    txt = open(os.path.join(wd, 'stage0', 'result.txt')).read()
+    assert txt.split('\n')[4] == 'VERDICT: NO VERDICT (NOT as pre-registered)' + R2 and 'someone-elses-job' in txt
+    del svc.made['someone-elses-job']
+    # F3: a validate after a change computes another selection: the screen names the record that stands
+    fresh_hw()
+    svc = Svc()
+    wd = device_wd()
+    flow_stage(wd, svc, 0, lines_job({}))
+    real = A.analyze_stage
+
+    def other(k, data, predictions=None, params=None):
+        r = real(k, data, predictions=predictions, params=params)
+        r['selected_lines'] = ['A', 'C']
+        r['consequences']['selected_lines'] = ['A', 'C']
+        return r
+    p = os.path.join(PKG, 'code', 'su3analysis.py')
+    orig = open(p, 'rb').read()
+    open(p, 'ab').write(b'\n# local edit\n')
+    A.analyze_stage = other
+    try:
+        with stubs(svc=svc, wd=wd):
+            assert refusal(main_('validate', '--workdir', wd)) is None
+    finally:
+        A.analyze_stage = real
+        open(p, 'wb').write(orig)
+    out = LAST_OUT[0]
+    assert 'validate: this run computed Stage 0 PASS (NOT as pre-registered)' + R2 + '; it is NOT recorded' in out, out
+    assert '  session record: the final record of' in out and 'what this run computed (not recorded; it opens and ' \
+        'selects nothing):' in out, out
+    assert 'validate: the record that stands: Stage 0 PASS (as pre-registered)' + R2 + '; lines of Stages 1 and 2 in ' \
+        'that record: A and B' in out, out
+    assert 'Stages 1 and 2 run on lines A and B and on no other line.' in out, out
+    assert out.index('the record that stands') > out.index('what this run computed'), out
+    assert R.load_session(wd)['validation']['selected_lines'] == ['A', 'B']
+    # F4
+    # attack round 1, A15: the limit is 1.5 x 245.4 = 368.1 s, compared and printed without a floating-point tail
+    lim = round(R.whole_round_estimate()[2], 6)
+    assert lim == 368.1 and R.whole_round_problem(dict(read=True, remaining_s=lim)) is None
+    msg = R.whole_round_problem(dict(read=True, remaining_s=368.0999))
+    assert 'the time left on the instance, 368.0999 s as the service reports it, is below' in msg and \
+        msg.endswith('= 368.1000 s)'), msg
+    msg = R.whole_round_problem(dict(read=True, remaining_s=300.0))
+    assert '300.0 s as the service reports it' in msg and msg.endswith('x1.5 = 368.1 s)'), msg
+    e2 = R.estimate_seconds(96000)[1]
+    msg = R.time_left_problem(dict(read=True, remaining_s=53.3999), 96000)
+    assert '53.3999 s as the service reports it' in msg and msg.endswith('= 53.4000 s)'), (e2, msg)
+    assert R.time_left_problem(dict(read=True, remaining_s=53.5), 96000) is None
+    msg = R.time_left_problem(dict(read=True, remaining_s=10.0), 96000)
+    assert msg.endswith('(35.6 s x 1.5 = 53.4 s)') and '10.0 s as the service reports it' in msg, msg
+    fresh_hw()
+
+
+# ------------------------------------------------------------------------------------------------
+# attack round 1 (13 December 2026), group A: the runner's jobs, records, locks and messages (ATTACK1_JUDGEMENT A1-A15)
+# ------------------------------------------------------------------------------------------------
+FIVE_FAIL = {'B': 'readout', 'C': 'tie', 'D': 'readout', 'E': 'tie', 'F': 'readout'}
+
+
+def _move_record(wd, k, key):
+    """The attacker's hand edit (locks/L1): the Stage k job record, which returned a result, moved from job_stage<k> into
+    the list key (ended_stage<k>, refused_stage<k> or wrongly_recorded_stage<k>), as fetch moves a job that ended
+    without results.  Returns its id."""
+    s = R.load_session(wd)
+    rec = s.pop('job_stage%d' % k)
+    rec.update(status='JobStatus.ERROR', status_word='ERROR', ended_utc=R.utc(), error='RuntimeError: moved by hand')
+    s.setdefault(key % k, []).append(rec)
+    R.save_session(wd, s)
+    return rec['id']
+
+
+def test_attack1_a1_a_result_never_frees_its_stage():
+    """A1 (locks/L1): a job that returned a result, moved by hand into ended_stage<k> (or refused_stage<k>, or
+    wrongly_recorded_stage<k>), does not free its stage: submit-stage<k> is refused and nothing is sent; every result of
+    the folder carries the deviation (after the next look); the result files of the stage refuse it too when the fields
+    were stripped as well; a second folder counts such a job as an earlier attempt; a job that ended without results
+    still frees its stage (test_k_ended_job_frees_the_stage)."""
+    fresh_hw()
+    svc = Svc()
+    wd = device_wd()
+    flow_stage(wd, svc, 0, lines_job(FIVE_FAIL))
+    assert R.load_session(wd)['validation']['verdict'] == 'FAIL'
+    jid = _move_record(wd, 0, 'ended_stage%d')
+    n = len(svc.made)
+    with stubs(svc=svc, wd=wd, sampler=lines_sampler(lines_job({}))):
+        msg = refused_with(lambda: R.submit_stage(0, wd), 'REFUSED: Stage 0 is not sent again in this folder: the session '
+                                                         'file records Stage 0 job %s, recorded as a job that ended '
+                                                         'without results, holds counts_sha256' % jid)
+        assert 'A job that returned a result counts (R10)' in msg and 'Nothing was sent; show this message to Claude' in \
+            msg, msg
+        assert len(svc.made) == n and not R._pending(R.load_session(wd), 0)
+        assert refusal(main_('look-again', '--workdir', wd)) is None
+    res = json.load(open(os.path.join(wd, 'stage0', 'result.json')))
+    assert res['verdict_label'] == 'FAIL (NOT as pre-registered)' + R2, res['verdict_label']
+    d = [x for x in res['runner']['deviation_records'] if x['kind'] == R.RETURNED_RESULT_KIND]
+    assert len(d) == 1 and d[0]['text'].startswith('a job that returned a result is recorded in this folder\'s session '
+                                                   'file as a job that ended without results: Stage 0 job %s (its '
+                                                   'record holds '
+                                                   'counts_sha256' % jid), d
+    s = R.load_session(wd)
+    assert not any('ended without results: job %s' % jid in i for i in R.information(0, s['ended_stage0'][0], s, wd))
+    # (ii) the fields stripped by hand as well: the result files of stage0/ still refuse it
+    for f in R.RESULT_FIELDS:
+        s['ended_stage0'][0].pop(f, None)
+    R.save_session(wd, s)
+    with stubs(svc=svc, wd=wd):
+        msg = refused_with(lambda: R.submit_stage(0, wd), 'Stage 0 is not sent again in this folder')
+    assert 'stage0/ holds counts.json, raw_result.json, result.json, result files of a Stage 0 job that this folder does ' \
+        'not record as its Stage 0 job' in msg, msg
+    assert len(svc.made) == n
+    # Stage 1, and the other lists: the same
+    for key in ('ended_stage%d', 'refused_stage%d', 'wrongly_recorded_stage%d'):
+        fresh_hw()
+        svc = Svc()
+        wd = device_wd()
+        flow_stage(wd, svc, 0, lines_job({}))
+        flow_stage(wd, svc, 1, FailJob)
+        jid = _move_record(wd, 1, key)
+        n = len(svc.made)
+        with stubs(svc=svc, wd=wd, sampler=lines_sampler(lines_job({}))):
+            msg = refused_with(lambda: R.submit_stage(1, wd), 'Stage 1 is not sent again in this folder: the session '
+                                                             'file records Stage 1 job %s, recorded as %s' % (
+                                                                 jid, dict(R.FREED_KEYS)[key]))
+            assert len(svc.made) == n
+            assert refusal(main_('look-again', '--workdir', wd)) is None
+        for k in (0, 1):
+            res = json.load(open(os.path.join(wd, 'stage%d' % k, 'result.json')))
+            assert '(NOT as pre-registered)' in res['verdict_label'] and any(
+                x['kind'] == R.RETURNED_RESULT_KIND for x in res['runner']['deviation_records']), (key, k, res['runner'])
+    # a second folder: the moved job counts as an earlier attempt there
+    fresh_hw()
+    svc = Svc()
+    wd = device_wd()
+    flow_stage(wd, svc, 0, lines_job(FIVE_FAIL))
+    _move_record(wd, 0, 'ended_stage%d')
+    wd2 = device_wd()
+    assert R.earlier_attempts(0, wd2) == [folder_name(wd)]
+    # an honest ended record (no result fields) still does not count, and frees nothing it should not
+    s = R.load_session(wd)
+    for f in R.RESULT_FIELDS:
+        s['ended_stage0'][0].pop(f, None)
+    R.save_session(wd, s)
+    assert R.earlier_attempts(0, wd2) == [] and R.returned_result_records(s) == []
+    fresh_hw()
+
+
+def test_attack1_a2_wrongly_recorded_result_keeps_the_marker():
+    """A2 (locks/L2): a job recorded by hand that returns a wrong number of results (it may be this submission's own job
+    with a circuit missing) is moved to wrongly_recorded_stage0 with its raw result; resolve-pending --none then refuses
+    and keeps the marker, so Stage 0 is not sent again in this folder; fetch's message no longer points to --none."""
+    fresh_hw()
+    svc = Svc()
+    wd = device_wd()
+    with stubs(svc=svc, wd=wd, sampler=LostSampler):
+        refused_with(lambda: R.submit_stage(0, wd), 'NOT RECORDED')
+    age_marker(wd, 0, seconds=180)
+    p = R._pending(R.load_session(wd), 0)
+    t0 = R._parse_utc(p['started_utc'])
+    svc.made['the-real-job'] = StubJob('the-real-job', [tuple(x) for x in p['pubs']][:-1], 0, 1000,
+                                       created=t0 + datetime.timedelta(seconds=3))
+    with stubs(svc=svc, wd=wd):
+        _ok(main_('resolve-pending', '--stage', '0', '--id', 'the-real-job', '--workdir', wd))
+        msg = refused_with(main_('fetch', '--stage', '0', '--workdir', wd), 'is not this submission\'s job')
+        assert 'resolve-pending --stage 0 --none' not in msg and 'If no other job lies near the marker, show this message ' \
+            'to Claude: job the-real-job returned a result, so the marker stays and Stage 0 is not sent again in this ' \
+            'folder' in msg, msg
+        msg = refused_with(main_('resolve-pending', '--stage', '0', '--none', '--workdir', wd),
+                           'REFUSED: job the-real-job, recorded by hand for this Stage 0 submission and found by fetch not '
+                           'to be its job, returned a result, which is stored (stage0/raw_result.json, sha256 ')
+        assert 'so the marker is not removed and Stage 0 is not sent again in this folder' in msg, msg
+        refused_with(lambda: R.submit_stage(0, wd), 'was never recorded as sent')
+    s = R.load_session(wd)
+    assert R._pending(s, 0) and not R._job(s, 0) and not s.get('cleared_pending_stage0')
+    assert [r['id'] for r in s['wrongly_recorded_stage0']] == ['the-real-job'] and \
+        s['wrongly_recorded_stage0'][0]['raw_result_sha256']
+    # the marker gone by hand too: the stage is still not sent (A1)
+    s.pop('job_stage0_pending')
+    R.save_session(wd, s)
+    with stubs(svc=svc, wd=wd):
+        refused_with(lambda: R.submit_stage(0, wd), 'Stage 0 is not sent again in this folder: the session file records '
+                                                    'Stage 0 job the-real-job, recorded as a job recorded by hand and '
+                                                    'found not to be this submission\'s, holds raw_result_sha256')
+    fresh_hw()
+
+
+class ShortStage(StubJob):
+    """One pub of a Stage 1 or Stage 2 result came back with one run fewer than sent."""
+
+    def result(self):
+        return results(ideal_pub(cid, self.stage, self.shots - (1 if n == 3 else 0))
+                       for n, (cid, _lab, _h) in enumerate(self.meta))
+
+
+def test_attack1_a3_refused_fetch_in_stages_1_and_2():
+    """A3 (locks/L3): a result that fetch refuses at Stage 1 (or 2) is recorded like Stage 0's: counts_refused, result.json
+    and result.txt with NO VERDICT and R16's label and head; fetch, the analysis and a second submission are refused with
+    the NO VERDICT text (no second fetch is suggested); status says so; a Stage 1 NO VERDICT keeps Stage 2 locked."""
+    fresh_hw()
+    svc = Svc()
+    wd = device_wd()
+    job = lines_job({})
+    flow_stage(wd, svc, 0, job)
+    with stubs(svc=svc, wd=wd, sampler=lines_sampler(job)):
+        assert refusal(lambda: R.submit_stage(1, wd)) is None
+        jid = swap_job(svc, wd, 1, ShortStage)
+        msg = refused_with(main_('fetch', '--stage', '1', '--workdir', wd), 'returned 1999 shots, the job sent 2000')
+    assert 'fetch may be run again' not in msg and 'Stage 1 reads NO VERDICT: the result that came back cannot be ' \
+        'judged' in msg and 'Stage 2 is not sent (a Stage 1 NO VERDICT opens nothing, SPEC 18)' in msg, msg
+    assert 'Stage 1: NO VERDICT (as pre-registered)' + R2 in LAST_OUT[0], LAST_OUT[0]
+    rec = R._job(R.load_session(wd), 1)
+    assert rec['counts_refused'] and not rec.get('counts_sha256') and rec['raw_result_sha256']
+    res = json.load(open(os.path.join(wd, 'stage1', 'result.json')))
+    assert res['verdict'] == 'NO VERDICT' and res['verdict_label'] == 'NO VERDICT (as pre-registered)' + R2 and \
+        res['layouts'] == ['A', 'B'] and 'returned 1999 shots' in res['fetch_refused']['why'], res
+    txt = open(os.path.join(wd, 'stage1', 'result.txt')).read()
+    head = txt.split('\n')
+    assert head[0] == A.result_title(2) + ' -- Stage 1' and head[1] == R.ROUND1_LINE and head[4] == 'VERDICT: ' + \
+        res['verdict_label'], head[:5]
+    assert 'VERDICT: NO VERDICT for Stage 1 on lines A and B' in txt and 'Stage 2 is not sent (a Stage 1 NO VERDICT ' \
+        'opens nothing, SPEC 18)' in txt, txt
+    with stubs(svc=svc, wd=wd):
+        refused_with(main_('fetch', '--stage', '1', '--workdir', wd), 'was refused at the fetch of')
+        refused_with(main_('analyze-stage1', '--workdir', wd), 'no Stage 1 counts: fetch refused the result of job %s' % jid)
+        refused_with(lambda: R.submit_stage(1, wd), 'already records a Stage 1 job')
+        refused_with(lambda: R.submit_stage(2, wd), 'Stage 2 is locked: fetch refused the result of the Stage 1 job %s, '
+                                                    'so Stage 1 reads NO VERDICT, and a Stage 1 NO VERDICT opens nothing'
+                     % jid)
+        assert refusal(main_('status', '--workdir', wd)) is None
+    out = LAST_OUT[0]
+    assert 'fetch refused the result: NO VERDICT; Stage 1 is not sent again in this folder, and Stage 2 is not sent' in \
+        out and 'Stage 1 analysis: NO VERDICT (as pre-registered)' + R2 + ' (final); fetch refused the result' in out, out
+    # the label follows the job list like any result
+    svc.made['someone-elses-job'] = StubJob('someone-elses-job', [], 0, 1)
+    with stubs(svc=svc, wd=wd):
+        assert refusal(main_('look-again', '--workdir', wd)) is None
+    assert json.load(open(os.path.join(wd, 'stage1', 'result.json')))['verdict_label'] == \
+        'NO VERDICT (NOT as pre-registered)' + R2
+    # Stage 2
+    fresh_hw()
+    svc = Svc()
+    wd = device_wd()
+    for k in (0, 1):
+        flow_stage(wd, svc, k, job)
+    with stubs(svc=svc, wd=wd, sampler=lines_sampler(job)):
+        assert refusal(lambda: R.submit_stage(2, wd)) is None
+        swap_job(svc, wd, 2, ShortStage)
+        msg = refused_with(main_('fetch', '--stage', '2', '--workdir', wd), 'the job sent 2000')
+        assert 'Stage 2 reads NO VERDICT' in msg and 'Stage 2 is not sent again in this folder' in msg, msg
+        refused_with(lambda: R.submit_stage(2, wd), 'already records a Stage 2 job')
+        assert refusal(main_('status', '--workdir', wd)) is None
+    assert 'Stage 2 analysis: NO VERDICT (as pre-registered)' + R2 + ' (final); fetch refused the result' in LAST_OUT[0]
+    res = json.load(open(os.path.join(wd, 'stage2', 'result.json')))
+    assert res['verdict'] == 'NO VERDICT' and STAGE2_OWN_LINE in open(os.path.join(wd, 'stage2', 'result.txt')).read()
+    fresh_hw()
+
+
+STAGE2_OWN_LINE = "this is Stage 2's own verdict"
+
+
+def test_attack1_a4_pubs_are_the_pinned_list():
+    """A4 (locks/L4): R12's lock and deviation also require that the pubs are exactly the pinned list of the stage on its
+    lines (their number, n_pubs and n_logical; each (circuit, line) once, in the order sent; the pinned hashes);
+    counts_from_result refuses a circuit on a line named twice."""
+    fresh_hw()
+    svc = Svc()
+    job = lines_job({})
+    # doubled pubs, a job returning results for all of them (the attacker's P1a): NO VERDICT and NOT as pre-registered
+    wd = device_wd()
+    flow_stage(wd, svc, 0, job)
+    with stubs(svc=svc, wd=wd, sampler=lines_sampler(job)):
+        assert refusal(lambda: R.submit_stage(1, wd)) is None
+    s = R.load_session(wd)
+    s['job_stage1']['pubs'] = s['job_stage1']['pubs'] * 2
+    R.save_session(wd, s)
+    svc.made[s['job_stage1']['id']].meta = [tuple(p) for p in s['job_stage1']['pubs']]
+    with stubs(svc=svc, wd=wd):
+        msg = refused_with(main_('fetch', '--stage', '1', '--workdir', wd), 'more than once, so the counts of a circuit')
+    res = json.load(open(os.path.join(wd, 'stage1', 'result.json')))
+    assert res['verdict'] == 'NO VERDICT' and res['verdict_label'] == 'NO VERDICT (NOT as pre-registered)' + R2, res
+    assert any('the Stage 1 job record holds 404 pubs, n_pubs 202 and n_logical 101' in d for d in
+               res['runner']['deviations']), res['runner']['deviations']
+    # one B pub relabelled A (the attacker's P1b): refused at fetch as well
+    wd = device_wd()
+    flow_stage(wd, svc, 0, job)
+    with stubs(svc=svc, wd=wd, sampler=lines_sampler(job)):
+        assert refusal(lambda: R.submit_stage(1, wd)) is None
+    s = R.load_session(wd)
+    i = [n for n, p in enumerate(s['job_stage1']['pubs']) if p[1] == 'B'][0]
+    s['job_stage1']['pubs'][i][1] = 'A'
+    R.save_session(wd, s)
+    with stubs(svc=svc, wd=wd):
+        refused_with(main_('fetch', '--stage', '1', '--workdir', wd), 'more than once')
+    res = json.load(open(os.path.join(wd, 'stage1', 'result.json')))
+    assert res['verdict_label'] == 'NO VERDICT (NOT as pre-registered)' + R2 and any(
+        'names a circuit on a line more than once (%s on line A)' % s['job_stage1']['pubs'][i][0] in d
+        for d in res['runner']['deviations']), res['runner']['deviations']
+    # after a clean Stage 1: a pub hash, the order, n_pubs or a pub left out, each changed by hand: Stage 2 is locked and
+    # Stage 1's label follows
+    wd = device_wd()
+    for k in (0, 1):
+        flow_stage(wd, svc, k, job)
+    clean = R.load_session(wd)['job_stage1']
+    cases = (('hash', lambda r: r['pubs'][5].__setitem__(2, '0' * 64), 'whose sha256 is not the pinned one'),
+             ('order', lambda r: r['pubs'].__setitem__(slice(0, 2), r['pubs'][1::-1]), 'in another order'),
+             ('n_pubs', lambda r: r.__setitem__('n_pubs', 200), 'n_pubs 200'),
+             ('left out', lambda r: (r['pubs'].pop(), r.__setitem__('n_pubs', 201)), 'holds 201 pubs'))
+    for name, change, text in cases:
+        s = R.load_session(wd)
+        rec = json.loads(json.dumps(clean))
+        change(rec)
+        s['job_stage1'] = rec
+        R.save_session(wd, s)
+        with stubs(svc=svc, wd=wd):
+            msg = refused_with(lambda: R.submit_stage(2, wd), 'Stage 2 is locked: ')
+        assert text in msg, (name, msg)
+        texts = R.deviations(1, rec, R.load_session(wd), wd)
+        assert any(text in t for t in texts), (name, texts)
+    s = R.load_session(wd)
+    s['job_stage1'] = clean
+    R.save_session(wd, s)
+    assert R.ran_on_problem(1, clean, s, wd) is None and R.ran_on_problem(0, s['job_stage0'], s, wd) is None
+    # counts_from_result by itself
+    rec = dict(clean, pubs=clean['pubs'] + clean['pubs'][:1])
+    refused_with(lambda: R.counts_from_result(1, rec, [None] * len(rec['pubs'])), 'names %s__A more than once' %
+                 clean['pubs'][0][0])
+    fresh_hw()
+
+
+def test_attack1_a5_a7_rederivation_and_the_export_message():
+    """A5 (rule/F1): the re-derivation compares n_passed, n_candidates, data_set_ok and every candidate's label, passes
+    and reasons, so a validation whose table was edited (the selection kept) opens nothing.  A7 (rule/F3): an export
+    index changed after Stage 0 is named once, said to differ from the one the job was sent from, and the next step is
+    given."""
+    fresh_hw()
+    svc = Svc()
+    wd = device_wd()
+    flow_stage(wd, svc, 0, lines_job({}))
+    honest = R.load_session(wd)['validation']
+    edits = []
+    v = json.loads(json.dumps(honest))
+    for c in v['candidates']:
+        c['passes'] = c['label'] in ('C', 'D')
+        c['reasons'] = [] if c['passes'] else ['edited by hand']
+    edits.append(('candidates (label, passes, reasons)', v))
+    edits.append(('n_passed', dict(honest, n_passed=2)))
+    edits.append(('data_set_ok', dict(honest, data_set_ok=False)))
+    edits.append(('n_candidates', dict(honest, n_candidates=5)))
+    v = json.loads(json.dumps(honest))
+    v['candidates'][3]['reasons'] = ['edited by hand']
+    edits.append(('candidates (label, passes, reasons)', v))
+    for field, v in edits:
+        s = R.load_session(wd)
+        s['validation'] = v
+        R.save_session(wd, s)
+        with stubs(svc=svc, wd=wd):
+            msg = refused_with(lambda: R.submit_stage(1, wd), 'Stage 1 stays locked')
+        assert '%s (recorded ' % field in msg, (field, msg)
+        assert not R._job(R.load_session(wd), 1) and not R._pending(R.load_session(wd), 1)
+    s = R.load_session(wd)
+    s['validation'] = honest
+    R.save_session(wd, s)
+    assert R.rederive_problems(1, R.load_session(wd), wd) == []
+    # A7
+    idx = os.path.join(PKG, 'isa', 'fake_marrakesh', 'index_stage0.json')
+    orig = open(idx, 'rb').read()
+    try:
+        open(idx, 'wb').write(orig + b'\n')
+        with stubs(svc=svc, wd=wd):
+            msg = refused_with(main_('analyze-stage0', '--workdir', wd), 'REFUSED: a Stage 0 analysis takes the six ')
+    finally:
+        open(idx, 'wb').write(orig)
+    assert msg.count('index_stage0.json') == 1 and 'the export index isa/fake_marrakesh/index_stage0.json differs from ' \
+        'the one the job was sent from' in msg, msg
+    assert msg.endswith('nothing was analysed. Restore it with git (git checkout -- isa/fake_marrakesh; bash su3.sh '
+                        'check-prereg lists the files that differ from their committed versions), then run this command '
+                        'again'), msg
+    fresh_hw()
+
+
+def test_attack1_a8_export_not_made_again_after_stage0():
+    """A8 (walk/W2): export-isa --backend is refused, before the service is asked, once any folder under hardware_run/
+    records a Stage 0 job or marker (here an ended one; and a pending one).  Check round 2, R2: the refusal says what the
+    folder holds (the texts below follow it); what no longer refuses is in test_check2_r2_*."""
+    fresh_hw()
+    svc = Svc()
+    wd = device_wd()
+    with stubs(svc=svc, wd=wd):
+        assert refusal(lambda: R.submit_stage(0, wd)) is None
+        jid = swap_job(svc, wd, 0, EndedJob)
+        refused_with(lambda: R.fetch(0, wd), 'ended without results')
+    wd2 = device_wd()
+    for w in (wd, wd2):
+        with stubs(svc=None, wd=w):           # the service is never reached
+            msg = refused_with(main_('export-isa', '--backend', 'fake_marrakesh', '--workdir', w),
+                               'REFUSED: hardware_run/%s holds a record of Stage 0 job %s (recorded as a job that ended '
+                               'without results), so the export of the pinned lines cannot be made again' % (
+                                   folder_name(wd), jid))
+        assert 'restore it with git: git checkout -- isa/fake_marrakesh. Nothing was exported' in msg, msg
+    fresh_hw()
+    wd = device_wd()
+    with stubs(svc=svc, wd=wd, sampler=LostSampler):
+        refused_with(lambda: R.submit_stage(0, wd), 'NOT RECORDED')
+    held = ('hardware_run/%s holds a pending Stage 0 submission that was never recorded as sent, so it may have reached '
+            'the service (started %s UTC)' % (folder_name(wd), R._pending(R.load_session(wd), 0)['started_utc']))
+    with stubs(svc=None, wd=wd):
+        refused_with(main_('export-isa', '--backend', 'fake_marrakesh', '--workdir', wd), 'REFUSED: %s, so the export of '
+                                                                                         'the pinned lines' % held)
+    assert R.stage0_sent_folders() == [held]
+    fresh_hw()
+    device_wd()
+    assert R.stage0_sent_folders() == []
+    fresh_hw()
+
+
+def test_attack1_a9_a_second_run_writes_nothing():
+    """A9 (walk/W4): a second validate or analyze that does not replace the record writes nothing and says so; a missing
+    result.json is written; a look at the job list that changes the label rewrites the files (round 1's rule: labels
+    follow the latest look)."""
+    fresh_hw()
+    svc = Svc()
+    wd = device_wd()
+    job = lines_job({})
+    for k in (0, 1, 2):
+        flow_stage(wd, svc, k, job)
+
+    def files():
+        return {k: (open(os.path.join(wd, 'stage%d' % k, 'result.json'), 'rb').read(),
+                    open(os.path.join(wd, 'stage%d' % k, 'result.txt'), 'rb').read()) for k in (0, 1, 2)}
+    before = files()
+    s0 = R.load_session(wd)
+    for argv in (('validate',), ('analyze-stage0',), ('analyze-stage1',), ('analyze-stage2',)):
+        with stubs(svc=svc, wd=wd):
+            assert refusal(main_(*argv, '--workdir', wd)) is None
+        assert 'NOTHING WAS WRITTEN' in LAST_OUT[0] or 'Stage 0 is not analysed again' in LAST_OUT[0], (argv, LAST_OUT[0])
+        assert 'written %s' % os.path.join(wd, 'stage') not in LAST_OUT[0], (argv, LAST_OUT[0])
+        assert files() == before, argv
+    s = R.load_session(wd)
+    assert s['validation'] == s0['validation'] and s['analysis_stage1'] == s0['analysis_stage1']
+    # validate before Stage 1 was sent: the record stands, nothing is written, and it says so
+    wd2 = device_wd()
+    flow_stage(wd2, svc, 0, job)
+    b0 = open(os.path.join(wd2, 'stage0', 'result.json'), 'rb').read()
+    with stubs(svc=svc, wd=wd2):
+        assert refusal(main_('validate', '--workdir', wd2)) is None
+    out = LAST_OUT[0]
+    lab = R.load_session(wd2)['validation']['label']          # NOT as pre-registered: wd's Stage 0 came first
+    assert 'Stage 0: this run computed %s; NOTHING WAS WRITTEN: the final record of ' % lab in out and \
+        'validate: this run computed Stage 0 %s; it is NOT recorded, and nothing was written' % lab in out, out
+    assert open(os.path.join(wd2, 'stage0', 'result.json'), 'rb').read() == b0
+    # a missing result.json is written again
+    os.remove(os.path.join(wd2, 'stage0', 'result.json'))
+    with stubs(svc=svc, wd=wd2):
+        assert refusal(main_('validate', '--workdir', wd2)) is None
+    assert os.path.exists(os.path.join(wd2, 'stage0', 'result.json'))
+    # a look that changes the label rewrites the files of every analysed stage
+    svc.made['someone-elses-job'] = StubJob('someone-elses-job', [], 0, 1)
+    with stubs(svc=svc, wd=wd):
+        assert refusal(main_('look-again', '--workdir', wd)) is None
+    after = files()
+    assert all(after[k] != before[k] for k in (0, 1, 2))
+    for k in (0, 1, 2):
+        assert '(NOT as pre-registered)' in json.loads(after[k][0])['verdict_label']
+    del svc.made['someone-elses-job']
+    fresh_hw()
+
+
+def test_attack1_a10_no_saved_key():
+    """A10 (walk/W5): with no IBM key saved, a command that needs the service refuses with a plain message, no
+    traceback (the library's own AccountNotFoundError; nothing is sent)."""
+    from qiskit_ibm_runtime.accounts import management as M
+    fresh_hw()
+    wd = device_wd()
+    old = (R._STATE['service_factory'], M._DEFAULT_ACCOUNT_CONFIG_JSON_FILE)
+    R._STATE['service_factory'] = None
+    M._DEFAULT_ACCOUNT_CONFIG_JSON_FILE = os.path.join(TMP_ROOT, 'no-such-home', '.qiskit', 'qiskit-ibm.json')
+    try:
+        msg = refusal(main_('lines', '--backend', 'fake_marrakesh', '--workdir', wd))
+    finally:
+        R._STATE['service_factory'], M._DEFAULT_ACCOUNT_CONFIG_JSON_FILE = old
+    assert msg == R.NO_KEY_REFUSAL and 'Traceback' not in LAST_OUT[0], (msg, LAST_OUT[0])
+    assert msg == ('REFUSED: no IBM key is saved on this laptop: the service library found no saved account of the '
+                   'channel ibm_quantum_platform. Save the key with bash su3.sh save-account (README_RUN.md step 4, its '
+                   'second command), then run this command again. Nothing was sent')
+    fresh_hw()
+
+
+def test_attack1_a11_further_attempt_after_round2_ended():
+    """A11 (walk/W6): a Stage 0 sent in another folder after round 2's own Stage 0 read a final FAIL (or NO VERDICT)
+    carries the fixed line, with the count of Stage 0 attempts counting round 1's; a further Stage 0 after a PASS does
+    not (it is 'not the first attempt' as before)."""
+    fresh_hw()
+    svc = Svc()
+    wd = device_wd()
+    flow_stage(wd, svc, 0, lines_job(FIVE_FAIL))
+    wd2 = device_wd()
+    screen = flow_stage(wd2, svc, 0, lines_job({}))
+    line = ('round 2 ended at Stage 0 under its pre-registration (Stage 0 FAIL in %s); this is a further attempt: Stage '
+            '0 attempt 3, counting round 1\'s Stage 0 (job dcemp4torb1c738u539g)' % folder_name(wd))
+    assert line + '; this job will carry that line' in screen, screen
+    res = json.load(open(os.path.join(wd2, 'stage0', 'result.json')))
+    assert line in res['runner']['deviations'] and res['verdict_label'].startswith('PASS (NOT as pre-registered)'), res
+    assert line in open(os.path.join(wd2, 'stage0', 'result.txt')).read()
+    # after a Stage 0 NO VERDICT (a refused result) the same
+    fresh_hw()
+    svc = Svc()
+    wd = device_wd()
+    with stubs(svc=svc, wd=wd):
+        assert refusal(lambda: R.submit_stage(0, wd)) is None
+        swap_job(svc, wd, 0, ShortOne)
+        refused_with(lambda: R.fetch(0, wd), 'NO VERDICT for all 6')
+    wd2 = device_wd()
+    assert R.further_attempt_text(wd2, R.earlier_attempts(0, wd2)) == (
+        'round 2 ended at Stage 0 under its pre-registration (Stage 0 NO VERDICT in %s); this is a further attempt: '
+        'Stage 0 attempt 3, counting round 1\'s Stage 0 (job dcemp4torb1c738u539g)' % folder_name(wd))
+    # after a PASS: not the first attempt, no further-attempt line
+    fresh_hw()
+    svc = Svc()
+    wd = device_wd()
+    flow_stage(wd, svc, 0, lines_job({}))
+    wd2 = device_wd()
+    assert R.earlier_attempts(0, wd2) == [folder_name(wd)] and R.further_attempt_text(wd2, [folder_name(wd)]) is None
+    fresh_hw()
+
+
+def test_attack1_a12_a13_a14_a15_texts():
+    """A12 (fullrun/F2): after a final Stage 0 FAIL (or a refused Stage 0 result), the refusal of Stages 1 and 2 says that
+    round 2 has ended, that nothing was sent, and what comes next.  A13 (fullrun/F3): in a rehearsal folder validate and
+    status print no device command as the next step.  A14 (fullrun/F4): status prints Stage 2's verdict and label.  A15
+    (locks/L5): no floating-point tail at the time limits; a second late reads with its seconds."""
+    fresh_hw()
+    svc = Svc()
+    wd = device_wd()
+    flow_stage(wd, svc, 0, lines_job(FIVE_FAIL))
+    j0 = R._job(R.load_session(wd), 0)['id']
+    for k in (1, 2):
+        with stubs(svc=svc, wd=wd):
+            msg = refused_with(lambda: R.submit_stage(k, wd), 'REFUSED: ')
+        assert msg == ('REFUSED: Stage 0 of round 2 read FAIL (1 of 6 candidates passed the check, job %s); round 2 ends '
+                       'here and Stages 1 and 2 are not sent (R7, R10). Nothing was sent. Next: bash su3.sh look-again '
+                       '--workdir %s (the look at the account\'s job list), then the folder\'s records are committed; '
+                       'show this to Claude' % (j0, R.rel_path(wd))), msg
+    # A13: the same folder as a rehearsal folder (outside hardware_run/): no device command as the next step
+    reh = os.path.join(TMP_ROOT, 'reh_a13_%d' % _N[0])
+    shutil.copytree(wd, reh)
+    s = R.load_session(reh)
+    s['local'] = True
+    R.save_session(reh, s)
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        R.validate(reh)
+    assert 'Stage 0 did not pass: round 2 ends here; Stages 1 and 2 are not sent (R7). ' + R.REHEARSAL_NEXT in \
+        out.getvalue() and 'Next: bash su3.sh' not in out.getvalue(), out.getvalue()
+    assert refusal(main_('status', '--workdir', reh)) is None
+    assert R.REHEARSAL_NEXT in LAST_OUT[0] and 'Next: bash su3.sh' not in LAST_OUT[0], LAST_OUT[0]
+    assert R.round_ended_at_stage0(s, reh).endswith('Nothing was sent. ' + R.REHEARSAL_NEXT)
+    # a PASS in a rehearsal folder: no submit-stage1 command either
+    wd = device_wd()
+    flow_stage(wd, svc, 0, lines_job({}))
+    reh = os.path.join(TMP_ROOT, 'reh_a13_%d' % _N[0])
+    shutil.copytree(wd, reh)
+    s = R.load_session(reh)
+    s['local'] = True
+    R.save_session(reh, s)
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        R.validate(reh)
+    assert 'Stages 1 and 2 run on lines A and B and on no other line. ' + R.REHEARSAL_NEXT in out.getvalue(), \
+        out.getvalue()
+    # A12 after a refused Stage 0 result
+    fresh_hw()
+    svc = Svc()
+    wd = device_wd()
+    with stubs(svc=svc, wd=wd):
+        assert refusal(lambda: R.submit_stage(0, wd)) is None
+        jid = swap_job(svc, wd, 0, ShortOne)
+        refused_with(lambda: R.fetch(0, wd), 'NO VERDICT for all 6')
+        msg = refused_with(lambda: R.submit_stage(1, wd), 'REFUSED: Stage 0 of round 2 reads NO VERDICT (fetch refused '
+                                                          'the result of job %s); round 2 ends here and Stages 1 and 2 '
+                                                          'are not sent (R10). Nothing was sent. Next: ' % jid)
+    # A14
+    fresh_hw()
+    svc = Svc()
+    wd = device_wd()
+    for k in (0, 1, 2):
+        flow_stage(wd, svc, k, lines_job({}))
+    with stubs(svc=svc, wd=wd):
+        assert refusal(main_('status', '--workdir', wd)) is None
+    assert '  Stage 1 analysis: PASS (as pre-registered)' + R2 + ' (final)' in LAST_OUT[0] and \
+        '  Stage 2 analysis: PASS (as pre-registered)' + R2 + ' (final)\n' in LAST_OUT[0], LAST_OUT[0]
+    # A15
+    e2 = R.estimate_seconds(96000)[1]
+    assert e2 != 53.4 and R.time_left_problem(dict(read=True, remaining_s=53.4), 96000) is None
+    msg = R.time_left_problem(dict(read=True, remaining_s=53.399999999), 96000)
+    assert msg.endswith('(35.6 s x 1.5 = 53.4 s)') and '53.400000000000006' not in msg, msg
+    msg = R.whole_round_problem(dict(read=True, remaining_s=368.099999999))
+    assert msg.endswith('x1.5 = 368.1 s)') and '368.09999999999997' not in msg, msg
+    fetched = '2026-12-14T10:00:00Z'
+    s = dict(job_stage0=dict(fetched_utc=fetched))
+    t = R._parse_utc(fetched)
+    late = R.lateness(1, s, None, t + datetime.timedelta(days=7, seconds=1))
+    assert late['late'] and late['text'].startswith('7 day(s) 0 h 0 min 1 s after the Stage 0 job was fetched'), late
+    ok = R.lateness(1, s, None, t + datetime.timedelta(days=7))
+    assert not ok['late'] and ok['text'].startswith('7 day(s) 0 h 0 min after'), ok
+    later = R.lateness(1, s, None, t + datetime.timedelta(days=7, minutes=3, seconds=5))
+    assert later['late'] and later['text'].startswith('7 day(s) 0 h 3 min after'), later
+    fresh_hw()
+
+
+def test_attack1_b2_record_of_the_looks():
+    """B2 (walk/W1): every 'lines --backend' writes a new, never overwritten record hardware_run/looks/lines-<UTC>.json
+    (also when the ranking refuses), the folder's session lists it with its sha256, check-prereg and status list every
+    look; once the text is adopted the gate refuses while a look made before adoption is not committed, while a listed
+    look is gone or changed, while hardware_run/looks/ holds a file the runner does not write, and while
+    hardware_run/passrate_pairs.json was computed from another hardware_run/lines.json.  An offline 'lines --fake'
+    writes no look."""
+    import re as _re
+    fresh_hw()
+    svc = Svc()
+    wd = device_wd(dict(instance=CRN))
+    looks = os.path.join(PKG, 'hardware_run', 'looks')
+    pre = 'preregistration/PREREGISTRATION_su3_round2.md'
+    head = git(PKG, 'rev-parse', 'HEAD').stdout.strip()
+    try:
+        open(os.path.join(PKG, pre), 'w').write(prereg_text('Status: DRAFT'))
+        commit_all('draft (case)')
+        with stubs(svc=svc, wd=wd):
+            _ok(main_('lines', '--backend', 'fake_marrakesh', '--workdir', wd))
+            assert 'this look is recorded in hardware_run/looks/lines-' in LAST_OUT[0], LAST_OUT[0]
+            first = sorted(os.listdir(looks))
+            assert len(first) == 1 and _re.fullmatch(r'lines-\d{8}T\d{6}Z\.json', first[0]), first
+            b1 = open(os.path.join(looks, first[0]), 'rb').read()
+            _ok(main_('lines', '--backend', 'fake_marrakesh', '--workdir', wd))     # a second look: a second file
+        names = [p.name for p, _d, _x in R.read_looks()]               # in the order made
+        assert len(names) == 2 and names[0] == first[0] and set(names) == set(os.listdir(looks)), names
+        assert open(os.path.join(looks, first[0]), 'rb').read() == b1                    # never overwritten
+        s = R.load_session(wd)
+        assert [e['file'] for e in s['looks']] == ['hardware_run/looks/' + n for n in names], s['looks']
+        for e in s['looks']:
+            assert e['sha256'] == R.sha256_file(os.path.join(PKG, e['file']))
+        doc = json.load(open(os.path.join(looks, names[1])))
+        assert doc['look'] == 'lines' and doc['preregistration_status'] == 'DRAFT' and doc['backend'] == 'fake_marrakesh'
+        assert doc['lines'] == s['lines'] and doc['calibration'] and doc['folder'] == 'hardware_run/' + os.path.basename(wd)
+        assert CRN not in json.dumps(doc)
+        # write_new never replaces a file: the same name twice gives a second name
+        p1 = R.write_new(os.path.join(TMP_ROOT, 'wn'), 'lines-20261213T000000Z', 'a')
+        p2 = R.write_new(os.path.join(TMP_ROOT, 'wn'), 'lines-20261213T000000Z', 'b')
+        assert p1.name == 'lines-20261213T000000Z.json' and p2.name == 'lines-20261213T000000Z-2.json'
+        assert p1.read_text() == 'a' and p2.read_text() == 'b'
+        # check-prereg and status list every look
+        refused_with(main_('check-prereg', '--workdir', wd), 'NOT READY')
+        assert 'looks recorded in hardware_run/looks/ (2; the looks before adoption go into Section 11):' in LAST_OUT[0]
+        for n in names:
+            assert 'hardware_run/looks/%s  ' % n in LAST_OUT[0] and 'lines, text DRAFT: fake_marrakesh' in LAST_OUT[0]
+        assert refusal(main_('status', '--workdir', wd)) is None
+        assert all('hardware_run/looks/' + n in LAST_OUT[0] for n in names), LAST_OUT[0]
+        # adopted with the looks left out of the commit: refused; committed: no look problem
+        open(os.path.join(PKG, pre), 'w').write(prereg_text())
+        git(PKG, 'add', pre)
+        git(PKG, 'commit', '-q', '-m', 'adopted without the looks (case)')
+        pr = gate(wd)
+        for n in names:
+            assert any('hardware_run/looks/%s, a look made before adoption, is not committed with the adopted text '
+                       '(it is not committed): commit it with the pre-registration' % n in p for p in pr), pr
+        commit_all('the looks committed (case)')
+        assert not [p for p in gate(wd) if 'look' in p], gate(wd)
+        # a look after adoption is recorded as such; check round 2, R7 (adapted: before, it needed no commit): the gate
+        # names it until its record is committed, with the two git commands the command printed
+        with stubs(svc=svc, wd=wd):
+            _ok(main_('lines', '--backend', 'fake_marrakesh', '--workdir', wd))
+        after = sorted(set(os.listdir(looks)) - set(names))
+        assert len(after) == 1 and json.load(open(os.path.join(looks, after[0])))['preregistration_status'] == 'ADOPTED'
+        pr = [p for p in gate(wd) if 'look' in p]
+        assert len(pr) == 1 and pr[0].startswith('hardware_run/looks/%s, a look made after adoption, is not committed '
+                                                 '(it is not committed)' % after[0]), pr
+        assert commit_looks_as_printed(LAST_OUT[0]) == ['hardware_run/looks/' + after[0]]
+        assert not [p for p in gate(wd) if 'look' in p], gate(wd)
+        # a committed look changed, removed, or a stranger file in looks/: refused
+        p0 = os.path.join(looks, names[0])
+        open(p0, 'ab').write(b' ')
+        pr = gate(wd)
+        assert any('was changed after it was written: the record of the looks is append-only' in p for p in pr), pr
+        assert any('differs from its version in HEAD' in p for p in pr), pr
+        open(p0, 'wb').write(b1)
+        os.remove(p0)
+        pr = gate(wd)
+        assert any('the record of a look, hardware_run/looks/%s, is gone' % names[0] in p for p in pr), pr
+        open(p0, 'wb').write(b1)
+        assert not [p for p in gate(wd) if 'look' in p], gate(wd)
+        open(os.path.join(looks, 'notes.txt'), 'w').write('x\n')
+        assert any('hardware_run/looks/notes.txt: it is not a record the runner writes' in p for p in gate(wd))
+        os.remove(os.path.join(looks, 'notes.txt'))
+        # the table Section 11 quotes: computed from hardware_run/lines.json as it is, or refused once adopted
+        lj, pj = os.path.join(PKG, 'hardware_run', 'lines.json'), os.path.join(PKG, 'hardware_run', 'passrate_pairs.json')
+        open(lj, 'w').write('{"lines": "as committed"}\n')
+        open(pj, 'w').write(json.dumps(dict(lines_file='hardware_run/lines.json',
+                                            lines_file_sha256=R.sha256_file(lj))) + '\n')
+        assert not [p for p in gate(wd) if 'passrate_pairs' in p], gate(wd)
+        open(lj, 'w').write('{"lines": "a later look"}\n')
+        pr = [p for p in gate(wd) if 'passrate_pairs' in p]
+        assert len(pr) == 1 and 'was computed from a hardware_run/lines.json with sha256 %s' % json.load(open(pj))[
+            'lines_file_sha256'] in pr[0] and 'the table no longer belongs to the calibration committed' in pr[0], pr
+        os.remove(lj)
+        assert any('and hardware_run/lines.json is missing' in p for p in gate(wd))
+        open(os.path.join(PKG, pre), 'w').write(prereg_text('Status: DRAFT'))      # a draft: not the gate's business
+        assert not [p for p in gate(wd) if 'passrate_pairs' in p]
+        os.remove(pj)
+        # an offline look writes nothing under hardware_run/
+        before = sorted(os.listdir(looks))
+        _ok(main_('lines', '--fake', 'FakeMarrakesh'))
+        assert sorted(os.listdir(looks)) == before
+        # the ranking refused: still a look (a backend whose ranking holds fewer than six lines within the limits)
+        isa = os.path.join(PKG, 'isa', 'fake_marrakesh')
+        away = os.path.join(TMP_ROOT, 'isa_b2')
+        shutil.move(isa, away)
+        try:
+            real = R.choose_lines
+            R.choose_lines = lambda be, hand=None: R.refuse('REFUSED: the ranking on fake_marrakesh holds 5 (case)')
+            with stubs(svc=svc, wd=wd):
+                refused_with(main_('lines', '--backend', 'fake_marrakesh', '--workdir', wd), 'holds 5 (case)')
+        finally:
+            R.choose_lines = real
+            shutil.move(away, isa)
+        new = sorted(set(os.listdir(looks)) - set(before))
+        assert len(new) == 1, new
+        d = json.load(open(os.path.join(looks, new[0])))
+        assert d['refused'] == 'REFUSED: the ranking on fake_marrakesh holds 5 (case)' and d['look'] == 'lines', d
+    finally:
+        git(PKG, 'reset', '-q', '--hard', head)
+        fresh_hw()
+
+
+def test_attack1_b6_b7_gate_evidence_and_places_to_fill():
+    """B6 (verify/F5): the two checkers are pinned evidence; a file beside the stored files of rehearsal/checkstudy/ or
+    rehearsal/faultpath/ stops the gate.  B7 (verify/F7): the token of a place to fill is found in any case and with
+    backslash escapes, in the pre-registration and in SPEC.md, DECISIONS.md, README_RUN.md and README.md."""
+    assert {'checks/export_independent.py', 'checks/predictions_independent.py'} <= set(R.EVIDENCE_FILES)
+    assert R.STUDY_FOLDERS == ('rehearsal/checkstudy', 'rehearsal/faultpath')
+    head = git(PKG, 'rev-parse', 'HEAD').stdout.strip()
+    try:
+        for fo in R.STUDY_FOLDERS:
+            os.makedirs(os.path.join(PKG, fo), exist_ok=True)
+        open(os.path.join(PKG, 'rehearsal', 'checkstudy', 'study.json'), 'w').write('{}\n')
+        assert R.study_extra_files() == []
+        for rel in ('rehearsal/checkstudy/old_study.txt', 'rehearsal/faultpath/summary.bak'):
+            open(os.path.join(PKG, rel), 'w').write('x\n')
+            assert rel in R.study_extra_files()
+            assert any(p.startswith('%s: a file beside a stored study that the study does not write' % rel)
+                       for p in gate()), gate()
+            os.remove(os.path.join(PKG, rel))
+    finally:
+        shutil.rmtree(os.path.join(PKG, 'rehearsal'), ignore_errors=True)
+        git(PKG, 'reset', '-q', '--hard', head)
+    assert gate() == [], gate()
+    # B7
+    pre = 'preregistration/PREREGISTRATION_su3_round2.md'
+    for extra in ('\nBackend: \\[\\[TO FILL BEFORE ADOPTION: the backend\\]\\]\n',
+                  '\nBackend: [[to fill before adoption: the backend]]\n',
+                  '\nBackend: [[TO\\ FILL BEFORE\n  ADOPTION: the backend]]\n',
+                  '\nBackend: TO FILL BEFORE ADOPTION\n'):
+        with edited(pre, prereg_text(extra=extra).encode(), commit=True):
+            assert any('still holds the draft\'s words "[[TO FILL BEFORE ADOPTION"' in p for p in gate()), (extra, gate())
+    for name in R.FILL_TOKEN_DOCS:
+        for text in (b'A [[TO FILL BEFORE ADOPTION: x]] place\n', b'a \\[\\[to fill before adoption: x\\]\\]\n'):
+            with edited(name, text, commit=True):
+                assert any('%s still holds a place to be filled' % name in p for p in gate()), (name, gate())
+                with edited(pre, prereg_text('Status: DRAFT').encode(), commit=True):
+                    assert not any('still holds a place to be filled' in p for p in gate())      # a draft may
+        with edited(name, b'filled\n', commit=True):
+            assert not any('still holds a place to be filled' in p for p in gate())
+    assert R.fill_token_left('x [[To Fill\n Before\\ Adoption: y]]') and not R.fill_token_left('to fill it before adoption')
+
+
+# ------------------------------------------------------------------------------------------------
+# Check round 2 (15 December 2026): group R of its judgement, each case from a checker's finding that got through on
+# commit 92670f5 (the probes are named in the docstrings)
+# ------------------------------------------------------------------------------------------------
+def test_check2_r1_a_session_marked_local_is_judged_as_a_device_session():
+    """R1 (a/A1-second-folder; the checker's case c5 of a1_paths.py): the session of the folder that holds a Stage 0 FAIL
+    is marked as a rehearsal by hand (one field, local, set to true).  The runner never writes a rehearsal under
+    hardware_run/, so (1) earlier_attempts and further_attempt_text judge that session by the rule of a device session,
+    and (2) the gate (check-prereg and every device submission) names its folder and says what to do, with nothing
+    sent.  The labels do not rest on the gate: with the gate's own check of this one problem set aside in memory (the
+    only way this test can send anything in that state), the second folder's Stage 0, and Stages 1 and 2 after it, read
+    NOT as pre-registered with 'not the first attempt' and the further-attempt line.  No command of the runner writes a
+    rehearsal under hardware_run/ (rehearse, lines --fake and export-isa --fake refuse a folder there), and a session
+    outside this package's hardware_run/ (round1_record/, rehearsal/) is not read."""
+    fresh_hw()
+    svc = Svc()
+    wd = device_wd()
+    flow_stage(wd, svc, 0, lines_job(FIVE_FAIL))
+    assert R.load_session(wd)['validation']['verdict'] == 'FAIL'
+    wd2 = device_wd()
+    name = folder_name(wd)
+    assert R.earlier_attempts(0, wd2) == [name] and gate(wd2) == []
+    s = R.load_session(wd)
+    s['local'] = True                           # the one field edited by hand
+    R.save_session(wd, s)
+    # (1) still an earlier attempt, and the further-attempt line stands
+    assert R.earlier_attempts(0, wd2) == [name], R.earlier_attempts(0, wd2)
+    line = ('round 2 ended at Stage 0 under its pre-registration (Stage 0 FAIL in %s); this is a further attempt: Stage '
+            '0 attempt 3, counting round 1\'s Stage 0 (job dcemp4torb1c738u539g)' % name)
+    assert R.further_attempt_text(wd2, [name]) == line, R.further_attempt_text(wd2, [name])
+    note = 'not the first attempt of Stage 0: 1 earlier under hardware_run/ (%s)' % name
+    # (2) the gate names the folder and says what to do; nothing is sent
+    problem = ('the session file of hardware_run/%s says that it is a rehearsal (local), and the runner never writes a '
+               'rehearsal under hardware_run/: while it lies there it is counted as a device session (it may record an '
+               'earlier attempt). Move the folder hardware_run/%s out of hardware_run/, or show this to Claude' % (
+                   name, name))
+    assert gate(wd2) == [problem], gate(wd2)
+    n = len(svc.made)
+    with stubs(svc=svc, wd=wd2, sampler=lines_sampler(lines_job({}))):
+        msg = refusal(lambda: R.submit_stage(0, wd2))
+        assert msg == ('REFUSED: the pre-registration gate does not allow a device submission: %s. Nothing was sent; '
+                       'check-prereg lists the same problems' % problem), msg
+        refused_with(main_('check-prereg', '--workdir', wd2), 'NOT READY: 1 problem(s) above would stop a device '
+                                                              'submission')
+        assert '  - ' + problem + '\n' in LAST_OUT[0], LAST_OUT[0]
+    assert len(svc.made) == n and not R._pending(R.load_session(wd2), 0)
+    # a session in hardware_run/ itself that says so is named in words
+    hw = os.path.join(PKG, 'hardware_run')
+    R.save_session(hw, dict(local=True))
+    pr = [p for p in gate(wd2) if 'hardware_run/ itself' in p]
+    assert pr == ['the session file of hardware_run/ itself says that it is a rehearsal (local), and the runner never '
+                  'writes a rehearsal under hardware_run/: while it lies there it is counted as a device session (it may '
+                  'record an earlier attempt). Show this to Claude before anything is moved (that session file lies in '
+                  'hardware_run/ itself)'], gate(wd2)
+    os.remove(os.path.join(hw, R.SESSION))
+    # only this package's hardware_run/ is read: round1_record/ and the stored rehearsal folders are not under it
+    for elsewhere in (('round1_record', 'hardware_run', 'x'), ('rehearsal', 'runner-x')):
+        R.save_session(os.path.join(PKG, *elsewhere), dict(local=True, job_stage0=dict(id='r', sent_utc='2000-01-01T00:00:00Z')))
+    try:
+        assert gate(wd2) == [problem] and R.earlier_attempts(0, wd2) == [name]
+    finally:
+        shutil.rmtree(os.path.join(PKG, 'round1_record'))
+        shutil.rmtree(os.path.join(PKG, 'rehearsal'))
+    # the labels, with the gate's check of this one problem set aside in memory
+    real = R.rehearsal_session_problems
+    R.rehearsal_session_problems = lambda: []
+    try:
+        job = lines_job({})
+        screen = flow_stage(wd2, svc, 0, job)
+        assert '  NOTE      ' + note + '; this job will carry that deviation\n' in screen and \
+            '  NOTE      ' + line + '; this job will carry that line\n' in screen, screen
+        flow_stage(wd2, svc, 1, job)
+        flow_stage(wd2, svc, 2, job)
+        with stubs(svc=svc, wd=wd2):
+            _ok(main_('look-again', '--workdir', wd2))
+    finally:
+        R.rehearsal_session_problems = real
+    res = {k: json.load(open(os.path.join(wd2, 'stage%d' % k, 'result.json'))) for k in (0, 1, 2)}
+    assert [d['kind'] for d in res[0]['runner']['deviation_records']] == ['not_first_attempt', 'further_attempt']
+    assert res[0]['runner']['deviations'] == [note, line], res[0]['runner']['deviations']
+    for k in (0, 1, 2):
+        assert res[k]['verdict_label'] == 'PASS (NOT as pre-registered)' + R2, (k, res[k]['verdict_label'])
+        text = ' | '.join(res[k]['runner']['deviations'])
+        assert note in text and line in text, (k, res[k]['runner']['deviations'])
+    assert json.load(open(os.path.join(wd, 'stage0', 'result.json')))['verdict'] == 'FAIL'
+    # no command of the runner writes a rehearsal under hardware_run/
+    reh = os.path.join(hw, 'reh')
+    refused_with(main_('rehearse', '--fake', 'FakeMarrakesh', '--workdir', reh),
+                 'REFUSED: a rehearsal may not write into hardware_run/')
+    refused_with(main_('lines', '--fake', 'FakeMarrakesh', '--workdir', reh),
+                 'REFUSED: lines --fake may not write under hardware_run/')
+    refused_with(main_('export-isa', '--fake', 'FakeMarrakesh', '--out', os.path.join(reh, 'isa')),
+                 'REFUSED: an offline export may not write under hardware_run/')
+    assert not os.path.exists(reh)
+    fresh_hw()
+
+
+def test_check2_r2_export_again_while_no_stage0_job_was_sent():
+    """R2 (a/A8-no-job-sent, docs/D-5; the probe a8_export.py): the rule is DESIGN_FINAL R15's.  export-isa --backend is
+    not refused after a Stage 0 submission that created no job and carries no job id (one the service refused; a marker
+    cleared with resolve-pending --none; a not-sent submission): the command goes on to the service.  It is refused,
+    before the service is asked, while a folder under hardware_run/ holds a Stage 0 job that was or may have been sent:
+    a job, a pending marker, any record of a Stage 0 submission that carries a job id (an ended job, a job recorded by
+    hand, whichever list), a record of Stage 0 that holds a result, an orphan job of Stage 0, or a session file that
+    cannot be read; and the refusal says what the folder holds."""
+    def export(w):
+        return main_('export-isa', '--backend', 'fake_marrakesh', '--workdir', w)
+    reached = 'ERROR: AssertionError: a case reached the service'      # what the stand-in answers when it is asked
+    tail = (', so the export of the pinned lines cannot be made again: once a Stage 0 job has been sent, or may have been '
+            'sent, the pinned lines and their export never change (R15); a submission that created no job (one the '
+            'service refused, one that was not sent, a marker cleared with resolve-pending --none) does not stop a new '
+            'export. If isa/fake_marrakesh was moved or changed, restore it with git: git checkout -- isa/fake_marrakesh. '
+            'Nothing was exported')
+    # a submission that the service refused: no job, no id; the export goes on to the service, from that folder and
+    # from a new one
+    fresh_hw()
+    svc = Svc()
+    wd = device_wd()
+    with stubs(svc=svc, wd=wd, sampler=RefusedSampler):
+        refused_with(lambda: R.submit_stage(0, wd), 'REFUSED by the service')
+    s = R.load_session(wd)
+    assert len(s['refused_stage0']) == 1 and not R._job(s, 0) and not R._pending(s, 0) and not svc.made
+    assert R.stage0_sent_folders() == []
+    wd2 = device_wd()
+    for w in (wd, wd2):
+        with stubs(svc=None, wd=w):
+            assert refusal(export(w)) == reached
+        with stubs(svc=svc, wd=w):                 # with the service answering: stopped only by the export in place
+            refused_with(export(w), 'already holds an export; a pinned export is never rewritten')
+    # a marker: refused while it stands; cleared with resolve-pending --none (the list showed no job), the export goes on
+    fresh_hw()
+    svc = Svc()
+    wd = device_wd()
+    with stubs(svc=svc, wd=wd, sampler=LostSampler):
+        refused_with(lambda: R.submit_stage(0, wd), 'NOT RECORDED')
+    held = ('hardware_run/%s holds a pending Stage 0 submission that was never recorded as sent, so it may have reached '
+            'the service (started %s UTC)' % (folder_name(wd), R._pending(R.load_session(wd), 0)['started_utc']))
+    with stubs(svc=None, wd=wd):
+        assert refusal(export(wd)) == 'REFUSED: ' + held + tail
+    age_marker(wd, 0, seconds=180)
+    with stubs(svc=svc, wd=wd):
+        _ok(main_('resolve-pending', '--stage', '0', '--none', '--workdir', wd))
+    s = R.load_session(wd)
+    assert len(s['cleared_pending_stage0']) == 1 and not R._pending(s, 0) and R.stage0_sent_folders() == []
+    with stubs(svc=None, wd=wd):
+        assert refusal(export(wd)) == reached
+    # a job: refused before the service is asked, from every folder; and when it ended without results (its record
+    # carries the job id)
+    fresh_hw()
+    svc = Svc()
+    wd = device_wd()
+    with stubs(svc=svc, wd=wd):
+        _ok(lambda: R.submit_stage(0, wd))
+    jid = R._job(R.load_session(wd), 0)['id']
+    wd2 = device_wd()
+    for w in (wd, wd2):
+        with stubs(svc=None, wd=w):
+            msg = refusal(export(w))
+        assert msg == 'REFUSED: hardware_run/%s holds a Stage 0 job (job %s)%s' % (folder_name(wd), jid, tail), msg
+    with stubs(svc=svc, wd=wd):
+        swap_job(svc, wd, 0, EndedJob)
+        refused_with(lambda: R.fetch(0, wd), 'ended without results')
+    held = 'hardware_run/%s holds a record of Stage 0 job %s (recorded as a job that ended without results)' % (
+        folder_name(wd), jid)
+    assert R.stage0_sent_folders() == [held], R.stage0_sent_folders()
+    with stubs(svc=None, wd=wd2):
+        assert refusal(export(wd2)) == 'REFUSED: ' + held + tail
+    # the other records that stop it, each named in its own words
+    base = dict(instance=CRN, backend='fake_marrakesh', lines=index_lines(), lines_chosen_by='ranking', local=False)
+    now = R.utc()
+    cases = ((dict(orphan_jobs=[dict(id='orphan-1', stage=0)], refused_stage0=[dict(kind='primary', started_utc=now, at=now)]),
+              'job orphan-1, which the account\'s job list showed near a Stage 0 submission that was recorded as not sent'),
+             (dict(wrongly_recorded_stage0=[dict(id='by-hand', moved_utc=now)]),
+              'a record of Stage 0 job by-hand (recorded as a job recorded by hand and found not to be this '
+              'submission\'s)'),
+             (dict(not_sent_stage0=[dict(id='n1', at=now)]),
+              'a record of Stage 0 job n1 (recorded as a submission that was not sent)'),
+             (dict(cleared_pending_stage0=[dict(started_utc=now, cleared_utc=now, counts_sha256='0' * 64)]),
+              'a record of a Stage 0 submission that holds a result (recorded as a pending submission cleared with '
+              'resolve-pending --none; it holds counts_sha256)'),
+             (dict(job_stage0=dict(id='j9'), ended_stage0=[dict(id='e1')]),
+              'a Stage 0 job (job j9) and a record of Stage 0 job e1 (recorded as a job that ended without results)'))
+    for extra, what in cases:
+        fresh_hw()
+        w = device_wd(dict(base, **extra))
+        held = 'hardware_run/%s holds %s' % (folder_name(w), what)
+        assert R.stage0_sent_folders() == [held], (R.stage0_sent_folders(), held)
+        with stubs(svc=None, wd=w):
+            assert refusal(export(w)) == 'REFUSED: ' + held + tail
+    # what does not stop it: records of Stage 0 that created no job and hold no result, and records of other stages
+    fresh_hw()
+    w = device_wd(dict(base, refused_stage0=[dict(kind='primary', started_utc=now, at=now)],
+                       cleared_pending_stage0=[dict(started_utc=now, cleared_utc=now)],
+                       not_sent_stage0=[dict(kind='primary', at=now)], orphan_jobs=[dict(id='o1', stage=1)],
+                       ended_stage1=[dict(id='e1')], job_stage1=dict(id='j1')))
+    assert R.stage0_sent_folders() == []
+    with stubs(svc=None, wd=w):
+        assert refusal(export(w)) == reached
+    # a session file that cannot be read may hold a Stage 0 job
+    os.makedirs(os.path.join(PKG, 'hardware_run', 'unreadable'))
+    open(os.path.join(PKG, 'hardware_run', 'unreadable', R.SESSION), 'w').write('{"job_stage0": ')
+    held = 'hardware_run/unreadable holds a session file that cannot be read (it may record a Stage 0 job)'
+    assert R.stage0_sent_folders() == [held]
+    with stubs(svc=None, wd=w):
+        assert refusal(export(w)) == 'REFUSED: ' + held + tail
+    fresh_hw()
+
+
+def test_check2_r3_analysis_refuses_while_the_export_cannot_be_read_back():
+    """R3 (a/A4-export-at-analysis, a/messages-left-behind (d); the probe a4_export_at_analysis.py): one newline added by
+    accident to the export index a job was sent from (this stage's index, or an earlier stage's), between the fetch and
+    the analysis.  analyze-stage1 refuses as the Stage 0 analysis does: nothing is analysed, nothing is written, and the
+    message gives the step that restores the export with git; status and look-again go on working; the lock of the next
+    stage, for the same case, gives the same step.  With the file restored the analysis reads as pre-registered.  The
+    same when the index is missing (Stage 2's analysis).  A record whose pubs really differ from the pinned list read
+    back at its recorded hash keeps its R12 deviation and a result that stands, and a record that names no export is
+    not refused (nothing could be restored for it)."""
+    isa = os.path.join(PKG, 'isa', 'fake_marrakesh')
+    restore = ('Restore it with git (git checkout -- isa/fake_marrakesh; bash su3.sh check-prereg lists the files that '
+               'differ from their committed versions), then run this command again')
+    job = lines_job({})
+
+    def tree(wd):
+        return {os.path.join(k, f): open(os.path.join(wd, k, f), 'rb').read()
+                for k in ('stage0', 'stage1', 'stage2') if os.path.isdir(os.path.join(wd, k))
+                for f in sorted(os.listdir(os.path.join(wd, k)))}
+    for which in (1, 0):
+        fresh_hw()
+        svc = Svc()
+        wd = device_wd()
+        flow_stage(wd, svc, 0, job)
+        with stubs(svc=svc, wd=wd, sampler=lines_sampler(job)):
+            _ok(lambda: R.submit_stage(1, wd))
+            _ok(main_('fetch', '--stage', '1', '--workdir', wd))
+        idx = os.path.join(isa, 'index_stage%d.json' % which)
+        orig = open(idx, 'rb').read()
+        before = tree(wd)
+        try:
+            open(idx, 'wb').write(orig + b'\n')
+            with stubs(svc=svc, wd=wd, sampler=lines_sampler(job)):
+                msg = refusal(main_('analyze-stage1', '--workdir', wd))
+                assert msg == ('REFUSED: a Stage 1 analysis compares the pubs of %s with the export it was sent from '
+                               '(R12), and the export index isa/fake_marrakesh/index_stage%d.json differs from the one the '
+                               'job was sent from (it cannot be read as an export index: ValueError); nothing was analysed '
+                               'and nothing was written. %s' % ('its job' if which == 1 else 'the Stage 0 job', which,
+                                                                restore)), msg
+                assert tree(wd) == before and 'analysis_stage1' not in R.load_session(wd)
+                # status and look-again do not fail in that state, and nothing of Stage 1 is written
+                _ok(main_('status', '--workdir', wd))
+                _ok(main_('look-again', '--workdir', wd))
+                assert tree(wd) == before and 'analysis_stage1' not in R.load_session(wd)
+                # the lock of the next stage rests on the same thing, and gives the same step
+                msg = refused_with(lambda: R.submit_stage(2, wd), 'REFUSED: Stage 2 is locked: the pubs of the Stage %d '
+                                                                  'job cannot be compared with the export it was sent '
+                                                                  'from: the export index isa/fake_marrakesh/'
+                                                                  'index_stage%d.json differs from the one the job was '
+                                                                  'sent from' % (which, which))
+                assert '(R12). ' + restore in msg, msg
+        finally:
+            open(idx, 'wb').write(orig)
+        with stubs(svc=svc, wd=wd):
+            _ok(main_('analyze-stage1', '--workdir', wd))
+        res = json.load(open(os.path.join(wd, 'stage1', 'result.json')))
+        assert res['verdict_label'] == 'PASS (as pre-registered)' + R2 and res['runner']['deviations'] == [], res['runner']
+        a1 = R.load_session(wd)['analysis_stage1']
+        assert a1['final'] is True and a1['label'] == res['verdict_label']
+    # the index missing (here Stage 1's, at Stage 2's analysis): the same refusal, and the same way on
+    with stubs(svc=svc, wd=wd, sampler=lines_sampler(job)):
+        _ok(lambda: R.submit_stage(2, wd))
+        _ok(main_('fetch', '--stage', '2', '--workdir', wd))
+    idx = os.path.join(isa, 'index_stage1.json')
+    away = os.path.join(TMP_ROOT, 'index_stage1.r3.json')
+    before = tree(wd)
+    shutil.move(idx, away)
+    try:
+        with stubs(svc=svc, wd=wd):
+            msg = refusal(main_('analyze-stage2', '--workdir', wd))
+        assert msg == ('REFUSED: a Stage 2 analysis compares the pubs of the Stage 1 job with the export it was sent from '
+                       '(R12), and the export index isa/fake_marrakesh/index_stage1.json that the job was sent from is not '
+                       'found; nothing was analysed and nothing was written. ' + restore), msg
+        assert tree(wd) == before
+    finally:
+        shutil.move(away, idx)
+    with stubs(svc=svc, wd=wd):
+        _ok(main_('analyze-stage2', '--workdir', wd))
+    assert json.load(open(os.path.join(wd, 'stage2', 'result.json')))['verdict_label'] == 'PASS (as pre-registered)' + R2
+    # a record whose pubs really differ from the pinned list (read back at its recorded hash): not refused; the R12
+    # deviation and a result that stands, as before
+    fresh_hw()
+    svc = Svc()
+    wd = device_wd()
+    flow_stage(wd, svc, 0, job)
+    with stubs(svc=svc, wd=wd, sampler=lines_sampler(job)):
+        _ok(lambda: R.submit_stage(1, wd))
+        _ok(main_('fetch', '--stage', '1', '--workdir', wd))
+    s = R.load_session(wd)
+    s['job_stage1']['pubs'][5][2] = '0' * 64
+    R.save_session(wd, s)
+    assert R.export_readback_problem(s['job_stage1'], wd) is None
+    with stubs(svc=svc, wd=wd):
+        _ok(main_('analyze-stage1', '--workdir', wd))
+    res = json.load(open(os.path.join(wd, 'stage1', 'result.json')))
+    assert res['verdict_label'] == 'PASS (NOT as pre-registered)' + R2 and res['runner']['final'] is True and any(
+        d['kind'] == 'stage_lines' and 'whose sha256 is not the pinned one of the export it was sent from' in d['text']
+        for d in res['runner']['deviation_records']), res['runner']
+    # a record that names no export: nothing to restore, so no refusal on it (it keeps its R12 deviation)
+    bare = dict(s['job_stage1'], export={})
+    assert R.export_readback_problem(bare, wd) is None
+    assert 'the job record names no pinned export' in R.pub_list_problem(1, bare, ['A', 'B'], wd)
+    fresh_hw()
+
+
+def test_check2_r4_look_again_writes_new_information_lines():
+    """R4 (a/A9-information-lines; the probe a9_files.py): a job that a look finds after the end of its window is an
+    information line; look-again now writes it into the stored result files of every analysed stage, with the label, the
+    verdict and every number unchanged.  A look that finds nothing new writes nothing: not before, and not at a second
+    look-again (whose own time is not one of the facts compared); status and second analyses change no file either.
+    When the job is no longer in the list, the line goes with the next look."""
+    import time as _time
+    fresh_hw()
+    svc = Svc()
+    wd = device_wd()
+    job = lines_job({})
+    for k in (0, 1, 2):
+        flow_stage(wd, svc, k, job)
+
+    def files():
+        return {k: (open(os.path.join(wd, 'stage%d' % k, 'result.json'), 'rb').read(),
+                    open(os.path.join(wd, 'stage%d' % k, 'result.txt'), 'rb').read()) for k in (0, 1, 2)}
+
+    def look_again():
+        with stubs(svc=svc, wd=wd):
+            _ok(main_('look-again', '--workdir', wd))
+        return LAST_OUT[0]
+    before = files()
+    records = {key: R.load_session(wd)[key] for key in ('validation', 'analysis_stage1')}
+    look_again()
+    assert files() == before                           # a look that changes nothing writes nothing
+    latest = R._parse_utc(R.latest_submission_utc(R.load_session(wd)))
+    svc.made['later-job'] = StubJob('later-job', [], 0, 1, created=latest + datetime.timedelta(hours=1))
+    out = look_again()
+    led = R.load_session(wd)['ledger']
+    assert [o['id'] for o in led['later']] == ['later-job'] and led['unrecorded'] == [], led
+    line = ('the account\'s job list showed job later-job, created %s UTC, after the end of the whole-list look\'s window '
+            'at the look of %s UTC (%s UTC, fifteen minutes after this folder\'s latest submission); it is listed as '
+            'information' % (R._utc_text(svc.made['later-job'].created), led['at'], led['until']))
+    after = files()
+    for k in (0, 1, 2):
+        res, old = json.loads(after[k][0]), json.loads(before[k][0])
+        assert old['runner']['information'] == [] and res['runner']['information'] == [line], (k, res['runner'])
+        txt = after[k][1].decode()
+        assert 'information (not deviations):\n  - ' + line + '\n' in txt, txt[:1500]
+        # the label, the verdict, the deviations and every number stay
+        assert res['verdict_label'] == old['verdict_label'] == 'PASS (as pre-registered)' + R2 and \
+            res['runner']['deviation_records'] == old['runner']['deviation_records'] == [] and \
+            _numbers(res) == _numbers(old), k
+        assert ('Stage %d: the information lines listed with the result (not deviations) follow the present records and '
+                'the latest look at the account\'s job list; the label, the verdict and every number are unchanged; '
+                'written again: stage%d/result.json, stage%d/result.txt.' % (k, k, k)) in out, out
+    assert {key: R.load_session(wd)[key] for key in records} == records
+    # a second look-again, at another second: the time of the look moves, the facts do not, and no file changes
+    _time.sleep(1.2)
+    out = look_again()
+    assert R.load_session(wd)['ledger']['at'] != led['at'] and 'written again' not in out, out
+    assert files() == after
+    # status and second analyses change no file either
+    for argv in (('status',), ('validate',), ('analyze-stage0',), ('analyze-stage1',), ('analyze-stage2',)):
+        with stubs(svc=svc, wd=wd):
+            _ok(main_(*argv, '--workdir', wd))
+        assert files() == after, argv
+    # the job no longer in the account's list: the line goes with the next look
+    del svc.made['later-job']
+    look_again()
+    for k in (0, 1, 2):
+        res = json.load(open(os.path.join(wd, 'stage%d' % k, 'result.json')))
+        assert res['runner']['information'] == [] and res['verdict_label'] == 'PASS (as pre-registered)' + R2, k
+        assert 'information (not deviations)' not in open(os.path.join(wd, 'stage%d' % k, 'result.txt')).read()
+    fresh_hw()
+
+
+def test_check2_r5_messages_that_follow_the_records():
+    """R5 (a/messages-left-behind, a/A14-stage0-line; the probes loose_ends.py and a3_walk.py).  (a) status does not print
+    'nothing sent' or 'ended without results' for a stage whose record, in whichever list, holds a result: it names it in
+    the deviation's own words.  (b) while wrongly_recorded_stage<k> holds a stored result, the help of submit-stage<k>
+    and of fetch does not name resolve-pending --none (refused then); it says that the stage is closed in this folder
+    unless another job near the marker is the submission's.  (c) usage --stage K records the usage and the service's
+    timestamps of a job whose result fetch refused, says that the result was refused (NO VERDICT) and does not send the
+    owner to fetch; nothing else of the record changes and no lock opens.  (e) the status line of a Stage 0 analysis
+    that is not validated says so.  ((d), the lock message, is in test_check2_r3_*.)"""
+    # (a)
+    fresh_hw()
+    svc = Svc()
+    wd = device_wd()
+    flow_stage(wd, svc, 0, lines_job(FIVE_FAIL))
+    jid = _move_record(wd, 0, 'ended_stage%d')
+    names = dict(R.FREED_KEYS)
+    for key in ('ended_stage%d', 'refused_stage%d', 'cleared_pending_stage%d', 'not_sent_stage%d'):
+        s = R.load_session(wd)
+        rec = [s.pop(k2 % 0) for k2 in names if s.get(k2 % 0)][0][0]
+        s[key % 0] = [rec]
+        R.save_session(wd, s)
+        with stubs(svc=svc, wd=wd):
+            _ok(main_('status', '--workdir', wd))
+        out = LAST_OUT[0]
+        dev = ('a job that returned a result is recorded in this folder\'s session file as %s: Stage 0 job %s (its record '
+               'holds counts_sha256, counts_file, raw_result_sha256, raw_result_file, fetched_utc); a job that returned a '
+               'result counts, and its stage is not sent again in this folder' % (names[key], jid))
+        assert ('  Stage 0: no Stage 0 job is recorded here, but a record of this folder holds a result of a Stage 0 job '
+                '(named below), so Stage 0 is not sent again in this folder\n    ' + dev + '\n') in out, (key, out)
+        assert '  Stage 0: nothing sent' not in out and 'ended without results: job' not in out and \
+            'pending submission of' not in out and '    refused (' not in out and '    not sent (' not in out, (key, out)
+        assert dev in [d['text'] for d in R.job_list_records(0, R.load_session(wd), wd)]     # the deviation's own words
+        assert '  Stage 1: nothing sent\n' in out
+    # (b)
+    fresh_hw()
+    svc = Svc()
+    wd = device_wd()
+    rel = R.rel_path(wd)
+    with stubs(svc=svc, wd=wd, sampler=LostSampler):
+        refused_with(lambda: R.submit_stage(0, wd), 'NOT RECORDED')
+    age_marker(wd, 0, seconds=180)
+    p = R._pending(R.load_session(wd), 0)
+    svc.made['the-real-job'] = StubJob('the-real-job', [tuple(x) for x in p['pubs']][:-1], 0, 1000,
+                                       created=R._parse_utc(p['started_utc']) + datetime.timedelta(seconds=3))
+    with stubs(svc=svc, wd=wd):
+        # before any job was wrongly recorded, both forms of resolve-pending are named, as they were
+        for fn in (lambda: R.submit_stage(0, wd), main_('fetch', '--stage', '0', '--workdir', wd)):
+            assert 'bash su3.sh resolve-pending --stage 0 --none --workdir %s' % rel in refusal(fn)
+        _ok(main_('resolve-pending', '--stage', '0', '--id', 'the-real-job', '--workdir', wd))
+        refused_with(main_('fetch', '--stage', '0', '--workdir', wd), 'is not this submission\'s job')
+        closed = ('job the-real-job, recorded by hand for this submission, was found by fetch not to be its job and '
+                  'returned a result, which is stored, so the marker stays and Stage 0 is closed in this folder unless '
+                  'another job on fake_marrakesh in your account\'s job list, created near %s UTC, is this submission\'s. '
+                  'If there is one, run: bash su3.sh resolve-pending --stage 0 --id <its id> --workdir %s, then bash '
+                  'su3.sh fetch --stage 0 --workdir %s. If there is none, show this message to Claude' % (
+                      p['started_utc'], rel, rel))
+        msg = refusal(lambda: R.submit_stage(0, wd))
+        assert msg == ('REFUSED: a Stage 0 submission started at %s UTC was never recorded as sent, so it may have reached '
+                       'the service. Nothing was sent now. Next: %s' % (p['started_utc'], closed)), msg
+        msg = refusal(main_('fetch', '--stage', '0', '--workdir', wd))
+        assert msg == ('REFUSED: the Stage 0 submission is pending (never recorded as sent), so there is nothing to fetch: '
+                       + closed), msg
+        assert '--none' not in closed
+        # (that command is indeed refused in this state: attack round 1, A2)
+        refused_with(main_('resolve-pending', '--stage', '0', '--none', '--workdir', wd), 'returned a result, which is '
+                                                                                          'stored')
+        _ok(main_('status', '--workdir', wd))
+    out = LAST_OUT[0]
+    w = R.load_session(wd)['wrongly_recorded_stage0'][0]
+    assert ('  Stage 0: PENDING since %s (never recorded as sent)\n    recorded by hand and found not to be this '
+            'submission\'s job: job the-real-job (moved %s)\n      a job that returned a result is recorded in this '
+            'folder\'s session file as a job recorded by hand and found not to be this submission\'s: Stage 0 job '
+            'the-real-job (its record holds raw_result_sha256, raw_result_file); a job that returned a result counts, and '
+            'its stage is not sent again in this folder\n' % (p['started_utc'], w['moved_utc'])) in out, out
+    # (c) Stage 1
+    fresh_hw()
+    svc = Svc()
+    wd = device_wd()
+    job = lines_job({})
+    flow_stage(wd, svc, 0, job)
+    usage = main_('usage', '--stage', '1', '--workdir', wd)
+    with stubs(svc=svc, wd=wd, sampler=lines_sampler(job)):
+        _ok(lambda: R.submit_stage(1, wd))
+        # a job that is simply not fetched yet: as before
+        refused_with(usage, 'REFUSED: the Stage 1 job is not fetched yet: run bash su3.sh fetch --stage 1 --workdir %s '
+                            'first' % R.rel_path(wd))
+        jid = swap_job(svc, wd, 1, ShortStage)
+        refused_with(main_('fetch', '--stage', '1', '--workdir', wd), 'returned 1999 shots, the job sent 2000')
+    rec = R._job(R.load_session(wd), 1)
+    assert rec['counts_refused'] and not rec.get('counts_sha256') and 'usage' not in rec and 'metrics' not in rec
+    stored = {f: open(os.path.join(wd, 'stage1', f), 'rb').read() for f in ('result.json', 'result.txt')}
+    with stubs(svc=svc, wd=wd):
+        _ok(usage)
+    out = LAST_OUT[0]
+    assert ('Stage 1 job %s: usage 7.5 s (it read None before); metrics recorded again in the session file and in '
+            'stage1/job_record.json. The result of this job was refused at the fetch, so Stage 1 reads NO VERDICT and '
+            'there is nothing more to fetch; only the usage and the metrics (the service\'s timestamps) were recorded\n'
+            % jid) in out and 'su3.sh fetch' not in out, out
+    new = R._job(R.load_session(wd), 1)
+    assert new['usage'] == 7.5 and new['metrics']['timestamps'] == {'running': '2026-12-02T10:00:00Z'} and \
+        R.UTC_RE.fullmatch(new['usage_read_utc']), new.get('metrics')
+    assert {k: v for k, v in new.items() if k not in ('usage', 'metrics', 'usage_read_utc')} == rec
+    filed = json.load(open(os.path.join(wd, 'stage1', 'job_record.json')))
+    assert filed['usage'] == 7.5 and filed['metrics']['timestamps'] == new['metrics']['timestamps'] and \
+        filed['counts_refused'] == rec['counts_refused'] and filed['usage_read_utc'] == new['usage_read_utc']
+    assert {f: open(os.path.join(wd, 'stage1', f), 'rb').read() for f in stored} == stored
+    with stubs(svc=svc, wd=wd):
+        # nothing opens: the stage stays refused, and a Stage 1 NO VERDICT opens nothing
+        refused_with(main_('fetch', '--stage', '1', '--workdir', wd), 'was refused at the fetch of')
+        refused_with(lambda: R.submit_stage(2, wd), 'Stage 2 is locked: fetch refused the result of the Stage 1 job')
+        _ok(main_('status', '--workdir', wd))
+    assert '    usage reported: 7.5 (read again %s)' % new['usage_read_utc'] in LAST_OUT[0], LAST_OUT[0]
+    # (c) Stage 0: the same, and round 2 has still ended
+    fresh_hw()
+    svc = Svc()
+    wd = device_wd()
+    with stubs(svc=svc, wd=wd):
+        _ok(lambda: R.submit_stage(0, wd))
+        jid = swap_job(svc, wd, 0, ShortOne)
+        refused_with(lambda: R.fetch(0, wd), 'NO VERDICT for all 6')
+        _ok(main_('usage', '--stage', '0', '--workdir', wd))
+        assert 'Stage 0 job %s: usage 7.5 s (it read None before)' % jid in LAST_OUT[0] and \
+            'so Stage 0 reads NO VERDICT and there is nothing more to fetch' in LAST_OUT[0], LAST_OUT[0]
+        refused_with(lambda: R.submit_stage(1, wd), 'REFUSED: Stage 0 of round 2 reads NO VERDICT')
+        refused_with(lambda: R.submit_stage(0, wd), 'already records a Stage 0 job')
+    assert R._job(R.load_session(wd), 0)['usage'] == 7.5
+    # (e)
+    fresh_hw()
+    svc = Svc()
+    wd = device_wd()
+    submit_fetch(wd, svc, 0)
+    with stubs(svc=svc, wd=wd):
+        _ok(main_('analyze-stage0', '--workdir', wd))
+        _ok(main_('status', '--workdir', wd))
+        assert ('  Stage 0 analysis: PASS (as pre-registered)' + R2 + ' (final); not validated: run bash su3.sh validate '
+                '--workdir %s\n' % R.rel_path(wd)) in LAST_OUT[0], LAST_OUT[0]
+        refused_with(lambda: R.submit_stage(1, wd), 'Stage 1 is locked until Stage 0 is validated with a PASS')
+        _ok(main_('validate', '--workdir', wd))
+        _ok(main_('status', '--workdir', wd))
+        assert 'not validated' not in LAST_OUT[0] and '  validation: PASS (as pre-registered)' + R2 + ' (final)' in \
+            LAST_OUT[0], LAST_OUT[0]
+    fresh_hw()
+
+
+def test_check2_r6_a_result_counts_in_every_list_of_the_session():
+    """R6 (docs/D-4; the probe p04_result_record_in_other_lists.py): a Stage 0 job that returned a result, its record
+    moved by hand, with every field it holds, into the list of cleared or of not-sent submissions, and its result files
+    moved out of stage0/.  submit-stage0 is refused and nothing is sent ("whichever list of the session file its record
+    lies in" is then true); the record is a deviation of the folder's results, named with the plain name of its list,
+    and not one of the information lines; another folder counts it as an earlier attempt.  The honest records of those
+    lists hold no result: a marker cleared with resolve-pending --none still frees its stage."""
+    assert {k for k, _w in R.FREED_KEYS} == set(R._TIMED_KEYS) - {'job_stage%d', 'job_stage%d_pending'}
+    for key, plain in (('cleared_pending_stage%d', 'a pending submission cleared with resolve-pending --none'),
+                       ('not_sent_stage%d', 'a submission that was not sent')):
+        assert dict(R.FREED_KEYS)[key] == plain
+        fresh_hw()
+        svc = Svc()
+        wd = device_wd()
+        flow_stage(wd, svc, 0, lines_job(FIVE_FAIL))
+        jid = _move_record(wd, 0, key)
+        d = os.path.join(wd, 'stage0')
+        os.makedirs(os.path.join(d, 'old'))
+        for f in sorted(os.listdir(d)):
+            if f.endswith('.json') and f.startswith(('raw_result', 'counts', 'result')):
+                shutil.move(os.path.join(d, f), os.path.join(d, 'old', f))
+        assert R.stage_result_files(0, wd) == []
+        n = len(svc.made)
+        with stubs(svc=svc, wd=wd, sampler=lines_sampler(lines_job({}))):
+            msg = refused_with(lambda: R.submit_stage(0, wd), 'REFUSED: Stage 0 is not sent again in this folder: the '
+                                                             'session file records Stage 0 job %s, recorded as %s, holds '
+                                                             'counts_sha256, counts_file, raw_result_sha256, '
+                                                             'raw_result_file, fetched_utc. A job that returned a result '
+                                                             'counts (R10)' % (jid, plain))
+            assert 'whatever list of the session file its record lies in' in msg, msg
+            assert len(svc.made) == n and not R._pending(R.load_session(wd), 0) and not R._job(R.load_session(wd), 0)
+            _ok(main_('look-again', '--workdir', wd))
+        s = R.load_session(wd)
+        v = s['validation']
+        dev = [x['text'] for x in v['deviation_records'] if x['kind'] == R.RETURNED_RESULT_KIND]
+        assert dev == ['a job that returned a result is recorded in this folder\'s session file as %s: Stage 0 job %s (its '
+                       'record holds counts_sha256, counts_file, raw_result_sha256, raw_result_file, fetched_utc); a job '
+                       'that returned a result counts, and its stage is not sent again in this folder' % (plain, jid)], dev
+        assert v['label'] == 'FAIL (NOT as pre-registered)' + R2, v['label']
+        info = R.information(0, s[key % 0][0], s, wd)
+        assert not any('resolve-pending --none' in i or 'was not sent' in i for i in info), info
+        assert R.earlier_attempts(0, device_wd()) == [folder_name(wd)]
+    # an honest cleared marker holds no result and frees its stage, as before
+    fresh_hw()
+    svc = Svc()
+    wd = device_wd()
+    with stubs(svc=svc, wd=wd, sampler=LostSampler):
+        refused_with(lambda: R.submit_stage(0, wd), 'NOT RECORDED')
+    age_marker(wd, 0, seconds=180)
+    with stubs(svc=svc, wd=wd):
+        _ok(main_('resolve-pending', '--stage', '0', '--none', '--workdir', wd))
+    s = R.load_session(wd)
+    assert len(s['cleared_pending_stage0']) == 1 and R.returned_result_records(s) == [] and \
+        R.returned_result_problems(0, s, wd) == []
+    flow_stage(wd, svc, 0, lines_job({}))
+    res = json.load(open(os.path.join(wd, 'stage0', 'result.json')))
+    assert res['verdict_label'] == 'PASS (as pre-registered)' + R2 and len(res['runner']['information']) == 1 and \
+        'was cleared at' in res['runner']['information'][0], res['runner']
+    # and so does a refused submission
+    fresh_hw()
+    svc = Svc()
+    wd = device_wd()
+    with stubs(svc=svc, wd=wd, sampler=RefusedSampler):
+        refused_with(lambda: R.submit_stage(0, wd), 'REFUSED by the service')
+    s = R.load_session(wd)
+    assert len(s['refused_stage0']) == 1 and R.returned_result_records(s) == []
+    fresh_hw()
+
+
+def _draft_then(fn):
+    """Put a draft of the pre-registration in place and commit it, call fn(), and take every commit of the case back
+    afterwards (the package is adopted and committed again, as every other case expects)."""
+    pre = 'preregistration/PREREGISTRATION_su3_round2.md'
+    fresh_hw()
+    head = git(PKG, 'rev-parse', 'HEAD').stdout.strip()
+    try:
+        open(os.path.join(PKG, pre), 'w').write(prereg_text('Status: DRAFT'))
+        commit_all('draft (case)')
+        fn(pre)
+    finally:
+        git(PKG, 'reset', '-q', '--hard', head)
+        fresh_hw()
+
+
+def test_check2_r7_every_look_is_committed_once_the_text_is_adopted():
+    """R7 (b/B2-1; the walk after_adoption_deleted of walk_b2.py).  The draft's flow is as it was: looks made under the
+    draft are committed with the adopted text (git add -A), and the gate is clear.  A look made after adoption: the
+    command says at once that its record is to be committed before a submission and prints the two git commands; not
+    committed, the gate refuses Stage 0 and names the commit; committed with those two commands, Stage 0 is sent.  The
+    refusal can only come before Stage 0 in that folder: once Stage 0 is sent from it, lines is refused there.  After
+    Stage 0 the committed record is deleted: the gate refuses Stage 1 and advises git checkout, which restores it, and
+    Stage 1 is sent.  A record changed after it was committed is restored the same way.  What is left, and pinned here
+    as it is: a look made from ANOTHER folder after adoption whose record is lost before it was committed cannot be
+    restored (the message says so and does not advise git checkout), and while that folder's session lists it the
+    gate refuses every folder; moving that other folder out of hardware_run/ lifts it."""
+    def case(pre):
+        svc = Svc()
+        wd = device_wd(dict(instance=CRN))
+        looks = os.path.join(PKG, 'hardware_run', 'looks')
+        lines_cmd = main_('lines', '--backend', 'fake_marrakesh', '--workdir', wd)
+        with stubs(svc=svc, wd=wd):
+            _ok(lines_cmd)
+        assert 'this look is recorded in hardware_run/looks/lines-' in LAST_OUT[0] and 'git add' not in LAST_OUT[0] and \
+            'git commit' not in LAST_OUT[0], LAST_OUT[0]           # under a draft there is nothing to commit by itself
+        first = sorted(os.listdir(looks))
+        open(os.path.join(PKG, pre), 'w').write(prereg_text())
+        commit_all('adopted, with the looks made under the draft (case)')
+        assert gate(wd) == [], gate(wd)
+        # a look after adoption
+        with stubs(svc=svc, wd=wd):
+            _ok(lines_cmd)
+        out = LAST_OUT[0]
+        new = sorted(set(os.listdir(looks)) - set(first))
+        assert len(new) == 1, new
+        name = 'hardware_run/looks/' + new[0]
+        add = 'git add -- ' + name
+        commit = 'git commit -m "Round 2: the record of a look made after adoption" -- ' + name
+        assert ('this look is recorded in %s (a new file; the record of the looks is never overwritten)\nthe '
+                'pre-registration is adopted, so this record is to be committed before a submission (the gate refuses a '
+                'submission while a record of a look is not committed). In the package folder, run:\n  %s\n  %s\n' % (
+                    name, add, commit)) in out, out
+        problem = ('%s, a look made after adoption, is not committed (it is not committed): every record of a look is '
+                   'committed before a submission. In the package folder, run: %s and then: %s' % (name, add, commit))
+        assert gate(wd) == [problem], gate(wd)
+        with stubs(svc=svc, wd=wd):
+            msg = refusal(lambda: R.submit_stage(0, wd))
+        assert msg == ('REFUSED: the pre-registration gate does not allow a device submission: %s. Nothing was sent; '
+                       'check-prereg lists the same problems' % problem), msg
+        assert not svc.made and not R._pending(R.load_session(wd), 0)
+        # committed with the two commands as printed: the gate is clear and Stage 0 is sent
+        assert commit_looks_as_printed(out) == [name]
+        assert git_typed('git status --short -- hardware_run/looks') == '' and gate(wd) == [], gate(wd)
+        job = lines_job({})
+        flow_stage(wd, svc, 0, job)
+        assert R.load_session(wd)['validation']['label'] == 'PASS (as pre-registered)' + R2
+        # once Stage 0 is sent from the folder, lines is refused there: no new look, so no new record to commit
+        n_looks = sorted(os.listdir(looks))
+        with stubs(svc=svc, wd=wd):
+            refused_with(lines_cmd, 'so its lines and backend cannot change')
+        assert sorted(os.listdir(looks)) == n_looks
+        # after Stage 0, the committed record deleted by accident: refused, git checkout restores it, Stage 1 is sent
+        os.remove(os.path.join(PKG, name))
+        gone = ('the record of a look, %s, is gone: the record of the looks is append-only (restore it with git checkout '
+                '-- %s, or show this to Claude)' % (name, name))
+        with stubs(svc=svc, wd=wd, sampler=lines_sampler(job)):
+            msg = refusal(lambda: R.submit_stage(1, wd))
+            assert msg == ('REFUSED: the pre-registration gate does not allow a device submission: %s. Nothing was sent; '
+                           'check-prereg lists the same problems' % gone), msg
+            assert not R._job(R.load_session(wd), 1) and not R._pending(R.load_session(wd), 1)
+            git_typed('git checkout -- ' + name)
+            assert gate(wd) == [], gate(wd)
+            # committed and then changed: named, with the same way back (never "commit it")
+            open(os.path.join(PKG, name), 'ab').write(b' ')
+            pr = gate(wd)
+            assert pr == ['the record of a look, %s, was changed after it was written: the record of the looks is '
+                          'append-only (show this to Claude)' % name,
+                          '%s, a look made after adoption, is not as it was committed (it differs from its version in '
+                          'HEAD): restore it with git checkout -- %s, or show this to Claude' % (name, name)], pr
+            git_typed('git checkout -- ' + name)
+            _ok(lambda: R.submit_stage(1, wd))
+        assert R._job(R.load_session(wd), 1)
+        # what is left: a look from another folder after adoption, its record lost before it was committed
+        other = device_wd(dict(instance=CRN))
+        with stubs(svc=svc, wd=other):
+            _ok(main_('lines', '--backend', 'fake_marrakesh', '--workdir', other))
+        lost = R.load_session(other)['looks'][-1]['file']
+        os.remove(os.path.join(PKG, lost))
+        said = ('is gone: the record of the looks is append-only, and this record was lost before it was committed, so git '
+                'cannot restore it. Show this to Claude')
+        assert gate(other) == ['the record of a look, %s, %s' % (lost, said)], gate(other)
+        assert gate(wd) == ['the record of a look, %s (listed by the session file of hardware_run/%s), %s' % (
+            lost, folder_name(other), said)], gate(wd)
+        assert 'git checkout' not in gate(wd)[0]
+        shutil.move(other, os.path.join(TMP_ROOT, 'r7_moved_out_%d' % _N[0]))
+        assert gate(wd) == [], gate(wd)
+    _draft_then(case)
+
+
+def test_check2_r8_the_gate_reads_the_looks_that_every_session_lists():
+    """R8 (b/B2-2 (a); the walks other_folder and other_folder_edit of walk_b2.py): a look made before adoption from
+    another work folder is listed only in that folder's session.  Its record deleted (or changed) before the adoption
+    commit, the gate of the folder the stages are sent from names it and Stage 0 is not sent.  A session file that
+    cannot be read lists nothing here (it keeps its handling elsewhere), and a record that a copy of a folder lists as
+    well is named once."""
+    def case(pre):
+        svc = Svc()
+        main, x = device_wd(dict(instance=CRN)), device_wd(dict(instance=CRN))
+        with stubs(svc=svc, wd=main):
+            _ok(main_('lines', '--backend', 'fake_marrakesh', '--workdir', main))
+        with stubs(svc=svc, wd=x):
+            _ok(main_('lines', '--backend', 'fake_marrakesh', '--workdir', x))
+            _ok(main_('lines', '--backend', 'fake_marrakesh', '--workdir', x))
+        own = [e['file'] for e in R.load_session(main)['looks']]
+        gone, changed = [e['file'] for e in R.load_session(x)['looks']]
+        assert len(own) == 1 and gone not in own and changed not in own
+        os.remove(os.path.join(PKG, gone))
+        open(os.path.join(PKG, changed), 'ab').write(b' ')
+        open(os.path.join(PKG, pre), 'w').write(prereg_text())
+        commit_all('adopted (case): one look of the other folder deleted, one changed, before this commit')
+        by = ' (listed by the session file of hardware_run/%s)' % folder_name(x)
+        want = ['the record of a look, %s%s, is gone: the record of the looks is append-only, and this record was lost '
+                'before it was committed, so git cannot restore it. Show this to Claude' % (gone, by),
+                'the record of a look, %s%s, was changed after it was written: the record of the looks is append-only '
+                '(show this to Claude)' % (changed, by)]
+        assert gate(main) == want, gate(main)
+        with stubs(svc=svc, wd=main):
+            msg = refused_with(lambda: R.submit_stage(0, main), 'REFUSED: the pre-registration gate does not allow a '
+                                                                'device submission: ' + want[0])
+            refused_with(main_('check-prereg', '--workdir', main), 'NOT READY: 2 problem(s)')
+        assert not svc.made and not R._pending(R.load_session(main), 0)
+        # the other folder's own gate names them without 'listed by'
+        assert gate(x) == [w.replace(by, '') for w in want], gate(x)
+        # a session that cannot be read lists nothing here; a copy of the folder lists the same records: named once
+        hw = os.path.join(PKG, 'hardware_run')
+        os.makedirs(os.path.join(hw, 'unreadable'))
+        open(os.path.join(hw, 'unreadable', R.SESSION), 'w').write('{"looks": [')
+        shutil.copytree(x, x + '-copy')
+        assert gate(main) == want, gate(main)
+        # with the other folder (and its copy) moved out of hardware_run/, this gate no longer hears of those looks
+        for f in (x, x + '-copy'):
+            shutil.move(f, os.path.join(TMP_ROOT, 'r8_%s' % os.path.basename(f)))
+        assert gate(main) == [], gate(main)
+    _draft_then(case)
+
+
+def test_check2_r9_the_look_is_recorded_before_anything_of_it_is_shown():
+    """R9 (b/B2-3, docs/D-3; the walk interrupted_look of walk_b2.py and the probe p06_look_interrupted.py): in
+    lines --backend nothing of the ranking and nothing of the day's calibration reaches the screen before the record of
+    the look is written and listed in the session file.  The screen: the plan, the time left, the record line, then the
+    ranking and the calibration.  A command broken off while the ranking is being printed, and one whose output is cut
+    off there, leave the record; one broken off before the record (while the calibration is read) has shown nothing of
+    the ranking; a ranking that refuses is recorded before its refusal is printed; with an export in place the sentence
+    about the pinned lines comes after the record line."""
+    import su3devicecheck as DC
+    fresh_hw()
+    svc = Svc()
+    isa = os.path.join(PKG, 'isa', 'fake_marrakesh')
+    away = os.path.join(TMP_ROOT, 'isa_r9')
+    looks = os.path.join(PKG, 'hardware_run', 'looks')
+    shown = (' paths, ', 'rule: ', '  rank ', 'candidate lines of the ranking', 'recorded (ranking)',
+             'calibration snapshot', 'predicted repeat agreement', '  layout ')
+
+    def lines_in(wd):
+        with stubs(svc=svc, wd=wd):
+            return refusal(main_('lines', '--backend', 'fake_marrakesh', '--workdir', wd))
+
+    def recorded(wd, before):
+        new = sorted(set(os.listdir(looks)) - set(before))
+        listed = R.load_session(wd).get('looks') or []
+        assert len(new) == 1 and [e['file'] for e in listed] == ['hardware_run/looks/' + new[0]] and \
+            listed[0]['sha256'] == R.sha256_file(os.path.join(looks, new[0])), (new, listed)
+        return json.load(open(os.path.join(looks, new[0])))
+    shutil.move(isa, away)                      # no export in place: the command ranks
+    try:
+        # the order on the screen
+        wd = device_wd(dict(instance=CRN))
+        assert lines_in(wd) is None
+        out = LAST_OUT[0]
+        rec = out.index('this look is recorded in hardware_run/looks/lines-')
+        assert out[:rec].count('\n') == 2 and out.startswith('plan open (pricing free); instance: the pinned one (not '
+                                                                'shown)\ntime left: '), out[:rec]
+        for text in shown:
+            assert text in out and out.index(text) > rec, (text, out)
+        assert out.index(' paths, ') < out.index('recorded (ranking)') < out.index('calibration snapshot of the eighteen') \
+            < out.index('predicted repeat agreement') < out.index('lines saved in the session file'), out
+        doc = recorded(wd, [])
+        assert doc['lines'] == R.load_session(wd)['lines'] and doc['calibration'] and doc['chosen_by'] == 'ranking'
+        # broken off (Ctrl-C) while the ranking is being printed: the record is there, and it is listed
+        wd2 = device_wd(dict(instance=CRN))
+        before = os.listdir(looks)
+        real_rank = R.print_ranking
+
+        def broken_off(summary, lines, chosen):
+            R.say('%s: %d paths, %d put last' % (summary['backend'], summary['n_paths'], summary['n_excluded']))
+            raise KeyboardInterrupt
+        R.print_ranking = broken_off
+        try:
+            assert lines_in(wd2) == 'interrupted'
+        finally:
+            R.print_ranking = real_rank
+        assert ' paths, ' in LAST_OUT[0] and LAST_OUT[0].index(' paths, ') > LAST_OUT[0].index('this look is recorded in')
+        doc = recorded(wd2, before)
+        assert doc['look'] == 'lines' and R.candidate_lines_problem(doc['lines']) is None and doc['calibration'] and \
+            doc['folder'] == R.rel_path(wd2), doc
+        assert not R.load_session(wd2).get('lines') and not os.path.exists(os.path.join(wd2, 'lines.json'))
+        # the output cut off (a closed pipe) at the second line of the ranking: the same
+        wd3 = device_wd(dict(instance=CRN))
+        before = os.listdir(looks)
+        real_say, n = R.say, [0]
+
+        def say(*parts):
+            if any(' paths, ' in str(x) for x in parts):
+                n[0] = 1
+            elif n[0]:
+                raise BrokenPipeError(32, 'Broken pipe')
+            return real_say(*parts)
+        R.say = say
+        try:
+            assert lines_in(wd3) == 'ERROR: BrokenPipeError: [Errno 32] Broken pipe'
+        finally:
+            R.say = real_say
+        assert recorded(wd3, before)['calibration']
+        # broken off before the record, while the day's calibration is read: nothing of the ranking was shown, and
+        # there is no record
+        wd4 = device_wd(dict(instance=CRN))
+        before = sorted(os.listdir(looks))
+        real_snap = DC.snapshot_from_backend
+
+        def interrupted(*a, **k):
+            raise KeyboardInterrupt
+        DC.snapshot_from_backend = interrupted
+        try:
+            assert lines_in(wd4) == 'interrupted'
+        finally:
+            DC.snapshot_from_backend = real_snap
+        assert LAST_OUT[0].startswith('plan open (pricing free)') and not [t for t in shown if t in LAST_OUT[0]] and \
+            'this look is recorded' not in LAST_OUT[0], LAST_OUT[0]
+        assert sorted(os.listdir(looks)) == before and not R.load_session(wd4).get('looks')
+        # a ranking that refuses: recorded (with the refusal) before the refusal reaches the screen
+        wd5 = device_wd(dict(instance=CRN))
+        before = os.listdir(looks)
+        real_choose = R.choose_lines
+        R.choose_lines = lambda be, hand=None: R.refuse('REFUSED: the ranking on fake_marrakesh holds 5 (case)')
+        try:
+            assert lines_in(wd5) == 'REFUSED: the ranking on fake_marrakesh holds 5 (case)'
+        finally:
+            R.choose_lines = real_choose
+        assert recorded(wd5, before)['refused'] == 'REFUSED: the ranking on fake_marrakesh holds 5 (case)'
+        assert 'this look is recorded in' in LAST_OUT[0] and 'holds 5 (case)' not in LAST_OUT[0], LAST_OUT[0]
+    finally:
+        shutil.move(away, isa)
+    # with the export in place the command does not rank; its sentence about the pinned lines follows the record line
+    wd6 = device_wd(dict(instance=CRN))
+    assert lines_in(wd6) is None
+    out = LAST_OUT[0]
+    assert out.index('this look is recorded in') < out.index('the lines are fixed by the pinned export in '
+                                                             'isa/fake_marrakesh, so this command did not rank') < \
+        out.index('calibration snapshot of the eighteen') and out[:out.index('this look is recorded in')].count('\n') == 2
+    fresh_hw()
+
+
+def test_check2_r10_r11_the_table_its_warning_its_way_back_and_its_note():
+    """R10 (b/B2-4 (b); the walk lines_again of walk_b2.py): while the text is a draft, check-prereg prints a warning (not
+    one of its problems) when hardware_run/passrate_pairs.json was computed from another lines.json than the one in
+    place; for an adopted text the gate's problem and predict-passrate's refusal name the same way back, which works.
+    R11 (b/B2-5): the note written into a table file, and the printed line, say what the gate reads of it; the words 'no
+    command reads' are gone from the five places."""
+    import su3devicecheck as DC
+    way = ('line 3 of the pre-registration back to "Status: DRAFT", then bash su3.sh predict-passrate, the new table into '
+           'Section 11, and the text adopted again, with both adoptions recorded in Section 11')
+    assert R.table_way_back() == way
+
+    def pairs_stub(snap, isa, trials=10000, log=None):
+        return dict(pairs=[], trials=int(trials), seconds=0.0, backend=snap.get('backend'))
+    real = (DC.predict_passrate_pairs, DC.format_pairs_report)
+
+    def case(pre):
+        svc = Svc()
+        hw = os.path.join(PKG, 'hardware_run')
+        os.makedirs(hw, exist_ok=True)
+        R.save_session(hw, dict(instance=CRN))
+        lj, pj, pt = (os.path.join(hw, f) for f in ('lines.json', 'passrate_pairs.json', 'passrate_pairs.txt'))
+        with stubs(svc=svc, wd=hw):
+            _ok(main_('lines', '--backend', 'fake_marrakesh'))
+        _ok(main_('predict-passrate', '--trials', '100'))
+        out = LAST_OUT[0]
+        note = ('no rule of the pre-registration uses these figures; the gate reads this file\'s lines_file_sha256 alone, '
+                'to check that the table belongs to the lines.json in place')
+        doc = json.load(open(pj))
+        assert doc['note'] == 'information only (DESIGN_FINAL R19): ' + note and doc['lines_file_sha256'] == \
+            R.sha256_file(lj), doc['note']
+        assert out.rstrip('\n').endswith('wrote %s and %s (information only: no rule of the pre-registration uses these '
+                                         'figures; the gate reads the .json file\'s lines_file_sha256 alone, to check that '
+                                         'the table belongs to the lines.json in place)' % (
+                                             os.path.realpath(pt), os.path.realpath(pj))), out[-600:]
+        sha_old = R.sha256_file(lj)
+        # a draft, the table in step with lines.json: no warning
+        refused_with(main_('check-prereg'), 'NOT READY')
+        first = LAST_OUT[0]
+        assert 'WARNING' not in first and R.table_mismatch() is None
+        # a later lines --backend writes lines.json again: the warning, and no problem more than before
+        import time as _time
+        _time.sleep(1.1)                         # so that the time in the new lines.json differs
+        with stubs(svc=svc, wd=hw):
+            _ok(main_('lines', '--backend', 'fake_marrakesh'))
+        sha_new = R.sha256_file(lj)
+        assert sha_new != sha_old and R.table_mismatch() == (sha_old, 'sha256 ' + sha_new)
+        msg = refused_with(main_('check-prereg'), 'NOT READY')
+        out = LAST_OUT[0]
+        warn = ('WARNING (not one of the problems below): hardware_run/passrate_pairs.json, the table that Section 11 '
+                'will quote, was computed from a hardware_run/lines.json with sha256 %s, and hardware_run/lines.json is '
+                'sha256 %s: the table does not belong to the calibration in place. Before the text is adopted, run bash '
+                'su3.sh predict-passrate again and put the new table into Section 11' % (sha_old, sha_new))
+        assert warn + '\n' in out and '  - WARNING' not in out, out
+        assert [ln for ln in out.split('\n') if ln.startswith('  - ')] == \
+            [ln for ln in first.split('\n') if ln.startswith('  - ')] and not [p for p in gate(hw) if 'passrate_pairs' in p]
+        assert out.index('looks recorded in hardware_run/looks/') < out.index(warn) < out.index('\n  - ')
+        # adopted with the stale table: the gate's problem, with the way back; no warning line then
+        open(os.path.join(PKG, pre), 'w').write(prereg_text())
+        commit_all('adopted with a stale table (case)')
+        problem = ('hardware_run/passrate_pairs.json, the table that Section 11 quotes, was computed from a '
+                   'hardware_run/lines.json with sha256 %s, and hardware_run/lines.json is sha256 %s: the table no longer '
+                   'belongs to the calibration committed with the text. The way back: %s. Show this to Claude' % (
+                       sha_old, sha_new, way))
+        assert gate(hw) == [problem], gate(hw)
+        refused_with(main_('check-prereg'), 'NOT READY: 1 problem(s)')
+        assert 'WARNING' not in LAST_OUT[0] and '  - ' + problem in LAST_OUT[0], LAST_OUT[0]
+        # predict-passrate under the adopted text: refused, with the same way back
+        msg = refusal(main_('predict-passrate', '--trials', '100'))
+        assert msg == ('REFUSED: hardware_run/passrate_pairs.txt already exists and the pre-registration is adopted (its '
+                       'Section 11 quotes that table); nothing was simulated. If the gate says that this table no longer '
+                       'belongs to hardware_run/lines.json, the way back is: %s. For the day\'s calibration alone, run '
+                       'bash su3.sh lines --backend NAME and give the dated file it writes with --lines' % way), msg
+        # the way back works: a draft again, the table again, adopted again
+        open(os.path.join(PKG, pre), 'w').write(prereg_text('Status: DRAFT'))
+        _ok(main_('predict-passrate', '--trials', '100'))
+        assert json.load(open(pj))['lines_file_sha256'] == sha_new and R.table_mismatch() is None
+        open(os.path.join(PKG, pre), 'w').write(prereg_text())
+        commit_all('adopted again (case)')
+        assert gate(hw) == [], gate(hw)
+        # a dated calibration file (a look after adoption): its table is read by no command, and its note says so
+        with stubs(svc=svc, wd=hw):
+            _ok(main_('lines', '--backend', 'fake_marrakesh'))
+        dated = glob.glob(os.path.join(hw, 'lines-*Z.json'))
+        assert len(dated) == 1, dated
+        _ok(main_('predict-passrate', '--lines', R.rel_path(dated[0]), '--trials', '100'))
+        tail = os.path.basename(dated[0])[len('lines'):-len('.json')]
+        other = json.load(open(os.path.join(hw, 'passrate_pairs%s.json' % tail)))
+        assert other['note'] == ('information only (DESIGN_FINAL R19): no rule of the pre-registration uses these figures; '
+                                 'no command reads this file (the gate reads only the lines_file_sha256 of the table '
+                                 'beside hardware_run/lines.json)'), other['note']
+        assert 'no command reads them (the gate reads only the lines_file_sha256 of the table beside ' \
+            'hardware_run/lines.json)' in LAST_OUT[0], LAST_OUT[0][-500:]
+    DC.predict_passrate_pairs, DC.format_pairs_report = pairs_stub, (lambda r: 'the table (a stand-in of this case)\n')
+    try:
+        _draft_then(case)
+    finally:
+        DC.predict_passrate_pairs, DC.format_pairs_report = real
+    # R11: the old words are in none of the five places
+    src = open(os.path.join(ROOT, 'code', 'run_su3.py')).read()
+    for old in ('no rule and no command reads', 'no command reads them', 'no rule reads them'):
+        assert old not in src, old
+    assert src.count('no rule of the pre-registration uses these figures') >= 4
+
+
+def test_check2_r12_a_wrong_id_and_then_the_submissions_own_job():
+    """R12 (a/tests-wrongly-recorded-deviation; the case wrong_id_then_right_id of honest_paths.py): the honest
+    continuation after a wrong id.  Stage 1's submission is interrupted; a job of other work is recorded with
+    resolve-pending --id and fetch finds that it is not the job; then the submission's own job is recorded and fetched and
+    the stage is analysed.  Stage 1's result carries the deviation of kind wrongly_recorded with its text (it fails when
+    that deviation is taken out of deviation_records); Stage 0 reads NOT as pre-registered through the folder's records,
+    without that kind; Stage 2 is sent and carries Stage 1's lines."""
+    fresh_hw()
+    svc = Svc()
+    wd = device_wd()
+    run_stage(wd, svc, 0)
+    with stubs(svc=svc, wd=wd, sampler=InterruptedSampler):
+        refused_with(lambda: R.submit_stage(1, wd), 'INTERRUPTED while sending the Stage 1 job')
+    age_marker(wd, 1, seconds=180)
+    p = R._pending(R.load_session(wd), 1)
+    t0 = R._parse_utc(p['started_utc'])
+    svc.made['other-work'] = StubJob('other-work', [], 0, 1, created=t0 + datetime.timedelta(seconds=5))
+    svc.made['the-real-job'] = StubJob('the-real-job', [tuple(x) for x in p['pubs']], 1, p['shots_per_layout'],
+                                       created=t0 + datetime.timedelta(seconds=3))
+    with stubs(svc=svc, wd=wd):
+        _ok(main_('resolve-pending', '--stage', '1', '--id', 'other-work', '--workdir', wd))
+        msg = refused_with(main_('fetch', '--stage', '1', '--workdir', wd), 'is not this submission\'s job')
+        assert 'The Stage 1 result will carry the deviation "a job id recorded by hand was not this submission\'s job"' \
+            in msg, msg
+        _ok(main_('resolve-pending', '--stage', '1', '--id', 'the-real-job', '--workdir', wd))
+        _ok(main_('fetch', '--stage', '1', '--workdir', wd))
+        _ok(main_('analyze-stage1', '--workdir', wd))
+    s = R.load_session(wd)
+    w = s['wrongly_recorded_stage1'][0]
+    assert R._job(s, 1)['id'] == 'the-real-job' and w['id'] == 'other-work' and not R._pending(s, 1)
+    text = ('a job id recorded by hand was not this submission\'s job: job other-work (recorded %s UTC, moved to '
+            'wrongly_recorded_stage1 %s UTC)' % (w['recovered_from_pending_utc'], w['moved_utc']))
+    res1 = json.load(open(os.path.join(wd, 'stage1', 'result.json')))
+    assert [d for d in res1['runner']['deviation_records'] if d['kind'] == 'wrongly_recorded'] == [
+        {'kind': 'wrongly_recorded', 'text': text}], res1['runner']['deviation_records']
+    assert text in res1['runner']['deviations'] and res1['verdict_label'] == 'PASS (NOT as pre-registered)' + R2
+    assert '  - ' + text + '\n' in open(os.path.join(wd, 'stage1', 'result.txt')).read()
+    a1 = s['analysis_stage1']
+    assert a1['final'] is True and {'kind': 'wrongly_recorded', 'text': text} in a1['deviation_records'] and \
+        a1['label'] == res1['verdict_label']
+    assert 'resolve_pending' in _kinds(wd, 1)                    # the right id was recorded by hand too
+    # Stage 0: NOT as pre-registered through the folder's records (the job that returned a result), without that kind
+    assert _labels(wd, 0)[:2] == ('PASS (NOT as pre-registered)' + R2,) * 2
+    assert R.RETURNED_RESULT_KIND in _kinds(wd, 0) and 'wrongly_recorded' not in _kinds(wd, 0), _kinds(wd, 0)
+    # Stage 2 is sent, and carries Stage 1's lines
+    run_stage(wd, svc, 2)
+    res2 = json.load(open(os.path.join(wd, 'stage2', 'result.json')))
+    assert res2['verdict_label'] == 'PASS (NOT as pre-registered)' + R2 and any(
+        d['kind'] == 'unlocked_by' and text in d['text'] for d in res2['runner']['deviation_records']), res2['runner']
+    assert 'wrongly_recorded' not in _kinds(wd, 2)
+    fresh_hw()
 
 
 def test_g_no_crn_anywhere():
@@ -6081,6 +8993,7 @@ TESTS = [test_a_gate_passes_when_adopted_and_committed, test_a_gate_refusals, te
          test_w_ledger_of_the_whole_job_list, test_w_gate_reads_the_block_a_reader_sees, test_w_launcher_and_main_program,
          test_w_smaller_points, test_w_untested_section_12_logic, test_x_labels_follow_the_latest_look,
          test_x_fetch_after_the_wait, test_x_resolve_pending_cannot_dead_end, test_x_whole_list_from_the_adoption_date,
+         test_round2_fixed_job_list_start_and_draft_date,
          test_x_smaller_points, test_x_survivors_of_the_fourth_mutation_run, test_y_clock_is_noticed_and_labelled,
          test_y_result_files_agree, test_y_copy_of_a_folder, test_y_windows_have_ends, test_y_launcher_finds_its_python,
          test_y_attackers_tests, test_z_clock_uses_the_whole_time_of_sending, test_z_clock_not_synchronised_is_labelled,
@@ -6093,6 +9006,27 @@ TESTS = [test_a_gate_passes_when_adopted_and_committed, test_a_gate_refusals, te
          test_zzz_stage2_needs_a_final_stage1_verdict, test_zzz_stage2_after_a_stage1_fail_and_a_second_attempt,
          test_zzz_between_a_stage1_fail_and_stage2, test_zzz_carried_from_a_stage1_fail_not_as_preregistered,
          test_zzz_stage1_no_verdict_from_its_counts, test_zzz_rehearsal_after_a_stage1_verdict,
+         test_round2_labels_and_heads, test_round2_stage0_clean_selection, test_round2_stage0_a_fails_readout,
+         test_round2_stage0_five_fail, test_round2_selection_edited_by_hand,
+         test_round2_whole_flows_by_selection, test_round2_consequences_under_a_selection,
+         test_round2_other_lines_refused_and_labelled, test_round2_no_substitution_and_resend,
+         test_round2_reported_gap_and_readout, test_round2_checker_findings_f1_to_f4,
+         test_attack1_a1_a_result_never_frees_its_stage, test_attack1_a2_wrongly_recorded_result_keeps_the_marker,
+         test_attack1_a3_refused_fetch_in_stages_1_and_2, test_attack1_a4_pubs_are_the_pinned_list,
+         test_attack1_a5_a7_rederivation_and_the_export_message, test_attack1_a8_export_not_made_again_after_stage0,
+         test_attack1_a9_a_second_run_writes_nothing, test_attack1_a10_no_saved_key,
+         test_attack1_a11_further_attempt_after_round2_ended, test_attack1_a12_a13_a14_a15_texts,
+         test_attack1_b2_record_of_the_looks, test_attack1_b6_b7_gate_evidence_and_places_to_fill,
+         test_check2_r1_a_session_marked_local_is_judged_as_a_device_session,
+         test_check2_r2_export_again_while_no_stage0_job_was_sent,
+         test_check2_r3_analysis_refuses_while_the_export_cannot_be_read_back,
+         test_check2_r4_look_again_writes_new_information_lines, test_check2_r5_messages_that_follow_the_records,
+         test_check2_r6_a_result_counts_in_every_list_of_the_session,
+         test_check2_r7_every_look_is_committed_once_the_text_is_adopted,
+         test_check2_r8_the_gate_reads_the_looks_that_every_session_lists,
+         test_check2_r9_the_look_is_recorded_before_anything_of_it_is_shown,
+         test_check2_r10_r11_the_table_its_warning_its_way_back_and_its_note,
+         test_check2_r12_a_wrong_id_and_then_the_submissions_own_job,
          test_g_no_crn_anywhere]
 
 if __name__ == '__main__':

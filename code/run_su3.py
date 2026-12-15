@@ -1,4 +1,7 @@
-"""run_su3.py -- the runner of the SU(3) one-plaquette device test, round 1 (SPEC.md section 8).
+"""run_su3.py -- the runner of the SU(3) one-plaquette device test, round 2 (round 1's runner, SPEC.md section 8, with
+the six candidate lines of round 2: the ranking, the export, the parameter block and the round2 block of the parameter
+file; Stage 0 on all six candidates, the check of each line and the selection of two (su3analysis), Stages 1 and 2 on
+the two selected lines; see CANDIDATES, stage_labels and ROUND2_LABEL below).
 
 Every arm is a device test: its outcome on a perfect device is fixed by the circuit and computed
 beforehand.  This runner chooses the lines, exports the transpiled circuits, sends exactly the exported
@@ -17,7 +20,7 @@ OFFLINE COMMANDS (no account, no network)
   list --stage K [--variant look|recorded|all]   the circuits of a stage, their pinned costs and shots
   predict                                          regenerate the predictions into a temporary folder and
                                                    compare them with predictions/
-  params [--isa isa/<backend>] [--out PATH]        write preregistration/parameters_su3_round1.json: the
+  params [--isa isa/<backend>] [--out PATH]        write preregistration/parameters_su3_round2.json: the
                                                    whole su3manifest.PARAMS block, the sha256 of every
                                                    file under code/ and of every prediction file and, for a
                                                    named backend export, the pinned hashes of its exported
@@ -25,18 +28,27 @@ OFFLINE COMMANDS (no account, no network)
                                                    plain "name: value" block that Section 11 of the
                                                    pre-registration holds word for word); it prints the block
                                                    and, alone on the last line, the line the pre-registration
-                                                   quotes: parameters_su3_round1.json sha256: <hex>
-  lines --fake SNAPSHOT [--workdir DIR]            the line ranking of SPEC section 6 on a stored snapshot, the
-                                                   calibration snapshot of the two lines and each model qubit's
+                                                   quotes: parameters_su3_round2.json sha256: <hex>
+  lines --fake SNAPSHOT [--workdir DIR]            the line ranking of SPEC section 6 on a stored snapshot and
+                                                   its six candidate lines A to F (round 2), the
+                                                   calibration snapshot of the six lines and each model qubit's
                                                    predicted repeat agreement (SPEC 11.8); with --workdir (not
                                                    under hardware_run/) also written to DIR/lines.json
   predict-passrate [--workdir DIR] [--lines FILE] [--isa isa/<backend>] [--trials N]   from DIR/lines.json
                                                    (default hardware_run/), or from the dated calibration file FILE
                                                    that lines --backend writes after adoption (SPEC 14.6; relative to
                                                    the package folder), and the export of its backend: how often a device
-                                                   with exactly those calibration numbers passes Stages 1 and 2, with
-                                                   the rehearsal's error model (su3devicecheck; reported only, no
-                                                   rule uses it; SPEC 11.8)
+                                                   with exactly those calibration numbers passes Stage 1 (looked and
+                                                   recorded form) and Stage 2, for each of the 15 pairs of candidate
+                                                   lines, in one table (both readout models), with the rehearsal's error
+                                                   model (su3devicecheck.predict_passrate_pairs); printed and written
+                                                   beside the calibration file as passrate_pairs.txt and .json
+                                                   (passrate_pairs-<UTC>.* beside lines-<UTC>.json; refused when that
+                                                   file exists and the pre-registration is adopted).  Information
+                                                   only: no rule of the pre-registration uses these figures; the gate
+                                                   reads the lines_file_sha256 of the table file of hardware_run/
+                                                   alone, to check that the table belongs to the lines.json in place
+                                                   (SPEC 11.8, DESIGN_FINAL R19; check round 2, R11)
   export-isa --fake SNAPSHOT [--out DIR]           su3isa.export_stage for Stages 0-2, then every file is
                                                    loaded back and its costs asserted again
   check-prereg [--workdir DIR]                     the pre-registration gate of a device submission, alone (it
@@ -50,7 +62,14 @@ OFFLINE COMMANDS (no account, no network)
                                                    --continue-after-fail sends Stage 2 after a Stage 1 whose
                                                    verdict does not open it (NO VERDICT; SPEC 18: a FAIL opens
                                                    it) (rehearsal only, recorded as a deviation);
-                                                   --no-z3 leaves the Z3 comparison out (faster)
+                                                   --no-z3 leaves the Z3 comparison out (faster);
+                                                   --fault QUBIT:P01 (rehearsal only, repeatable; DESIGN_FINAL
+                                                   R18 (i)) puts a readout fault into the simulation AFTER the
+                                                   ranking and the export: the simulated reads of that qubit give 0
+                                                   for a prepared 1 with chance P01, while the ranking, the export
+                                                   and the calibration the runner reads show the stored snapshot
+                                                   (recorded as a deviation; no other command has the option; the
+                                                   local mode ignores gate randomisation and the idle pulses)
   analyze-stage0 | analyze-stage1 | analyze-stage2 [--workdir DIR] [--no-z3]   on stored counts; Stage 2's
                                                    analysis also writes the joint Z3 comparison of Stages 1
                                                    and 2 at g2 = 1.5 (reported, no verdict; SPEC amendment 7),
@@ -64,14 +83,15 @@ GUARDED COMMANDS (only the user runs these, at a terminal; never from a script)
   save-account                     API key and instance CRN at hidden prompts; the key goes only to the
                                    service's own account file, the CRN only to the session file
   pin-instance                     the CRN alone, at a hidden prompt (a new folder under hardware_run/)
-  lines --backend NAME [--line x,y,z --line x,y,z]   ranking from the real calibration (no processor
-                                   time); --line is a hand choice and is recorded as a deviation.  Once
+  lines --backend NAME [--line x,y,z (six times)]   ranking from the real calibration (no processor
+                                   time) and its six candidate lines A to F; six --line are a hand choice and are
+                                   recorded as a deviation (any other number is refused).  Once
                                    isa/NAME/ holds an export, it does not rank: the folder records the export's
-                                   lines ("pinned export"), and a --line pair other than those is refused (SPEC
+                                   lines ("pinned export"), and --line lines other than those are refused (SPEC
                                    12.7; to rank afresh before adoption the export folder is moved away first).  It also
                                    checks the plan (SPEC 11.5: a plan the runner cannot accept shows before
                                    adoption), shows the time the service says is left, and stores the day's
-                                   calibration of the six qubits in lines.json with each model qubit's predicted
+                                   calibration of the eighteen qubits in lines.json with each model qubit's predicted
                                    repeat agreement (SPEC 11.8); once the pre-registration is adopted and lines.json
                                    exists, in lines-<UTC>.json instead (SPEC 13.9)
   export-isa --backend NAME        export for the real backend and the recorded lines into isa/NAME/
@@ -82,7 +102,8 @@ GUARDED COMMANDS (only the user runs these, at a terminal; never from a script)
                                    refuses unless the pre-registration, the parameter file, the code and the
                                    predictions are those of the folder's first job (SPEC 12.2: session field
                                    folder_files, written with the first marker); takes the calibration snapshot of
-                                   the six qubits again and stores it with the job (SPEC 12.8), and shows how many
+                                   the qubits of the lines sent again and stores it with the job (SPEC 12.8; Stage 0:
+                                   the eighteen qubits of the six candidates), and shows how many
                                    days have passed since the adoption date (Stage 0) or since the stage before it
                                    was fetched (beyond 14 or 7 days the result carries the deviation "sent late")
   fetch --stage K                  wait for and store a job's counts under <workdir>/stage<K>/; the raw result
@@ -97,8 +118,12 @@ GUARDED COMMANDS (only the user runs these, at a terminal; never from a script)
                                    hardware_run/ records is stored under orphan_jobs, printed, and becomes a
                                    deviation of the stage's result; then it makes the look of look-again (SPEC 13.4)
   usage --stage K                  read the usage and the metrics of a fetched job again (the service counts
-                                   usage after the job ends) and record only those (SPEC 11.7)
-  validate                         Stage 0's verdict and its fixed consequences
+                                   usage after the job ends) and record only those (SPEC 11.7); also for a job
+                                   whose result fetch refused (check round 2, R5)
+  validate                         Stage 0's verdict: the check of each of the six candidate lines (round 1's Stage 0
+                                   rule on that line alone), the two lines Stages 1 and 2 use (the first two that pass,
+                                   in the pinned order) and round 1's three consequences on those two (round 2, R6-R9);
+                                   a Stage 0 result that fetch refused reads NO VERDICT for all candidates (R10)
   resolve-pending --stage K --id JOB_ID   record the id of a job found in the account's job list after an
                                    interrupted submission.  SPEC 12.6: the service must return the job, on the
                                    folder's backend, and no folder under hardware_run/ may record that id; what was
@@ -112,8 +137,9 @@ GUARDED COMMANDS (only the user runs these, at a terminal; never from a script)
                                    look covers jobs created since ten minutes before the marker; when it refuses
                                    because the list shows jobs, it names each with its resolve-pending --id command
   look-again                       SPEC 13.4: look at the account's job list again (the same look as at every device
-                                   submission and every fetch: every job on the folder's backend created since 00:00
-                                   UTC of the adoption date (SPEC 14.5), against the ids every session under
+                                   submission and every fetch: every job on the folder's backend created since the
+                                   fixed time JOB_LIST_START, 2026-12-13T00:00:00Z (round 2, R15; round 1 read it from
+                                   00:00 UTC of the adoption date, SPEC 14.5), against the ids every session under
                                    hardware_run/ records); stored under session['ledger'], then SPEC 14.1's relabel
                                    (--stage K is accepted and ignored, for older instructions)
 
@@ -182,7 +208,8 @@ The fourth pass (SPEC 14).  14.1: the deviations that follow the account's job l
 for every analysed stage whenever validate, analyze-stage<K> or look-again runs (relabel); the verdict, D, the
 consequences, 'final' and every number of a record never change, only its label and those deviations (and the carried
 lines that hold them).  14.2: fetch looks at the job list after the wait.  14.4: resolve-pending --id asks a second yes
-outside its usual window instead of refusing.  14.5: the whole-list look starts at 00:00 UTC of the adoption date.  14.6:
+outside its usual window instead of refusing.  14.5: the whole-list look started at 00:00 UTC of the adoption date; in
+round 2 it starts at the fixed time JOB_LIST_START (R15), which a later adoption date does not move.  14.6:
 every printed command goes through cmd(), with --workdir relative to the package and quoted.
 
 Amendments after the fifth pass (SPEC 15): 15.1 clock_state() asks the system whether its clock is synchronised before
@@ -205,6 +232,60 @@ Repairs after the seventh pass (SPEC 17): 17.1 copies are recognised stage by st
 a job id, or for a marker without one its time, held in this folder's records of the same stage); 17.2 every look at the
 whole job list classifies afresh (no "once later, stays later"), and a confirmation screen whose look lists a later job
 shows a WARNING row saying what a yes costs; 17.3 the clock row says to type no.
+
+Round 2, Stages 1 and 2 (DESIGN_FINAL R8, R9, R12, R14, R17; BC4).  The lines of a Stage 1 or Stage 2 job are the two
+lines of the selection the Stage 0 validation records (recorded_selection: the same two candidate labels, in the pinned
+order, in selected_lines and under its consequences), worked out again from the stored Stage 0 counts before each
+submission (rederive_problems); no command takes lines for them, and no other candidate ever takes the place of a
+selected line that cannot be used (the stage is then not sent).  The letters are kept (A and C stay A and C) in the
+circuits sent, the pubs, the counts, the calibration taken at submission, the confirmation screen, the result heads and
+status.  Round 1's three consequences, recorded with the validation, fix the plan (stage_plan; a validation without
+valid consequences locks Stages 1 and 2), and the fallback cannot carry a stage with gate randomisation off.  R12, lock
+and deviation alike (ran_on_problem, on the labels of a job's recorded pubs; a job's 'lines' stays the whole pinned
+pool): the Stage 0 job ran on exactly the six pinned candidates, the Stage 1 job on exactly the recorded selection, the
+Stage 2 job on exactly the Stage 1 job's lines; a record that shows anything else is refused before a later stage and
+labelled in its own result (kind stage_lines).  Reported without a verdict in every Stage 1 and Stage 2 result (result
+head, 'reported, no verdict:'): the time from the service's "finished" of the earlier stage's job to the "running" of
+this job (stage_gap; "not given" when a timestamp is missing), and the final readout errors of the two selected lines
+from that job's own calibration circuits, flagged where one is 0.050 or more (selected_lines_readout; the flag changes
+no verdict).  A Stage 0 result that fetch refuses is written as stage0/result.json and result.txt with NO VERDICT for
+every candidate (R10, write_refused_result).
+
+Attack round 1 of round 2 (13 December 2026), group A.  A1: a job that returned a result counts whatever list of the
+session its record lies in: a record under ended_stage<k>, refused_stage<k> or wrongly_recorded_stage<k> holding a
+field of RESULT_FIELDS, or result files in stage<k>/ with no Stage k job recorded, refuse submit-stage<k> in that folder
+(returned_result_problems); such a record is a deviation of every result of the folder (kind returned_result_freed,
+computed again at every relabel) and counts as an earlier attempt in other folders.  A2: resolve-pending --none refuses
+while wrongly_recorded_stage<k> holds a job whose raw result was stored.  A3: a result that fetch refuses at Stage 1 or 2
+is recorded and written as at Stage 0 (NO VERDICT; a Stage 1 NO VERDICT keeps Stage 2 locked).  A4: R12 also compares
+a job's pubs with the pinned list of its stage (pub_list_problem); counts_from_result refuses a circuit on a line named
+twice.  A5: the re-derivation also compares the candidates' table, n_passed, n_candidates and data_set_ok.  A6: one
+constant for the minimum of two.  A7: an export that differs from the one a job was sent from is named once, with the
+next step.  A8: export-isa --backend is refused once a folder records a Stage 0 job or marker.  A9: a run that does not
+replace the record writes no result file (result_files_decision).  A10: no saved key is a plain refusal.  A11: a
+further Stage 0 after round 2 ended at Stage 0 carries a fixed line (further_attempt_text).  A12: after a Stage 0 FAIL or
+NO VERDICT the refusal of Stages 1 and 2 says that round 2 has ended (round_ended_at_stage0).  A13: no device command as
+the next step in a rehearsal folder (next_step).  A14: status prints Stage 2's verdict.  A15: the time limits compared
+and printed without floating-point tails; a late stage by seconds reads with its seconds.
+
+Check round 2 of round 2 (15 December 2026), group R.  R1: a session file under hardware_run/ that says it is a
+rehearsal (local) is not passed over: earlier_attempts and further_attempt_text judge it by the rule of a device session,
+and the gate names its folder (rehearsal_session_problems).  R2: export-isa --backend is refused only when a folder holds
+a Stage 0 job that was or may have been sent (stage0_sent_folders: a job, a marker, a record with a job id or a result,
+an orphan job, a session that cannot be read), not after a submission that created no job (R15).  R3: an analysis of
+Stage 1 or 2 refuses, as Stage 0's does, when an export index that a job of the folder was sent from cannot be read back
+at its recorded hash (export_readback_problem), and the lock message for the same case gives the step that restores it.
+R4: relabel also writes a stage's result files again when the information lines differ from the stored ones
+(_info_facts).  R5: status names a record that holds a result as the deviation does, and says when a Stage 0 analysis is
+not validated; the pending help does not name resolve-pending --none while a wrongly recorded job holds a stored result;
+usage --stage records the usage of a job whose result fetch refused.  R6: returned_result_records reads every list that
+can hold a record of a submission (FREED_KEYS).  R7: once the text is adopted, every record in hardware_run/looks/ is
+committed before a submission, a look made after adoption too (record_look prints the two git commands); a record that
+is gone is restored with git checkout only when git holds it.  R8: the gate reads the looks that every readable session
+file under hardware_run/ lists.  R9: lines --backend records the look before it prints anything of the ranking or of the
+day's calibration.  R10: check-prereg warns, under a draft, about a table computed from another lines.json, and the
+gate's message and predict-passrate's refusal name the same way back (table_way_back).  R11: the note of a table file
+says what the gate reads of it (pairs_note).
 """
 from __future__ import annotations
 
@@ -233,15 +314,46 @@ if str(HERE) not in sys.path:               # python -I does not put the script'
     sys.path.insert(0, str(HERE))
 
 import su3manifest as MF                      # noqa: E402  (no qiskit)
+import su3analysis as A                       # noqa: E402  (no qiskit; its title words are the runner's too, BC5)
 
 REPO = HERE.parent
-PREREG_NAME = 'PREREGISTRATION_su3_round1.md'
-PARAMS_NAME = 'parameters_su3_round1.json'
+PREREG_NAME = 'PREREGISTRATION_su3_round2.md'
+PARAMS_NAME = 'parameters_su3_round2.json'
 PARAMS_FORMAT = 'su3-parameters-1'
-DRAFTED = datetime.date(2026, 12, 2)          # an adoption cannot be dated before the draft
+DRAFTED = datetime.date(2026, 12, 13)         # an adoption cannot be dated before the draft (round 2: R15)
 SESSION = 'session.json'
 STAGES = (0, 1, 2)
-LAYOUTS = ('A', 'B')
+# ---- round 2 (DESIGN_FINAL R3, R4, R15, R16, BC1) ----
+ROUND = 2
+# the labels of the six candidate lines, in rank order (the pinned list's order: never a sort of strings or of a
+# dictionary).  The ranking, the export, the parameter block, the parameter file's round2 block, lines.json and the
+# calibration at 'lines' use all of them.
+CANDIDATES = ('A', 'B', 'C', 'D', 'E', 'F')
+N_CANDIDATES = len(CANDIDATES)
+# Stage 0 passes when at least this many candidates pass the check (R7); attack round 1, A6: one constant, the rule's own
+STAGE0_MIN_PASSING = A.CANDIDATES_USED
+# R15: the account's job list is read from this fixed time (not from the adoption date); round 1's job
+# (created 2026-12-12T15:47:31Z) lies before it
+JOB_LIST_START = '2026-12-13T00:00:00Z'
+ROUND1_JOB = 'dcemp4torb1c738u539g'
+ROUND1_RESULT = ('Stage 0 FAIL (as pre-registered), job %s, 2026-12-12; Stages 1 and 2 not sent' % ROUND1_JOB)
+# the new lines of round 2's parameter block (DESIGN_FINAL Part 3), word for word: ROUND2_BLOCK_HEAD right after the
+# BEGIN line, ROUND2_BLOCK_RULES right after 'lines chosen by: ...' (parameter_block_lines)
+ROUND2_BLOCK_HEAD = ('round: %d' % ROUND,
+                     'round 1: %s' % ROUND1_RESULT)
+ROUND2_BLOCK_RULES = ('candidate lines checked at Stage 0: %d' % N_CANDIDATES,
+                      'check of a line: round 1\'s Stage 0 rule on that line alone (a tie is not a most frequent outcome)',
+                      'Stage 0 passes when at least this many candidates pass the check: %d' % STAGE0_MIN_PASSING,
+                      'lines of Stages 1 and 2: the first two candidates in the order above that pass the check',
+                      'the account\'s job list is read from: %s' % JOB_LIST_START)
+ROUND2_BLOCK_LINES = ROUND2_BLOCK_HEAD + ROUND2_BLOCK_RULES
+# R16: the fixed words every verdict label of round 2 adds after round 1's words "as pre-registered" or "NOT as
+# pre-registered" (written by the runner, not as a deviation; one constant, used by _label alone)
+ROUND2_LABEL = ('round 2, a new attempt after round 1\'s Stage 0 FAIL (job %s, 12 December 2026)' % ROUND1_JOB)
+# R16: the line that states round 1's result at the head of every result text and of what status and validate print
+ROUND1_LINE = 'round 1: %s' % ROUND1_RESULT
+# The lines a job is sent on (BC4): Stage 0 on all six candidates (CANDIDATES, the pinned export's order), Stages 1 and
+# 2 on the two lines of the recorded selection (stage_labels); a job's record lists them in its pubs (pub_labels).
 SECONDS_FIXED, SECONDS_PER_SHOT, MARGIN = 2.0, 0.35e-3, 1.5
 CHANNEL = 'ibm_quantum_platform'
 SAMPLER_CLASSES = {'primary': 'qiskit_ibm_runtime.SamplerV2',
@@ -290,7 +402,16 @@ STAGE0_USAGE_WARN = 1.5                        # Stage 0's usage above this time
 # the gate fails when one of them changes.  Exact names, and glob families (sorted).
 EVIDENCE_FILES = ('rehearsal/passrates/study.json', 'rehearsal/passrates/tables.txt',
                   'rehearsal/stage0_agreement_lines.json', 'checks/thrown_away_output.json',
-                  'checks/thrown_away_output.txt', 'checks/predictions_independent_output.json')
+                  'checks/thrown_away_output.txt', 'checks/predictions_independent_output.json',
+                  # round 2 (DESIGN_FINAL R18): the study of the check of a line, and the whole-path rehearsal with
+                  # planted readout faults
+                  'rehearsal/checkstudy/study.json', 'rehearsal/checkstudy/study.txt',
+                  'rehearsal/faultpath/summary.json', 'rehearsal/faultpath/summary.txt',
+                  # judgement B6 of attack round 1: the two independent checkers of the package
+                  'checks/export_independent.py', 'checks/predictions_independent.py')
+# judgement B6: the folders of round 2's stored studies hold only the files the study writes (named above); any other
+# file there is flagged by the gate and by verify.sh
+STUDY_FOLDERS = ('rehearsal/checkstudy', 'rehearsal/faultpath')
 EVIDENCE_GLOBS = ('rehearsal/z3/*', 'rehearsal/summary_*',
                   # SPEC 13.13: the per-snapshot files the summaries are collected from
                   'rehearsal/*/*/stage*_exact.json', 'rehearsal/*/*/stage*_table.txt')
@@ -337,6 +458,22 @@ RESOLVE_ID_MAX_AFTER_S = 900
 # SPEC 14.1: the deviation kinds that follow the account's job list; relabel() computes them again for every analysed
 # stage whenever validate, analyze-stage<K> or look-again runs (with the carried 'unlocked_by' lines that hold them)
 JOB_LIST_KINDS = ('orphan_job', 'unrecorded_job', 'job_list_unread', 'clock_differs', 'clock_not_synchronised')
+# Attack round 1, A1: a job that returned a result counts (R10), whatever list of the session its record lies in.  A
+# record under one of FREED_KEYS (the lists whose records do not hold the stage's job; each with the plain name a
+# message gives it) that holds one of RESULT_FIELDS
+# is such a job: its stage is never sent again in that folder (returned_result_problems), and every result of the folder
+# carries the deviation of kind RETURNED_RESULT_KIND, computed again from the present records like those of the job list
+FREED_KEYS = (('ended_stage%d', 'a job that ended without results'), ('refused_stage%d', 'a refused submission'),
+              ('wrongly_recorded_stage%d', 'a job recorded by hand and found not to be this submission\'s'),
+              # check round 2, R6: every list of the session file that can hold a record of a submission of a stage
+              # (submission_records knows them), so the lists of cleared and not-sent submissions too
+              ('cleared_pending_stage%d', 'a pending submission cleared with resolve-pending --none'),
+              ('not_sent_stage%d', 'a submission that was not sent'))
+RESULT_FIELDS = ('counts_sha256', 'counts_file', 'raw_result_sha256', 'raw_result_file', 'fetched_utc', 'counts_refused')
+RETURNED_RESULT_KIND = 'returned_result_freed'
+RECOMPUTED_KINDS = JOB_LIST_KINDS + (RETURNED_RESULT_KIND,)
+# Attack round 1, A1 (ii): files of stage<k>/ that only a job that returned a result leaves there
+RESULT_FILE_GLOBS = ('raw_result*.json', 'counts*.json', 'result*.json')
 # SPEC 15.1: the question put to the system before every confirmation screen ('yes' means synchronised; anything else,
 # a missing tool or a failure means "not known to be synchronised"), and the largest difference between a job's creation
 # time at the service and the time this computer recorded for sending it that is not a deviation
@@ -357,13 +494,26 @@ CHOSEN_BLOCK = {CHOSEN_RANKING: 'ranking', CHOSEN_HAND: 'by hand (a deviation)'}
 BLOCK_BEGIN, BLOCK_END = 'BEGIN PARAMETER BLOCK', 'END PARAMETER BLOCK'
 BLOCK_NAME = 'parameter_block.txt'
 # SPEC 12.9: sentences of the draft's Section 11 that an adopted text may not hold any more (compared with every run
-# of white space, line breaks included, read as one space)
-DRAFT_SENTENCES = ('Backend: none yet', 'not yet computed')
+# of white space, line breaks included, read as one space).  Round 2 (stage RUN-3b): the draft of round 2 marks every
+# place still to be filled with a token that begins '[[TO FILL BEFORE ADOPTION'; an adopted text that still holds one
+# is refused too (SPEC 19.4: such a text is not ready to adopt)
+DRAFT_SENTENCES = ('Backend: none yet', 'not yet computed', '[[TO FILL BEFORE ADOPTION')
+# judgement B7 of attack round 1: the token's words are looked for in any case and with backslash escapes removed, in
+# the pre-registration and in these documents of the package as well (a document that is not there holds none)
+FILL_TOKEN_WORDS = 'to fill before adoption'
+FILL_TOKEN_DOCS = ('SPEC.md', 'DECISIONS.md', 'README_RUN.md', 'README.md')
+
+
+def fill_token_left(text):
+    """True when text holds the words of the token of a place still to be filled (judgement B7): compared in lower
+    case, with every backslash removed and every run of white space (line breaks included) read as one space."""
+    return FILL_TOKEN_WORDS in ' '.join(str(text).replace('\\', '').split()).lower()
 
 # 'main': the test hook of main_problem (SPEC 13.2): the file the tests declare as the program Python was started on;
-# 'clock_query': the test hook of clock_state (SPEC 15.1): a function that returns the system's answer in place of it
+# 'clock_query': the test hook of clock_state (SPEC 15.1): a function that returns the system's answer in place of it;
+# 'today': the test hook of today_utc (round 2, BC8): a function that returns the UTC date in place of the clock's
 _STATE = {'repo': REPO, 'service_factory': None, 'secrets': set(), 'pending_marker': None, 'flags': None, 'main': None,
-          'clock_query': None}
+          'clock_query': None, 'today': None}
 
 
 # ================================================================================================
@@ -529,6 +679,13 @@ def sha256_file(p):
     return sha256_bytes(Path(p).read_bytes())
 
 
+def today_utc():
+    """Today's UTC date (SPEC 13.6), or what the test hook _STATE['today'] returns (round 2, BC8: the tests set the
+    date themselves, so that none depends on the day it runs)."""
+    f = _STATE.get('today')
+    return f() if f is not None else datetime.datetime.now(datetime.timezone.utc).date()
+
+
 def utc():
     return time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
 
@@ -579,6 +736,246 @@ def write_json(path, obj):
 
 def write_text(path, text):
     write_atomic(path, mask(text))
+
+
+# ================================================================================================
+# the record of the looks (judgement B2 of attack round 1, R3 and R15): append-only, under hardware_run/looks/
+# ================================================================================================
+LOOKS_DIR_NAME = 'looks'
+LOOK_KINDS = ('lines', 'export')
+_LOOK_NAME_RE = re.compile(r'^(lines|export)-(\d{8}T\d{6}Z)(?:-(\d+))?\.json$')
+
+
+def looks_dir():
+    return hw_root() / LOOKS_DIR_NAME
+
+
+def write_new(folder, stem, data):
+    """Write data into folder/<stem>.json, or <stem>-2.json, -3, ... when that name is taken: a new file every time,
+    never an existing one replaced (the temporary file is linked to its name, which fails when the name exists).
+    Returns the path."""
+    folder = Path(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=folder, prefix='.%s.' % stem, suffix='.tmp')
+    try:
+        os.chmod(tmp, 0o666 & ~_UMASK)
+        with os.fdopen(fd, 'wb') as out:
+            out.write(data if isinstance(data, bytes) else data.encode('utf-8'))
+            out.flush()
+            os.fsync(out.fileno())
+        n = 1
+        while True:
+            p = folder / ('%s%s.json' % (stem, '' if n == 1 else '-%d' % n))
+            try:
+                os.link(tmp, p)
+                return p
+            except FileExistsError:
+                n += 1
+    finally:
+        Path(tmp).unlink(missing_ok=True)
+
+
+def record_look(wd, kind, doc):
+    """Judgement B2: every 'lines --backend' (kind 'lines', the ranking or the pinned export's lines with the day's
+    calibration, or the refusal the ranking printed) and every 'export-isa --backend' (kind 'export', its time and
+    index hashes) writes a new file hardware_run/looks/<kind>-<UTC>.json, never overwritten, and the folder's session
+    lists it with its sha256.  The record is made by the runner itself, before anything else is written, and also when
+    the ranking refuses.  A rehearsal never comes here (lines --fake, export-isa --fake and rehearse do not write under
+    hardware_run/).  Check round 2, R9: lines --backend comes here before it prints anything of the ranking or of the
+    day's calibration; R7: under an adopted text the two git commands that commit the record are printed with it."""
+    if kind not in LOOK_KINDS:
+        raise ValueError(kind)
+    try:
+        status = read_prereg().get('status')
+    except Exception as e:        # noqa: BLE001 -- the record is still made
+        status = 'not read (%s)' % type(e).__name__
+    body = dict(doc, look=kind, recorded_utc=utc(), preregistration_status=status, folder=rel_path(wd),
+                note='a look recorded by the runner (judgement B2 of attack round 1): never overwritten; the looks '
+                     'made before adoption are committed with the adopted pre-registration and copied into its '
+                     'Section 11')
+    try:
+        text = json.dumps(body, indent=1, sort_keys=True, default=str, allow_nan=False)
+    except ValueError:             # a number that is not finite: kept as written rather than lose the record
+        text = json.dumps(body, indent=1, sort_keys=True, default=str)
+    stamp = time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())
+    p = write_new(looks_dir(), '%s-%s' % (kind, stamp), mask(text) + '\n')
+    s = load_session(wd)
+    s.setdefault('looks', []).append(dict(file=rel_path(p), sha256=sha256_file(p)))
+    save_session(wd, s)
+    say('this look is recorded in %s (a new file; the record of the looks is never overwritten)' % rel_path(p))
+    if status == 'ADOPTED':
+        # check round 2, R7: once the text is adopted the gate wants every record of a look committed; said at once
+        add, commit = look_commit_commands(rel_path(p))
+        say('the pre-registration is adopted, so this record is to be committed before a submission (the gate refuses '
+            'a submission while a record of a look is not committed). In the package folder, run:')
+        say('  ' + add)
+        say('  ' + commit)
+    return p
+
+
+# check round 2, R7: the message of the commit that holds the record of a look made after adoption
+LOOK_COMMIT_MESSAGE = 'Round 2: the record of a look made after adoption'
+
+
+def look_commit_commands(rel):
+    """Check round 2, R7: the two git commands, typed in the package folder, that commit the record rel of a look made
+    after adoption; the second commits that file alone, whatever else is staged."""
+    q = shlex.quote(str(rel))
+    return 'git add -- %s' % q, 'git commit -m "%s" -- %s' % (LOOK_COMMIT_MESSAGE, q)
+
+
+def git_can_restore(path):
+    """Check round 2, R7: True when the index of this package's git repository holds the file path, so that
+    'git checkout -- <path>' puts it back; False when it does not, or when git cannot be asked."""
+    top = git_toplevel(repo())
+    if top is None or top != repo().resolve():
+        return False
+    try:
+        rel = Path(path).resolve().relative_to(top).as_posix()
+        return _git(top, 'ls-files', '--error-unmatch', '--', rel).returncode == 0
+    except (ValueError, OSError, subprocess.SubprocessError):
+        return False
+
+
+def read_looks():
+    """[(path, doc or None, problem or None)] of every file in hardware_run/looks/, in the order they were made (the time
+    in the name, then the number added to a name already taken; other files last)."""
+    d = looks_dir()
+    out = []
+    if not d.is_dir():
+        return out
+    def _order(x):                # the time in the name, then the number added to a name already taken
+        m = _LOOK_NAME_RE.match(x.name)
+        return (m.group(2), int(m.group(3) or 1), m.group(1)) if m else ('~', 0, x.name)
+    for p in sorted(d.iterdir(), key=_order):
+        if p.name.startswith('.') and p.name.endswith('.tmp'):
+            continue
+        if not p.is_file() or p.is_symlink() or not _LOOK_NAME_RE.match(p.name):
+            out.append((p, None, 'it is not a record the runner writes'))
+            continue
+        try:
+            out.append((p, json.loads(p.read_text()), None))
+        except (OSError, ValueError) as e:
+            out.append((p, None, 'it cannot be read (%s)' % type(e).__name__))
+    return out
+
+
+def look_text(p, doc):
+    """One line for the listing of the looks (check-prereg and status)."""
+    if doc is None:
+        return '%s: cannot be read' % rel_path(p)
+    head = '%s  %s  %s, text %s' % (rel_path(p), doc.get('recorded_utc'), doc.get('look'),
+                                     doc.get('preregistration_status'))
+    if doc.get('look') == 'export':
+        return '%s: export of %s (%s) on %s; index sha256 %s' % (
+            head, doc.get('backend'), doc.get('chosen_by'), _lines_text(doc.get('lines') or {}),
+            ', '.join('Stage %s %s' % (k, v) for k, v in sorted((doc.get('index_sha256') or {}).items())))
+    if doc.get('refused'):
+        return '%s: %s, refused: %s' % (head, doc.get('backend'), doc['refused'])
+    return '%s: %s, lines %s (%s)' % (head, doc.get('backend'), _lines_text(doc.get('lines') or {}),
+                                      doc.get('chosen_by'))
+
+
+def say_looks():
+    """check-prereg and status: every recorded look, for Section 11 of the pre-registration."""
+    looks = read_looks()
+    say('looks recorded in hardware_run/%s/ (%d; the looks before adoption go into Section 11):' % (
+        LOOKS_DIR_NAME, len(looks)))
+    for p, doc, prob in looks:
+        say('  ' + (look_text(p, doc) if prob is None else '%s: %s' % (rel_path(p), prob)))
+
+
+def table_mismatch():
+    """Judgement B2 (4) of attack round 1 and check round 2, R10: None when the table file of hardware_run/ (the table
+    Section 11 quotes) is not there, or was computed from hardware_run/lines.json as it is; else a pair: the sha256 of
+    the lines.json it was computed from (None when the file does not say), and 'missing' or 'sha256 <hex>' for the
+    lines.json in place.  Nothing else of the table file is read."""
+    pj, lj = hw_root() / 'passrate_pairs.json', hw_root() / 'lines.json'
+    if not pj.exists():
+        return None
+    try:
+        want = json.loads(pj.read_text()).get('lines_file_sha256')
+    except (OSError, ValueError, AttributeError):
+        want = None
+    have = sha256_file(lj) if lj.is_file() else None
+    if want is None or want != have:
+        return want, 'missing' if have is None else 'sha256 %s' % have
+    return None
+
+
+def table_way_back():
+    """Check round 2, R10: the way back from a table that no longer belongs to hardware_run/lines.json once the text is
+    adopted, in the same words in the gate's message and in predict-passrate's refusal."""
+    return ('line 3 of the pre-registration back to "Status: DRAFT", then %s, the new table into Section 11, and the '
+            'text adopted again, with both adoptions recorded in Section 11' % cmd('predict-passrate'))
+
+
+def look_problems(wd, adopted):
+    """Judgement B2, for the gate: (1) every look that a session file lists is there, unchanged (check round 2, R8: the
+    session of the folder wd and every other session file under hardware_run/ that can be read; R7: for a record that
+    is gone the message advises git checkout only when git holds the file); (2) every file in hardware_run/looks/ is a
+    record the runner writes; (3) once the text is adopted, every record there is committed and unchanged (R7: a look
+    made after adoption too, which lines --backend says at once; one commit lifts it); (4) once the text is adopted,
+    the table file of hardware_run/ (the table Section 11 quotes) was computed from hardware_run/lines.json as it is
+    (table_mismatch)."""
+    out = []
+    here = Path(wd).resolve()
+    sessions = [(None, load_session(wd) if (Path(wd) / SESSION).exists() else {})]
+    for folder, name, s2 in _hw_sessions():
+        try:
+            other = folder.resolve() != here
+        except OSError:
+            other = True
+        if other and s2 is not None:          # a session that cannot be read lists nothing here (handled elsewhere)
+            sessions.append((name, s2))
+    seen = set()
+    for name, s in sessions:
+        listed = s.get('looks')
+        for e in listed if isinstance(listed, list) else []:
+            if not isinstance(e, dict) or (e.get('file'), e.get('sha256')) in seen:
+                continue                      # a copy of a folder lists the same record: named once
+            seen.add((e.get('file'), e.get('sha256')))
+            what = '%s%s' % (e.get('file'), '' if name is None else ' (listed by the session file of %s)' % _hw_shown(name))
+            p = repo() / str(e.get('file'))
+            if not p.is_file():
+                if git_can_restore(p):
+                    out.append('the record of a look, %s, is gone: the record of the looks is append-only (restore it with '
+                               'git checkout -- %s, or show this to Claude)' % (what, e.get('file')))
+                else:
+                    out.append('the record of a look, %s, is gone: the record of the looks is append-only, and this '
+                               'record was lost before it was committed, so git cannot restore it. Show this to Claude'
+                               % what)
+            elif sha256_file(p) != e.get('sha256'):
+                out.append('the record of a look, %s, was changed after it was written: the record of the looks is '
+                           'append-only (show this to Claude)' % what)
+    for p, doc, prob in read_looks():
+        if prob is not None:
+            out.append('%s: %s; hardware_run/%s/ holds only the records of the looks' % (rel_path(p), prob,
+                                                                                         LOOKS_DIR_NAME))
+        elif adopted:
+            commit, why = git_file_state(p)
+            if not why:
+                continue
+            if doc.get('preregistration_status') != 'ADOPTED':
+                out.append('%s, a look made before adoption, is not committed with the adopted text (%s): commit it '
+                           'with the pre-registration' % (rel_path(p), why))
+            elif commit:
+                # check round 2, R7: committed, and then changed
+                out.append('%s, a look made after adoption, is not as it was committed (%s): restore it with git '
+                           'checkout -- %s, or show this to Claude' % (rel_path(p), why, rel_path(p)))
+            else:
+                add, com = look_commit_commands(rel_path(p))
+                out.append('%s, a look made after adoption, is not committed (%s): every record of a look is committed '
+                           'before a submission. In the package folder, run: %s and then: %s' % (
+                               rel_path(p), why, add, com))
+    if adopted:
+        bad = table_mismatch()
+        if bad:
+            out.append('hardware_run/passrate_pairs.json, the table that Section 11 quotes, was computed from a '
+                       'hardware_run/lines.json with sha256 %s, and hardware_run/lines.json is %s: the table no '
+                       'longer belongs to the calibration committed with the text. The way back: %s. Show this to '
+                       'Claude' % (bad[0], bad[1], table_way_back()))
+    return out
 
 
 def _job(s, k):
@@ -651,6 +1048,24 @@ def pending_help(k, wd, started, backend=None, job_id=None):
                 backend or 'the backend', started, cmd('resolve-pending --stage %d --id <its id>' % k, wd),
                 cmd('fetch --stage %d' % k, wd), started,
                 cmd('resolve-pending --stage %d --none' % k, wd)))
+
+
+def wrong_with_result(s, k):
+    """The records of wrongly_recorded_stage<k> that hold a stored result (attack round 1, A2: while there is one,
+    resolve-pending --none is refused for the stage's marker)."""
+    return [r for r in (s or {}).get('wrongly_recorded_stage%d' % k) or [] if _holds_result(r)]
+
+
+def closed_after_wrong_help(k, wd, p, r):
+    """Check round 2, R5 (b): what to do about the pending marker p of Stage k while wrongly_recorded_stage<k> holds a
+    job r whose result was stored.  Removing the marker without a job is refused then (attack round 1, A2), so that
+    command is not named: the stage is closed in this folder unless another job near the marker is the submission's."""
+    return ('job %s, recorded by hand for this submission, was found by fetch not to be its job and returned a result, '
+            'which is stored, so the marker stays and Stage %d is closed in this folder unless another job on %s in your '
+            'account\'s job list, created near %s UTC, is this submission\'s. If there is one, run: %s, then %s. If '
+            'there is none, show this message to Claude' % (
+                r.get('id'), k, p.get('backend') or 'the backend', p.get('started_utc'),
+                cmd('resolve-pending --stage %d --id <its id>' % k, wd), cmd('fetch --stage %d' % k, wd)))
 
 
 # ================================================================================================
@@ -1036,6 +1451,17 @@ def evidence_hashes():
     return dict(sorted(out.items()))
 
 
+def study_extra_files():
+    """Judgement B6: the package-relative names of files in STUDY_FOLDERS that are not among EVIDENCE_FILES (a file
+    beside a stored study that the study does not write)."""
+    out = []
+    for fo in STUDY_FOLDERS:
+        d = repo() / fo
+        if d.is_dir():
+            out += sorted('%s/%s' % (fo, p.name) for p in d.iterdir() if '%s/%s' % (fo, p.name) not in EVIDENCE_FILES)
+    return out
+
+
 def stage_ids(stage, variant='look'):
     import su3circuits as C
     return [s.id for s in C.build_stage(stage, variant)]
@@ -1056,6 +1482,13 @@ def export_record(folder):
     stages = {}
     for st, v in sorted(ph.items()):
         idx = json.loads((folder / v['index_file']).read_text())
+        bad = candidate_lines_problem(idx.get('lines'))
+        if bad:
+            # round 2 (R3, R4): an export pins the six candidate lines A to F, pairwise disjoint, in rank order
+            refuse('REFUSED: the export in %s cannot be pinned: %s names %s. Round 2 exports the six candidate lines; '
+                   'export it again: %s for a stored snapshot, or, for a real backend, move the folder away and run %s' % (
+                       rel_path(folder), v['index_file'], bad, cmd('export-isa --fake <Snapshot>'),
+                       cmd('export-isa --backend <name>')))
         if idx.get('lines_chosen_by') not in CHOSEN_BLOCK:
             # SPEC 13.3: an index without the field (made before it existed) is not read as 'ranking'
             refuse('REFUSED: the export in %s does not record how its lines were chosen (%s has no valid '
@@ -1096,7 +1529,8 @@ def build_params_doc(isa_folder=None):
                                       'ended in ERROR or FAILED; never again after the fallback itself was refused'),
                     'gate_twirling': dev['gate_twirling'], 'measure_twirling': dev['measure_twirling'],
                     'dynamical_decoupling': dev['dynamical_decoupling'],
-                    'one_job_per_stage': 'both layouts in one job, every pub with the shots per layout'},
+                    'one_job_per_stage': ('one job per stage, every pub with the shots per layout: Stage 0 on the six '
+                                          'candidate lines, Stages 1 and 2 on the two selected lines')},
         'stage_locks': {'stage1': 'a final Stage 0 validation with a PASS in the same folder (final: made with no '
                                   'change of the code, the predictions, the parameter file or the pre-registration '
                                   'since the job was sent)',
@@ -1106,7 +1540,61 @@ def build_params_doc(isa_folder=None):
         'time_estimate': '%g s + %g ms per shot, shown with a margin x%g' % (
             SECONDS_FIXED, SECONDS_PER_SHOT * 1e3, MARGIN),
         'notes': params_notes(backend),
+        'round2': round2_block(),
     }
+
+
+def round2_block():
+    """BC1 (round 2): what su3manifest.PARAMS (frozen: every prediction file pins its hash) cannot say, written into the
+    parameter file beside it.  PARAMS' name ('... round 1'), placement.layouts_per_stage (2) and Stage 0's
+    per_logical_circuit (2000) describe round 1's two-line layout; for Stage 0 they are superseded by this block, and
+    layouts_per_stage 2 still holds for Stages 1 and 2."""
+    return {
+        'round': ROUND,
+        'n_candidates': N_CANDIDATES,
+        'candidate_labels': list(CANDIDATES),
+        'candidates_chosen_by': ('round 1\'s ranking rule (score, limits and tie order unchanged), carried on greedily: '
+                                 'the best line, then the best line sharing no qubit with any line already taken, '
+                                 'until six are taken; labelled A to F in rank order; each within the ranking\'s '
+                                 'own limits'),
+        'stage0_job': ('one job: round 1\'s sixteen Stage 0 circuits on each of the six candidate lines, with the '
+                       'shots per layout of Stage 0 on each line'),
+        'check_of_a_line': ('round 1\'s Stage 0 rule applied to that line alone; a tie for the most frequent outcome '
+                            'is not a most frequent outcome; a circuit missing or with fewer runs than sent, or a '
+                            'readout error without a value, does not pass'),
+        'stage0_min_passing': STAGE0_MIN_PASSING,
+        'stage0_verdict': ('PASS when at least %d candidates pass the check, on a data set whose layout names are '
+                           'exactly the six pinned labels on their pinned lines; otherwise FAIL' % STAGE0_MIN_PASSING),
+        'selection': ('Stages 1 and 2 run on the first two candidates, in the pinned order, that pass the check, and on '
+                      'no other line; no substitution'),
+        'consequences': ('round 1\'s three consequences, computed on the two selected lines only'),
+        'job_list_start': JOB_LIST_START,
+        'round1': {'stage0': 'FAIL (as pre-registered)', 'job': ROUND1_JOB, 'date': '2026-12-12',
+                   'stages_1_and_2': 'not sent', 'text': ROUND1_RESULT},
+        'params_superseded_for_stage0': ('su3manifest.PARAMS (unchanged since round 1, so that the predictions stay '
+                                         'byte-identical) keeps its name "... round 1", placement.layouts_per_stage 2 '
+                                         'and Stage 0\'s shots.per_logical_circuit 2000: these describe round 1\'s '
+                                         'two-line layout; for Stage 0 this block governs; layouts_per_stage 2 still '
+                                         'holds for Stages 1 and 2'),
+    }
+
+
+def candidate_lines_problem(lines):
+    """None when lines is {label: [x, y, z]} with exactly the labels CANDIDATES (six lines of three distinct qubits,
+    pairwise disjoint); else what is wrong, in words."""
+    if not isinstance(lines, dict):
+        return 'no lines'
+    if sorted(lines) != sorted(CANDIDATES):
+        return 'the lines %s, not the six candidate lines %s' % (', '.join(sorted(map(str, lines))), ', '.join(CANDIDATES))
+    try:
+        got = {lab: [int(q) for q in lines[lab]] for lab in CANDIDATES}
+    except (TypeError, ValueError):
+        return 'lines that are not lists of qubit numbers'
+    if any(len(ln) != 3 or len(set(ln)) != 3 for ln in got.values()):
+        return 'a line that is not three different qubits'
+    if len({q for ln in got.values() for q in ln}) != 3 * N_CANDIDATES:
+        return 'lines that share a qubit (%s)' % ', '.join('%s %s' % (lab, got[lab]) for lab in CANDIDATES)
+    return None
 
 
 def params_notes(backend):
@@ -1149,13 +1637,13 @@ def _nums(vs, places=None):
 
 
 def export_lines(doc):
-    """{'A': [x, y, z], 'B': [...]} of the export a parameter document pins (every stage must name the same lines),
-    or None when it pins none."""
+    """{'A': [x, y, z], ..., 'F': [...]} of the export a parameter document pins (every stage must name the same six
+    candidate lines, candidate_lines_problem), in CANDIDATES order, or None when it pins none."""
     stages = ((doc or {}).get('export') or {}).get('stages') or {}
     got = [st.get('lines') for _k, st in sorted(stages.items())]
-    if not got or any(g != got[0] for g in got) or not isinstance(got[0], dict):
+    if not got or any(g != got[0] for g in got) or candidate_lines_problem(got[0]):
         return None
-    return {lab: [int(q) for q in got[0][lab]] for lab in LAYOUTS}
+    return {lab: [int(q) for q in got[0][lab]] for lab in CANDIDATES}
 
 
 def export_chosen(doc):
@@ -1168,21 +1656,25 @@ def export_chosen(doc):
 
 def parameter_block_lines(doc):
     """SPEC 12.9: the plain 'name: value' lines of the parameter block, in a fixed order, from su3manifest.PARAMS, the
-    analysis' own constants (su3analysis) and the export record of the parameter document doc (the backend and the two
-    lines read 'none (draft)' when doc names no backend).  First line BEGIN PARAMETER BLOCK, last END PARAMETER BLOCK.
-    Section 11 of the pre-registration holds these lines word for word; read_prereg reads them and the gate compares."""
+    analysis' own constants (su3analysis), the runner's round 2 constants and the export record of the parameter
+    document doc (the backend and the six candidate lines read 'none (draft)' when doc names no backend).  First line
+    BEGIN PARAMETER BLOCK, last END PARAMETER BLOCK.  Section 11 of the pre-registration holds these lines word for
+    word; read_prereg reads them and the gate compares.  Round 2 (DESIGN_FINAL Part 3): the lines 'round: 2' and
+    'round 1: ...' after BEGIN, six lines 'line A (x, y, z)' to 'line F (x, y, z)', and after 'lines chosen by' the
+    candidate count, the check, the Stage 0 minimum, the selection and the fixed start of the job list."""
     import su3analysis as A        # the analysis' constants: the floors, the slack of the rule and the bootstrap
     P = MF.PARAMS
     backend = (doc or {}).get('backend')
     lines = export_lines(doc) if backend else None
     t, st, dev = P['times'], P['steps'], P['device_options']
     shots = P['shots']['per_layout']
-    out = [BLOCK_BEGIN,
+    out = [BLOCK_BEGIN] + list(ROUND2_BLOCK_HEAD) + [
            'backend: %s' % (backend if backend else 'none (draft)')]
-    for lab in LAYOUTS:
+    for lab in CANDIDATES:
         out.append('line %s (x, y, z): %s' % (lab, _nums(lines[lab]) if lines else 'none (draft)'))
     out.append('lines chosen by: %s' % (CHOSEN_BLOCK.get(export_chosen(doc), 'none (draft)') if backend
                                         else 'none (draft)'))
+    out += list(ROUND2_BLOCK_RULES)
     out += ['tau1: %s' % _num(P['tolerances']['tau1'], 3),
             'tau2: %s' % _num(P['tolerances']['tau2'], 3)]
     out += ['shots per line, Stage %d: %s' % (k, _num(shots['stage%d' % k])) for k in STAGES]
@@ -1312,7 +1804,7 @@ def read_prereg():
     lines = text.split('\n')
     st = lines[2].rstrip(' ') if len(lines) > 2 else ''
     m = re.fullmatch(r'Status: ADOPTED (\d{4}-\d{2}-\d{2}) by ([^<>\s][^<>]*[^<>\s]|[^<>\s])', st)
-    today = datetime.datetime.now(datetime.timezone.utc).date()     # SPEC 13.6: the adoption date is a UTC date
+    today = today_utc()                     # SPEC 13.6: the adoption date is a UTC date
     if len(lines) < 3 or not lines[0].startswith('# ') or lines[1] != '':
         info['status'] = 'unreadable'
         info['problems'].append("its status line must be line 3, after a '# ' title line and an empty line")
@@ -1367,9 +1859,21 @@ def read_prereg():
     if info['status'] == 'ADOPTED':
         flat = ' '.join(text.split())
         left = [x for x in DRAFT_SENTENCES if x in flat]
+        if fill_token_left(text) and DRAFT_SENTENCES[2] not in left:
+            left.append(DRAFT_SENTENCES[2])
         if left:
             info['problems'].append('it is adopted but still holds the draft\'s words %s: replace them as README_RUN.md '
                                     'step 8 says, then commit it again' % ' and '.join('"%s"' % x for x in left))
+        for name in FILL_TOKEN_DOCS:
+            dp = repo() / name
+            try:
+                held = dp.is_file() and fill_token_left(dp.read_bytes().decode('utf-8', 'replace'))
+            except OSError:
+                held = True
+            if held:
+                info['problems'].append('the pre-registration is adopted, and %s still holds a place to be filled (the '
+                                        'words "TO FILL BEFORE ADOPTION", in any case): fill it, then commit it '
+                                        'again. Show this to Claude' % name)
     info['commit'], why = git_file_state(f, data)
     if why:
         info['problems'].append('%s: %s' % (info['path'], why))
@@ -1483,13 +1987,26 @@ def export_lines_problem(doc, lines):
     if not doc or not doc.get('backend') or not lines:
         return None
     if pinned is None:
-        return 'the pinned export names different lines for different stages, so no folder can match it'
-    if {lab: [int(q) for q in lines[lab]] for lab in LAYOUTS if lab in lines} != pinned:
-        return ('this folder records lines A %s B %s, and the pinned export (%s) uses A %s B %s: run %s in this folder, '
-                'which records the export\'s lines, or use a folder whose lines match' % (
-                    lines.get('A'), lines.get('B'), doc['export'].get('folder'), pinned['A'], pinned['B'],
+        return ('the pinned export names different lines for different stages, or not the six candidate lines, so no '
+                'folder can match it')
+    try:
+        mine = {lab: [int(q) for q in v] for lab, v in lines.items()}
+    except (AttributeError, TypeError, ValueError):
+        mine = None
+    if mine != pinned:
+        return ('this folder records lines %s, and the pinned export (%s) uses %s: run %s in this folder, which records '
+                'the export\'s lines, or use a folder whose lines match' % (
+                    _lines_text(lines), doc['export'].get('folder'), _lines_text(pinned),
                     cmd('lines --backend %s' % doc['backend'])))
     return None
+
+
+def _lines_text(lines):
+    """'A [x, y, z]  B [...] ...' in CANDIDATES order (labels outside CANDIDATES after them), or the value as it is."""
+    if not isinstance(lines, dict):
+        return str(lines)
+    labs = [k for k in CANDIDATES if k in lines] + sorted(str(k) for k in lines if k not in CANDIDATES)
+    return '  '.join('%s %s' % (k, lines[k]) for k in labs)
 
 
 def prereg_problems(backend_name, wd, lines=None):
@@ -1514,6 +2031,10 @@ def prereg_problems(backend_name, wd, lines=None):
             problems.append(lp)
     problems += software_problems()
     problems += git_tree_problems()
+    problems += look_problems(wd, info['status'] == 'ADOPTED')
+    problems += rehearsal_session_problems()      # check round 2, R1
+    problems += ['%s: a file beside a stored study that the study does not write; move it out of the package (judgement '
+                 'B6)' % x for x in study_extra_files()]
     if not under(wd, hw_root()):
         problems.append('a device job goes in hardware_run/ or a folder below it; this folder is %s' % _shown_folder(wd))
     ig = session_ignored_problem(wd)
@@ -1536,6 +2057,98 @@ def fake_backend(name, seed=None):
     return getattr(fake_provider, name)()
 
 
+# DESIGN_FINAL R18 (i): the rehearsal-only readout fault ('rehearse --fake SNAPSHOT --fault QUBIT:P01').  Only the
+# rehearse command has the option (every other command's parser refuses it), and rehearse runs only on a stored snapshot
+# in local mode.
+FAULT_FORM = ('a fault is QUBIT:P01, a physical qubit of the stored snapshot and the probability that the simulation '
+              'reads 0 when that qubit was prepared in 1 (for example 13:0.30)')
+FAULT_DEVIATION = ('rehearsal: a readout fault was put into the simulation after the ranking and the export (%s); the '
+                   'ranking, the export and the calibration the runner reads show the stored snapshot (DESIGN_FINAL '
+                   'R18 (i))')
+FAULT_NOTE = ('rehearsal only: the simulated reads of these qubits are worse than the stored calibration says; the '
+              'ranking, the export and every calibration number the runner reads are the stored snapshot\'s. The '
+              'simulator\'s local mode ignores gate randomisation and the idle pulses, so a rehearsal tests neither')
+
+
+def parse_faults(texts, backend):
+    """[[qubit, p01], ...] in the order given, from the --fault options of rehearse (DESIGN_FINAL R18 (i)).  Refused:
+    a text not of the form QUBIT:P01, a qubit the backend does not have, a probability outside (0, 1], a qubit named
+    twice."""
+    out = []
+    for t in texts or []:
+        m = re.fullmatch(r'(\d+):([0-9]*\.?[0-9]+)', str(t).strip())
+        if not m:
+            refuse('REFUSED: %s, not %r' % (FAULT_FORM, t))
+        q, p = int(m.group(1)), float(m.group(2))
+        if not 0 <= q < int(backend.num_qubits):
+            refuse('REFUSED: %s has no qubit %d (--fault %s)' % (backend.name, q, t))
+        if not 0.0 < p <= 1.0:
+            refuse('REFUSED: the P(0|1) of a fault must be above 0 and at most 1, not %s (--fault %s)' % (m.group(2), t))
+        if q in [x[0] for x in out]:
+            refuse('REFUSED: qubit %d is named by more than one --fault' % q)
+        out.append([q, p])
+    return out
+
+
+def fault_text(faults):
+    """'qubit 13: P(0|1) 0.3; qubit 111: P(0|1) 0.3' (the faults in the order given)."""
+    return '; '.join('qubit %d: P(0|1) %g' % (int(q), float(p)) for q, p in faults)
+
+
+def _p01_of_properties(backend, q):
+    try:
+        return float(backend.properties().qubit_property(int(q), 'prob_meas0_prep1')[0])
+    except Exception:              # noqa: BLE001 -- not given: recorded as None
+        return None
+
+
+def _p01_of_noise_model(backend, q):
+    try:
+        return float(backend.options.noise_model._local_readout_errors[(int(q),)].probabilities[1][0])
+    except Exception:              # noqa: BLE001 -- no noise model or no readout error on that qubit
+        return None
+
+
+def plant_readout_faults(backend, faults):
+    """DESIGN_FINAL R18 (i), rehearsal only, called after the ranking and the export.  For each [qubit, p01] the stored
+    snapshot's P(0|1) of that qubit is set to p01, the simulator's noise model is built again from it (the fake
+    backend's own _setup_sim, as a review measured: P(0|1) 0.005 -> 0.305 in local mode), and the snapshot's properties
+    are then put back as they were.  So the ranking, the export and every calibration number the runner reads still
+    show the stored snapshot, and only the simulated reads of those qubits are worse: round 1's situation (a qubit read
+    far worse in the job than the calibration said).  Returns the record kept with the rehearsal.  Refuses unless the
+    noise model read back carries every fault and the calibration read back (the ranking's averaged readout error and
+    the properties' P(0|1)) is what it was before."""
+    import copy
+    import su3isa as I
+    backend.properties()                        # loads the stored properties
+    backend.target                              # noqa: B018 -- builds (and caches) the target from them, first
+    before = {q: (I.readout_error(backend, q), _p01_of_properties(backend, q)) for q, _p in faults}
+    stored = copy.deepcopy(backend._props_dict)
+    try:
+        for q, p in faults:
+            hit = [x for x in backend._props_dict['qubits'][int(q)] if x.get('name') == 'prob_meas0_prep1']
+            if len(hit) != 1:
+                refuse('REFUSED: the stored snapshot gives qubit %d no single P(0|1) (prob_meas0_prep1), so no fault can '
+                       'be put into it' % q)
+            hit[0]['value'] = float(p)
+        backend._setup_sim()
+    finally:
+        backend._props_dict = stored
+    rows = []
+    for q, p in faults:
+        sim = _p01_of_noise_model(backend, q)
+        after = (I.readout_error(backend, q), _p01_of_properties(backend, q))
+        if sim is None or abs(sim - float(p)) > 1e-12:
+            refuse('REFUSED: the simulation\'s noise model reads qubit %d with P(0|1) %s, not the fault %g; nothing was '
+                   'sent' % (q, sim, p))
+        if after != before[q]:
+            refuse('REFUSED: putting the fault into qubit %d changed the calibration the runner reads (%s -> %s); '
+                   'nothing was sent' % (q, before[q], after))
+        rows.append(dict(qubit=int(q), p01_simulated=sim, p01_stored_calibration=before[q][1],
+                         readout_error_ranking=before[q][0]))
+    return dict(text=fault_text(faults), faults=rows, note=FAULT_NOTE)
+
+
 def parse_line(text):
     try:
         v = [int(x) for x in text.split(',')]
@@ -1546,37 +2159,91 @@ def parse_line(text):
     return v
 
 
+_RANK_ROW_KEYS = ('rank', 'line', 'couplers', 'readout', 'mean_2q', 'mean_readout', 'score', 'excluded', 'reasons')
+
+
 def choose_lines(backend, hand=None):
-    """(lines {'A':..,'B':..}, chosen_by, ranking summary).  hand: two lines given by hand (a deviation)."""
+    """(lines {'A':.., ..., 'F':..}, chosen_by, ranking summary): round 2's six candidate lines (R3), the ranking's
+    greedy pairwise-disjoint lines in rank order (su3isa.rank_lines(...)['candidates']), labelled CANDIDATES.  Refused,
+    with nothing chosen, when the ranking holds fewer than six such lines or one of them is a line the ranking puts last
+    (outside its limits or with a missing number).  hand: six lines given by hand, in the order given (a deviation,
+    unless the ranking itself is accepted and they are exactly its six in its order); any other number is refused, and
+    so is a hand line that the ranking puts last (judgement B1).  The summary holds the full
+    ranking row of every candidate ('candidates', each with its 'label') and, as in round 1, the top rows."""
     import su3isa as I
-    rk = I.rank_lines(backend)
+    rk = I.rank_lines(backend, N_CANDIDATES)
+    cands = [dict({k: r[k] for k in _RANK_ROW_KEYS}, label=lab) for lab, r in zip(CANDIDATES, rk['candidates'])]
     summary = dict(backend=rk['backend'], two_qubit_gate=rk['two_qubit_gate'], rule=rk['rule'],
                    n_paths=rk['n_paths'], n_excluded=rk['n_excluded'], warnings=rk['warnings'],
                    top=[{k: r[k] for k in ('rank', 'line', 'couplers', 'readout', 'score', 'excluded', 'reasons')}
                         for r in rk['table'][:10]],
-                   ranked_lines=[list(x) if x else None for x in rk['lines']])
+                   ranked_lines=[list(x) if x else None for x in rk['lines']],
+                   n_candidates=N_CANDIDATES, candidates=cands,
+                   ranked_candidates=[list(r['line']) for r in rk['candidates']])
     if hand:
-        lines = [I.check_line(backend, ln) for ln in hand]
-        if len(lines) != 2 or set(lines[0]) & set(lines[1]):
-            refuse('REFUSED: two disjoint lines are needed, got %s' % (lines,))
-        chosen = 'hand (deviation)' if [list(x) for x in lines] != summary['ranked_lines'] else 'ranking'
+        if len(hand) != N_CANDIDATES:
+            refuse('REFUSED: lines given by hand must be exactly %d lines x,y,z (the candidate lines %s, in this order), '
+                   'got %d; nothing was chosen' % (N_CANDIDATES, ', '.join(CANDIDATES), len(hand)))
+        lines = [list(I.check_line(backend, ln)) for ln in hand]
+        if len({q for ln in lines for q in ln}) != 3 * N_CANDIDATES:
+            refuse('REFUSED: the %d lines given by hand must share no qubit, got %s; nothing was chosen' % (
+                N_CANDIDATES, lines))
+        # judgement B1 of attack round 1: a line the ranking puts last is never a candidate, by hand or not.  Each
+        # hand line is looked up in the ranking's full table whatever its orientation (the same middle qubit y and the
+        # same two ends) and refused, as the ranking path refuses it, when the ranking puts it last.
+        rows = {(r['line'][1], frozenset((r['line'][0], r['line'][2]))): r for r in rk['table']}
+        last = []
+        for lab, ln in zip(CANDIDATES, lines):
+            r = rows.get((ln[1], frozenset((ln[0], ln[2]))))
+            if r is None:
+                last.append((lab, dict(line=ln, reasons=['not in the ranking'])))
+            elif r['excluded']:
+                last.append((lab, dict(line=ln, reasons=r['reasons'])))
+        if last:
+            refuse('REFUSED: %d of the lines given by hand %s a line the ranking on %s puts last (outside its own '
+                   'limits: readout error below %.2f, coupler error below %.2f, no missing number), and a line the '
+                   'ranking puts last is never a candidate (put last: %s); nothing was chosen and nothing is exported'
+                   % (len(last), 'is' if len(last) == 1 else 'are', backend.name, I.READOUT_LIMIT, I.COUPLER_LIMIT,
+                      '; '.join('%s %s: %s' % (lab, r['line'], ', '.join(r['reasons'])) for lab, r in last)))
+        # "chosen by ranking" only when the ranking itself would be accepted (six candidates, none put last) and the
+        # hand lines are exactly its six in its order and orientation
+        ranking_ok = len(cands) == N_CANDIDATES and not any(r['excluded'] for r in cands)
+        chosen = CHOSEN_RANKING if ranking_ok and lines == summary['ranked_candidates'] else CHOSEN_HAND
     else:
-        if rk['lines'][0] is None or rk['lines'][1] is None:
-            refuse('REFUSED: the ranking found no two disjoint lines on %s' % backend.name)
-        lines, chosen = rk['lines'], 'ranking'
-    return {lab: [int(q) for q in ln] for lab, ln in zip(LAYOUTS, lines)}, chosen, summary
+        last = [(lab, r) for lab, r in zip(CANDIDATES, cands) if r['excluded']]
+        if len(cands) < N_CANDIDATES or last:
+            refuse('REFUSED: the ranking on %s holds %d pairwise disjoint line(s) within its own limits (readout error '
+                   'below %.2f, coupler error below %.2f, no missing number), and round 2 needs %d candidate lines%s; '
+                   'nothing was chosen and nothing is exported' % (
+                       backend.name, len(cands) - len(last), I.READOUT_LIMIT, I.COUPLER_LIMIT, N_CANDIDATES,
+                       (' (put last: %s)' % '; '.join('%s %s: %s' % (lab, r['line'], ', '.join(r['reasons']))
+                                                      for lab, r in last)) if last else ''))
+        lines, chosen = [list(r['line']) for r in cands], CHOSEN_RANKING
+    return {lab: [int(q) for q in ln] for lab, ln in zip(CANDIDATES, lines)}, chosen, summary
+
+
+def _rank_row_text(r):
+    return 'rank %3d  line %-16s couplers x-y %s y-z %s  readout %s  score %s%s' % (
+        r['rank'], r['line'], *['%.5f' % v if v is not None else '--' for v in (r['couplers']['x-y'],
+                                                                                 r['couplers']['y-z'])],
+        ' '.join('%.4f' % v if v is not None else '--' for v in r['readout'].values()),
+        '%.5f' % r['score'] if r['score'] is not None and r['score'] == r['score'] and abs(r['score']) != float('inf')
+        else '--', '  LAST: ' + '; '.join(r['reasons']) if r['excluded'] else '')
 
 
 def print_ranking(summary, lines, chosen):
+    """The ranking's top five rows, then every candidate line (R3: label, rank and its ranking row), then the lines
+    recorded and how they were chosen."""
     say('%s: %d paths, %d put last; two-qubit gate %s' % (summary['backend'], summary['n_paths'],
                                                          summary['n_excluded'], summary['two_qubit_gate']))
     say('rule:', summary['rule'])
     for r in summary['top'][:5]:
-        say('  rank %3d  line %-16s couplers x-y %.5f y-z %.5f  readout %s  score %.5f%s' % (
-            r['rank'], r['line'], r['couplers']['x-y'] or float('nan'), r['couplers']['y-z'] or float('nan'),
-            ' '.join('%.4f' % v if v is not None else '--' for v in r['readout'].values()), r['score'],
-            '  LAST: ' + '; '.join(r['reasons']) if r['excluded'] else ''))
-    say('chosen (%s): A %s  B %s' % (chosen, lines['A'], lines['B']))
+        say('  ' + _rank_row_text(r))
+    say('the %d candidate lines of the ranking (greedy, pairwise disjoint, in rank order):' % summary.get(
+        'n_candidates', N_CANDIDATES))
+    for r in summary.get('candidates') or []:
+        say('  %s  %s' % (r['label'], _rank_row_text(r)))
+    say('recorded (%s): %s' % (chosen, _lines_text(lines)))
     for w in summary['warnings']:
         say('  WARNING', w)
 
@@ -1615,10 +2282,15 @@ def export_all(backend, lines, folder, chosen, verify=True, lines_at=None):
     if chosen not in CHOSEN_BLOCK:
         refuse('REFUSED: it cannot be told how the lines %s were chosen (%r), so nothing was exported; run %s first' % (
             lines, chosen, cmd('lines --backend <name>')))
+    bad = candidate_lines_problem(lines)
+    if bad:
+        refuse('REFUSED: the export takes the six candidate lines %s, and was given %s; nothing was exported' % (
+            ', '.join(CANDIDATES), bad))
     folder = Path(folder)
     out = {}
     for st in STAGES:
-        I.export_stage(st, backend, [lines['A'], lines['B']], str(folder), verify=verify)
+        # round 2 (R4): every stage on all six candidate lines, in CANDIDATES order (su3isa labels them A to F)
+        I.export_stage(st, backend, [lines[lab] for lab in CANDIDATES], str(folder), verify=verify)
         out[st] = write_index_chosen(folder, st, chosen, lines_at)
     return out
 
@@ -1633,7 +2305,8 @@ def verify_export(folder, backend_name):
         lines = rec['stages'][str(st)]['lines']
         variant = rec['stages'][str(st)]['variant']
         ids = stage_ids(st, variant if st == 1 else 'look')
-        n += len(load_sent_circuits(st, ids, rec, Path(folder), backend_name, lines))
+        # round 2: every candidate line's files are loaded back
+        n += len(load_sent_circuits(st, ids, rec, Path(folder), backend_name, lines, labels=CANDIDATES))
     return n
 
 
@@ -1644,8 +2317,9 @@ def _pred_entries(stage):
     return json.loads((predictions_dir() / ('predictions_stage%d.json' % stage)).read_text())['circuits']
 
 
-def load_sent_circuits(stage, ids, export, folder, backend_name, lines):
-    """[(id, layout, circuit, sha256)] for both layouts of every id: each is the exported file whose sha256
+def load_sent_circuits(stage, ids, export, folder, backend_name, lines, labels):
+    """[(id, layout, circuit, sha256)] for every layout of labels (the lines the job is sent on: stage_labels; no
+    default) of every id, in the order id by id, label by label: each is the exported file whose sha256
     equals the index entry and the pinned hash, whose index hash equals the pinned one, loaded back to a
     circuit that writes back to the same bytes, with no if anywhere, only the line's qubits, the predicted
     registers and the pinned two-qubit cost."""
@@ -1666,6 +2340,10 @@ def load_sent_circuits(stage, ids, export, folder, backend_name, lines):
         refuse('REFUSED: the Stage %d export is for %s, and this job would go to %s' % (stage, ph['backend'], backend_name))
     if (pin.get('lines') or {}) != lines:
         refuse('REFUSED: the pinned export used lines %s, and this folder records %s' % (pin.get('lines'), lines))
+    labels = list(labels)
+    if not labels or len(set(labels)) != len(labels) or any(lab not in lines for lab in labels):
+        refuse('REFUSED: the lines to send (%s) are not distinct lines of this folder (%s); nothing was sent' % (
+            ', '.join(map(str, labels)) or 'none', ', '.join(map(str, lines))))
     preds = _pred_entries(stage)
     out = []
     for cid in ids:
@@ -1673,7 +2351,7 @@ def load_sent_circuits(stage, ids, export, folder, backend_name, lines):
         if e is None:
             refuse('REFUSED: %s has no prediction' % cid)
         spec = types.SimpleNamespace(id=cid, stage=stage, arm=e['arm'], param=e['param'], meta=e['meta'])
-        for lab in LAYOUTS:
+        for lab in labels:
             key = '%s__%s' % (cid, lab)
             ent = ph['circuits'].get(key)
             if ent is None or key not in pin['files']:
@@ -1710,6 +2388,11 @@ def load_sent_circuits(stage, ids, export, folder, backend_name, lines):
 # ================================================================================================
 # service, instance and plan (guard b); confirmation (guard c)
 # ================================================================================================
+NO_KEY_REFUSAL = ('REFUSED: no IBM key is saved on this laptop: the service library found no saved account of the '
+                  'channel %s. Save the key with %s (README_RUN.md step 4, its second command), then run this command '
+                  'again. Nothing was sent' % (CHANNEL, LAUNCHER + ' save-account'))
+
+
 def get_service(pinned):
     guard_runtime()
     pr = env_problems()
@@ -1718,7 +2401,12 @@ def get_service(pinned):
     if _STATE['service_factory'] is not None:
         return _STATE['service_factory']()
     from qiskit_ibm_runtime import QiskitRuntimeService
-    return QiskitRuntimeService(channel=CHANNEL, instance=pinned)
+    from qiskit_ibm_runtime.accounts.exceptions import AccountNotFoundError
+    try:
+        return QiskitRuntimeService(channel=CHANNEL, instance=pinned)
+    except AccountNotFoundError:
+        # attack round 1, A10: no saved key is a plain message, not a traceback (nothing was asked of the service)
+        refuse(NO_KEY_REFUSAL)
 
 
 def require_pinned(s):
@@ -1819,12 +2507,56 @@ def usage_text(u):
         '; the service says the usage limit is reached' if u['limit_reached'] else '')
 
 
+def _below_texts(left, limit):
+    """(left, limit) as the refusals print them: to 0.1 s, or with as many more decimals as make a time left that is
+    below the limit read as below it (check of RUN-2a, finding F4: 368.0999 s against 368.1 s)."""
+    for d in range(1, 7):
+        a, b = '%.*f' % (d, left), '%.*f' % (d, limit)
+        if a != b:
+            return a, b
+    return repr(float(left)), repr(float(limit))
+
+
 def time_left_problem(u, total_shots):
     """SPEC 11.5: a submission is refused when the time left can be read and is below MARGIN x the stage's estimate."""
     e, e2 = estimate_seconds(total_shots)
+    e2 = round(e2, 6)              # attack round 1, A15: 1.5 x 35.6 is 53.4, not 53.400000000000006
     if u['read'] and u['remaining_s'] < e2:
-        return ('the time left on the instance, %.1f s as the service reports it, is below %.1f x the estimate of '
-                'this job (%.1f s x %.1f = %.1f s)' % (u['remaining_s'], MARGIN, e, MARGIN, e2))
+        left, lim = _below_texts(u['remaining_s'], e2)
+        return ('the time left on the instance, %s s as the service reports it, is below %.1f x the estimate of '
+                'this job (%.1f s x %.1f = %s s)' % (left, MARGIN, e, MARGIN, lim))
+    return None
+
+
+def whole_round_estimate(parameters=None):
+    """R13: the estimate of the whole round, by round 1's formula (estimate_seconds), from the shots per line of the
+    parameters given (the pinned parameter file's 'parameters'; default su3manifest.PARAMS) and the circuits of each
+    stage: Stage 0 on the six candidate lines, Stage 1 in its recorded form (its larger form) on two lines, Stage 2 on
+    two lines.  ([(what, seconds)], total seconds, MARGIN x total)."""
+    shots = (parameters or MF.PARAMS)['shots']['per_layout']
+    parts = (('Stage 0 on the %d candidate lines' % N_CANDIDATES, N_CANDIDATES * len(stage_ids(0)) * int(shots['stage0'])),
+             ('Stage 1 in its recorded form on two lines', 2 * len(stage_ids(1, 'recorded')) * int(shots['stage1'])),
+             ('Stage 2 on two lines', 2 * len(stage_ids(2)) * int(shots['stage2'])))
+    rows = [(what, estimate_seconds(n)[0]) for what, n in parts]
+    total = sum(e for _w, e in rows)
+    return rows, total, MARGIN * total
+
+
+def whole_round_text(rows, total, total2):
+    return '%s = %.1f s; x%.1f = %.1f s' % (' + '.join('%s %.1f s' % (w, e) for w, e in rows), total, MARGIN, total2)
+
+
+def whole_round_problem(u, parameters=None):
+    """R13: before Stage 0, the time left that the service reports must also cover MARGIN x the whole round's estimate;
+    None when it does, or when the time left cannot be read (the screen says so and the submission goes ahead, as in
+    round 1)."""
+    rows, total, total2 = whole_round_estimate(parameters)
+    total2 = round(total2, 6)      # attack round 1, A15: no floating-point tail in the comparison or the text
+    if u['read'] and u['remaining_s'] < total2:
+        left, lim = _below_texts(u['remaining_s'], total2)
+        return ('the time left on the instance, %s s as the service reports it, is below %.1f x the estimate of the '
+                'whole round (R13: %s%s)' % (left, MARGIN, whole_round_text(rows, total, total2),
+                                             '' if lim == '%.1f' % total2 else ' = %s s' % lim))
     return None
 
 
@@ -1848,18 +2580,29 @@ def stage0_usage_lines(s, wd=None):
     return out
 
 
-def confirm(stage, backend_name, lines, chosen, n_logical, n_pubs, shots, variant_text, plan, notes=(), screen=()):
-    """The confirmation screen and the typed yes.  screen: (label, text) rows shown after the plan (time left, Stage 0
-    usage, pre-flight; SPEC 11.5 and 11.6); notes: lines shown before the prompt (for example SPEC 11.2's 'not the
-    first attempt' note)."""
+def _which_lines(stage, labels):
+    """How a screen names the lines of a job: Stage 0's six candidates or the two selected lines."""
+    if stage == 0:
+        return 'the %d candidate lines %s' % (len(labels), ', '.join(labels))
+    return 'the %d selected lines %s' % (len(labels), ' and '.join(labels))
+
+
+def confirm(stage, backend_name, lines, labels, chosen, n_logical, n_pubs, shots, variant_text, plan, notes=(),
+            screen=()):
+    """The confirmation screen and the typed yes.  labels: the lines the job is sent on (stage_labels), each shown with
+    its qubits.  screen: (label, text) rows shown after the plan (time left, the whole round's estimate at Stage 0,
+    Stage 0 usage, pre-flight; SPEC 11.5 and 11.6, R13); notes: lines shown before the prompt (for example SPEC 11.2's
+    'not the first attempt' note)."""
     total = shots * n_pubs
     e, e2 = estimate_seconds(total)
-    say('\nabout to submit Stage %d (one job, both layouts):' % stage)
+    say('\nabout to submit Stage %d (one job, %s):' % (stage, _which_lines(stage, labels)))
     say('  backend   %s' % backend_name)
-    say('  lines     A %s  B %s  (chosen by %s)' % (lines['A'], lines['B'], chosen))
+    for lab in labels:
+        say('  line %s    %s' % (lab, lines[lab]))
+    say('  lines     chosen by %s' % chosen)
     say('  stage     %d%s' % (stage, variant_text))
-    say('  circuits  %d logical x 2 layouts = %d' % (n_logical, n_pubs))
-    say('  shots     %d per circuit and layout, %d in all' % (shots, total))
+    say('  circuits  %d logical x %d lines = %d' % (n_logical, len(labels), n_pubs))
+    say('  shots     %d per circuit and line, %d in all' % (shots, total))
     say('  estimate  %.1f s of processor time (2 s + 0.35 ms per shot); with margin x%.1f: %.1f s' % (e, MARGIN, e2))
     say('  plan      %s (pricing %s); instance: the pinned one (not shown)' % (plan.get('plan'), plan.get('pricing_type')))
     for label, text in screen:
@@ -2113,22 +2856,271 @@ def _look_text(look, backend_name):
 # ================================================================================================
 # submission (guards a-h together)
 # ================================================================================================
+# R9: the values each of round 1's three consequences can take in a validation that reads PASS (su3analysis)
+CONSEQUENCE_VALUES = {'stage1_variant': ('look', 'recorded'), 'stage2_looked_arms': ('kept', 'dropped'),
+                      'gate_randomisation': ('on', 'off')}
+
+
+def recorded_consequences(s):
+    """R9: round 1's three consequences as the folder's Stage 0 validation records them ({name: value}), or None when
+    the record holds no validation or any of the three is not one of its values (a FAIL records None for each)."""
+    cons = ((s or {}).get('validation') or {}).get('consequences')
+    if not isinstance(cons, dict):
+        return None
+    out = {c: cons.get(c) for c in CONSEQUENCE_VALUES}
+    if any(out[c] not in vals for c, vals in CONSEQUENCE_VALUES.items()):
+        return None
+    return out
+
+
 def stage_plan(k, s):
-    """(variant, dropped arms, gate_twirling, notes) of the Stage k job, fixed by Stage 0's validation."""
+    """(variant, dropped arms, gate_twirling, notes) of the Stage k job, fixed by Stage 0's validation (R9: round 1's
+    three consequences, computed on the two selected lines).  When the validation records no valid consequences (no
+    validation, a FAIL, or an edited record) the plan is round 1's plain one and notes says why; such a folder is
+    locked (lock_problems), and a record of a job sent under it carries a deviation (deviation_records)."""
     if k == 0:
         return 'look', [], True, []
-    v = s.get('validation') or {}
-    cons = v.get('consequences') or {}
-    variant = cons.get('stage1_variant', 'look') if k == 1 else 'look'
-    dropped = list(LOOKED_ARMS_STAGE2) if (k == 2 and cons.get('stage2_looked_arms') == 'dropped') else []
-    twirl = cons.get('gate_randomisation', 'on') == 'on'
+    cons = recorded_consequences(s)
+    if cons is None:
+        return 'look', [], True, ['the Stage 0 validation of this folder records no valid consequences']
+    variant = cons['stage1_variant'] if k == 1 else 'look'
+    dropped = list(LOOKED_ARMS_STAGE2) if (k == 2 and cons['stage2_looked_arms'] == 'dropped') else []
+    twirl = cons['gate_randomisation'] == 'on'
     return variant, dropped, twirl, []
+
+
+def pub_labels(rec):
+    """The lines a job ran on: the labels of its recorded pubs, in the pinned order (CANDIDATES), any other label after
+    them.  [] for a record without pubs."""
+    seen = []
+    for p in (rec or {}).get('pubs') or []:
+        if isinstance(p, (list, tuple)) and len(p) >= 2 and p[1] not in seen:
+            seen.append(p[1])
+    return [lab for lab in CANDIDATES if lab in seen] + sorted(str(x) for x in seen if x not in CANDIDATES)
+
+
+def recorded_selection(s):
+    """R8: the two lines of the selection that the folder's Stage 0 validation records (selected_lines, also under its
+    consequences), or None when it records no such selection: two different candidate labels in the pinned order,
+    the same in both places."""
+    v = (s or {}).get('validation') or {}
+    sel, again = v.get('selected_lines'), (v.get('consequences') or {}).get('selected_lines')
+    if not isinstance(sel, list) or sel != again or len(sel) != 2 or len(set(map(str, sel))) != 2:
+        return None
+    if any(x not in CANDIDATES for x in sel) or [x for x in CANDIDATES if x in sel] != sel:
+        return None
+    return list(sel)
+
+
+def stage_labels(k, s):
+    """The lines the Stage k job is sent on (BC4, R5, R8): Stage 0 on the six candidate lines of the folder, in the
+    pinned order (CANDIDATES, the export's order); Stages 1 and 2 on the two lines of the recorded selection and on no
+    other line (no command accepts lines for them; the selection was worked out again from the stored Stage 0 counts
+    by rederive_problems before this is called); Stage 2 only on exactly the lines the Stage 1 job ran on (R12).
+    Refuses when there is no such list."""
+    if k == 0:
+        bad = candidate_lines_problem(s.get('lines'))
+        if bad:
+            refuse('REFUSED: Stage 0 is sent on the six candidate lines %s of the pinned export, and this folder records %s; '
+                   'nothing was sent' % (', '.join(CANDIDATES), bad))
+        return list(CANDIDATES)
+    sel = recorded_selection(s)
+    if sel is None:
+        refuse('REFUSED: the Stage 0 validation of this folder records no selection of two candidate lines, so Stage %d '
+               'has no lines to run on (R8: Stages 1 and 2 run on the first two candidates that pass the check, as '
+               'validate records them; no command accepts lines for them). Nothing was sent' % k)
+    if k == 2:
+        ran = pub_labels(_job(s, 1))
+        if ran != sel:
+            refuse('REFUSED: the Stage 1 job ran on lines %s, and the recorded selection is %s; Stage 2 runs on exactly '
+                   'the lines of the Stage 1 job (R12). Nothing was sent' % (' and '.join(ran) or 'none',
+                                                                               ' and '.join(sel)))
+    return sel
+
+
+def _and(labels):
+    return ' and '.join(map(str, labels)) if labels else 'none'
+
+
+def sent_export_index(rec, wd=None):
+    """(path, pinned hashes, problem) of the export index a job was sent from: the index its record names
+    (export.folder, relative to the package folder, or for a rehearsal to its work folder wd; export.index_file), read
+    with su3manifest.pinned_hashes, which must hash to the index sha256 the record holds.  When it cannot be read back at
+    that hash: (None, None, the reason in words, naming the file once and saying that it differs from the export the job
+    was sent from).  Attack round 1, A7."""
+    ex = (rec or {}).get('export') or {}
+    folder, name, want = ex.get('folder'), ex.get('index_file'), ex.get('index_sha256')
+    if not folder or not name or not want:
+        return None, None, 'the job record names no pinned export (export folder, index file and index sha256)'
+    tried = []
+    for base in (repo(), Path(wd) if wd is not None else None):
+        if base is None:
+            continue
+        p = (Path(base) / folder / name)
+        if not p.is_file():
+            continue
+        try:
+            ph = MF.pinned_hashes(str(p), verify_files=False)
+        except (ValueError, OSError, KeyError) as e:
+            tried.append('the export index %s differs from the one the job was sent from (it cannot be read as an export '
+                         'index: %s)' % (rel_path(p, wd), type(e).__name__))
+            continue
+        if ph['index_sha256'] != want:
+            tried.append('the export index %s differs from the one the job was sent from (it hashes to %s..., the job '
+                         'record holds %s...)' % (rel_path(p, wd), ph['index_sha256'][:12], str(want)[:12]))
+            continue
+        return p, ph, None
+    return None, None, ('; '.join(tried) if tried else 'the export index %s/%s that the job was sent from is not found'
+                        % (folder, name))
+
+
+def _restore_text(rec):
+    """Attack round 1, A7: the next step after an export that differs from (or is missing beside) the one a job was sent
+    from."""
+    folder = ((rec or {}).get('export') or {}).get('folder') or 'isa/<backend>'
+    return ('Restore it with git (git checkout -- %s; %s lists the files that differ from their committed versions), '
+            'then run this command again' % (folder, cmd('check-prereg')))
+
+
+def export_readback_problem(rec, wd=None):
+    """Check round 2, R3: the reason, in words, when the export index that the job record rec names (its export folder,
+    index file and index sha256, all three) is missing or cannot be read back at the hash recorded at submission
+    (sent_export_index); None when it reads back, and None for a record that names no export (nothing could be restored
+    for such a record: it keeps its R12 deviation).  An analysis of Stage 1 or 2 refuses on it, as the Stage 0 analysis
+    does, and a lock message that rests on it gives the step that restores the export."""
+    ex = (rec or {}).get('export') or {}
+    if not (ex.get('folder') and ex.get('index_file') and ex.get('index_sha256')):
+        return None
+    _p, ph, why = sent_export_index(rec, wd)
+    return why if ph is None else None
+
+
+def _cannot_compare_text(j, why):
+    """R12's words for a Stage j job whose export index cannot be read back (why: sent_export_index's reason)."""
+    return 'the pubs of the Stage %d job cannot be compared with the export it was sent from: %s (R12)' % (j, why)
+
+
+def pub_list_problem(j, rec, labels, wd=None):
+    """Attack round 1, A4 (R12, lock and deviation alike): None when the pubs of the Stage j job record rec are exactly
+    the pinned list of the stage on the lines labels: n_pubs equals the number of pubs equals n_logical times the number
+    of lines; n_logical equals the number of circuits of the stage in the job's form (variant), less its dropped arms and
+    the arms left out under the fallback; every (circuit, line) once, in the order the runner sends them (circuit by
+    circuit, line by line); each with the sha256 of the export index the job was sent from.  Else the problem."""
+    pubs = (rec or {}).get('pubs') or []
+    entries = _pred_entries(j)
+    left_out = set(rec.get('dropped_arms') or []) | set(rec.get('omitted_arms') or [])
+    try:
+        ids = [i for i in stage_ids(j, rec.get('variant') if j == 1 else 'look') if entries[i]['arm'] not in left_out]
+    except (KeyError, ValueError, TypeError) as e:
+        return 'the Stage %d job record names a form %r that has no list of circuits (%s) (R12)' % (
+            j, rec.get('variant'), type(e).__name__)
+    want = [(cid, lab) for cid in ids for lab in labels]
+    n_pubs, n_logical = rec.get('n_pubs'), rec.get('n_logical')
+    if not (isinstance(n_logical, int) and n_logical == len(ids) and len(pubs) == n_pubs == n_logical * len(labels)):
+        return ('the Stage %d job record holds %d pubs, n_pubs %s and n_logical %s; the stage in its form sends %d '
+                'circuits on each of %d lines, %d pubs (R12)' % (j, len(pubs), n_pubs, n_logical, len(ids), len(labels),
+                                                                  len(want)))
+    got = [(p[0], p[1]) if isinstance(p, (list, tuple)) and len(p) >= 3 else None for p in pubs]
+    if None in got or len(set(got)) != len(got):
+        dup = sorted({'%s on line %s' % x for x in got if x and got.count(x) > 1})
+        return 'the Stage %d job record names a circuit on a line more than once (%s) (R12)' % (
+            j, ', '.join(dup) or 'a pub without circuit and line')
+    if got != want:
+        miss = [x for x in want if x not in got]
+        extra = [x for x in got if x not in want]
+        parts = (['missing %s' % ', '.join('%s on line %s' % x for x in miss[:4])] if miss else []) + \
+                (['not pinned %s' % ', '.join('%s on line %s' % x for x in extra[:4])] if extra else []) + \
+                (['in another order'] if not miss and not extra else [])
+        return 'the Stage %d job record\'s pubs are not the pinned list of the stage (%s) (R12)' % (j, '; '.join(parts))
+    _p, ph, why = sent_export_index(rec, wd)
+    if ph is None:
+        return _cannot_compare_text(j, why)
+    bad = [p for p in pubs if (ph['circuits'].get('%s__%s' % (p[0], p[1])) or {}).get('sha256') != p[2]]
+    if bad:
+        return ('the Stage %d job record holds %d pub(s) whose sha256 is not the pinned one of the export it was sent '
+                'from (%s) (R12)' % (j, len(bad), ', '.join('%s on line %s' % (p[0], p[1]) for p in bad[:4])))
+    return None
+
+
+def ran_on_problem(j, rec, s, wd=None):
+    """R12: None when the Stage j job rec ran on exactly its lines (the labels of its recorded pubs, pub_labels):
+    Stage 0 on the six pinned candidates in the pinned order; Stage 1 on the two lines of the recorded selection; Stage
+    2 on exactly the lines of the folder's Stage 1 job, which are the recorded selection; and (attack round 1, A4) when
+    its pubs are exactly the pinned list of the stage on those lines (pub_list_problem).  Else the text of the
+    problem (a lock before a submission, a deviation of a record that shows it)."""
+    return _ran_on_lines_problem(j, rec, s) or pub_list_problem(j, rec, pub_labels(rec), wd)
+
+
+def _ran_on_lines_problem(j, rec, s):
+    ran = pub_labels(rec)
+    if j == 0:
+        if ran != list(CANDIDATES):
+            return ('the Stage 0 job ran on lines %s, not on exactly the six pinned candidate lines %s (R12)' % (
+                ', '.join(ran) or 'none', ', '.join(CANDIDATES)))
+        return None
+    sel = recorded_selection(s)
+    if sel is None:
+        return ('the Stage %d job ran on lines %s, and the Stage 0 validation of this folder records no selection of two '
+                'candidate lines (R8, R12)' % (j, _and(ran)))
+    if j == 2:
+        ran1 = pub_labels(_job(s, 1))
+        if ran != ran1:
+            return 'the Stage 2 job ran on lines %s, not on exactly the lines of the Stage 1 job, %s (R12)' % (
+                _and(ran), _and(ran1))
+    if ran != sel:
+        return 'the Stage %d job ran on lines %s, not on exactly the recorded selection, %s (R8, R12)' % (
+            j, _and(ran), _and(sel))
+    return None
+
+
+def round_ended_at_stage0(s, wd=None):
+    """Attack round 1, A12: the text of the refusal of Stages 1 and 2 when round 2 has ended at Stage 0 in this folder (a
+    final validation of the folder's Stage 0 job that reads FAIL, or a Stage 0 result that fetch refused: NO VERDICT);
+    None otherwise."""
+    j0 = _job(s, 0) or {}
+    v = s.get('validation') or {}
+    nxt = next_step(s, '%s (the look at the account\'s job list), then the folder\'s records are committed; show this '
+                       'to Claude' % cmd('look-again', wd))
+    if j0.get('counts_refused') and not j0.get('counts_sha256'):
+        return ('Stage 0 of round 2 reads NO VERDICT (fetch refused the result of job %s); round 2 ends here and Stages 1 '
+                'and 2 are not sent (R10). Nothing was sent. %s' % (j0.get('id'), nxt))
+    if v.get('verdict') == 'FAIL' and v.get('final') is True and j0 and v.get('job_id') == j0.get('id'):
+        return ('Stage 0 of round 2 read FAIL (%s of %s candidates passed the check, job %s); round 2 ends here and '
+                'Stages 1 and 2 are not sent (R7, R10). Nothing was sent. %s' % (
+                    v.get('n_passed'), v.get('n_candidates') or N_CANDIDATES, j0.get('id'), nxt))
+    return None
 
 
 def lock_problems(k, s, local, allow_after_fail=False, wd=None):
     """allow_after_fail (a rehearsal only): Stage 2 may follow a Stage 1 whose verdict does not open it
-    (stage1_opens_stage2; SPEC 18)."""
+    (stage1_opens_stage2; SPEC 18).  Round 2 (R8, R9, R12): Stages 1 and 2 are also locked unless the validation
+    records a selection of two candidate lines and round 1's three consequences, and unless every earlier job of the
+    folder ran on exactly its lines (ran_on_problem)."""
     out = []
+    if k >= 1:
+        ended = round_ended_at_stage0(s, wd)
+        if ended:
+            # attack round 1, A12: after a final Stage 0 FAIL (or a Stage 0 result that fetch refused) round 2 has ended;
+            # the refusal says so, and what comes next, alone
+            return [ended]
+        v = s.get('validation') or {}
+        if v.get('verdict') == 'PASS':
+            if recorded_selection(s) is None:
+                out.append('Stage %d is locked: the Stage 0 validation records no selection of two candidate lines in '
+                           'the pinned order (selected_lines %s, under its consequences %s; R8)' % (
+                               k, v.get('selected_lines'), (v.get('consequences') or {}).get('selected_lines')))
+            if recorded_consequences(s) is None:
+                out.append('Stage %d is locked: the Stage 0 validation records consequences %s, not round 1\'s three '
+                           'consequences with their values (R9)' % (k, v.get('consequences')))
+        for j in range(k):
+            rec = _job(s, j)
+            bad = ran_on_problem(j, rec, s, wd) if rec else None
+            if bad:
+                # check round 2, R3: when the lock rests on an export that cannot be read back as it was at the
+                # submission, the message gives the step that restores it (as the analysis' refusal does)
+                why = export_readback_problem(rec, wd)
+                out.append('Stage %d is locked: %s%s' % (
+                    k, bad, '. ' + _restore_text(rec) if why and bad == _cannot_compare_text(j, why) else ''))
     if k >= 1:
         v = s.get('validation')
         j0 = _job(s, 0)
@@ -2146,7 +3138,11 @@ def lock_problems(k, s, local, allow_after_fail=False, wd=None):
     if k == 2:
         a = s.get('analysis_stage1')
         j1 = _job(s, 1)
-        if not a or not j1 or a.get('job_id') != j1.get('id'):
+        if j1 and j1.get('counts_refused') and not j1.get('counts_sha256'):
+            # attack round 1, A3: a Stage 1 result that fetch refused is a NO VERDICT, which opens nothing (SPEC 18)
+            out.append('Stage 2 is locked: fetch refused the result of the Stage 1 job %s, so Stage 1 reads NO VERDICT, '
+                       'and a Stage 1 NO VERDICT opens nothing (SPEC 18)' % j1.get('id'))
+        elif not a or not j1 or a.get('job_id') != j1.get('id'):
             out.append('Stage 2 is locked until Stage 1 is analysed in this folder')
         elif a.get('final') is not True:
             out.append('Stage 2 is locked: the Stage 1 analysis was made after a change of the code, the predictions, '
@@ -2175,6 +3171,30 @@ def _hw_name(folder, root):
     except ValueError:
         return str(folder)
     return HW_ITSELF if name in ('', '.') else name       # a session in hardware_run/ itself is named in words
+
+
+def _hw_shown(name):
+    """A folder under hardware_run/ as a message of check round 2 names it, from its name relative to hardware_run/
+    (_hw_name): 'hardware_run/<name>', or 'hardware_run/ itself'."""
+    return name if name == HW_ITSELF else 'hardware_run/%s' % name
+
+
+def rehearsal_session_problems():
+    """Check round 2, R1, for the gate: one problem for every session file under this package's hardware_run/
+    (hw_root(); round1_record/ and the stored rehearsal folders are not under it) that says it is a rehearsal (local).
+    The runner never writes a rehearsal there (rehearse, lines --fake and export-isa --fake refuse a folder under
+    hardware_run/), and earlier_attempts and further_attempt_text judge such a session by the rule of a device session;
+    the gate names its folder, so that it is moved out before anything is sent."""
+    out = []
+    for _folder, name, s2 in _hw_sessions():
+        if s2 and s2.get('local'):
+            out.append('the session file of %s says that it is a rehearsal (local), and the runner never writes a '
+                       'rehearsal under hardware_run/: while it lies there it is counted as a device session (it may '
+                       'record an earlier attempt). %s' % (
+                           _hw_shown(name), 'Show this to Claude before anything is moved (that session file lies in '
+                           'hardware_run/ itself)' if name == HW_ITSELF else
+                           'Move the folder %s out of hardware_run/, or show this to Claude' % _hw_shown(name)))
+    return out
 
 
 def _hw_sessions():
@@ -2236,8 +3256,11 @@ def recorded_job_ids(wd=None):
 def earlier_attempts(k, wd, ref_utc=None, copies=None):
     """SPEC 11.2: the folders below hardware_run/ (other than wd) whose session records a device job of Stage k,
     or a pending submission of it, started at or before ref_utc (None: at any time), or at a time that cannot be
-    read; a session file that cannot be read counts.  Rehearsal (local) sessions and jobs moved to ended_stage<k>
-    do not count.  SPEC 17.1 (replacing 15.3 and 16.5): copies are recognised stage by stage, record by record.  A
+    read; a session file that cannot be read counts.  Jobs moved to ended_stage<k> do not count, unless such a record
+    holds a result (attack round 1, A1: returned_result_records).  Check round 2, R1: a session file under
+    hardware_run/ that says it is a rehearsal (local) is not passed over: the runner never writes a rehearsal there, so
+    it is judged by this same rule of a device session (and the gate names it: rehearsal_session_problems).  SPEC 17.1
+    (replacing 15.3 and 16.5): copies are recognised stage by stage, record by record.  A
     Stage k job or pending marker of another folder is the same submission as one of wd's when it carries a job id that
     wd holds in a record of a Stage k submission (submission_records(wd's session, k): job, marker, ended, refused,
     cleared, not sent, wrongly recorded), or, when it carries no job id, when its marker time (started_utc) is one that
@@ -2261,9 +3284,10 @@ def earlier_attempts(k, wd, ref_utc=None, copies=None):
         if s2 is None:
             out.append(name)       # unreadable (the session file or the folder itself): it may record an earlier job
             continue
-        if s2.get('local'):
-            continue
+        # check round 2, R1: a session here that says 'local' is judged like every other session under hardware_run/
         recs = [r for r in (s2.get('job_stage%d' % k), s2.get('job_stage%d_pending' % k)) if r]
+        # attack round 1, A1: a job that returned a result counts there too, whatever list its record lies in
+        recs += [r for _j, _w, r in returned_result_records(s2, k)]
         earlier = False
         for rec in recs:
             if isinstance(rec, dict) and (str(rec['id']) in ids if rec.get('id') else
@@ -2278,6 +3302,79 @@ def earlier_attempts(k, wd, ref_utc=None, copies=None):
         if earlier:
             out.append(name)
     return out
+
+
+def stage0_sent_folders():
+    """Check round 2, R2 (attack round 1, A8; the rule is DESIGN_FINAL R15's): ['<folder> holds <what>'] for every folder
+    under hardware_run/ whose session holds a Stage 0 job that was or may have been sent: a job (job_stage0), a pending
+    marker (job_stage0_pending), any other record of a Stage 0 submission that carries a job id (an ended job, a job
+    recorded by hand, whichever list), a record of Stage 0 that holds a result (returned_result_records' lists and
+    fields), or an orphan job of Stage 0 (orphan_jobs); and for every session file there that cannot be read (it may hold
+    one).  A submission that created no job and carries no job id (one the service refused, one that was not sent, a
+    marker cleared with resolve-pending --none) is not among them: before any Stage 0 job has been sent, the export may
+    be made again."""
+    out = []
+    for _folder, name, s2 in _hw_sessions():
+        if s2 is None:
+            out.append('%s holds a session file that cannot be read (it may record a Stage 0 job)' % _hw_shown(name))
+            continue
+        what = []
+        j, p = s2.get('job_stage0'), s2.get('job_stage0_pending')
+        if j:
+            what.append('a Stage 0 job (job %s)' % (j.get('id') if isinstance(j, dict) else j))
+        if p:
+            what.append('a pending Stage 0 submission that was never recorded as sent, so it may have reached the service '
+                        '(started %s UTC)' % (p.get('started_utc') if isinstance(p, dict) else p))
+        for key, plain in FREED_KEYS:
+            v = s2.get(key % 0)
+            for r in (v if isinstance(v, list) else [v]):
+                if not isinstance(r, dict):
+                    continue
+                if r.get('id'):
+                    what.append('a record of Stage 0 job %s (recorded as %s)' % (r.get('id'), plain))
+                elif _holds_result(r):
+                    what.append('a record of a Stage 0 submission that holds a result (recorded as %s; it holds %s)' % (
+                        plain, ', '.join(_holds_result(r))))
+        orphans = s2.get('orphan_jobs')
+        for o in orphans if isinstance(orphans, list) else []:
+            if isinstance(o, dict) and o.get('stage') == 0:
+                what.append('job %s, which the account\'s job list showed near a Stage 0 submission that was recorded as '
+                            'not sent' % o.get('id'))
+        if what:
+            out.append('%s holds %s' % (_hw_shown(name), ' and '.join(what)))
+    return out
+
+
+FURTHER_ATTEMPT_TEXT = ('round 2 ended at Stage 0 under its pre-registration (%s); this is a further attempt: Stage 0 '
+                        'attempt %d, counting round 1\'s Stage 0 (job ' + ROUND1_JOB + ')')
+
+
+def further_attempt_text(wd, earlier):
+    """Attack round 1, A11: the fixed line of a further Stage 0 when another folder under hardware_run/ (not wd) holds a
+    Stage 0 of round 2 that ended the round under its pre-registration (a final validation that reads FAIL, or a result
+    that fetch refused: NO VERDICT), else None.  earlier: the folders earlier_attempts names for this Stage 0; the count
+    of Stage 0 attempts is round 1's, those folders and this one.  Check round 2, R1: a session there that says it is a
+    rehearsal (local) is read like any other (the runner never writes a rehearsal under hardware_run/)."""
+    here = Path(wd).resolve()
+    ended = []
+    for folder, name, s2 in _hw_sessions():
+        try:
+            if folder.resolve() == here:
+                continue
+        except OSError:
+            pass
+        if not s2:
+            continue
+        j0, v = s2.get('job_stage0') or {}, s2.get('validation') or {}
+        if not isinstance(j0, dict) or not isinstance(v, dict):
+            continue
+        if j0.get('counts_refused') and not j0.get('counts_sha256'):
+            ended.append('Stage 0 NO VERDICT in %s' % name)
+        elif v.get('verdict') == 'FAIL' and v.get('final') is True and v.get('job_id') == j0.get('id'):
+            ended.append('Stage 0 FAIL in %s' % name)
+    if not ended:
+        return None
+    return FURTHER_ATTEMPT_TEXT % ('; '.join(ended), 1 + len(set(earlier) | {e.split(' in ', 1)[1] for e in ended}) + 1)
 
 
 def _not_first_text(k, names):
@@ -2372,19 +3469,20 @@ def refuse_other_files(k, s, files):
 # ------------------------------------------------------------------------------------------------
 # SPEC 12.8: the calibration at every submission, and late stages
 # ------------------------------------------------------------------------------------------------
-def calibration_snapshot(backend, lines):
-    """{'snapshot', 'error', 'text'}: the calibration of the six qubits of the two lines and their couplers
+def calibration_snapshot(backend, lines, labels):
+    """{'snapshot', 'error', 'text'}: the calibration of the qubits of the lines labels (the lines the job is sent on:
+    Stage 0's six candidates, eighteen qubits; the two selected lines of Stages 1 and 2, six qubits) and their couplers
     (su3devicecheck.snapshot_from_backend, as 'lines' takes it).  A failure is recorded, never raised."""
     try:
         import su3devicecheck as DC
-        snap = DC.snapshot_from_backend(backend, [lines['A'], lines['B']])
+        snap = DC.snapshot_from_backend(backend, {lab: lines[lab] for lab in labels})
     except Exception as e:         # noqa: BLE001 -- recorded with the job; the submission goes on without it
         err = mask('%s: %s' % (type(e).__name__, e))[:300]
         return dict(snapshot=None, error=err,
                     text='the calibration snapshot could not be taken (%s); the job record says so' % err)
     return dict(snapshot=snap, error=None,
-                text='the calibration of the six qubits was taken now (calibration time %s) and is stored with the job'
-                     % (snap.get('calibration_time') or 'not given'))
+                text='the calibration of the %d qubits of lines %s was taken now (calibration time %s) and is stored '
+                     'with the job' % (3 * len(labels), ', '.join(labels), snap.get('calibration_time') or 'not given'))
 
 
 def lateness(k, s, adopted_date, when):
@@ -2413,22 +3511,41 @@ def lateness(k, s, adopted_date, when):
     sec = (when - t).total_seconds()
     late = sec > LATE_NEXT_STAGE_DAYS * 86400
     m = int(abs(sec) // 60)
+    # attack round 1, A15: when the whole minutes alone would hide the excess ("7 day(s) 0 h 0 min ... more than 7
+    # days"), the seconds are printed too
+    rest = abs(sec) - m * 60
+    secs = ((' %d s' % rest if float(rest).is_integer() else ' %.3f s' % rest)
+            if (late and m * 60 <= LATE_NEXT_STAGE_DAYS * 86400) else '')
     return dict(late=late, days=round(sec / 86400.0, 2),
-                text='%s%d day(s) %d h %d min after the Stage %d job was fetched at %s UTC (%s %d days)' % (
-                    '-' if sec < 0 else '', m // 1440, m // 60 % 24, m % 60, k - 1, prev.get('fetched_utc'),
+                text='%s%d day(s) %d h %d min%s after the Stage %d job was fetched at %s UTC (%s %d days)' % (
+                    '-' if sec < 0 else '', m // 1440, m // 60 % 24, m % 60, secs, k - 1, prev.get('fetched_utc'),
                     'more than' if late else 'not more than', LATE_NEXT_STAGE_DAYS))
 
 
 # ------------------------------------------------------------------------------------------------
 # SPEC 13.1: the locks re-derive the verdict
 # ------------------------------------------------------------------------------------------------
-CONSEQUENCES = ('stage1_variant', 'stage2_looked_arms', 'gate_randomisation')
+# what a re-derivation compares (R8, BC3): round 1's three consequences and, in round 2, the selection of two lines
+CONSEQUENCES = ('stage1_variant', 'stage2_looked_arms', 'gate_randomisation', 'selected_lines')
+
+
+REDERIVED_STAGE0_FIELDS = ('n_passed', 'n_candidates', 'data_set_ok')
+
+
+def _candidate_rows(cands):
+    """Attack round 1, A5: [[label, passes, reasons]] of a candidates' table, as the re-derivation compares it (None
+    when it is not a list of records)."""
+    if not isinstance(cands, list):
+        return None
+    return [[x.get('label'), x.get('passes'), list(x.get('reasons') or [])] if isinstance(x, dict) else None
+            for x in cands]
 
 
 def rederive_problems(k, s, wd):
     """SPEC 13.1: before a Stage k >= 1 submission, Stage 0's verdict and its three consequences (and for k == 2 Stage
     1's verdict and D) computed again from the stored counts (stored_counts: the sha256 the session recorded at fetch)
-    with the rule alone: su3analysis.analyze_stage with the bootstrap off and no comparison with Z3, under the
+    with the rule alone (round 2, R8: also the selection of two lines, recorded in the validation's selected_lines and
+    under its consequences): su3analysis.analyze_stage with the bootstrap off and no comparison with Z3, under the
     parameters of the recorded analysis (analysis_params of the job record: the Stage 1 form and the dropped arms fixed
     by Stage 0, the arms left out under the fallback).  [] when every item equals the record, else the problems; that
     the recorded verdicts open the next stage (Stage 0: PASS; Stage 1: PASS, or FAIL unless the parameters require a
@@ -2441,11 +3558,21 @@ def rederive_problems(k, s, wd):
     for j, key, name in ((0, 'validation', 'the Stage 0 validation'), (1, 'analysis_stage1', 'the Stage 1 analysis'))[:k]:
         r = s.get(key) or {}
         data, rec = stored_counts(j, wd, s)
-        res = A.analyze_stage(j, data, predictions=A.load_predictions(j, str(predictions_dir())),
-                              params=analysis_params(j, rec, nboot=0, z3=False))
+        res = analyze_with_rule(j, data, A.load_predictions(j, str(predictions_dir())),
+                                analysis_params(j, rec, nboot=0, z3=False, wd=wd))
         if j == 0:
+            # R8: the verdict, the selection and the three consequences; the selection as the record holds it in both
+            # places (selected_lines and consequences.selected_lines)
             got = dict({c: (res.get('consequences') or {}).get(c) for c in CONSEQUENCES}, verdict=res.get('verdict'))
             want = dict({c: (r.get('consequences') or {}).get(c) for c in CONSEQUENCES}, verdict=r.get('verdict'))
+            got['selected_lines (validation record)'] = res.get('selected_lines')
+            want['selected_lines (validation record)'] = r.get('selected_lines')
+            # attack round 1, A5: every other field of the record that status prints (the candidates' table: label,
+            # passes and reasons of each, in the pinned order; n_passed, n_candidates, data_set_ok)
+            for key in REDERIVED_STAGE0_FIELDS:
+                got[key], want[key] = res.get(key), r.get(key)
+            got['candidates (label, passes, reasons)'] = _candidate_rows(res.get('candidates'))
+            want['candidates (label, passes, reasons)'] = _candidate_rows(r.get('candidates'))
         else:
             got = dict(verdict=res.get('verdict'), D=(res.get('rule') or {}).get('D'))
             want = dict(verdict=r.get('verdict'), D=r.get('D'))
@@ -2459,20 +3586,6 @@ def rederive_problems(k, s, wd):
 # ------------------------------------------------------------------------------------------------
 # SPEC 13.4: one look at the account's whole job list
 # ------------------------------------------------------------------------------------------------
-def _adoption_date(s):
-    """The adoption date of the folder's files: that of its first job (folder_files, or any job record of the folder,
-    all sent under the same pre-registration by SPEC 12.2), or, before any job, that of the present pre-registration."""
-    ff = folder_files(s) or {}
-    if ff.get('adopted_date'):
-        return ff['adopted_date']
-    for k in STAGES:
-        for r in [_job(s, k), _pending(s, k)] + list(_ended(s, k)):
-            d = ((r or {}).get('preregistration') or {}).get('adopted_date') if isinstance(r, dict) else None
-            if d:
-                return d
-    return read_prereg().get('adopted_date')
-
-
 _TIMED_KEYS = ('job_stage%d', 'job_stage%d_pending', 'ended_stage%d', 'refused_stage%d', 'cleared_pending_stage%d',
                'not_sent_stage%d', 'wrongly_recorded_stage%d')
 
@@ -2487,6 +3600,55 @@ def submission_records(s, k):
     return out
 
 
+def _holds_result(r):
+    """A1: the fields of RESULT_FIELDS that the record r holds (a job that returned a result left them there)."""
+    return [f for f in RESULT_FIELDS if isinstance(r, dict) and r.get(f) not in (None, '', [], {})]
+
+
+def returned_result_records(s, k=None):
+    """Attack round 1, A1 (i): [(stage, what, record)] of every record of the session s under FREED_KEYS (ended, refused,
+    wrongly recorded and, check round 2, R6, cleared and not sent: every list that can hold a record of a submission;
+    of Stage k, or of every stage when k is None) that holds a field of RESULT_FIELDS: a job that
+    returned a result, whatever list its record lies in.  fetch never puts such a record there itself (a job that
+    ended without results holds none of these fields; a result that fetch refuses stays the stage's job with
+    counts_refused; a marker cleared with resolve-pending --none, a refusal and a submission that was not sent are
+    written without them); a job recorded by hand that fetch found not to be this submission's holds its raw result."""
+    out = []
+    for j in (STAGES if k is None else (k,)):
+        for key, what in FREED_KEYS:
+            v = (s or {}).get(key % j)
+            for r in (v if isinstance(v, list) else [v]):
+                if _holds_result(r):
+                    out.append((j, what, r))
+    return out
+
+
+def _returned_result_text(j, what, r):
+    return 'Stage %d job %s, recorded as %s, holds %s' % (j, r.get('id'), what, ', '.join(_holds_result(r)))
+
+
+def stage_result_files(k, wd):
+    """Attack round 1, A1 (ii): the files of stage<k>/ that only a job that returned a result leaves there
+    (RESULT_FILE_GLOBS: raw results, counts, result files)."""
+    folder = Path(wd) / ('stage%d' % k)
+    if not folder.is_dir():
+        return []
+    return sorted({p.name for g in RESULT_FILE_GLOBS for p in folder.glob(g)})
+
+
+def returned_result_problems(k, s, wd):
+    """Attack round 1, A1 (i) and (ii): why Stage k may not be sent in the folder wd, whose session s records no Stage k
+    job: a record of a job that returned a result under ended_stage<k>, refused_stage<k>, wrongly_recorded_stage<k> or
+    (check round 2, R6) cleared_pending_stage<k> or not_sent_stage<k>,
+    or result files in stage<k>/ (they belong to a job other than a current one: there is none).  [] when neither."""
+    out = ['the session file records %s' % _returned_result_text(j, what, r) for j, what, r in returned_result_records(s, k)]
+    files = stage_result_files(k, wd)
+    if files:
+        out.append('stage%d/ holds %s, result files of a Stage %d job that this folder does not record as its Stage %d '
+                   'job' % (k, ', '.join(files), k, k))
+    return out
+
+
 def latest_submission_utc(s):
     """SPEC 15.4 and 16.4: the latest started_utc or sent_utc that the session s records, in any record of a submission
     (submission_records); None when there is none."""
@@ -2495,10 +3657,16 @@ def latest_submission_utc(s):
     return _utc_text(max(times)) if times else None
 
 
+def job_list_start():
+    """R15 (round 2): the aware UTC datetime from which the account's job list is read, the fixed JOB_LIST_START (a
+    constant of the runner, not the adoption date: a later adoption date does not move it)."""
+    return _parse_utc(JOB_LIST_START)
+
+
 def ledger_look(svc, s, wd):
-    """SPEC 13.4: the account's job list, svc.jobs(backend_name=<the folder's backend>, created_after=<the adoption date
-    as UTC midnight (SPEC 14.5: no earlier, since the gate refuses every submission before adoption)>, limit=None,
-    pending=None) (every page, pending and finished jobs alike, in qiskit-ibm-runtime 0.51.0), less every id that a
+    """SPEC 13.4: the account's job list, svc.jobs(backend_name=<the folder's backend>, created_after=<the fixed time
+    JOB_LIST_START, 2026-12-13T00:00:00Z (round 2, R15; round 1 used the adoption date as UTC midnight, SPEC 14.5)>,
+    limit=None, pending=None) (every page, pending and finished jobs alike, in qiskit-ibm-runtime 0.51.0), less every id that a
     session under hardware_run/ records (recorded_job_ids).  SPEC 15.4 and 16.4: the window ends RESOLVE_ID_MAX_AFTER_S
     (fifteen minutes) after this folder's own latest submission (latest_submission_utc; other folders do not move it).
     SPEC 17.2: every look classifies afresh every job that no folder records: it is 'unrecorded' (a deviation) when it
@@ -2510,12 +3678,10 @@ def ledger_look(svc, s, wd):
     look = dict(at=utc(), read=False, since=None, until=None, backend=s.get('backend'), error=None, unrecorded=[],
                 later=[])
     s2 = load_session(wd)
-    try:
-        d = datetime.date.fromisoformat(str(_adoption_date(s)))
-    except ValueError:
-        look['error'] = 'the adoption date of the pre-registration cannot be read'
+    since = job_list_start()
+    if since is None:
+        look['error'] = 'the fixed start of the job list, %r, cannot be read' % JOB_LIST_START
     else:
-        since = datetime.datetime(d.year, d.month, d.day, tzinfo=datetime.timezone.utc)
         look['since'] = _utc_text(since)
         latest = _parse_utc(latest_submission_utc(s2))
         until = latest + datetime.timedelta(seconds=RESOLVE_ID_MAX_AFTER_S) if latest else None
@@ -2589,9 +3755,18 @@ def submit_stage(k, wd, kind='primary', local=None):
                'attempt goes in a new folder' % (k, _job(s, k).get('id')))
     if _pending(s, k):
         p = _pending(s, k)
+        wrong = wrong_with_result(s, k)        # check round 2, R5 (b): --none is refused then, so it is not named
         refuse('REFUSED: a Stage %d submission started at %s UTC was never recorded as sent, so it may have reached '
                'the service. Nothing was sent now. Next: %s' % (
-                   k, p.get('started_utc'), pending_help(k, wd, p.get('started_utc'), p.get('backend'))))
+                   k, p.get('started_utc'), closed_after_wrong_help(k, wd, p, wrong[-1]) if wrong else
+                   pending_help(k, wd, p.get('started_utc'), p.get('backend'))))
+    freed = returned_result_problems(k, s, wd)
+    if freed:
+        # attack round 1, A1: a job that returned a result counts (R10), whatever list its record was moved to
+        refuse('REFUSED: Stage %d is not sent again in this folder: %s. A job that returned a result counts (R10): its '
+               'stage is never sent again in the same folder, whatever list of the session file its record lies in, and '
+               'every result of this folder says so. Nothing was sent; show this message to Claude' % (
+                   k, '; '.join(freed)))
     refused_before = s.get('refused_stage%d' % k) or []
     ended_before = _ended(s, k)
     if kind == 'fallback' and any(r.get('kind') == 'fallback' for r in refused_before):
@@ -2655,9 +3830,12 @@ def submit_stage(k, wd, kind='primary', local=None):
                    k, '; '.join(locks), cmd('check-prereg', wd), k))
     if doc.get('backend') != backend_name:
         refuse('REFUSED: the parameters name backend %s, this folder records %s' % (doc.get('backend'), backend_name))
+    # BC4, R5, R8: the lines this job is sent on (Stage 0: the six candidates; Stages 1 and 2: the recorded selection,
+    # just worked out again from the stored Stage 0 counts)
+    labels = stage_labels(k, s)
     entries = _pred_entries(k)
     ids = [i for i in stage_ids(k, variant) if entries[i]['arm'] not in dropped and entries[i]['arm'] not in omitted]
-    sent = load_sent_circuits(k, ids, doc['export'], folder, backend_name, lines)
+    sent = load_sent_circuits(k, ids, doc['export'], folder, backend_name, lines, labels)
     shots = int(doc['parameters']['shots']['per_layout']['stage%d' % k])
     if is_local and local.get('shots'):
         shots = int(local['shots'])
@@ -2677,8 +3855,9 @@ def submit_stage(k, wd, kind='primary', local=None):
         plan = plan_checks(svc, pinned)
     calibration = None
     if not is_local:
-        # SPEC 12.8: the day's calibration of the six qubits again, stored with the job; a failure does not stop it
-        calibration = calibration_snapshot(backend, lines)
+        # SPEC 12.8: the day's calibration of the qubits of the lines sent, stored with the job; a failure does not
+        # stop it
+        calibration = calibration_snapshot(backend, lines, labels)
     sampler, opts = make_sampler(kind, backend, twirl, shots, seed=(local or {}).get('seed'), local=is_local)
     pubs = [(qc, None, shots) for _cid, _lab, qc, _h in sent]
     # SPEC 11.6: the library's own checks on the exact pubs, before the screen and before any marker (device and
@@ -2691,17 +3870,30 @@ def submit_stage(k, wd, kind='primary', local=None):
     # scanned: it is never under hardware_run/ and never a device result)
     earlier = [] if is_local else earlier_attempts(k, wd)
     notes = ([_not_first_text(k, earlier) + '; this job will carry that deviation'] if earlier else [])
+    further = further_attempt_text(wd, earlier) if (k == 0 and earlier) else None
+    if further:
+        notes.append(further + '; this job will carry that line')
     usage = None
-    age = clock = None
+    age = clock = whole = None
     if not is_local:
         # SPEC 11.5: the time the service says is left; refused when it can be read and is below MARGIN x the estimate
         usage = usage_info(svc)
         tl = time_left_problem(usage, shots * len(sent))
         if tl:
             refuse('REFUSED: %s. Nothing was sent' % tl)
+        if k == 0:
+            # R13: before Stage 0 the time left must also cover MARGIN x the whole round's estimate (later stages keep
+            # their own check above)
+            tw = whole_round_problem(usage, doc['parameters'])
+            if tw:
+                refuse('REFUSED: %s. Nothing was sent' % tw)
+            rows, total, total2 = whole_round_estimate(doc['parameters'])
+            whole = dict(rows=[[w, round(e, 3)] for w, e in rows], total_s=round(total, 3), with_margin_s=round(total2, 3),
+                         checked=bool(usage['read']))
         if not usage['read']:
             notes.append('the time left on the instance cannot be read (%s); the submission goes ahead without that '
-                         'check (SPEC 11.5)' % usage['error'])
+                         'check (SPEC 11.5)%s' % (usage['error'], ' and without the check of the whole round (R13)'
+                                                  if k == 0 else ''))
         # SPEC 15.1: is this computer's clock synchronised? (the answer is recorded with the job)
         clock = clock_state()
         screen = [clock_row(clock)]
@@ -2713,8 +3905,20 @@ def submit_stage(k, wd, kind='primary', local=None):
                                    c.get('stage'), c.get('job_id'), _span(c.get('seconds') or 0)))
                    for c in s.get('clock_checks') or [] if isinstance(c, dict) and c.get('differs')][-1:]
         screen.append(('time left', usage_text(usage)))
+        if k == 0:
+            screen.append(('round', 'the whole round (R13): %s; %s' % (
+                whole_round_text(*whole_round_estimate(doc['parameters'])),
+                'the time left covers it' if usage['read'] else 'the time left cannot be read, so this is not '
+                'checked; the submission goes ahead (as in round 1)')))
         if k >= 1:
             screen += [('', t) for t in stage0_usage_lines(s, wd)]
+            # R8: the lines of this job are the recorded selection, and no other line (no command takes lines)
+            screen.append(('selection', 'lines %s: the first two candidates in the pinned order that passed the check, '
+                                        'as the Stage 0 validation (job %s) records them and as worked out again just now '
+                                        'from the stored Stage 0 counts; no other line is used (R8)%s' % (
+                                            _and(labels), (s.get('validation') or {}).get('job_id'),
+                                            '; Stage 2 runs on exactly the lines of the Stage 1 job (R12)' if k == 2
+                                            else '')))
         # SPEC 12.8: the age of this submission against its limit, and the calibration taken now
         age = lateness(k, s, gate.get('adopted_date'), datetime.datetime.now(datetime.timezone.utc))
         screen.append(('age', age['text']))
@@ -2739,8 +3943,8 @@ def submit_stage(k, wd, kind='primary', local=None):
             '' if kind == 'primary' else ', as the primary sampler would send these pubs')))
         if kind == 'fallback':
             notes.append(FALLBACK_PREP_NOTE)
-        confirm(k, backend_name, lines, s.get('lines_chosen_by'), len(ids), len(sent), shots, vtext, plan, notes=notes,
-                screen=screen)
+        confirm(k, backend_name, lines, labels, s.get('lines_chosen_by'), len(ids), len(sent), shots, vtext, plan,
+                notes=notes, screen=screen)
         g2, p2, _d = prereg_problems(backend_name, wd, lines)
         if p2 or g2['sha256'] != gate['sha256'] or g2['parameters_sha256'] != gate['parameters_sha256']:
             refuse('REFUSED: the pre-registration or the parameters changed while this command waited for yes; '
@@ -2772,7 +3976,9 @@ def submit_stage(k, wd, kind='primary', local=None):
                 software=MF.software_versions(), plan=plan,
                 calibration_at_submission=(calibration or {}).get('snapshot'),
                 calibration_at_submission_error=(calibration or {}).get('error'),
-                age_at_submission=(age or {}).get('text'), clock_at_submission=clock,
+                age_at_submission=(age or {}).get('text'), clock_at_submission=clock, whole_round_estimate=whole,
+                # R17 (reported only): the candidates' ranks in the ranking, from the folder's lines.json
+                candidate_ranks=candidate_ranks(wd, lines) if k == 0 else None,
                 instance_check=('local mode: no service' if is_local else
                                 'the service\'s active instance and the backend\'s instance equal the pinned one'),
                 refused_before=refused_before,
@@ -2781,6 +3987,8 @@ def submit_stage(k, wd, kind='primary', local=None):
                 earlier_attempts=earlier, preflight=pf,
                 usage_before=({k2: usage[k2] for k2 in ('read', 'remaining_s', 'limit_s', 'consumed_s', 'error')}
                               if usage else None))
+    if is_local and local.get('faults'):
+        meta['rehearsal_faults'] = [[int(q), float(p)] for q, p in local['faults']]     # R18 (i), rehearsal only
     started = utc()
     s['job_stage%d_pending' % k] = dict(meta, started_utc=started)
     if not is_local and not s.get('folder_files'):
@@ -3030,6 +4238,20 @@ def resolve_pending_none(k, wd):
         refuse('REFUSED: this folder has no pending Stage %d submission, so there is nothing to resolve' % k)
     if _job(s, k):
         refuse('REFUSED: this folder already records a Stage %d job' % k)
+    kept = [r for r in s.get('wrongly_recorded_stage%d' % k) or [] if _holds_result(r)]
+    if kept:
+        # attack round 1, A2 (and A1 for every stage): the runner cannot tell a job of other work from this submission's
+        # own job whose result cannot be used (a circuit missing, other registers); a job that returned a result counts
+        r = kept[0]
+        refuse('REFUSED: job %s, recorded by hand for this Stage %d submission and found by fetch not to be its job, '
+               'returned a result, which is stored (%s, sha256 %s...). It may be this submission\'s own job with a result '
+               'that cannot be used, and a job that returned a result counts (R10), so the marker is not removed and '
+               'Stage %d is not sent again in this folder. The pending marker stays and the raw result is kept. If '
+               'another job in the account\'s job list near %s UTC is this submission\'s, record it with %s. Otherwise '
+               'show this message to Claude' % (
+                   r.get('id'), k, r.get('raw_result_file') or 'its raw result',
+                   str(r.get('raw_result_sha256') or '')[:12], k, p.get('started_utc'),
+                   cmd('resolve-pending --stage %d --id <its id>' % k, wd)))
     if sys.stdin is None or not sys.stdin.isatty():
         refuse('REFUSED: resolve-pending --none is confirmed at a terminal; piped or redirected input is not accepted. '
                'The pending marker stays')
@@ -3095,15 +4317,28 @@ def counts_from_result(k, rec, res):
     and the shots per randomisation left at 'auto', the sampler rounds the shots up to a whole number of shots
     per randomisation (seen in local mode with the client-side sampler: 500 -> 512, 1000 -> 1024, 2000 -> 2048;
     the SU(2) round's runner accepted more shots for the same reason).  More shots are accepted and recorded in
-    the counts file ('returned_shots'); fewer are refused."""
+    the counts file ('returned_shots'); fewer are refused.  BC4: the layouts are the lines the job's recorded pubs name
+    (pub_labels: Stage 0's six candidates, the two selected lines of Stages 1 and 2), each with its qubits from the job
+    record; never a fixed list of labels."""
     import su3analysis as A
     pubs = rec['pubs']
     if len(res) != len(pubs):
         raise NotThisJob('REFUSED: the job returned %d results, its record names %d circuits: it is not this job'
                          % (len(res), len(pubs)))
     preds = _pred_entries(k)
-    per = {lab: {} for lab in LAYOUTS}
+    labels = pub_labels(rec)
+    lines = rec.get('lines') or {}
+    if not labels or any(lab not in lines for lab in labels):
+        refuse('REFUSED: the job record names lines %s for its circuits, and records the qubits of %s' % (
+            ', '.join(map(str, labels)) or 'none', ', '.join(map(str, lines)) or 'none'))
+    per = {lab: {} for lab in labels}
     returned = []
+    pairs = [(p[0], p[1]) for p in pubs]
+    twice = sorted({'%s__%s' % x for x in pairs if pairs.count(x) > 1})
+    if twice:
+        # attack round 1, A4: a circuit on a line twice would silently overwrite its counts
+        refuse('REFUSED: the job record names %s%s more than once, so the counts of a circuit on a line would be written '
+               'over (R12)' % (', '.join(twice[:4]), ' (and %d more)' % (len(twice) - 4) if len(twice) > 4 else ''))
     for (cid, lab, _h), r in zip(pubs, res):
         regs = preds[cid]['registers']
         data = r.data
@@ -3129,7 +4364,7 @@ def counts_from_result(k, rec, res):
                 refuse('REFUSED: %s__%s register %s has %s bits, expected %s' % (cid, lab, reg, ba.num_bits, size))
             bits[reg] = ba.get_bitstrings()
         per[lab][cid] = A.counts_from_register_bitstrings(bits, sizes=regs)
-    layouts = {lab: {'physical_qubits': rec['lines'][lab], 'counts': per[lab]} for lab in LAYOUTS}
+    layouts = {lab: {'physical_qubits': lines[lab], 'counts': per[lab]} for lab in labels}
     data = A.make_data(k, layouts, rec.get('variant') if k == 1 else None)
     data['returned_shots'] = {'sent_per_pub': int(rec['shots_per_layout']), 'min': min(returned) if returned else None,
                               'max': max(returned) if returned else None,
@@ -3146,7 +4381,9 @@ def store_counts(k, wd, rec_key, data, extra):
                       fetched_utc=s[rec_key].get('fetched_utc') or utc())
     save_session(wd, s)
     write_json(Path(wd) / ('stage%d' % k) / 'job_record.json', s[rec_key])
-    say('wrote %s (%d circuits x %d layouts)' % (path, len(data['layouts']['A']['counts']), len(data['layouts'])))
+    n = {len(lay['counts']) for lay in data['layouts'].values()}
+    say('wrote %s (%s circuits x %d lines: %s)' % (path, '/'.join(str(x) for x in sorted(n)), len(data['layouts']),
+                                                   ', '.join(data['layouts'])))
 
 
 def ended_word(status):
@@ -3289,12 +4526,14 @@ def wrongly_recorded(k, wd, rec, why, raw):
 
 
 def _after_wrong_help(k, wd, marker, job_id):
-    """SPEC 16.6: what to do after fetch found that job_id, recorded by hand, is not the submission's job."""
+    """SPEC 16.6: what to do after fetch found that job_id, recorded by hand, is not the submission's job.  Attack round 1,
+    A2: that job returned a result, which is stored, so resolve-pending --none is refused for the marker and the stage is
+    not sent again in this folder (a job that returned a result counts)."""
     return ('do not record job %s again. Look in your account\'s job list for another job on %s created near %s UTC. If '
-            'there is one, run: %s, then %s. If no other job lies near the marker, run: %s' % (
+            'there is one, run: %s, then %s. If no other job lies near the marker, show this message to Claude: job %s '
+            'returned a result, so the marker stays and Stage %d is not sent again in this folder' % (
                 job_id, marker.get('backend') or 'the backend', marker.get('started_utc'),
-                cmd('resolve-pending --stage %d --id <its id>' % k, wd), cmd('fetch --stage %d' % k, wd),
-                cmd('resolve-pending --stage %d --none' % k, wd)))
+                cmd('resolve-pending --stage %d --id <its id>' % k, wd), cmd('fetch --stage %d' % k, wd), job_id, k))
 
 
 def fetch(k, wd, job=None):
@@ -3302,12 +4541,22 @@ def fetch(k, wd, job=None):
     rec = _job(s, k)
     if rec is None:
         if _pending(s, k):
+            wrong = wrong_with_result(s, k)    # check round 2, R5 (b): --none is refused then, so it is not named
+            if wrong:
+                refuse('REFUSED: the Stage %d submission is pending (never recorded as sent), so there is nothing to '
+                       'fetch: %s' % (k, closed_after_wrong_help(k, wd, _pending(s, k), wrong[-1])))
             refuse('REFUSED: the Stage %d submission is pending (never recorded as sent), so there is nothing to fetch: '
                    'run %s or %s first' % (k, cmd('resolve-pending --stage %d --id <its id>' % k, wd),
                                            cmd('resolve-pending --stage %d --none' % k, wd)))
         refuse('REFUSED: this folder records no Stage %d job' % k)
     if rec.get('counts_sha256'):
         refuse('REFUSED: the Stage %d counts were fetched already (%s)' % (k, rec.get('counts_file')))
+    if rec.get('counts_refused'):
+        # R10 (attack round 1, A3: every stage): a result that fetch refused stays refused; the job returned a result,
+        # so it counts
+        refuse('REFUSED: the result of Stage %d job %s was refused at the fetch of %s UTC (%s). %s' % (
+            k, rec.get('id'), rec['counts_refused'][0].get('at'), rec['counts_refused'][0].get('why'),
+            no_verdict_text(k, wd, s)))
     if rec.get('local') and job is None:
         refuse('REFUSED: a local rehearsal job is fetched by rehearse itself; it cannot be fetched by id')
     guard_origin('A fetch', FETCH_MODULES)
@@ -3376,9 +4625,22 @@ def fetch(k, wd, job=None):
     except SystemExit as e:
         if isinstance(e, NotThisJob) and rec.get('recovered_from_pending_utc'):
             wrongly_recorded(k, wd, rec, e.code, raw)
-        refuse('%s. The raw result is kept in %s (sha256 %s... in the session file); nothing else was recorded, and '
-               'fetch may be run again (it fetches the result again and keeps every earlier raw file); show this to '
-               'Claude before you do' % (e.code, raw['file'], raw['sha256'][:12]))
+        # R10 (attack round 1, A3: every stage, as at Stage 0): a result that fetch refuses (a circuit missing or with
+        # fewer runs than sent, wrong registers, a record naming a circuit twice) leaves the stage NO VERDICT; recorded,
+        # so that it is never fetched or sent again (a Stage 1 NO VERDICT opens nothing, SPEC 18)
+        s = load_session(wd)
+        cur = _job(s, k)
+        if cur and cur.get('id') == rec.get('id') and not cur.get('counts_sha256'):
+            cur.setdefault('counts_refused', []).append(dict(at=utc(), why=mask(str(e.code))[:500],
+                                                             raw_result_sha256=raw['sha256']))
+            save_session(wd, s)
+            write_json(Path(wd) / ('stage%d' % k) / 'job_record.json', cur)
+            # F2 (check of RUN-2a): the NO VERDICT is written down as a result, with the label and head of R16
+            resk = write_refused_result(k, wd, cur, e.code, raw)
+            say('Stage %d: %s; written %s and %s' % (k, resk['verdict_label'], Path(wd) / ('stage%d' % k) / 'result.json',
+                                                      Path(wd) / ('stage%d' % k) / 'result.txt'))
+        refuse('%s. The raw result is kept in %s (sha256 %s... in the session file). %s' % (
+            e.code, raw['file'], raw['sha256'][:12], no_verdict_text(k, wd, load_session(wd))))
     if svc is not None:
         clock_check(k, wd, rec, job)          # SPEC 15.1, once the result is known to be this job's
     extra = job_usage_fields(job)
@@ -3393,17 +4655,53 @@ def fetch(k, wd, job=None):
     return data
 
 
+REHEARSAL_NEXT = ('rehearsal: no next command is printed (look-again and the submissions are device commands; a '
+                  'rehearsal goes on only through rehearse)')
+
+
+def next_step(s, text):
+    """Attack round 1, A13: 'Next: <text>' in a device folder; in a rehearsal folder (s['local']) REHEARSAL_NEXT, since the
+    device commands are refused there."""
+    return REHEARSAL_NEXT if (s or {}).get('local') else 'Next: ' + text
+
+
+def no_verdict_text(k, wd, s=None):
+    """R10 (attack round 1, A3: every stage): what a result that fetch refused means for Stage k, and what comes next."""
+    s = s if s is not None else (load_session(wd) if (Path(wd) / SESSION).exists() else {})
+    nxt = next_step(s, '%s, then show this to Claude' % cmd('look-again', wd))
+    if k == 0:
+        return ('Stage 0 reads NO VERDICT for all %d candidate lines (R10): the result that came back cannot be judged, so '
+                'no line is checked and none is selected; round 2 ends here: Stages 1 and 2 are not sent, and Stage 0 is '
+                'not sent again (the job returned a result, so it counts). %s' % (N_CANDIDATES, nxt))
+    if k == 1:
+        return ('Stage 1 reads NO VERDICT: the result that came back cannot be judged, so no scored number is computed; '
+                'Stage 1 is not sent again in this folder (the job returned a result, so it counts), and Stage 2 is not '
+                'sent (a Stage 1 NO VERDICT opens nothing, SPEC 18). %s' % nxt)
+    return ('Stage 2 reads NO VERDICT: the result that came back cannot be judged, so no scored number is computed; Stage '
+            '2 is not sent again in this folder (the job returned a result, so it counts); Stage 1\'s verdict stands as '
+            'its own. %s' % nxt)
+
+
+def stage0_no_verdict_text(wd):
+    """R10: what a Stage 0 result that fetch refused means, and what comes next."""
+    return no_verdict_text(0, wd)
+
+
 def read_usage_again(k, wd):
     """SPEC 11.7, usage --stage K: job.usage() reads 0 until the service has finished counting (runtime_job_v2.py), and
     fetch records whatever it reads.  This reads the usage and the metrics of a fetched job again and updates only
-    those fields (with the time of this reading, usage_read_utc) in the session and in stage<k>/job_record.json."""
+    those fields (with the time of this reading, usage_read_utc) in the session and in stage<k>/job_record.json.
+    Check round 2, R5 (c): it does the same for a job whose result fetch refused (fetch records no usage for such a job,
+    and it is not fetched again): the usage and the metrics (the service's timestamps among them) are recorded in the
+    job record, nothing else of the record changes, and the message says that the result was refused (NO VERDICT)."""
     s = load_session(wd)
     rec = _job(s, k)
     if rec is None:
         refuse('REFUSED: this folder records no Stage %d job' % k)
     if rec.get('local'):
         refuse('REFUSED: a local rehearsal job has no usage on the service')
-    if not rec.get('counts_sha256'):
+    refused = bool(rec.get('counts_refused')) and not rec.get('counts_sha256')
+    if not rec.get('counts_sha256') and not refused:
         refuse('REFUSED: the Stage %d job is not fetched yet: run %s first' % (k, cmd('fetch --stage %d' % k, wd)))
     svc = get_service(require_pinned(s))
     try:
@@ -3418,7 +4716,10 @@ def read_usage_again(k, wd):
     save_session(wd, s)
     write_json(Path(wd) / ('stage%d' % k) / 'job_record.json', r)
     say('Stage %d job %s: usage %s s (it read %s before); metrics recorded again in the session file and in '
-        'stage%d/job_record.json' % (k, rec['id'], extra.get('usage'), before, k))
+        'stage%d/job_record.json%s' % (
+            k, rec['id'], extra.get('usage'), before, k,
+            '. The result of this job was refused at the fetch, so Stage %d reads NO VERDICT and there is nothing more to '
+            'fetch; only the usage and the metrics (the service\'s timestamps) were recorded' % k if refused else ''))
     return extra
 
 
@@ -3504,6 +4805,9 @@ def store_raw_result(k, wd, res):
 
 def stored_counts(k, wd, s):
     rec = _job(s, k)
+    if rec and rec.get('counts_refused') and not rec.get('counts_sha256'):
+        refuse('REFUSED: no Stage %d counts: fetch refused the result of job %s (%s). %s' % (
+            k, rec.get('id'), rec['counts_refused'][0].get('why'), no_verdict_text(k, wd, s)))
     if not rec or not rec.get('counts_sha256'):
         refuse('REFUSED: no fetched Stage %d counts in this folder' % k)
     p = Path(wd) / rec['counts_file']
@@ -3526,6 +4830,8 @@ def deviation_records(k, rec, s, wd, extra=()):
         out.append({'kind': kind, 'text': text})
     if rec.get('local'):
         add('rehearsal', 'rehearsal: local simulation of a stored snapshot, not a device result')
+    if rec.get('rehearsal_faults'):
+        add('rehearsal_fault', FAULT_DEVIATION % fault_text(rec['rehearsal_faults']))
     pr = rec.get('preregistration') or {}
     for p in pr.get('problems') or []:
         add('submission_gate', 'at submission: ' + p)
@@ -3564,9 +4870,21 @@ def deviation_records(k, rec, s, wd, extra=()):
     got = {kk: (rec.get('options') or {}).get(kk) for kk in exp}
     if got != exp:
         add('options', 'sampler options %s, pre-registered %s' % (got, exp))
+    # R12, lock and deviation alike: this job and every earlier job of the folder ran on exactly its lines (Stage 0 on
+    # the six pinned candidates, Stage 1 on the recorded selection, Stage 2 on the Stage 1 job's lines)
+    bad = ran_on_problem(k, rec, s, wd)
+    if bad:
+        add('stage_lines', bad)
+    for j in range(k):
+        r = _job(s, j)
+        bad = ran_on_problem(j, r, s, wd) if r else None
+        if bad:
+            add('stage_lines', 'an earlier stage: ' + bad)
     if k >= 1:
         if v.get('verdict') != 'PASS':
             add('lock', 'Stage 0 is not validated with a PASS')
+        elif recorded_consequences(s) is None:
+            add('lock', 'the Stage 0 validation records no valid consequences (R9): %s' % (v.get('consequences'),))
         if k == 1 and rec.get('variant') != variant:
             add('variant', 'Stage 1 variant %s, Stage 0 fixed %s' % (rec.get('variant'), variant))
         if k == 2 and list(rec.get('dropped_arms') or []) != list(dropped):
@@ -3612,6 +4930,9 @@ def deviation_records(k, rec, s, wd, extra=()):
                        set(earlier_attempts(k, wd, ref if _parse_utc(ref) else None)))
         if names:
             add('not_first_attempt', _not_first_text(k, names))
+            further = further_attempt_text(wd, names) if k == 0 else None
+            if further:
+                add('further_attempt', further)
     out += [dict(d) for d in extra]
     if not rec.get('local'):
         out += job_list_records(k, s, wd)
@@ -3659,7 +4980,20 @@ def job_list_records(k, s, wd):
            for r in submission_records(s, k)):
         out.append(dict(kind='clock_not_synchronised', text='a submission of Stage %d was made while this computer did '
                         'not report its clock as synchronised' % k))
+    # attack round 1, A1 (i): a job that returned a result, recorded under ended, refused or wrongly recorded jobs or
+    # (check round 2, R6) under cleared or not-sent submissions (of any stage): a deviation of every result of the folder,
+    # computed again at every relabel like the lines above
+    for j, what, r in returned_result_records(s):
+        out.append(dict(kind=RETURNED_RESULT_KIND, text=returned_result_deviation_text(j, what, r)))
     return out
+
+
+def returned_result_deviation_text(j, what, r):
+    """Attack round 1, A1: the deviation's words for a record r of Stage j that holds a result and lies in the list with
+    the plain name what (FREED_KEYS); status names such a record in the same words (check round 2, R5 (a))."""
+    return ('a job that returned a result is recorded in this folder\'s session file as %s: Stage %d job %s (its record '
+            'holds %s); a job that returned a result counts, and its stage is not sent again in this folder' % (
+                what, j, r.get('id'), ', '.join(_holds_result(r))))
 
 
 def carried_records(k, s, own):
@@ -3721,21 +5055,31 @@ def information(k, rec, s, wd=None):
                    'at the look of %s UTC (%s UTC, fifteen minutes after this folder\'s latest submission); it is listed '
                    'as information' % (o.get('id'), o.get('created_utc'), (s.get('ledger') or {}).get('at'),
                                        (s.get('ledger') or {}).get('until')))
-    ended = {(r.get('id'), r.get('ended_utc')): r for r in list(rec.get('ended_before') or []) + _ended(s, k)}
+    # attack round 1, A1: a record under ended_stage<k> that holds a result is not a job that ended without results (it
+    # is a deviation, job_list_records); its summary in a later job record is left out with it
+    returned = {r.get('id') for _j, _w, r in returned_result_records(s, k)} - {None}
+    ended = {(r.get('id'), r.get('ended_utc')): r for r in list(rec.get('ended_before') or []) + _ended(s, k)
+             if r.get('id') not in returned and not _holds_result(r)}
     for r in ended.values():
         out.append('an earlier Stage %d job in this folder ended without results: job %s (%s), sampler %s, ended '
                    '%s UTC' % (k, r.get('id'), r.get('status'), r.get('sampler') or (r.get('options') or {}).get('kind'),
                                r.get('ended_utc')))
+    # check round 2, R6: in the lists of cleared, refused and not-sent submissions too, a record that holds a result is a
+    # deviation (job_list_records), not one of these information lines
     cleared = {r.get('started_utc'): r for r in list(rec.get('cleared_pending_before') or [])
-               + list(s.get('cleared_pending_stage%d' % k) or [])}
+               + list(s.get('cleared_pending_stage%d' % k) or []) if not _holds_result(r)}
     for r in cleared.values():
         out.append('a pending Stage %d submission started at %s UTC was cleared at %s UTC with resolve-pending --none '
                    '(the user found no job in the account\'s job list)' % (k, r.get('started_utc'), r.get('cleared_utc')))
     for r in rec.get('refused_before') or []:
+        if _holds_result(r):
+            continue
         out.append('before this job, the %s sampler was refused (%s) at %s UTC' % (r.get('kind'), r.get('classified'),
                                                                                   r.get('at')))
     # records of the first review's runner (SPEC 11.4); since SPEC 12.5 no failure is recorded as 'not sent'
     for r in s.get('not_sent_stage%d' % k) or []:
+        if _holds_result(r):
+            continue
         if r.get('at') and rec.get('started_utc') and r['at'] <= rec['started_utc']:
             out.append('before this job, a %s submission failed and was not sent (the account\'s job list showed no '
                        'job) at %s UTC' % (r.get('kind'), r.get('at')))
@@ -3752,19 +5096,114 @@ def information(k, rec, s, wd=None):
 
 
 def _label(verdict, devs):
-    return '%s (%s)' % (verdict, 'NOT as pre-registered' if devs else 'as pre-registered')
+    """The verdict label: round 1's words, 'as pre-registered' or 'NOT as pre-registered', and R16's fixed words of round
+    2 (ROUND2_LABEL) after them.  The only place that builds a label."""
+    return '%s (%s), %s' % (verdict, 'NOT as pre-registered' if devs else 'as pre-registered', ROUND2_LABEL)
 
 
 STAGE2_OWN_VERDICT = ('this is Stage 2\'s own verdict: each stage has its own verdict and there is no overall PASS '
                       '(pre-registration, Section 6); Stage 1\'s verdict is in stage1/result.txt')
 
 
-def _header(k, rec, devs, label, info=()):
-    L = ['SU(3) one-plaquette device test, round 1 -- Stage %d' % k,
+def _service_time(rec, name):
+    """(text, aware datetime) of the service's own timestamp name ('finished', 'running') in a job record's metrics
+    (job.metrics()['timestamps'], recorded at fetch and by usage --stage); (None, None) when it is missing, and (text,
+    None) when it cannot be read as a time with its zone."""
+    m = (rec or {}).get('metrics')
+    ts = m.get('timestamps') if isinstance(m, dict) else None
+    v = ts.get(name) if isinstance(ts, dict) else None
+    if not isinstance(v, str) or not v.strip():
+        return None, None
+    try:
+        t = datetime.datetime.fromisoformat(v.strip().replace('Z', '+00:00'))
+    except ValueError:
+        return v, None
+    return v, (t if t.tzinfo is not None else None)
+
+
+def stage_gap(k, s, rec):
+    """R14 (reported, no verdict): for a Stage 1 or 2 job rec, the time from the service's "finished" of the folder's
+    Stage k-1 job to the service's "running" of this job, from the service's own timestamps.  {'previous_stage',
+    'previous_job', 'previous_finished', 'running', 'seconds' (None: not given), 'text'}."""
+    prev = _job(s, k - 1) or {}
+    f_text, f = _service_time(prev, 'finished')
+    r_text, r = _service_time(rec, 'running')
+    sec = (r - f).total_seconds() if (f is not None and r is not None) else None
+    if sec is None:
+        missing = [w for w, x in (('the "finished" of the Stage %d job' % (k - 1), f), ('the "running" of this job', r))
+                   if x is None]
+        what = 'not given (%s %s)' % (' and '.join(missing), 'is missing or cannot be read' if len(missing) == 1
+                                       else 'are missing or cannot be read')
+    else:
+        what = '%s%s' % ('-' if sec < 0 else '', _span(sec))
+    text = ('time from the "finished" of the Stage %d job %s (%s) to the "running" of this job (%s), the service\'s '
+            'timestamps: %s (R14; reported, no verdict)' % (k - 1, prev.get('id'), f_text or 'not given',
+                                                           r_text or 'not given', what))
+    return dict(previous_stage=k - 1, previous_job=prev.get('id'), previous_finished=f_text, running=r_text,
+                seconds=None if sec is None else round(sec, 3), text=text)
+
+
+READOUT_FLAG_AT = MF.PARAMS['stage0_rule']['final_readout_error_max']    # 0.05: Stage 0's own limit (R17), no copy
+READOUT_FLAG_TEXT = 'a line that passed the check at Stage 0 read worse in this job'
+
+
+def _num_or_none(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and v == v
+
+
+def selected_lines_readout(k, s, rec, res):
+    """R17 (reported, no verdict): the final readout errors (su3analysis.FINAL_BITS of the stage; the spare's rec0 only
+    in Stage 1's recorded form) of each line of the recorded selection, from this job's own calibration circuits
+    (res['readout']), with a flag where one is READOUT_FLAG_AT or more, or has no value.  The flag changes no verdict.
+    {'lines': {label: {'physical_qubits', 'errors': {bit: {'e0', 'e1'}}, 'flagged': [..]}}, 'flag_at', 'text': [..]}."""
+    import su3analysis as A
+    sel = recorded_selection(s) or pub_labels(rec)
+    bits = [b for b in A.FINAL_BITS[k] if b != 'rec0' or (k == 1 and rec.get('variant') == 'recorded')]
+    lines = rec.get('lines') or {}
+    out, text = {}, []
+    for lab in sel:
+        ro = (res.get('readout') or {}).get(lab) or {}
+        errs, flagged = {}, []
+        for b in bits:
+            e = ro.get(b) or {}
+            errs[b] = {'e0': e.get('e0'), 'e1': e.get('e1')}
+            for kind in ('e0', 'e1'):
+                v = errs[b][kind]
+                if not _num_or_none(v):
+                    flagged.append('%s %s without a value' % (b, kind))
+                elif v >= READOUT_FLAG_AT:
+                    flagged.append('%s %s %.4f' % (b, kind, v))
+        out[lab] = dict(physical_qubits=lines.get(lab), errors=errs, flagged=flagged)
+        shown = '; '.join('%s e0 %s, e1 %s' % ((b,) + tuple('%.4f' % x if _num_or_none(x) else 'no value'
+                                                            for x in (errs[b]['e0'], errs[b]['e1']))) for b in bits)
+        text.append('final readout errors of line %s %s from this job\'s calibration circuits (e0 = P(1|0), e1 = P(0|1)): '
+                    '%s; %s (R17; reported, no verdict)' % (
+                        lab, lines.get(lab), shown,
+                        'FLAG (%s): %s; the flag changes no verdict' % (', '.join(flagged), READOUT_FLAG_TEXT)
+                        if flagged else 'none is %.3f or more' % READOUT_FLAG_AT))
+    return dict(lines=out, flag_at=READOUT_FLAG_AT, text=text)
+
+
+def reported_lines(k, s, rec, res):
+    """R14 and R17: what a Stage 1 or Stage 2 result reports without a verdict ({} for Stage 0), kept in result.json
+    under runner['reported'] (its lines of text), runner['stage_gap'] and runner['selected_lines_readout']."""
+    if k not in (1, 2):
+        return {}
+    gap, ro = stage_gap(k, s, rec), selected_lines_readout(k, s, rec, res)
+    return dict(stage_gap=gap, selected_lines_readout=ro, reported=[gap['text']] + ro['text'])
+
+
+def _header(k, rec, devs, label, info=(), reported=()):
+    """The head of stage<k>/result.txt: the title (su3analysis.result_title, the words of format_result's first line),
+    round 1's result (R16), the job and the lines it ran on (its pubs' labels, with their qubits), the VERDICT line;
+    for Stages 1 and 2, what they report without a verdict (R14 and R17) after the calibration line."""
+    lines = rec.get('lines') or {}
+    L = [A.result_title(ROUND) + ' -- Stage %d' % k,
+         ROUND1_LINE,
          'device test: every number is compared with the exact outcome of the circuit as built',
-         'job %s on %s, lines A %s B %s (%s), sampler %s, sent %s UTC' % (
-             rec.get('id'), rec.get('backend'), rec['lines']['A'], rec['lines']['B'], rec.get('lines_chosen_by'),
-             (rec.get('options') or {}).get('sampler'), rec.get('sent_utc')),
+         'job %s on %s, lines %s (%s), sampler %s, sent %s UTC' % (
+             rec.get('id'), rec.get('backend'), '  '.join('%s %s' % (lab, lines.get(lab)) for lab in pub_labels(rec)),
+             rec.get('lines_chosen_by'), (rec.get('options') or {}).get('sampler'), rec.get('sent_utc')),
          'VERDICT: %s' % label]
     if k == 2:
         # SPEC 18: Stage 2 is sent after a Stage 1 PASS or FAIL; its verdict is its own, and the round has none
@@ -3772,6 +5211,9 @@ def _header(k, rec, devs, label, info=()):
     cal = calibration_line(rec)
     if cal:
         L.append(cal)
+    if reported:
+        L.append('reported, no verdict:')
+        L += ['  - %s' % d for d in reported]
     if devs:
         L.append('deviations from the pre-registration (%d):' % len(devs))
         L += ['  - %s' % d for d in devs]
@@ -3787,9 +5229,9 @@ def calibration_line(rec):
         return None
     snap, err = rec.get('calibration_at_submission'), rec.get('calibration_at_submission_error')
     if snap:
-        return ('calibration at submission: taken (calibration time %s); the six qubits\' numbers are in the job record '
-                'under calibration_at_submission, beside those of lines.json' % (snap.get('calibration_time')
-                                                                                   or 'not given'))
+        return ('calibration at submission: taken (calibration time %s); the numbers of the qubits of the lines sent '
+                'are in the job record under calibration_at_submission, beside those of lines.json' % (
+                    snap.get('calibration_time') or 'not given'))
     if err:
         return 'calibration at submission: could not be taken (%s)' % err
     return 'calibration at submission: not recorded'
@@ -3809,8 +5251,92 @@ def tau_status_text(k, rec, changed):
     return A.TAU_STATUS_ADOPTED
 
 
-def analysis_params(k, rec, nboot=None, z3=True, tau_status=None):
-    p = {'z3_comparison': bool(z3)}
+def candidate_ranks(wd, lines):
+    """R17 (reported only): {label: rank in the ranking} of the six candidate lines, read from the folder's lines.json
+    (written by 'lines' or a rehearsal) where its candidate rows name exactly these lines; {} when it holds none."""
+    try:
+        doc = json.loads((Path(wd) / 'lines.json').read_text())
+        rows = {r.get('label'): r for r in doc.get('candidates') or [] if isinstance(r, dict)}
+        return {lab: int(rows[lab]['rank']) for lab in CANDIDATES
+                if lab in rows and [int(q) for q in rows[lab].get('line') or []] == [int(q) for q in lines[lab]]}
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        return {}
+
+
+def sent_export_lines(rec, wd=None):
+    """BC3 (check of RUN-2a, finding F1): (lines, problem) of the pinned export a job was sent from, read from the
+    export index its record names (sent_export_index: export.folder, relative to the package folder, or for a rehearsal
+    to its work folder wd; export.index_file), which must hash to the index sha256 the record holds (the pinned one,
+    load_sent_circuits).  lines is {label: [x, y, z]} in the pinned order, or None with problem the reason in words."""
+    p, _ph, why = sent_export_index(rec, wd)
+    if p is None:
+        return None, why
+    try:
+        lines = json.loads(p.read_text()).get('lines')
+    except (ValueError, OSError, AttributeError) as e:
+        return None, 'the export index %s cannot be read (%s)' % (rel_path(p, wd), type(e).__name__)
+    bad = candidate_lines_problem(lines)
+    if bad:
+        return None, 'the pinned export the job was sent from (%s) holds %s' % (rel_path(p, wd), bad)
+    return {lab: [int(q) for q in lines[lab]] for lab in CANDIDATES}, None
+
+
+def stage0_candidates(rec, wd=None):
+    """BC3: params['candidates'] of a Stage 0 analysis, validation or re-derivation: the six pinned candidate lines in
+    the pinned order (CANDIDATES, the order of the pinned export; never an order read from the data), each with the
+    physical qubits of the pinned export the job was sent from (sent_export_lines; check of RUN-2a, F1) and its rank
+    when the submission recorded it.  Refuses when the record does not hold the six candidate lines, when that export
+    cannot be read back at its pinned hash, or when its lines differ from the record's: a Stage 0 analysis is never made
+    without the pinned lines."""
+    lines = rec.get('lines')
+    bad = candidate_lines_problem(lines)
+    if bad:
+        refuse('REFUSED: a Stage 0 analysis is made only on the six pinned candidate lines %s (BC3), and the Stage 0 job '
+               'record holds %s; nothing was analysed' % (', '.join(CANDIDATES), bad))
+    pinned, why = sent_export_lines(rec, wd)
+    if pinned is None:
+        # attack round 1, A7: the file named once, said to differ from the export the job was sent from, and the next step
+        refuse('REFUSED: a Stage 0 analysis takes the six candidate lines from the pinned export the job was sent from '
+               '(BC3), and %s; nothing was analysed. %s' % (why, _restore_text(rec)))
+    if any([int(q) for q in lines[lab]] != pinned[lab] for lab in CANDIDATES):
+        refuse('REFUSED: the Stage 0 job record names lines %s, and the pinned export it was sent from names %s (BC3); '
+               'nothing was analysed' % (_lines_text(lines), _lines_text(pinned)))
+    lines = pinned
+    ranks = rec.get('candidate_ranks') or {}
+    return [{'label': lab, 'physical_qubits': [int(q) for q in lines[lab]],
+             'rank': ranks.get(lab) if isinstance(ranks.get(lab), int) else None} for lab in CANDIDATES]
+
+
+def _stage0_params_problem(k, params):
+    """BC3: the runner never makes a Stage 0 analysis without the six pinned candidates."""
+    c = (params or {}).get('candidates')
+    if k == 0 and (not isinstance(c, list) or [x.get('label') for x in c if isinstance(x, dict)] != list(CANDIDATES)):
+        return ('a Stage 0 analysis is made only with the six pinned candidate lines %s in the pinned order (BC3); it '
+                'was asked without them' % ', '.join(CANDIDATES))
+    return None
+
+
+def analyze_with_rule(k, data, preds, params):
+    """su3analysis.analyze_stage, refused for a Stage 0 analysis without the pinned candidates (BC3)."""
+    bad = _stage0_params_problem(k, params)
+    if bad:
+        refuse('REFUSED: %s. Nothing was analysed' % bad)
+    return A.analyze_stage(k, data, predictions=preds, params=params)
+
+
+def analysis_params(k, rec, nboot=None, z3=True, tau_status=None, wd=None):
+    """The parameters of the analysis of the Stage k job rec: the round (R16: every result of the runner carries round
+    2 and its title), for Stage 0 the pinned candidates (stage0_candidates) and the runs sent per circuit per line (the
+    job's shots per layout, R6), for Stage 1 its form, for Stage 2 the dropped arms, the arms left out under the
+    fallback, the bootstrap size and the Z3 comparison."""
+    p = {'z3_comparison': bool(z3), 'round': ROUND}
+    if k == 0:
+        p['candidates'] = stage0_candidates(rec, wd)
+        sent = rec.get('shots_per_layout')
+        if isinstance(sent, bool) or not isinstance(sent, int) or sent < 1:
+            refuse('REFUSED: the Stage 0 job record holds no number of runs sent per circuit (shots_per_layout %r), so '
+                   'the check of a line (R6) cannot be made; nothing was analysed' % (sent,))
+        p['shots_sent_per_circuit'] = sent
     if tau_status is not None:
         p['tau_status'] = tau_status
     if k == 1:
@@ -3836,39 +5362,149 @@ def _changed_name(folder, stem, suffixes, tag='changed'):
     return name
 
 
-def _store_record(s, key, new):
-    """SPEC 11.1: put the record new under s[key] unless the rules keep the old one.  (stored, note)."""
-    old = s.get(key)
-    if not old or old.get('job_id') != new.get('job_id'):
-        s[key] = new
+def _would_store(old, job_id, final):
+    """SPEC 11.1: (stored, note) of a new record of job job_id (final or not) against the record old that stands (None:
+    none), by the rules of _store_record, without storing anything."""
+    if not old or old.get('job_id') != job_id:
         return True, None
     if old.get('final') is True:
         return False, ('the final record of %s UTC stands (%s); a final record is never replaced'
                        % (old.get('at'), old.get('label')))
-    if not new.get('final'):
+    if not final:
         return False, ('the earlier record of %s UTC (made after a change, not final) stays; a run after a change '
                        'replaces nothing' % old.get('at'))
-    s[key] = new
     return True, 'it replaces the earlier record of %s UTC, which was made after a change' % old.get('at')
 
 
+def _store_record(s, key, new):
+    """SPEC 11.1: put the record new under s[key] unless the rules keep the old one.  (stored, note)."""
+    stored, note = _would_store(s.get(key), new.get('job_id'), bool(new.get('final')))
+    if stored:
+        s[key] = new
+    return stored, note
+
+
+def _standing_record(k, s, wd):
+    """Attack round 1, A9: the record of Stage k that stands in the folder ({job_id, final, at, label} at least), or
+    None: the session record of Stages 0 and 1 (validation, analysis_stage1); for Stage 2, which has no session record,
+    its stage2/result.json."""
+    if k in _ANALYSED:
+        return s.get(_ANALYSED[k])
+    try:
+        r = json.loads((Path(wd) / ('stage%d' % k) / 'result.json').read_text())
+        run = r['runner']
+        return dict(job_id=run.get('job_id'), final=run.get('final'), at=run.get('analysed_utc'),
+                    label=r.get('verdict_label'))
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def result_files_decision(k, s, wd, rec, validating):
+    """Attack round 1, A9: (write, note) for a run of Stage k made with no change since the job was sent: whether it
+    writes stage<k>/result.json and result.txt.  The stored result files change only when the record changes (or, by
+    relabel, when a look at the account's job list changes the label): written when result.json is missing, or when the
+    run's record will be stored (validate for Stage 0; analyze-stage1 for Stage 1 until a Stage 2 job is sent or
+    started; Stage 2's result.json is its record).  analyze-stage0 stores no record: it writes only a missing file."""
+    if not (Path(wd) / ('stage%d' % k) / 'result.json').exists():
+        return True, None
+    standing = _standing_record(k, s, wd)
+    if k == 0 and not validating:
+        return False, ('analyze-stage0 records nothing (validate makes the record of Stage 0)%s' % (
+            '; the record that stands is that of %s UTC (%s)' % (standing.get('at'), standing.get('label'))
+            if standing else ''))
+    if k == 1 and (_job(s, 2) or _pending(s, 2)):
+        return False, ('a Stage 2 job was sent (or started) on the Stage 1 analysis that stands (%s UTC, %s), so it is '
+                       'not replaced' % ((standing or {}).get('at'), (standing or {}).get('label')))
+    return _would_store(standing, rec.get('id'), True)
+
+
 _ANALYSED = {0: 'validation', 1: 'analysis_stage1'}     # the session record of an analysed stage (Stage 2 has none)
-_RESULT_HEAD = '\n\nSU(3) one-plaquette device test, round 1 -- Stage %d analysis'    # where format_result begins
+
+def _result_head(round_):
+    """'\\n\\n' + the first words of format_result for a result of round round_ (None: a result without a round), with
+    the place of the stage number: where the analysis' text begins in result.txt."""
+    return '\n\n' + A.result_title(round_) + ' -- Stage %d analysis'
+
+
+_RESULT_HEAD = _result_head(ROUND)        # BC5 as corrected: built from su3analysis' title words, no second copy
 
 
 def _relabelled(k, old, s, wd):
     """SPEC 14.1: the deviation records old of Stage k with those that follow the job list, and the carried lines, made
     again from the folder's present records; every other deviation is kept as it is, in its place."""
-    keep = [dict(d) for d in old if d.get('kind') not in JOB_LIST_KINDS + ('unlocked_by',)]
+    keep = [dict(d) for d in old if d.get('kind') not in RECOMPUTED_KINDS + ('unlocked_by',)]
     keep += job_list_records(k, s, wd)
     return keep + carried_records(k, s, {d['text'] for d in keep})
 
 
 def result_text(k, rec, res):
-    """(head, body) of stage<k>/result.txt as analyze writes it, built from res (result.json) and the job record."""
+    """(head, body) of stage<k>/result.txt as analyze writes it, built from res (result.json) and the job record.  A
+    Stage 0 result that fetch refused (R10; res['fetch_refused']) has no analysis: its body is refused_result_body."""
     import su3analysis as A
     run = res['runner']
-    return _header(k, rec, run['deviations'], res['verdict_label'], run.get('information') or ()), A.format_result(res)
+    head = _header(k, rec, run['deviations'], res['verdict_label'], run.get('information') or (),
+                   run.get('reported') or ())
+    return head, (refused_result_body(res) if res.get('fetch_refused') else A.format_result(res))
+
+
+def refused_result_body(res):
+    """R10 (check of RUN-2a, finding F2): the body of stage0/result.txt for a Stage 0 result that fetch refused.  It
+    begins with the words of format_result's first line (so that result_text_repaired finds it) and says that no line
+    was checked or selected."""
+    fr = res['fetch_refused']
+    k = res['stage']
+    L = [A.result_title(res.get('round')) + ' -- Stage %d analysis: none (fetch refused the result)' % k]
+    if k == 0:
+        L.append('VERDICT: %s for all %d candidate lines (R10)' % (res['verdict'], len(res.get('candidates') or [])))
+    else:
+        L.append('VERDICT: %s for Stage %d on lines %s' % (res['verdict'], k, _and(res.get('layouts') or [])))
+    L += ['fetch refused the result that came back (%s UTC): %s' % (fr.get('at'), fr.get('why')),
+          'raw result kept: %s (sha256 %s)' % (fr.get('raw_result_file'), fr.get('raw_result_sha256'))]
+    if k == 0:
+        L += ['no line was checked and none is selected; round 2 ends here: Stages 1 and 2 are not sent, and Stage 0 is '
+              'not sent again (the job returned a result, so it counts)',
+              'candidate lines (pinned order): ' + '; '.join('%s %s: %s' % (c['label'], c['physical_qubits'], c['verdict'])
+                                                             for c in res.get('candidates') or [])]
+    elif k == 1:
+        L.append('no scored number was computed; Stage 1 is not sent again in this folder (the job returned a result, so '
+                 'it counts), and Stage 2 is not sent (a Stage 1 NO VERDICT opens nothing, SPEC 18)')
+    else:
+        L.append('no scored number was computed; Stage 2 is not sent again in this folder (the job returned a result, so '
+                 'it counts); Stage 1\'s verdict stands as its own')
+    return '\n'.join(L) + '\n'
+
+
+def write_refused_result(k, wd, rec, why, raw):
+    """R10 (check of RUN-2a, finding F2; attack round 1, A3: Stages 1 and 2 alike): a result that fetch refused is written
+    down like any result: stage<k>/result.json and result.txt with the verdict NO VERDICT (at Stage 0 for every
+    candidate; at Stages 1 and 2 on the lines the job ran on), the label of R16 (round
+    1's words and ROUND2_LABEL, with this job's deviations) and the head of every result text (round 1's result first).
+    relabel keeps its label up to date with the account's job list like any other result."""
+    s = load_session(wd)
+    dev_records = deviation_records(k, rec, s, wd)
+    devs = [d['text'] for d in dev_records]
+    label = _label('NO VERDICT', devs)
+    lines = rec.get('lines') or {}
+    res = dict(stage=k, round=ROUND, verdict='NO VERDICT', verdict_label=label,
+               fetch_refused=dict(at=utc(), why=mask(str(why))[:500], raw_result_file=raw.get('file'),
+                                  raw_result_sha256=raw.get('sha256')))
+    if k == 0:
+        res.update(candidates=[dict(label=lab, physical_qubits=lines.get(lab), verdict='NO VERDICT') for lab in CANDIDATES],
+                   selected_lines=[], n_candidates=N_CANDIDATES, n_passed=None)
+    else:
+        # attack round 1, A3: a Stage 1 or Stage 2 result that fetch refused, on the lines its job ran on
+        res.update(layouts=pub_labels(rec))
+    res.update(runner=dict(job_id=rec.get('id'), backend=rec.get('backend'), lines=rec.get('lines'),
+                           lines_chosen_by=rec.get('lines_chosen_by'), sampler=(rec.get('options') or {}).get('sampler'),
+                           options=rec.get('options'), local=rec.get('local'), deviations=devs,
+                           deviation_records=dev_records, final=not is_changed(dev_records),
+                           information=information(k, rec, s, wd), verdict_label=label, counts_sha256=None,
+                           analysed_utc=utc()))
+    out = Path(wd) / ('stage%d' % k)
+    jpath, tpath = out / 'result.json', out / 'result.txt'
+    write_json(jpath, res)
+    write_text(tpath, ''.join(result_text(k, rec, json.loads(jpath.read_text()))))
+    return res
 
 
 def result_text_repaired(k, rec, res, wd):
@@ -3879,7 +5515,7 @@ def result_text_repaired(k, rec, res, wd):
     tp = Path(wd) / ('stage%d' % k) / 'result.txt'
     head, body = result_text(k, rec, res)
     have = tp.read_text(encoding='utf-8', errors='replace') if tp.exists() else None
-    mark = _RESULT_HEAD % k
+    mark = _result_head(res.get('round')) % k       # every result of this runner carries round 2 (_RESULT_HEAD)
     kept = None
     if have is not None and mark in have:
         kept = have[have.index(mark) + 2:]
@@ -3892,6 +5528,33 @@ def result_text_repaired(k, rec, res, wd):
     return True
 
 
+def _moved_record_of_results(k, s, wd):
+    """Attack round 1, A1: when the folder records no Stage k job, the record of the job whose results the stage's
+    session record or stage<k>/result.json hold, if it lies among the records of a job that returned a result under
+    ended, refused or wrongly recorded jobs (moved there by hand); relabel follows it like the stage's job.  None
+    otherwise."""
+    ids = {(s.get(_ANALYSED[k]) or {}).get('job_id') if k in _ANALYSED else None}
+    try:
+        ids.add(json.loads((Path(wd) / ('stage%d' % k) / 'result.json').read_text())['runner'].get('job_id'))
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        pass
+    ids.discard(None)
+    for _j, _w, r in returned_result_records(s, k):
+        if r.get('id') in ids:
+            return r
+    return None
+
+
+_LOOK_TIME_RE = re.compile(r'at the look of ' + UTC_RE.pattern + r' UTC')
+
+
+def _info_facts(info):
+    """Check round 2, R4: the information lines info as relabel compares them.  The time of the look in the line of a
+    job found after the end of the window is set aside: it moves with every look, while the job, its creation time and
+    the end of the window are what the line reports, so a look that finds nothing new writes nothing."""
+    return [_LOOK_TIME_RE.sub('at the look of <time> UTC', str(x)) for x in (info or [])]
+
+
 def relabel(s, wd):
     """SPEC 14.1: for every analysed stage of the folder (a session record or stage<k>/result.json; Stage 0 first, so
     that the lines carried into Stages 1 and 2 follow), the deviations that follow the account's job list are computed again from the
@@ -3899,10 +5562,13 @@ def relabel(s, wd):
     the head of result.txt are written again with the present label.  The verdict, D, the consequences, 'final' and
     every number stay as they are.  One line is printed per stage whose deviations changed.  SPEC 15.2: result.txt is
     written before result.json, and at every relabel it is compared with result.json and written again when it
-    disagrees (result_text_repaired; a line is printed when only that was done).  Returns the stages written."""
+    disagrees (result_text_repaired; a line is printed when only that was done).  Check round 2, R4: stage<k>/result.json
+    and result.txt are also written again when the information list that information() gives now differs from the
+    stored one (_info_facts); the label, the verdict and every number stay; a look that changes nothing writes nothing.
+    Returns the stages written."""
     changed = []
     for k in STAGES:
-        rec = _job(s, k)
+        rec = _job(s, k) or _moved_record_of_results(k, s, wd)
         if not rec:
             continue
         written, labels = [], []
@@ -3920,17 +5586,28 @@ def relabel(s, wd):
         res = json.loads(jp.read_text()) if jp.exists() else None
         new = _relabelled(k, _record_deviations(res['runner']), s, wd) if res else None
         relabelled = bool(res) and new != _record_deviations(res['runner'])
+        # check round 2, R4: the information lines listed with the result follow the present records too (a job that a
+        # look found after the end of its window, a copy of the folder): when the list information() gives now differs
+        # from the stored one in more than the time of the look, the files are written again with it
+        info = information(k, rec, s, wd) if res else None
+        informed = bool(res) and not relabelled and _info_facts(info) != _info_facts(res['runner'].get('information'))
         if relabelled:
-            devs, info = [d['text'] for d in new], information(k, rec, s, wd)
+            devs = [d['text'] for d in new]
             label = _label(res['verdict'], devs)
             labels.append(res['verdict_label'])
             res['runner'].update(deviations=devs, deviation_records=new, verdict_label=label, information=info)
             res['verdict_label'] = label
+        elif informed:
+            res['runner']['information'] = info
         # SPEC 15.2: result.txt first, built from result.json whenever it disagrees with it; result.json last
         repaired = bool(res) and result_text_repaired(k, rec, res, wd)
-        if relabelled:
+        if relabelled or informed:
             write_json(jp, res)
             written += ['stage%d/result.json' % k, 'stage%d/result.txt' % k]
+            if informed:
+                say('Stage %d: the information lines listed with the result (not deviations) follow the present '
+                    'records and the latest look at the account\'s job list; the label, the verdict and every number are '
+                    'unchanged; written again: stage%d/result.json, stage%d/result.txt.' % (k, k, k))
         elif repaired:
             written.append('stage%d/result.txt' % k)
             say('Stage %d: result.txt did not agree with result.json (it was missing, cut short or older); it was '
@@ -3948,10 +5625,13 @@ def relabel(s, wd):
     return changed
 
 
-def analyze(k, wd, nboot=None, record=True, z3=True):
+def analyze(k, wd, nboot=None, record=True, z3=True, validating=False):
     """Analyse the stored Stage k counts and write the result files (SPEC 11.1: a changed run writes
     result.changed-<UTC>.* and never result.json / result.txt).  For Stage 1 (record=True) the session record
-    analysis_stage1 is kept by the rules of _store_record, until a Stage 2 job is sent or started."""
+    analysis_stage1 is kept by the rules of _store_record, until a Stage 2 job is sent or started.  Attack round 1, A9: a
+    run with no change writes result.json and result.txt only when result_files_decision says so (the record changes, or
+    the file is missing); otherwise it says plainly that nothing was written.  validating: called by validate, which
+    stores the record of Stage 0 by the same rules.  res['runner']['written'] says whether the files were written."""
     # SPEC 12.4 and 12.1: the pinned software, and every code module its own file, before anything is computed (the
     # Z3 module too when the comparison runs: it is imported here so that it is checked)
     guard_software('An analysis or a validation')
@@ -3964,6 +5644,18 @@ def analyze(k, wd, nboot=None, record=True, z3=True):
         refuse('REFUSED: --no-z3 is for rehearsals: the result of a device stage always holds the comparison with Z3 '
                'of Section 7 of the pre-registration. Nothing was written; run %s without --no-z3'
                % cmd('analyze-stage%d' % k, wd))
+    if k in (1, 2):
+        # check round 2, R3: when the export index that this stage's job or an earlier stage's job was sent from is
+        # missing, or cannot be read back at the hash recorded at submission, the analysis refuses as the Stage 0
+        # analysis does (stage0_candidates): a final record with an R12 deviation could not be put right once the export
+        # is restored.  A record whose pubs really differ from the pinned list read back keeps its R12 deviation.
+        for j in range(k + 1):
+            rj = _job(s, j)
+            why = export_readback_problem(rj, wd) if rj else None
+            if why:
+                refuse('REFUSED: a Stage %d analysis compares the pubs of %s with the export it was sent from (R12), and '
+                       '%s; nothing was analysed and nothing was written. %s' % (
+                           k, 'its job' if j == k else 'the Stage %d job' % j, why, _restore_text(rj)))
     extra = []
     if nboot is not None and int(nboot) != A.DEFAULT_NBOOT:
         extra.append({'kind': 'bootstrap', 'text': 'bootstrap with %d replicates, not %d' % (int(nboot), A.DEFAULT_NBOOT)})
@@ -3972,17 +5664,18 @@ def analyze(k, wd, nboot=None, record=True, z3=True):
     devs = [d['text'] for d in dev_records]
     changed = is_changed(dev_records)
     preds = A.load_predictions(k, str(predictions_dir()))
-    res = A.analyze_stage(k, data, predictions=preds,
-                          params=analysis_params(k, rec, nboot, z3, tau_status_text(k, rec, changed)))
+    res = analyze_with_rule(k, data, preds, analysis_params(k, rec, nboot, z3, tau_status_text(k, rec, changed), wd=wd))
     # SPEC 12.1 once more before anything is written: a module imported during the computation is checked too
     guard_origin('An analysis or a validation')
     out = Path(wd) / ('stage%d' % k)
+    write, kept_note = True, None
     if changed:
         name = _changed_name(out, 'result', ('.json', '.txt'))
         jpath, tpath = out / (name + '.json'), out / (name + '.txt')
     else:
         jpath, tpath = out / 'result.json', out / 'result.txt'
-    if k == 2 and z3:
+        write, kept_note = result_files_decision(k, s, wd, rec, validating)
+    if k == 2 and z3 and write:
         r1 = Path(wd) / 'stage1' / 'result.json'
         r1_res = json.loads(r1.read_text()) if r1.exists() else None
         if r1_res is not None and r1_res.get('verdict') == 'PASS':
@@ -4005,13 +5698,17 @@ def analyze(k, wd, nboot=None, record=True, z3=True):
                          calibration_at_submission=rec.get('calibration_at_submission'),
                          calibration_at_submission_error=rec.get('calibration_at_submission_error'),
                          age_at_submission=rec.get('age_at_submission'))
+    # R14 and R17 (Stages 1 and 2; reported, no verdict)
+    res['runner'].update(reported_lines(k, s, rec, res))
     res['verdict_label'] = label
     # SPEC 15.2: result.txt is built from result.json as written (so that relabel, which builds it from that file,
     # writes the same text); a result.txt missing after an interruption here is written by relabel
-    write_json(jpath, res)
-    write_text(tpath, ''.join(result_text(k, rec, json.loads(jpath.read_text()))))
+    if write:
+        write_json(jpath, res)
+        write_text(tpath, ''.join(result_text(k, rec, json.loads(jpath.read_text()))))
+    res['runner']['written'] = bool(write)        # for the caller only: never in a stored file
     note = None
-    if record and k == 1:
+    if record and k == 1 and write:
         s = load_session(wd)
         if not (_job(s, 2) or _pending(s, 2)):
             new = dict(job_id=rec.get('id'), verdict=res['verdict'], D=(res.get('rule') or {}).get('D'), label=label,
@@ -4021,7 +5718,12 @@ def analyze(k, wd, nboot=None, record=True, z3=True):
             stored, note = _store_record(s, 'analysis_stage1', new)
             if stored:
                 save_session(wd, s)
-    say('Stage %d: %s; written %s and %s' % (k, label, jpath, tpath))
+    if write:
+        say('Stage %d: %s; written %s and %s' % (k, label, jpath, tpath))
+    else:
+        # attack round 1, A9: a run that does not replace the record writes nothing
+        say('Stage %d: this run computed %s; NOTHING WAS WRITTEN: %s. stage%d/result.json and result.txt stay as they '
+            'are; their label follows the account\'s job list' % (k, label, kept_note, k))
     for d in devs:
         say('  deviation:', d)
     for d in info:
@@ -4038,27 +5740,61 @@ def analyze(k, wd, nboot=None, record=True, z3=True):
     return res
 
 
+_CANDIDATE_KEYS = ('label', 'rank', 'physical_qubits', 'passes', 'reasons', 'verdict_alone')
+
+
+def candidate_lines_text(res):
+    """R17, as validate prints it: every candidate (those that did not pass the check first, the pinned order within
+    each), 'n of 6 candidates passed the check', the sentence naming the lines used, and the consequences."""
+    rows = [x for x in res['candidates'] if not x['passes']] + [x for x in res['candidates'] if x['passes']]
+    out = ['  candidate %s (rank %s, qubits %s): %s' % (
+        x['label'], x['rank'] if x.get('rank') is not None else '--', x['physical_qubits'],
+        ('passed the check' + (' (selected)' if x['label'] in res['selected_lines'] else ' (not used)')
+         if res['data_set_ok'] else 'passed the check on its own numbers (cannot be used: the data set is not the '
+                                    'pinned candidates)') if x['passes'] else
+        'did not pass the check: ' + '; '.join(x['reasons'])) for x in rows]
+    out.append('  %d of %d candidates passed the check%s.' % (
+        res['n_passed'], res['n_candidates'], '' if res['data_set_ok'] else ' on their own numbers (the data set is '
+                                                                             'not the pinned candidates: none can be used)'))
+    out.append('  ' + A.lines_sentence(res))
+    c = res['consequences']
+    if res['selected_lines']:
+        out.append("  consequences (round 1's, on the selected lines %s only): Stage 1 variant %s; Stage 2 looked arms "
+                   '%s; gate randomisation %s' % (' and '.join(res['selected_lines']), c['stage1_variant'],
+                                                 c['stage2_looked_arms'], c['gate_randomisation']))
+    else:
+        out.append('  consequences: none (%s)' % c.get('note', 'no line selected'))
+    return out
+
+
 def validate(wd, nboot=None):
-    """Stage 0's verdict and consequences (analyze(0)), and the session record 'validation' by the rules of
-    _store_record.  Returns the record that stands in the session after this run."""
+    """Stage 0's verdict, the check of each candidate line, the selection and the consequences (analyze(0)), and the
+    session record 'validation' by the rules of _store_record: the verdict, the label, the candidates' table
+    (_CANDIDATE_KEYS of each), n_candidates, n_passed, data_set_ok, selected_lines and the consequences (CONSEQUENCES:
+    round 1's three and the selection).  Returns the record that stands in the session after this run."""
     # SPEC 12.4 and 12.1 (analyze checks both again before it computes)
     guard_software('An analysis or a validation')
     guard_origin('An analysis or a validation', ANALYSIS_MODULES)
+    say(ROUND1_LINE)                       # R16: the first line of what validate prints
     s = load_session(wd)
     if _job(s, 1) or _pending(s, 1):
-        # SPEC 14.1: the record that opened Stage 1 is not analysed again; only its label follows the job list
+        # SPEC 14.1: the record that opened Stage 1 is not analysed again; only its label follows the job list (round
+        # 1's rule: the validation, and with it the selection, is frozen once a Stage 1 job or marker exists)
         relabel(s, wd)
         say('validate: a Stage 1 job was sent (or started) on this validation, so Stage 0 is not analysed again and its '
-            'verdict stands; only the labels follow the account\'s job list (a change is listed above). Nothing else '
-            'needs to be run for it.')
+            'verdict and selection stand; only the labels follow the account\'s job list (a change is listed above). '
+            'Nothing else needs to be run for it.')
         return s.get('validation')
-    res = analyze(0, wd, nboot=nboot, record=False)
+    res = analyze(0, wd, nboot=nboot, record=False, validating=True)
     s = load_session(wd)
     rec = _job(s, 0)
     run = res['runner']
-    cons = {k: res['consequences'][k] for k in ('stage1_variant', 'stage2_looked_arms', 'gate_randomisation')}
-    new = dict(verdict=res['verdict'], label=res['verdict_label'], consequences=cons, job_id=rec.get('id'),
-               backend=rec.get('backend'), lines=rec.get('lines'), local=bool(rec.get('local')),
+    cons = {k: res['consequences'][k] for k in CONSEQUENCES}
+    new = dict(verdict=res['verdict'], label=res['verdict_label'], consequences=cons,
+               selected_lines=list(res['selected_lines']), n_candidates=res['n_candidates'], n_passed=res['n_passed'],
+               data_set_ok=res['data_set_ok'],
+               candidates=[{key: x.get(key) for key in _CANDIDATE_KEYS} for x in res['candidates']],
+               job_id=rec.get('id'), backend=rec.get('backend'), lines=rec.get('lines'), local=bool(rec.get('local')),
                deviations=run['deviations'], deviation_records=run['deviation_records'], final=run['final'],
                code_sha256=code_hashes(), predictions_sha256=prediction_hashes(), at=run['analysed_utc'])
     stored, note = _store_record(s, 'validation', new)
@@ -4066,14 +5802,33 @@ def validate(wd, nboot=None):
         save_session(wd, s)
         write_json(Path(wd) / 'stage0' / 'validation.json', s['validation'])
     v = s['validation']
-    say('validate: Stage 0 %s; Stage 1 variant %s; Stage 2 looked arms %s; gate randomisation %s' % (
-        res['verdict_label'], cons['stage1_variant'], cons['stage2_looked_arms'], cons['gate_randomisation']))
-    if note:
+    if stored:
+        say('validate: Stage 0 %s' % res['verdict_label'])
+        for ln in candidate_lines_text(res):
+            say(ln)
+        if note:
+            say('  session record: %s' % note)
+    else:
+        # check of RUN-2a, finding F3: this run's numbers are not the record; the record that stands is named with its
+        # selection, so that the screen never presents lines that will not be used as the lines of Stages 1 and 2
+        say('validate: this run computed Stage 0 %s; it is NOT recorded%s' % (
+            res['verdict_label'], '' if res['runner'].get('written') else ', and nothing was written'))
         say('  session record: %s' % note)
+        say('  what this run computed (not recorded; it opens and selects nothing):')
+        for ln in candidate_lines_text(res):
+            say('  ' + ln)
+        say('validate: the record that stands: Stage 0 %s; lines of Stages 1 and 2 in that record: %s' % (
+            v.get('label'), _and(v.get('selected_lines') or [])))
     if v.get('verdict') != 'PASS':
-        say('Stage 0 did not pass: Stages 1 and 2 stay locked in this folder')
+        say('Stage 0 did not pass: round 2 ends here; Stages 1 and 2 are not sent (R7). %s' % next_step(
+            s, '%s (the look at the account\'s job list), then the folder\'s records are committed; show this to Claude'
+            % cmd('look-again', wd)))
     elif not v.get('final'):
         say('the validation that stands was made after a change: it is not final, and Stages 1 and 2 stay locked')
+    else:
+        # attack round 1, A13: in a rehearsal folder no device command is printed as the next step
+        say('Stages 1 and 2 run on lines %s and on no other line. %s' % (
+            ' and '.join(v.get('selected_lines') or []), next_step(s, cmd('submit-stage1', wd))))
     relabel(load_session(wd), wd)          # SPEC 14.1
     return load_session(wd).get('validation')
 
@@ -4143,33 +5898,51 @@ def cmd_save_account(a, pin_only=False):
 
 
 def calibration_block(backend, lines):
-    """SPEC 11.8: the day's calibration of the six qubits of the two lines and their couplers
-    (su3devicecheck.snapshot_from_backend), and the repeat agreement those numbers predict for each model qubit,
+    """SPEC 11.8: the day's calibration of the eighteen qubits of the six candidate lines and their couplers
+    (su3devicecheck.snapshot_from_backend; round 2, R3), and the repeat agreement those numbers predict for each of the
+    twelve model qubits,
     printed and marked when below su3devicecheck.AGREEMENT_FLAG (0.97).  A failure never stops 'lines': it is printed
     with its reason and recorded.  Returns the fields for lines.json: calibration (the snapshot or None),
-    calibration_error, predicted_agreement."""
+    calibration_error, predicted_agreement.  (calibration_fields works them out, say_calibration prints them.)"""
+    cal = calibration_fields(backend, lines)
+    say_calibration(cal)
+    return cal
+
+
+def calibration_fields(backend, lines):
+    """Check round 2, R9: the fields of calibration_block worked out with nothing printed (lines --backend records the
+    look before it prints anything of the day's calibration).  A failure is recorded in calibration_error."""
     try:
         import su3devicecheck as DC
-        snap = DC.snapshot_from_backend(backend, [lines['A'], lines['B']])
+        snap = DC.snapshot_from_backend(backend, {lab: lines[lab] for lab in CANDIDATES})
         ag = DC.predicted_agreement(snap)
     except Exception as e:         # noqa: BLE001 -- reported only (no rule uses it): 'lines' goes on without it
         err = mask('%s: %s' % (type(e).__name__, e))[:300]
-        say('calibration snapshot: could not be taken (%s); lines.json holds no calibration, and predict-passrate '
-            'cannot run on it' % err)
         return dict(calibration=None, calibration_error=err, predicted_agreement=None)
-    say('calibration snapshot of the six qubits (%s): stored in lines.json under "calibration"%s' % (
+    return dict(calibration=snap, calibration_error=None, predicted_agreement=ag)
+
+
+def say_calibration(cal):
+    """What calibration_block prints, from the fields calibration_fields returned."""
+    snap, ag = cal['calibration'], cal['predicted_agreement']
+    if snap is None:
+        say('calibration snapshot: could not be taken (%s); lines.json holds no calibration, and predict-passrate '
+            'cannot run on it' % cal['calibration_error'])
+        return
+    say('calibration snapshot of the eighteen qubits of the six candidate lines (%s): stored in lines.json under '
+        '"calibration"%s' % (
         snap.get('calibration_time') or 'calibration time not given',
         '; not given by the backend: %d number(s), left out (see "missing"); predict-passrate refuses while a number '
         'its simulation reads is among them' % len(snap['missing'])
         if snap.get('missing') else ''))
-    say('predicted repeat agreement of a look, ((1-e0)^2 + e0^2 + (1-e1)^2 + e1^2)/2 from P(1|0) = e0 and P(0|1) = e1; '
-        'marked * below %.2f (reported only; the Stage 0 threshold stays 0.95):' % ag['flag_below'])
+    say('predicted repeat agreement of a look for the twelve model qubits, ((1-e0)^2 + e0^2 + (1-e1)^2 + e1^2)/2 from '
+        'P(1|0) = e0 and P(0|1) = e1; marked * below %.2f (reported only; the Stage 0 threshold stays 0.95):'
+        % ag['flag_below'])
     for r in ag['rows']:
         say('  layout %s %s (qubit %3d): P(1|0) %s  P(0|1) %s  agreement %s%s' % (
             r['layout'], r['model_qubit'], r['physical_qubit'], '--' if r['e0'] is None else '%.4f' % r['e0'],
             '--' if r['e1'] is None else '%.4f' % r['e1'], '--' if r['agreement'] is None else '%.4f' % r['agreement'],
             '  *' if r['flag'] else ('  (not given by the backend)' if r['flag'] is None else '')))
-    return dict(calibration=snap, calibration_error=None, predicted_agreement=ag)
 
 
 def cmd_lines(a):
@@ -4210,14 +5983,32 @@ def cmd_lines(a):
     say('time left: %s' % usage_text(usage))
     export_dir = repo() / 'isa' / be.name
     pinned_export = any(export_dir.glob('index_stage*.json'))
-    if pinned_export:
-        lines, chosen, summary = lines_from_export(be, export_dir, hand)
-    else:
-        lines, chosen, summary = choose_lines(be, hand or None)
-        print_ranking(summary, lines, chosen)
-    cal = calibration_block(be, lines)
-    at = utc()
     usage_rec = {k: usage[k] for k in ('read', 'remaining_s', 'limit_s', 'consumed_s', 'error')}
+    # check round 2, R9: nothing of the ranking and nothing of the day's calibration reaches the screen before the
+    # record of the look is written and listed in the session file.  The lines (the ranking, or the pinned export's) and
+    # the calibration snapshot are worked out first, with nothing printed; the look is recorded; then they are printed.
+    notes = []
+    try:
+        if pinned_export:
+            lines, chosen, summary = lines_from_export(be, export_dir, hand, notes=notes)
+        else:
+            lines, chosen, summary = choose_lines(be, hand or None)
+    except SystemExit as e:
+        # judgement B2: a ranking that refused was still a look at the day's calibration (recorded before the refusal,
+        # which names what the ranking found, is printed)
+        record_look(wd, 'lines', dict(backend=be.name, refused=mask(str(e.code)), hand_lines=hand or None,
+                                      pinned_export=pinned_export, plan=plan, usage=usage_rec))
+        raise
+    cal = calibration_fields(be, lines)
+    at = utc()
+    # judgement B2: the look is recorded first, in a new file under hardware_run/looks/, never overwritten
+    record_look(wd, 'lines', dict(summary, lines=lines, chosen_by=chosen, at=at, plan=plan, usage=usage_rec,
+                                  hand_lines=hand or None, pinned_export=pinned_export, **cal))
+    for text in notes:
+        say(text)
+    if not pinned_export:
+        print_ranking(summary, lines, chosen)
+    say_calibration(cal)
     s = load_session(wd)
     s.update(backend=be.name, lines=lines, lines_chosen_by=chosen, lines_at=at, local=False,
              plan_at_lines=dict(plan, at=at), usage_at_lines=dict(usage_rec, at=at))
@@ -4246,11 +6037,13 @@ def cmd_lines(a):
                                        cmd('params --isa isa/%s' % be.name)))
 
 
-def lines_from_export(backend, export_dir, hand=None):
+def lines_from_export(backend, export_dir, hand=None, notes=None):
     """SPEC 12.7 (instructions dry run, finding 10; prereg-wellposed review, finding 13): once isa/<backend>/ holds an
     export, 'lines --backend' does not rank.  The folder records the export's lines, chosen by 'pinned export', and
     the day's calibration is still taken by the caller.  A hand choice other than the export's lines is refused (one
-    equal to them is recorded as the pinned export, not as a deviation).  Returns (lines, chosen_by, summary)."""
+    equal to them is recorded as the pinned export, not as a deviation).  Returns (lines, chosen_by, summary).  notes
+    (check round 2, R9): a list that takes the sentence this function would print, for a caller that prints it once the
+    look is recorded."""
     import su3isa as I
     _b, rec = export_record(export_dir)
     if _b != backend.name:
@@ -4258,17 +6051,15 @@ def lines_from_export(backend, export_dir, hand=None):
     lines = export_lines(dict(export=rec, backend=_b))
     how = export_chosen(dict(export=rec))
     if lines is None or how is None:
+        # export_record refuses an export whose indices do not hold six pairwise disjoint candidate lines (SPEC 13.12,
+        # round 2); what is left here is stages that disagree
         refuse('REFUSED: the export in %s names different lines, or different ways of choosing them, for different '
                'stages, so no folder can be sent on it; nothing was recorded. Show this to Claude' % rec['folder'])
-    if set(lines['A']) & set(lines['B']):
-        # SPEC 13.12: the two lines share no qubit
-        refuse('REFUSED: the lines of the export in %s, A %s and B %s, share a qubit, and the two lines of a job must '
-               'not; nothing was recorded. Show this to Claude' % (rec['folder'], lines['A'], lines['B']))
-    if hand and [[int(q) for q in ln] for ln in hand] != [lines['A'], lines['B']]:
-        refuse('REFUSED: the lines are fixed by the pinned export in %s (A %s, B %s), and --line names others; nothing '
+    if hand and [[int(q) for q in ln] for ln in hand] != [lines[lab] for lab in CANDIDATES]:
+        refuse('REFUSED: the lines are fixed by the pinned export in %s (%s), and --line names others; nothing '
                'was recorded. To rank afresh before adoption, move that export folder away first' % (
-                   rec['folder'], lines['A'], lines['B']))
-    for lab in LAYOUTS:
+                   rec['folder'], _lines_text(lines)))
+    for lab in CANDIDATES:
         try:
             I.check_line(backend, lines[lab])
         except Exception as e:     # noqa: BLE001 -- the backend no longer has such a line
@@ -4276,10 +6067,14 @@ def lines_from_export(backend, export_dir, hand=None):
                    'recorded. Show this to Claude' % (lab, lines[lab], backend.name, mask(str(e))[:200]))
     # SPEC 13.3: the export's own record of how its lines were chosen is kept
     chosen = 'pinned export (%s), chosen by %s' % (rec['folder'], how)
-    say('the lines are fixed by the pinned export in %s, so this command did not rank: A %s, B %s are recorded for '
-        'this folder (chosen by the pinned export; its index records how its lines were chosen: %s), with the calibration '
-        'of today; to rank afresh before adoption, move that export folder away first.' % (
-            rec['folder'], lines['A'], lines['B'], CHOSEN_BLOCK[how]))
+    text = ('the lines are fixed by the pinned export in %s, so this command did not rank: %s are recorded for '
+            'this folder (chosen by the pinned export; its index records how its lines were chosen: %s), with the '
+            'calibration of today; to rank afresh before adoption, move that export folder away first.' % (
+                rec['folder'], _lines_text(lines), CHOSEN_BLOCK[how]))
+    if notes is None:
+        say(text)
+    else:
+        notes.append(text)
     summary = dict(backend=backend.name, rule='the lines are fixed by the pinned export (SPEC 12.7); no ranking',
                    export_folder=rec['folder'],
                    export_index_sha256={st: v['index_sha256'] for st, v in rec['stages'].items()})
@@ -4301,6 +6096,16 @@ def cmd_export(a):
             refuse('REFUSED: export-isa needs --fake SNAPSHOT or --backend NAME')
         wd = _wd_device(a)
         s = load_session(wd)
+        sent = stage0_sent_folders()
+        if sent:
+            # attack round 1, A8, as narrowed by check round 2, R2 (the rule is R15's): once a Stage 0 job has been sent, or
+            # may have been sent, the pinned lines and their export never change; a submission that created no job does
+            # not stop a new export
+            refuse('REFUSED: %s, so the export of the pinned lines cannot be made again: once a Stage 0 job has been sent, '
+                   'or may have been sent, the pinned lines and their export never change (R15); a submission that created '
+                   'no job (one the service refused, one that was not sent, a marker cleared with resolve-pending --none) '
+                   'does not stop a new export. If isa/%s was moved or changed, restore it with git: git checkout -- '
+                   'isa/%s. Nothing was exported' % ('; '.join(sent), a.backend, a.backend))
         if s.get('backend') != a.backend or not s.get('lines'):
             refuse('REFUSED: this folder records backend %s; run %s first' % (
                 s.get('backend'), cmd('lines --backend %s' % a.backend, wd)))
@@ -4316,10 +6121,15 @@ def cmd_export(a):
     t0 = time.time()
     hashes = export_all(be, lines, out, index_chosen(chosen), lines_at=lines_at)
     n = verify_export(out, be.name)
-    say('exported %s: lines A %s B %s (%s); %d files loaded back and checked; %.0f s' % (
-        be.name, lines['A'], lines['B'], chosen, n, time.time() - t0))
+    say('exported %s: lines %s (%s); %d files loaded back and checked; %.0f s' % (
+        be.name, _lines_text(lines), chosen, n, time.time() - t0))
     for st, h in hashes.items():
         say('  index_stage%d.json sha256 %s' % (st, h))
+    if not a.fake:
+        # judgement B2: every export of a real backend is recorded with its time and index hashes
+        record_look(wd, 'export', dict(backend=be.name, lines=lines, chosen_by=chosen, lines_at=lines_at,
+                                       export_folder=rel_path(out), at=utc(),
+                                       index_sha256={str(st): h for st, h in hashes.items()}))
 
 
 def cmd_params(a):
@@ -4352,6 +6162,16 @@ def cmd_check_prereg(a):
         # SPEC 18 (11 December 2026): the setting is off; the rule that then applies
         say('note: stage_locks.stage2_requires_stage1_pass is off: Stage 2 is sent after a final Stage 1 analysis that '
             'reads PASS or FAIL, whichever it is (SPEC 18)')
+    say_looks()
+    if rec['status'] == 'DRAFT':
+        # check round 2, R10: while the text is a draft the gate does not look at the table; a line says when the table
+        # was computed from another lines.json than the one in place (a warning, not one of the problems)
+        bad = table_mismatch()
+        if bad:
+            say('WARNING (not one of the problems below): hardware_run/passrate_pairs.json, the table that Section 11 '
+                'will quote, was computed from a hardware_run/lines.json with sha256 %s, and hardware_run/lines.json is '
+                '%s: the table does not belong to the calibration in place. Before the text is adopted, run %s again and '
+                'put the new table into Section 11' % (bad[0], bad[1], cmd('predict-passrate')))
     for p in problems:
         say('  - %s' % p)
     if problems:
@@ -4366,11 +6186,15 @@ def cmd_list(a):
     variant = a.variant or 'look'
     specs = C.build_stage(k, variant)
     shots = MF.PARAMS['shots']['per_layout']['stage%d' % k]
-    say('Stage %d (%s): %d circuits, %d per layout, both layouts: %d pubs' % (k, variant, len(specs), shots, 2 * len(specs)))
+    # round 2 (R5, R11): Stage 0 on the six candidate lines, Stages 1 and 2 on the two selected lines
+    n_lines = N_CANDIDATES if k == 0 else 2
+    say('Stage %d (%s): %d circuits, %d per layout, %s: %d pubs' % (
+        k, variant, len(specs), shots, 'the %d candidate lines' % n_lines if k == 0 else 'the two selected lines',
+        n_lines * len(specs)))
     for sp in specs:
         say('  %-24s arm %-9s scored %-5s registers %-22s two-qubit %s' % (
             sp.id, sp.arm, sp.scored, json.dumps(sp.registers), I.pinned_cost(sp)[0]))
-    e, e2 = estimate_seconds(2 * len(specs) * shots)
+    e, e2 = estimate_seconds(n_lines * len(specs) * shots)
     say('estimate for the job: %.1f s (x%.1f: %.1f s)' % (e, MARGIN, e2))
 
 
@@ -4402,14 +6226,31 @@ def cmd_predict(a):
 def cmd_status(a):
     wd = _wd_any(a)
     s = load_session(wd) if (wd / SESSION).exists() else {}
-    say('folder %s%s' % (wd, ' (rehearsal)' if s.get('local') else ''))
+    say(ROUND1_LINE)                       # R16: the first line of what status prints
+    say('folder %s%s (round %d)' % (wd, ' (rehearsal)' if s.get('local') else '', ROUND))
     say('  instance pinned: %s' % ('yes (not shown)' if s.get('instance') else 'no'))
-    say('  backend %s, lines %s (%s)' % (s.get('backend'), s.get('lines'), s.get('lines_chosen_by')))
+    say('  backend %s, lines %s (%s)' % (s.get('backend'), _lines_text(s.get('lines')), s.get('lines_chosen_by')))
+    if under(wd, hw_root()):
+        say_looks()                        # judgement B2: the record of the looks, for Section 11
+    names = dict(FREED_KEYS)               # the plain name of each list, as the deviation gives it
     for k in STAGES:
         j, p = _job(s, k), _pending(s, k)
-        st = ('job %s sent %s, %s' % (j.get('id'), j.get('sent_utc'), 'counts fetched' if j.get('counts_sha256') else
-                                      ('ended: ' + str(j.get('status'))) if j.get('error') else 'not fetched')) if j else \
-            ('PENDING since %s (never recorded as sent)' % p.get('started_utc')) if p else 'nothing sent'
+        # check round 2, R5 (a): a record of the stage that holds a result, in whichever list, is not shown as "nothing
+        # sent" or "ended without results": it is named as the deviation names it (returned_result_deviation_text)
+        held = returned_result_records(s, k)
+        st = ('job %s sent %s on lines %s, %s' % (
+            j.get('id'), j.get('sent_utc'), ', '.join(pub_labels(j)) or 'not recorded',
+            'counts fetched' if j.get('counts_sha256') else
+            ('fetch refused the result: NO VERDICT for all candidates, round 2 ends (R10)'
+             if k == 0 and j.get('counts_refused') else
+             # attack round 1, A3: a refused result at Stage 1 or 2 is a NO VERDICT too, and no second fetch is suggested
+             ('fetch refused the result: NO VERDICT; Stage %d is not sent again in this folder%s' % (
+                 k, ', and Stage 2 is not sent (a Stage 1 NO VERDICT opens nothing)' if k == 1 else ''))
+             if j.get('counts_refused') else
+             ('ended: ' + str(j.get('status'))) if j.get('error') else 'not fetched'))) if j else \
+            ('PENDING since %s (never recorded as sent)' % p.get('started_utc')) if p else \
+            ('no Stage %d job is recorded here, but a record of this folder holds a result of a Stage %d job (named '
+             'below), so Stage %d is not sent again in this folder' % (k, k, k)) if held else 'nothing sent'
         say('  Stage %d: %s' % (k, st))
         if j and j.get('usage') is not None:
             say('    usage reported: %s%s' % (j.get('usage'), ' (read again %s)' % j['usage_read_utc']
@@ -4419,18 +6260,32 @@ def cmd_status(a):
                                                      '; %d earlier raw file(s) kept' % len(j['raw_results_before'])
                                                      if j.get('raw_results_before') else ''))
         for r in s.get('refused_stage%d' % k) or []:
+            if _holds_result(r):
+                say('    ' + returned_result_deviation_text(k, names['refused_stage%d'], r))
+                continue
             say('    refused (%s, %s): %s' % (r.get('kind'), r.get('classified'), r.get('error', '')[:120]))
         for r in _ended(s, k):
+            if _holds_result(r):
+                say('    ' + returned_result_deviation_text(k, names['ended_stage%d'], r))
+                continue
             say('    ended without results: job %s (%s), sampler %s, sent %s, ended %s' % (
                 r.get('id'), r.get('status'), (r.get('options') or {}).get('kind'), r.get('sent_utc'), r.get('ended_utc')))
         for r in s.get('cleared_pending_stage%d' % k) or []:
+            if _holds_result(r):
+                say('    ' + returned_result_deviation_text(k, names['cleared_pending_stage%d'], r))
+                continue
             say('    pending submission of %s cleared at %s (resolve-pending --none)' % (
                 r.get('started_utc'), r.get('cleared_utc')))
         for r in s.get('not_sent_stage%d' % k) or []:
+            if _holds_result(r):
+                say('    ' + returned_result_deviation_text(k, names['not_sent_stage%d'], r))
+                continue
             say('    not sent (%s sampler, %s): %s' % (r.get('kind'), r.get('at'), str(r.get('error', ''))[:120]))
         for r in s.get('wrongly_recorded_stage%d' % k) or []:
             say('    recorded by hand and found not to be this submission\'s job: job %s (moved %s)' % (
                 r.get('id'), r.get('moved_utc')))
+            if _holds_result(r):
+                say('      ' + returned_result_deviation_text(k, names['wrongly_recorded_stage%d'], r))
     for c in s.get('clock_checks') or []:
         if c.get('differs'):
             say('  clock: the service\'s creation time of the Stage %s job and this computer\'s time of sending differ by '
@@ -4440,16 +6295,78 @@ def cmd_status(a):
         v = s['validation']
         say('  validation: %s (%s); consequences %s' % (v.get('label'), fin.get(v.get('final') is True),
                                                       v.get('consequences')))
+        rows = [x for x in v.get('candidates') or [] if isinstance(x, dict)]
+        if rows:
+            say('    %s of %s candidates passed the check; selected lines: %s%s' % (
+                v.get('n_passed'), v.get('n_candidates'), ' and '.join(v.get('selected_lines') or []) or 'none',
+                '; did not pass: %s' % ', '.join('%s (%s)' % (x.get('label'), '; '.join(x.get('reasons') or []))
+                                                 for x in rows if not x.get('passes'))
+                if any(not x.get('passes') for x in rows) else ''))
+        if v.get('verdict') != 'PASS' and not (_job(s, 1) or _pending(s, 1)):
+            say('    Stage 0 did not pass: round 2 ends here; Stages 1 and 2 are not sent. %s' % next_step(
+                s, '%s, then the folder\'s records are committed' % cmd('look-again', wd)))
     if s.get('analysis_stage1'):
         a1 = s['analysis_stage1']
         say('  Stage 1 analysis: %s (%s)' % (a1.get('label'), fin.get(a1.get('final') is True)))
+    for k in STAGES:
+        # attack round 1, A14: Stage 2's verdict and label as Stage 1's (Stage 2 has no session record: its result.json
+        # for the folder's Stage 2 job); A3: a result that fetch refused, from its result.json, where no session record
+        # of the stage stands
+        j = _job(s, k)
+        if not j or (k == 0 and s.get('validation')) or (k == 1 and s.get('analysis_stage1')):
+            continue
+        try:
+            r = json.loads((Path(wd) / ('stage%d' % k) / 'result.json').read_text())
+        except (OSError, ValueError):
+            continue
+        run = r.get('runner') if isinstance(r, dict) else None
+        if not isinstance(run, dict) or run.get('job_id') != j.get('id'):
+            continue
+        # check round 2, R5 (e): a Stage 0 analysis shown here has no validation in the session (analyze-stage0 records
+        # none), and the line says so: it opens nothing until validate has run
+        say('  Stage %d analysis: %s (%s)%s' % (k, r.get('verdict_label'), fin.get(run.get('final') is True),
+                                                '; fetch refused the result' if r.get('fetch_refused') else
+                                                ('; not validated' + ('' if s.get('local') else ': run %s' % cmd(
+                                                    'validate', wd))) if k == 0 else ''))
+
+
+def passrate_pairs_files(lf):
+    """R19: the files predict-passrate writes beside the calibration file lf it read: passrate_pairs.txt and .json beside
+    lines.json; passrate_pairs-<UTC>.txt and .json beside lines-<UTC>.json (any other name X.json: passrate_pairs-X).
+    Information only: no rule of the pre-registration uses these figures; the gate reads the lines_file_sha256 of the
+    table file of hardware_run/ alone, to check that the table belongs to the lines.json in place (table_mismatch)."""
+    lf = Path(lf)
+    stem = lf.stem
+    tail = stem[len('lines'):] if stem.startswith('lines') else '-' + stem
+    return lf.parent / ('passrate_pairs%s.txt' % tail), lf.parent / ('passrate_pairs%s.json' % tail)
+
+
+def pairs_note(lf, printed=False):
+    """Check round 2, R11: what the note in a table file of predict-passrate (and, with printed, the line printed
+    with the two files) says after 'information only', for the table computed from the calibration file lf.  The gate
+    reads one thing of one such file: the lines_file_sha256 of the table beside hardware_run/lines.json
+    (table_mismatch)."""
+    try:
+        gate_reads = Path(lf).resolve() == (hw_root() / 'lines.json').resolve()
+    except OSError:
+        gate_reads = False
+    return 'no rule of the pre-registration uses these figures; ' + (
+        'the gate reads %s lines_file_sha256 alone, to check that the table belongs to the lines.json in place'
+        % ('the .json file\'s' if printed else 'this file\'s') if gate_reads else
+        'no command reads %s (the gate reads only the lines_file_sha256 of the table beside hardware_run/lines.json)'
+        % ('them' if printed else 'this file'))
 
 
 def cmd_predict_passrate(a):
-    """SPEC 11.8: offline; from <workdir>/lines.json (its "calibration") and the export of its backend, how often a
-    device with exactly those calibration numbers passes Stages 1 and 2 (su3devicecheck.predict_passrate, the
-    rehearsal's error model).  Reported only: no rule uses it."""
+    """SPEC 11.8 and DESIGN_FINAL R19: offline; from <workdir>/lines.json (its "calibration") and the export of its
+    backend, how often a device with exactly those calibration numbers passes Stage 1 (looked and recorded form) and
+    Stage 2, for every pair of the six candidate lines (15 pairs), in one table (su3devicecheck.predict_passrate_pairs,
+    the rehearsal's error model, both readout models).  The table is printed and written beside the calibration file
+    (passrate_pairs*.txt and .json).  Information only: no rule of the pre-registration uses these figures; the gate
+    reads the lines_file_sha256 of the table file of hardware_run/ alone, to check that the table belongs to the
+    lines.json in place (check round 2, R11; pairs_note is the note written into the file and printed)."""
     import su3devicecheck as DC
+    import su3analysis as A
     wd = _wd_any(a)
     # SPEC 14.6: --lines reads a dated calibration file (lines --backend writes one once the pre-registration is adopted)
     lf = (repo() / a.lines).resolve() if a.lines else wd / 'lines.json'
@@ -4465,14 +6382,35 @@ def cmd_predict_passrate(a):
         refuse('REFUSED: no export of %s in %s (give --isa isa/<backend>)' % (snap['backend'], isa))
     if a.trials < 100:
         refuse('REFUSED: --trials must be at least 100')
+    out_txt, out_json = passrate_pairs_files(lf)
+    if (out_txt.exists() or out_json.exists()) and read_prereg()['status'] == 'ADOPTED':
+        # Section 11 quotes the table as it was at adoption: it is never written again under an adopted text (check round
+        # 2, R10: the way back, when the gate says that the table no longer belongs to hardware_run/lines.json, in the
+        # gate's own words)
+        refuse('REFUSED: %s already exists and the pre-registration is adopted (its Section 11 quotes that table); '
+               'nothing was simulated. If the gate says that this table no longer belongs to hardware_run/lines.json, the '
+               'way back is: %s. For the day\'s calibration alone, run %s and give the dated file it writes with '
+               '--lines' % (rel_path(out_txt), table_way_back(), cmd('lines --backend NAME', wd)))
     t0 = time.time()
     try:
-        r = DC.predict_passrate(snap, str(isa), trials=int(a.trials),
-                                log=lambda m: print(mask(m), file=sys.stderr, flush=True))
+        r = DC.predict_passrate_pairs(snap, str(isa), trials=int(a.trials),
+                                      log=lambda m: print(mask(m), file=sys.stderr, flush=True))
     except ValueError as e:
         refuse('REFUSED: %s' % e)
-    sys.stdout.write(mask(DC.format_report(r)))
-    say('predict-passrate: %s, export %s, %d trials, %.0f s' % (lf, isa, int(a.trials), time.time() - t0))
+    idx = {}
+    for k in (1, 2):
+        p = isa / ('index_stage%d.json' % k)
+        idx[str(k)] = sha256_file(p) if p.is_file() else None
+    head = ['computed from %s (sha256 %s) and the export %s (index sha256: Stage 1 %s, Stage 2 %s); %.0f s' % (
+        rel_path(lf), sha256_file(lf), rel_path(isa), idx['1'], idx['2'], r['seconds'])]
+    text = '\n'.join(head) + '\n' + DC.format_pairs_report(r)
+    write_text(out_txt, text)
+    write_json(out_json, A._clean(dict(r, lines_file=rel_path(lf), lines_file_sha256=sha256_file(lf),
+                                       export_folder=rel_path(isa), export_index_sha256=idx,
+                                       note='information only (DESIGN_FINAL R19): ' + pairs_note(lf))))
+    sys.stdout.write(mask(text))
+    say('predict-passrate: %s, export %s, %d trials, %.0f s; wrote %s and %s (information only: %s)' % (
+        lf, isa, int(a.trials), time.time() - t0, out_txt, out_json, pairs_note(lf, printed=True)))
     return r
 
 
@@ -4487,16 +6425,30 @@ def cmd_rehearse(a):
     wd.mkdir(parents=True, exist_ok=True)
     t_all = time.time()
     be = fake_backend(a.fake)
+    # R18 (i): the faults are read here and put into the simulation only after the ranking and the export (below)
+    faults = parse_faults(a.fault, be)
+    if faults and a.sampler != 'primary':
+        # the fault lives in the noise model of the fake backend's simulator, which the primary sampler's local mode
+        # uses; whether the client-side sampler uses that simulator is not tested, so a fault there is refused
+        refuse('REFUSED: --fault is for the primary sampler\'s local mode only (the planted fault is checked there); '
+               'nothing was run')
     s = load_session(wd)
     stages = list(STAGES) if a.stage is None else [a.stage]
     if not s.get('backend'):
         lines, chosen, summary = choose_lines(be, [parse_line(x) for x in (a.line or [])] or None)
         print_ranking(summary, lines, chosen)
-        s.update(backend=be.name, lines=lines, lines_chosen_by=chosen, lines_at=utc(), local=True)
+        s.update(backend=be.name, lines=lines, lines_chosen_by=chosen, lines_at=utc(), local=True,
+                 **({'rehearsal_faults': faults} if faults else {}))
         save_session(wd, s)
         write_json(wd / 'lines.json', dict(summary, lines=lines, chosen_by=chosen, **calibration_block(be, lines)))
     elif s.get('backend') != be.name or not s.get('local'):
         refuse('REFUSED: this folder holds a session for %s (local=%s)' % (s.get('backend'), s.get('local')))
+    elif (s.get('rehearsal_faults') or []) != faults:
+        # one rehearsal folder, one set of faults: a later stage runs with the faults its Stage 0 ran with
+        refuse('REFUSED: this rehearsal folder was started with %s; a later rehearse in it must give exactly the same '
+               '--fault options (given: %s). Nothing was sent' % (
+                   'the readout faults ' + fault_text(s['rehearsal_faults']) if s.get('rehearsal_faults')
+                   else 'no readout fault', fault_text(faults) if faults else 'none'))
     export_folder = wd / 'isa' / be.name
     if not (export_folder / 'index_stage2.json').exists():
         t0 = time.time()
@@ -4509,6 +6461,12 @@ def cmd_rehearse(a):
     gate, problems, _d = prereg_problems(be.name, wd)
     gate = dict(gate, parameters_sha256=sha256_file(pfile), parameters_file=rel_path(pfile, wd),
                 note='rehearsal: the gate is evaluated and recorded, not enforced')
+    fault_record = None
+    if faults:
+        # R18 (i): after the ranking and the export, never before (the ranking and the export read the stored snapshot)
+        fault_record = plant_readout_faults(be, faults)
+        say('rehearsal only: readout fault put into the simulation (%s); the ranking, the export and the calibration '
+            'the runner reads show the stored snapshot' % fault_record['text'])
     if a.seed is not None:
         be.set_options(seed_simulator=int(a.seed))
     timings = {}
@@ -4517,7 +6475,8 @@ def cmd_rehearse(a):
         say('\n--- Stage %d (rehearsal on %s, local mode) ---' % (k, be.name))
         job = submit_stage(k, wd, kind=a.sampler, local=dict(backend=be, seed=a.seed, params_doc=doc,
                                                              export_folder=export_folder, gate=gate, shots=a.shots,
-                                                             continue_after_fail=a.continue_after_fail))
+                                                             continue_after_fail=a.continue_after_fail,
+                                                             faults=faults))
         fetch(k, wd, job=job)
         if k == 0:
             v = validate(wd, nboot=a.nboot)
@@ -4537,7 +6496,11 @@ def cmd_rehearse(a):
     summary = dict(folder=_shown_folder(wd), backend=be.name, lines=s.get('lines'), shots_override=a.shots,
                    seconds=timings, total_seconds=round(time.time() - t_all, 1),
                    validation=s.get('validation'), stage1=s.get('analysis_stage1'),
+                   selected_lines=(s.get('validation') or {}).get('selected_lines'),
+                   lines_per_stage={k: pub_labels(_job(s, k)) for k in STAGES if _job(s, k)},
                    gate_problems_not_enforced=problems)
+    if fault_record:
+        summary['rehearsal_faults'] = fault_record
     for k in (2,):
         r = Path(wd) / 'stage2' / 'result.json'
         if r.exists():
@@ -4548,7 +6511,7 @@ def cmd_rehearse(a):
 
 
 def build_parser():
-    ap = argparse.ArgumentParser(prog='run_su3.py', description='SU(3) one-plaquette device test, round 1: runner')
+    ap = argparse.ArgumentParser(prog='run_su3.py', description='SU(3) one-plaquette device test, round 2: runner')
     sub = ap.add_subparsers(dest='cmd', required=True)
 
     def p(name, help_):
@@ -4566,7 +6529,8 @@ def build_parser():
         q = p(name, 'line ranking' if name == 'lines' else 'export the transpiled circuits')
         q.add_argument('--fake', default=None)
         q.add_argument('--backend', default=None)
-        q.add_argument('--line', action='append', default=None, help='x,y,z (twice): a hand choice, a deviation')
+        q.add_argument('--line', action='append', default=None,
+                       help='x,y,z (six times, the candidate lines A to F in order): a hand choice, a deviation')
         if name == 'export-isa':
             q.add_argument('--out', default=None)
     q = p('check-prereg', 'the pre-registration gate, alone')
@@ -4584,6 +6548,11 @@ def build_parser():
                    help='rehearsal only: send Stage 2 even if Stage 1\'s verdict does not open it (a NO VERDICT; '
                         'SPEC 18: a FAIL opens it) (recorded as a deviation)')
     q.add_argument('--no-z3', action='store_true', help='leave the Z3 comparison out of the analyses')
+    q.add_argument('--fault', action='append', default=None, metavar='QUBIT:P01',
+                   help='rehearsal only (DESIGN_FINAL R18 (i)): after the ranking and the export, the simulation reads '
+                        'physical qubit QUBIT with P(0|1) = P01, while the ranking, the export and the calibration the '
+                        'runner reads still show the stored snapshot; may be given more than once; recorded as a '
+                        'deviation; every rehearse in the same folder must give the same faults')
     for k in STAGES:
         q = p('analyze-stage%d' % k, 'analyse stored Stage %d counts' % k)
         q.add_argument('--no-z3', action='store_true', help='leave the Z3 comparison out')
@@ -4599,7 +6568,8 @@ def build_parser():
     q.add_argument('--stage', type=int, choices=STAGES, required=True)
     q = p('look-again', 'GUARDED: look at the account\'s job list again (SPEC 13.4 and 14.1)')
     q.add_argument('--stage', type=int, choices=STAGES, default=None, help='accepted and ignored (SPEC 14.1)')
-    q = p('predict-passrate', 'offline: predicted pass rate from lines.json\'s calibration (reported only)')
+    q = p('predict-passrate', 'offline: predicted pass rates of every pair of candidate lines from lines.json\'s '
+                              'calibration (information only)')
     q.add_argument('--isa', default=None, help='the export folder (default: isa/<backend of lines.json>)')
     q.add_argument('--lines', default=None, help='a calibration file of lines --backend (lines-<UTC>.json; relative to '
                    'the package folder), in place of <workdir>/lines.json')

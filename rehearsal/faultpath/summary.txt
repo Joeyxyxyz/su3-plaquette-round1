@@ -1,0 +1,78 @@
+Round 2: the whole-path rehearsal with planted readout faults (DESIGN_FINAL R18 (i))
+A rehearsal of the runner on a stored snapshot in the simulator's local mode; not a device result.
+command: run_su3.py rehearse --fake FakeMarrakesh --seed 20261202 [--fault QUBIT:0.3 ...]
+snapshot FakeMarrakesh (backend fake_marrakesh), seed 20261202; a fault sets P(0|1) = 0.3 for one physical qubit in the simulation after the ranking and the export; the ranking, the export and the calibration the runner reads show the stored snapshot.
+
+candidates (pinned order):
+  A  rank 1   line [12, 13, 14]     q1 on qubit 13
+  B  rank 2   line [112, 111, 98]   q1 on qubit 111
+  C  rank 4   line [34, 35, 19]     q1 on qubit 35
+  D  rank 5   line [7, 6, 5]        q1 on qubit 6
+  E  rank 7   line [45, 46, 47]     q1 on qubit 46
+  F  rank 14  line [0, 1, 2]        q1 on qubit 1
+
+scenario clean: no fault
+  Stage 0 (ran on A, B, C, D, E, F): PASS (NOT as pre-registered), round 2, a new attempt after round 1's Stage 0 FAIL (job dcemp4torb1c738u539g, 12 December 2026)
+    A [12, 13, 14]: passed the check
+    B [112, 111, 98]: passed the check
+    C [34, 35, 19]: passed the check
+    D [7, 6, 5]: passed the check
+    E [45, 46, 47]: passed the check
+    F [0, 1, 2]: passed the check
+    6 of 6 candidates passed the check.
+    Lines used for Stages 1 and 2: A and B; lines that passed the check and are not used: C, D, E, F; lines that did not pass the check: none.
+    consequences on the selected lines A and B: Stage 1 variant look; Stage 2 looked arms kept; gate randomisation on
+    deviation: rehearsal: local simulation of a stored snapshot, not a device result
+  Stage 1 (ran on A, B; variant look; looked arms dropped: none; gate randomisation on): PASS (NOT as pre-registered), round 2, a new attempt after round 1's Stage 0 FAIL (job dcemp4torb1c738u539g, 12 December 2026)
+    D1 = 0.0408 (worst: s1_g100_Ustep_n04:A, difference -0.0408) against tau 0.05
+  Stage 2 (ran on A, B; variant look; looked arms dropped: none; gate randomisation on): PASS (NOT as pre-registered), round 2, a new attempt after round 1's Stage 0 FAIL (job dcemp4torb1c738u539g, 12 December 2026)
+    D2 = 0.0173 (worst: s2_g150_M:X, difference +0.0173) against tau 0.04
+
+scenario fault_q1_A: P(0|1) = 0.30 on q1 of candidate A, after the ranking and the export
+  fault: qubit 13, simulated P(0|1) 0.3; the stored calibration: P(0|1) 0.005859, averaged readout error 0.005127 (the ranking's number)
+  Stage 0 (ran on A, B, C, D, E, F): PASS (NOT as pre-registered), round 2, a new attempt after round 1's Stage 0 FAIL (job dcemp4torb1c738u539g, 12 December 2026)
+    A [12, 13, 14]: did not pass the check: final readout error of fin1: e1 not below 0.050
+    B [112, 111, 98]: passed the check
+    C [34, 35, 19]: passed the check
+    D [7, 6, 5]: passed the check
+    E [45, 46, 47]: passed the check
+    F [0, 1, 2]: passed the check
+    5 of 6 candidates passed the check.
+    Lines used for Stages 1 and 2: B and C; lines that passed the check and are not used: D, E, F; lines that did not pass the check: A.
+    consequences on the selected lines B and C: Stage 1 variant look; Stage 2 looked arms kept; gate randomisation on
+    deviation: rehearsal: local simulation of a stored snapshot, not a device result
+    deviation: rehearsal: a readout fault was put into the simulation after the ranking and the export (qubit 13: P(0|1) 0.3); the ranking, the export and the calibration the runner reads show the stored snapshot (DESIGN_FINAL R18 (i))
+  Stage 1 (ran on B, C; variant look; looked arms dropped: none; gate randomisation on): FAIL (NOT as pre-registered), round 2, a new attempt after round 1's Stage 0 FAIL (job dcemp4torb1c738u539g, 12 December 2026)
+    D1 = 0.0543 (worst: s1_g100_Ustep_n04:A, difference -0.0543) against tau 0.05; beyond tau: s1_g100_Ustep_n04:A
+  Stage 2 (ran on B, C; variant look; looked arms dropped: none; gate randomisation on): PASS (NOT as pre-registered), round 2, a new attempt after round 1's Stage 0 FAIL (job dcemp4torb1c738u539g, 12 December 2026)
+    D2 = 0.0196 (worst: s2_g150_M:X, difference +0.0196) against tau 0.04
+
+scenario faults_q1_A_to_E: P(0|1) = 0.30 on q1 of each of candidates A, B, C, D and E, after the ranking and the export
+  fault: qubit 13, simulated P(0|1) 0.3; the stored calibration: P(0|1) 0.005859, averaged readout error 0.005127 (the ranking's number)
+  fault: qubit 111, simulated P(0|1) 0.3; the stored calibration: P(0|1) 0.011719, averaged readout error 0.006348 (the ranking's number)
+  fault: qubit 35, simulated P(0|1) 0.3; the stored calibration: P(0|1) 0.004395, averaged readout error 0.005859 (the ranking's number)
+  fault: qubit 6, simulated P(0|1) 0.3; the stored calibration: P(0|1) 0.003418, averaged readout error 0.002686 (the ranking's number)
+  fault: qubit 46, simulated P(0|1) 0.3; the stored calibration: P(0|1) 0.006836, averaged readout error 0.006592 (the ranking's number)
+  Stage 0 (ran on A, B, C, D, E, F): FAIL (NOT as pre-registered), round 2, a new attempt after round 1's Stage 0 FAIL (job dcemp4torb1c738u539g, 12 December 2026)
+    A [12, 13, 14]: did not pass the check: final readout error of fin1: e1 not below 0.050
+    B [112, 111, 98]: did not pass the check: final readout error of fin1: e1 not below 0.050
+    C [34, 35, 19]: did not pass the check: final readout error of fin1: e1 not below 0.050
+    D [7, 6, 5]: did not pass the check: final readout error of fin1: e1 not below 0.050
+    E [45, 46, 47]: did not pass the check: final readout error of fin1: e1 not below 0.050
+    F [0, 1, 2]: passed the check
+    1 of 6 candidates passed the check.
+    Lines used for Stages 1 and 2: none (fewer than 2 candidates passed the check; Stages 1 and 2 are not sent); lines that passed the check and are not used: F; lines that did not pass the check: A, B, C, D, E.
+    deviation: rehearsal: local simulation of a stored snapshot, not a device result
+    deviation: rehearsal: a readout fault was put into the simulation after the ranking and the export (qubit 13: P(0|1) 0.3; qubit 111: P(0|1) 0.3; qubit 35: P(0|1) 0.3; qubit 6: P(0|1) 0.3; qubit 46: P(0|1) 0.3); the ranking, the export and the calibration the runner reads show the stored snapshot (DESIGN_FINAL R18 (i))
+  Stage 1: not sent: REFUSED: Stage 0 of round 2 read FAIL (1 of 6 candidates passed the check, job <job id>); round 2 ends here and Stages 1 and 2 are not sent (R7, R10). Nothing was sent. rehearsal: no next command is printed (look-again and the submissions are device commands; a rehearsal goes on only through rehearse)
+  Stage 2: not sent
+
+exact_model: Stage 1 on lines A [12, 13, 14], B [112, 111, 98] of FakeMarrakesh: s1_g100_Ustep_n04:A after its correction by the reference arm differs from its prediction by -0.0073 (from rehearsal/summary_faithful.json (round 1's stored study, the exact model of the pass rates))
+
+limits:
+  - The simulator's local mode ignores gate randomisation and the idle pulses (dynamical decoupling): this rehearsal tests neither, and no offline rehearsal does.
+  - The fault is a planted readout error of one qubit or of several; the simulation has no crosstalk, no drift and no other fault.
+  - Every result of a rehearsal reads "NOT as pre-registered": it carries the deviations of a rehearsal and of the draft pre-registration, as round 1's rehearsals did.
+  - The Stage 1 and Stage 2 verdicts of this rehearsal are one seeded draw, not evidence about pass rates.  Every rehearsal with the same --seed repeats the same random draws for the circuit in the same place of a job, whichever line it runs on.  So the same scored number is the worst of its stage in both scenarios above that reached Stages 1 and 2 (Stage 1: s1_g100_Ustep_n04:A after its correction by the reference arm; Stage 2: s2_g150_M:X; D and the worst number's difference are stored with each), and the Stage 1 FAIL of fault_q1_A rests on s1_g100_Ustep_n04:A alone.  That the same number is the worst in both does not come from a difference between the simulator's local mode and the exact model behind the predicted pass rates; that model puts the same Stage 1 number on lines A and B of this snapshot a little below its prediction (the line exact_model of this summary).
+
+re-derived: verify without --full re-derives the Stage 0 part of every scenario (Stage 0 verdict, label, candidates passed and why not, n of 6, selection, consequences, the lines Stage 0 ran on, the faults), the refusal of Stage 1 after the FAIL of faults_q1_A_to_E and every top-level field, and applies the expectations to the stored document; the Stage 1 and Stage 2 parts of clean and fault_q1_A are re-derived by verify --full only.
