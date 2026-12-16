@@ -1225,7 +1225,10 @@ beforehand, with predictions computed for a perfect device. Nothing in it bears 
 mass gap, on confinement or on SU(3) gauge theory. A FAIL is reported as a FAIL. Each stage has
 its own verdict; there is no overall PASS and no verdict over the two rounds together.
 
-One thing changes against round 1: which two lines of three qubits Stages 1 and 2 run on. Round 1
+Two things change against round 1. The backend: round 1's was `ibm_marrakesh`, and round 2's is
+`ibm_kingston`, chosen by Joey on 16 December 2026 from two answers that Claude had worded and
+offered (`DECISIONS.md`, part D; 19.6 below). And which two
+lines of three qubits Stages 1 and 2 run on. Round 1
 fixed two lines at adoption. Round 2 fixes six candidate lines at adoption, checks every one of
 them in one Stage 0 job, and a rule fixed at adoption says which two the later stages use.
 
@@ -1276,15 +1279,15 @@ and that a new Stage 0 anywhere is "not the first attempt": round 2 is that new 
 own pre-registration. Round 2 was written after round 1's Stage 0 data existed. It takes from them:
 that a qubit can read far worse in a job than the calibration data available at submission say;
 what a Stage 0 job was charged; that the service accepted gate randomisation and idle pulses
-around a look. No Stage 1 or Stage 2 data exist from any round. The circuits, the predictions
-(byte-identical files), the scored numbers, the tolerances, the shots per line, the Stage 0 limits
-(final readout error below 0.05; repeat agreement at least 0.95) and the three consequences are
-round 1's. No qubit is excluded for what it did in round 1, and no line is included because it
-passed in round 1. Any later round is reported with rounds 1 and 2 in the same place, with the
-count of attempts. A fact to keep straight: the calibration snapshot fetched 19 minutes before
-round 1's job carried a readout calibration measured at 06:11:55 local time (14:11:55 UTC), about
-1 h 36 min before the job. No text may give the age of that readout calibration as the time
-since the fetch.
+around a look (on ibm_marrakesh, round 1's backend). No Stage 1 or Stage 2 data exist from any
+round. The circuits, the predictions (byte-identical files), the scored numbers, the tolerances, the
+shots per line, the Stage 0 limits (final readout error below 0.05; repeat agreement at least 0.95)
+and the three consequences are round 1's. No qubit is excluded for what it did in round 1, and no
+line is included because it passed in round 1. Any later round is reported with rounds 1 and 2 in
+the same place, with the count of attempts. A fact to keep straight: the calibration snapshot
+fetched 19 minutes before round 1's job carried a readout calibration measured at 06:11:55 local
+time (14:11:55 UTC), about 1 h 36 min before the job. No text may give the age of that readout
+calibration as the time since the fetch.
 Reason: attack F3 (round 1's own Section 3 binds what comes after it); analyst [9] and numbers,
 answer 6 (the times, read from `lines.json` and the job record).
 
@@ -1511,8 +1514,8 @@ Stage 1 still passed 27 to 64 times in a hundred, so a PASS does not show that t
 were free of it. A threshold on the share of the certain outcome was examined and not adopted (M2). No Stage
 0 circuit uses the q1 – q2 coupler, which Stage 1's recorded form uses (true in round 1). No Stage
 0 circuit looks at q0 and q1 at the same moment, which Stage 2's arms M and T do. A selected line can
-change between the check and the later stages (up to 7 days; R14 reports the gap). The rate at
-which lines fail the check on this device is not known (round 1: one line of two). The
+change between the check and the later stages (up to 7 days; R14 reports the gap). The rate at which
+lines fail the check on this device is not known (round 1, on ibm_marrakesh: one line of two). The
 processor-time charge of Stages 1 and 2 has not been measured (Stage 0: 12 s for 32,000 shots). The
 pre-registration's Section 12 is rewritten: the runner has contacted the service once (round 1's
 Stage 0). `DECISIONS.md`, part C, item L1 (the adoption date and the job list): closed for round 2
@@ -1607,8 +1610,10 @@ Reason: R15; `DECISIONS.md`, L15 (tests that depended on the time of day).
 
 The design's remaining build constraints concern the build itself (nothing contacts IBM; where the
 build happens and that it is never pushed; its size, about 250 to 350 changed lines in the runner
-and a test suite planned at about 45 minutes; the test files took 76 to 169 minutes in the runs
-measured, `README_RUN.md`, step 2, and 19.6) and are not repeated here.
+and a test suite planned at about 45 minutes; in the full runs of `verify.sh` recorded, the test
+files took from 3,329 s (RUN-1, 17 test files) to 10,167 s (the full run of attack round 1), and on
+the corrected test files (the tree of 389f101) 5,304 s (Joey's second run, 389f101) and 5,383 s
+(run V, 1a48dc2), `README_RUN.md`, step 2, and 19.6) and are not repeated here.
 
 ### 19.3 The parameter block of round 2
 
@@ -1659,26 +1664,30 @@ built by further AI agents of the same kind. Every earlier build of this package
 in it by later checks. The locks and labels remain an aid for a careful user, not a guarantee. No
 person has reviewed the code; no physicist has reviewed any of it.
 
-### 19.6 The build so far (recorded 12 to 15 December 2026)
+### 19.6 The build so far (recorded 12 to 16 December 2026)
 
 The build ran in clones on Joey's laptop, offline, by AI agents of the same kind as the designers.
 The agents worked in clones in the home folder (ext4, a path without spaces) and, as agents, had no
-terminal. How each of them set its temporary folder is not recorded; the main session's three full
-runs of `verify.sh` had TMPDIR set to a scratch folder beside the clone. Before Joey's run of 15
-December 2026 no run of `verify.sh` or of a test file was made in the package's own folder on the
+terminal. The reports of the build stages, and some later reports, say that TMPDIR named a scratch
+folder beside the clone, and the logs of the agents' full runs show the tests' folders there; the
+other reports do not say how it was set. The main session's three full runs of `verify.sh` before
+Joey's first run had TMPDIR set to a scratch folder beside the clone. Before Joey's first run, of 15
+December 2026, no run of `verify.sh` or of a test file was made in the package's own folder on the
 Seagate (ntfs3, a path with spaces; the folder was made that day), with temporary folders in /tmp
 (tmpfs), as `README_RUN.md`, step 2, has Joey run it, and none had the runner write its records on
-the Seagate. What was tried on the Seagate after Joey's run of 15 December 2026 is in the last
-bullets of this subsection. No stage contacted IBM. The build repository was never pushed and has no
-remote. The commit hashes named in this subsection are those of that repository, and they are not in
-the history that the package is handed over with (2300201 and 5c5a290 excepted: those two are
+the Seagate. What was tried on the Seagate after Joey's first run, of 15 December 2026, is in the
+last bullets of this subsection. No stage contacted IBM. The build repository was never pushed and
+has no remote. The commit hashes named in this subsection are those of that repository, and they are
+not in the history that the package is handed over with (2300201 and 5c5a290 excepted: those two are
 commits of that history): there the build stands as three commits after round 1's results commit
 2300201: one of moves only (round 1's record into `round1_record/`), one with all the rest as it was
-first handed over (5c5a290), and one with the correction made after Joey's check of 15 December 2026
-(the last bullets of this subsection). Those three commits carry Joey's name, with Claude named as
-co-author; the first holds round 1's record moved unchanged, and what the second and the third add
-was written by the AI agents this subsection describes and by the main session. Each stage below was
-written by one agent; where another agent checked it independently, that is said, with what it
+first handed over (5c5a290), and the third commit (389f101), with the correction made after Joey's
+first run of 15 December 2026 (the last bullets of this subsection). The changes made to the
+documents after Joey's second run are committed with the adoption of the pre-registration. Those
+three commits carry Joey's name, with Claude named as co-author; the first holds round 1's record
+moved unchanged, and what the second and the third add was written by the AI agents this subsection
+describes and by the main session. Each stage below was written by one agent; where another agent
+checked it independently, that is said, with what it
 found. Times are measured on that laptop on stored snapshots. The dates given below for the stages,
 attacks and checks of the build are those of the laptop's clock (Pacific time) unless they are
 marked UTC; from the stage FIX-DOCS on, both are given where they differ. Before attack round 1
@@ -1959,30 +1968,30 @@ ANA, DOC and RUN-2a had one each; attack round 1 then checked the whole build at
   sentence in a document; it decided that every fix of this round is made in the documents,
   with no code and no test changed: a change to the pinned runner after the last
   independent look would be checked by nobody else, and none of the runner's inexact messages
-  changes a verdict, a label, a refusal or a lock. In one commit the documents then said: that
-  a job found near a refused, not-sent, cleared or ended Stage 0 submission, and recorded by no
-  folder, stops a new export; what
-  `check-prereg` shows of the export; that the first folder's advice to run `lines --backend` does
-  not apply on the path after a refused Stage 0 request, and which refusal the fallback meets
-  there; that `status` prints "nothing sent" above the line of a job that ended without results;
-  what to do when a session file is lost after a job was sent (`README_RUN.md` and L1); that a
-  look whose refusal ends "nothing was recorded" is still recorded; what the fault-path step
-  without `--full` leaves unseen (Section 8); the dates of the stopped first checks and of L24,
+  changes a verdict, a label, a refusal or a lock. In one commit, made by the FIX-4 fixer (an AI
+  agent; 1037331 in the build repository), the documents then said: that a job found near a
+  refused, not-sent, cleared or ended Stage 0 submission, and recorded by no folder, stops a new
+  export; what `check-prereg` shows of the export; that the first folder's advice to run `lines
+  --backend` does not apply on the path after a refused Stage 0 request, and which refusal the
+  fallback meets there; that `status` prints "nothing sent" above the line of a job that ended
+  without results; what to do when a session file is lost after a job was sent (`README_RUN.md` and
+  L1); that a look whose refusal ends "nothing was recorded" is still recorded; what the fault-path
+  step without `--full` leaves unseen (Section 8); the dates of the stopped first checks and of L24,
   the two handover commits, the measured times of `verify.sh`, and the docs fixer's six single
-  cases; L31's trust in the git program; that the parameter file does not pin `verify.sh`, the
-  tests or `checks/thrown_away.py` with its data (Section 11); that a look after adoption does not
-  choose the day of Stage 0; running `lines --backend` once in a new folder; and the output of the
-  adoption commit. Left as they are, and known: (1) six messages of the runner say more than the
-  code does, and none changes a result: the refusal of `export-isa --backend` words every orphan
-  job as one "near a Stage 0 submission that was recorded as not sent"; the restore step of three
-  messages says that `check-prereg` lists the files that differ from their committed versions; the
-  gate's line "this folder records lines ... run bash su3.sh lines --backend ... in this folder"
-  advises a command that is refused when the folder records a submission; `status` prints "Stage
-  K: nothing sent" for a stage whose job ended without results, with the ended job on a line
-  below; with the session file lost, the submit commands answer "no backend and lines are recorded
-  in this folder ... run bash su3.sh lines --backend NAME first", `status` reads as if nothing had
-  been sent and `check-prereg` can read READY; and a refusal of `lines --backend` with a pinned
-  export in place ends "nothing was recorded" after the line that names the record of the look.
+  cases; L31's trust in the git program; that the parameter file does not pin `verify.sh`, the tests
+  or `checks/thrown_away.py` with its data (Section 11); that a look after adoption does not choose
+  the day of Stage 0; running `lines --backend` once in a new folder; and the output of the adoption
+  commit. Left as they are, and known: (1) six messages of the runner say more than the code does,
+  and none changes a result: the refusal of `export-isa --backend` words every orphan job as one
+  "near a Stage 0 submission that was recorded as not sent"; the restore step of three messages says
+  that `check-prereg` lists the files that differ from their committed versions; the gate's line
+  "this folder records lines ... run bash su3.sh lines --backend ... in this folder" advises a
+  command that is refused when the folder records a submission; `status` prints "Stage K: nothing
+  sent" for a stage whose job ended without results, with the ended job on a line below; with the
+  session file lost, the submit commands answer "no backend and lines are recorded in this folder
+  ... run bash su3.sh lines --backend NAME first", `status` reads as if nothing had been sent and
+  `check-prereg` can read READY; and a refusal of `lines --backend` with a pinned export in place
+  ends "nothing was recorded" after the line that names the record of the look.
   (2) The help text inside `code/su3faultpath.py` (and a docstring of `tests/test_faultpath.py`)
   still names only the change of D as what its check without `--full` leaves unseen. (3) `usage
   --stage K` prints "it read None before" for a job whose usage was never read. (4) One adapted
@@ -1996,19 +2005,21 @@ ANA, DOC and RUN-2a had one each; attack round 1 then checked the whole build at
   note on wording. The main session made those changes itself, in the commit after the correction,
   with one more phrase changed in the same sense in `README_RUN.md`; no agent checked that commit.
 * **The final full runs (15 December 2026 UTC).** The main session made two full runs of
-  `verify.sh`, each in a clone in the home folder, with TMPDIR set to a scratch folder beside the
-  clone, with no terminal attached and the output written to a file. One ran on a commit with the
-  tree of 175d093 (the code and tests of 567aaa3; only documents differ), from 15:09:23 to 17:33:33:
-  2 h 24 min 10 s, of which the test files took 7,340 s. The other ran on 5c5a290, the package as
-  first handed over (the tree of 567aaa3), from 16:14:12 to 18:18:13: 2 h 04 min 01 s, 19 test files
-  of which none failed, the test files 6,298 s. Both ended OK. The two overlapped from 16:14 to
-  17:33, and other agent work ran on the laptop during parts of both. Neither was made on the
-  Seagate, and neither had its temporary folders in /tmp.
-* **Joey's run, which failed (15 December 2026 UTC).** Joey ran `verify.sh` as `README_RUN.md`, step
-  2, gives it: from 18:58 UTC (the start that the laptop's process list showed when the main session
-  read it at 20:20 UTC), in a terminal window, the package in its folder on the Seagate (ntfs3, a
-  path with spaces), TMPDIR not set, so that the tests' folders lay in /tmp (tmpfs, held in memory,
-  another drive). Its last line was `FAILED: tests/run_all.py`; no other step failed. The lines he
+  `verify.sh`, each in a clone in the home folder, with HOME and TMPDIR set to a scratch folder
+  beside the clone, with no terminal attached and the output written to a file. One ran on a commit
+  with the tree of 175d093 (the code and tests of 567aaa3; only documents differ), from 15:09:23 to
+  17:33:33: 2 h 24 min 10 s, of which the test files took 7,340 s and `tests/test_runner_guards.py`
+  4,799.1 s. The other ran on 5c5a290, the package as first handed over (the tree of 567aaa3), from
+  16:14:12 to 18:18:13: 2 h 04 min 01 s, 19 test files of which none failed, the test files 6,298 s,
+  `tests/test_runner_guards.py` 4,674.1 s. Both ended OK. The two overlapped from 16:14 to 17:33,
+  and other agent work ran on the laptop during parts of both. Neither was made on the Seagate, and
+  neither had its temporary folders in /tmp.
+* **Joey's first run, which failed (15 December 2026 UTC).** Joey ran `verify.sh` as
+  `README_RUN.md`, step 2, gives it: from 18:58 UTC (the start that the laptop's process list showed
+  when the main session read it at 20:20 UTC), in a terminal window, the package in its folder on
+  the Seagate (ntfs3, a path with spaces), TMPDIR not set, so that the tests' folders lay in /tmp
+  (tmpfs, held in memory, another drive). Its last line was `FAILED: tests/run_all.py`; no other
+  step failed. The lines he
   copied show `test_round2: 5 passed, 2 failed`: `test_verify_round1_record` and
   `test_attack1_b4_b6_verify_compares_bytes_and_pins` stopped at their `git clone -q --local` of the
   package into the temporary folder, with exit status 128. The line that counts the failed test
@@ -2018,12 +2029,13 @@ ANA, DOC and RUN-2a had one each; attack round 1 then checked the whole build at
   tried by hand by the main session from a clone on the Seagate and from a clone in the home folder,
   each into /tmp, stopped with "Invalid cross-device link" and exit status 128, as in Joey's lines.
   No builder had met it: the main session's full runs had TMPDIR beside a clone in the home folder,
-  and any run of an agent in which this test file passed had its temporary folder on the clone's own
-  drive. The command of step 2 had not been run as step 2 gives it, in the package folder, by anyone
-  before Joey ran it. That was the main session's omission. During his run the screen showed nothing
-  new for a long stretch after the lines of `tests/test_round2.py`, since `tests/run_all.py` shows a
-  file's lines only when the file has ended; Joey took that for a stall ("stalled here", in his
-  words).
+  and any run of an agent in which the cases of this test file that used `git clone --local` passed
+  must have had its temporary folder on the clone's own drive (for the runs whose logs were not
+  found, this is inferred from the cause, not recorded). The command of step 2 had not been run as
+  step 2 gives it, in the package folder, by anyone before Joey ran it. That was the main session's
+  omission. During his run the screen showed nothing new for a long stretch after the lines of
+  `tests/test_round2.py`, since `tests/run_all.py` shows a file's lines only when the file has
+  ended; Joey took that for a stall ("stalled here", in his words).
 * **What was tried after it (15 and 16 December 2026 UTC; the main session and five agents).** The
   main session made five scratch clones of 5c5a290 on the Seagate and started each probe under a
   pseudo-terminal, so that standard input was a terminal. (B) The eighteen test files other than
@@ -2031,16 +2043,17 @@ ANA, DOC and RUN-2a had one each; attack round 1 then checked the whole build at
   their temporary folders in /tmp: seventeen passed, and `tests/test_round2.py` failed in the same
   two cases as in Joey's run. (R) `tests/test_round2.py` with the two lines changed, the same
   conditions: 7 passed, 0 failed. (G) `tests/test_runner_guards.py` alone, its temporary folders in
-  /tmp: all 130 cases passed, from 22:48:36 UTC on 15 December to 00:13:23 UTC on 16 December, with
-  the other probes and the agents running beside it; by the sum of the cases' printed times it was
-  in `test_attack1_a1_a_result_never_frees_its_stage` at 00:00 UTC. (N) The same file with TMPDIR on
-  the Seagate, so that every record the runner wrote in those cases was written on that drive, under
-  a path with spaces: all 130 cases passed, from 22:57:20 UTC on 15 December to 00:31:21 UTC on 16
-  December; by the same sum it was in `test_zzz_stage2_after_a_stage1_fail_and_a_second_attempt` at
-  00:00 UTC. (N2) With TMPDIR on the Seagate, one after the other: `test_runner_offline`,
-  `test_fallback_stages`, `test_faultpath`, `test_round2` as handed over (there git can make its
-  hard links), `test_hashes`, `test_isa`, `test_rehearse` and `test_thrown_away`, then
-  `code/su3faultpath.py verify`: every one ended with exit status 0 (the first took 858 s, the last
+  /tmp: all 130 cases passed, from 22:48:36 UTC on 15 December to 00:13:23 UTC on 16 December
+  (5,087 s), with the other probes and the agents running beside it; by the sum of the cases'
+  printed times it was in `test_attack1_a1_a_result_never_frees_its_stage` at 00:00 UTC. (N) The
+  same file with TMPDIR on the Seagate, so that every record the runner wrote in those cases was
+  written on that drive, under a path with spaces: all 130 cases passed, from 22:57:20 UTC on 15
+  December to 00:31:21 UTC on 16 December (5,641 s); by the same sum it was in
+  `test_zzz_stage2_after_a_stage1_fail_and_a_second_attempt` at 00:00 UTC. (N2) With TMPDIR on the
+  Seagate, one after the other: `test_runner_offline`, `test_fallback_stages`, `test_faultpath`,
+  `test_round2` as handed over (there git can make its hard links), `test_hashes`, `test_isa`,
+  `test_rehearse` and `test_thrown_away`, then `code/su3faultpath.py verify`: every one ended with
+  exit status 0 (the first took 858 s, the last
   399 s). Four agents then read for faults of the same kind, with small experiments in scratch
   copies of their own, and a fifth tried to refute the one finding about the runner that was rated
   above a note, and reproduced it. What they reported: no printed or documented command breaks on
@@ -2078,17 +2091,126 @@ ANA, DOC and RUN-2a had one each; attack round 1 then checked the whole build at
   Two more agents then read the whole change, one against the records of the run and of the probes,
   one against the code. They found no fault in the two lines. In the documents they named 17 and 12
   points, several of them the same: sentences that said more than the records show, omissions and
-  wording. Among them: the conditions of the builders' runs, which are recorded only for the main
-  session's three; a key that Joey was said to have pressed, which his lines do not show; an hour
-  given for a silence that was timed at 78 to 91 minutes; and the dates of what ran across 00:00
+  wording. Among them: the conditions of the builders' runs, which they found recorded only for the
+  main session's three (the reports of the build stages, which name TMPDIR, were not among what
+  they cited); a key that Joey was said to have
+  pressed, which his lines do not show; an hour given for a silence that they found timed at 85 to
+  91 minutes in two runs (on 92670f5 and probe G); and the dates of what ran across 00:00
   UTC. The main session changed those sentences itself, all but two that it kept: the start time of
   Joey's run, to which it added where the time comes from, and the sentence that counts three
-  commits, which this commit makes true. No agent checked that last pass. In the handed-over history
-  the correction is a third commit, after 5c5a290.
-* **What was still to come when this was written.** One full run of `verify.sh` on the corrected
-  package under the conditions of `README_RUN.md`, step 2: on the Seagate, the temporary folders in
-  /tmp, a terminal as standard input. Its result is not in this text. The final account is to be
-  written into the pre-registration's Section 13 before adoption.
+  commits, which the third commit makes true. No agent checked that last pass. In the handed-over
+  history the correction is a third commit, after 5c5a290.
+* **Run V (16 December 2026 UTC).** The main session made the third commit (1a48dc2) and ran
+  `verify.sh` in full on it, in a clone on the Seagate (`math/quantum-r2-check`), not in the package
+  folder: started from the home folder with the command form of `README_RUN.md`, step 2, with
+  TMPDIR not set (a temporary path that it printed lies in /tmp), by the main session's job script
+  under `script`, not in a terminal window that a person used. It ran from 00:32:17 to 02:19:43 UTC
+  (6,446 s): 19 test files of which none failed, the test files 5,383 s,
+  `tests/test_runner_guards.py` 3,997.7 s; all seventeen steps `ok`; it ended OK, and afterwards
+  `git status` listed no changed or new file in the clone (ignored files are not listed). No record
+  found shows what else ran on the laptop during it. With its present 130 cases
+  `tests/test_runner_guards.py` has been timed in six runs: 4,799.1 s and 4,674.1 s (the main
+  session's two runs of 15 December), 5,087 s and 5,641 s (probes G and N, that file alone, from the
+  start and end times), 3,997.7 s (run V), and 98 minutes by the FIX-RUN fixer's report (that file
+  alone, after the last change of FIX-RUN, started at 04:39:53 by the laptop's clock on 15 December
+  2026, "laptop shared"; its log holds `test_runner_guards: 130 passed, 0 failed` and ends
+  `EXIT=0`, and the log file was last written at 06:18:55 by the laptop's clock on 15 December
+  2026). The sentence of the correction that gave its silence as "78 to 91 minutes in the four
+  runs where it was timed" named no runs; in this text it is replaced by these times.
+* **The third commit made a second time (16 December 2026 UTC).** The main session moved Joey's
+  folder to 1a48dc2 at 02:22:13 UTC. It then made the third commit again (389f101, 02:49:09 UTC),
+  with the same files and the same parent (5c5a290); only the message differs. A check of the
+  hand-over by AI agents and a check of the message's next draft had found sentences in the message
+  that said more than the records show (on the temporary folders of earlier runs, on how long the
+  screen stays still, on what had been sent), and a check of a later draft asked for a mention that
+  run V was not a run in the round 2 folder. The new message rewords those sentences and adds that
+  mention. It keeps the sentence "Nothing of round 2 has been sent to any processor.". The check
+  of the hand-over could not check the earlier wording ("Nothing has been sent to any
+  processor"); of the two readers of the next draft, one marked the new wording as saying more
+  than the records show and the other as supported; the check of the later draft found it
+  supported by the documents only. It also says that how the
+  agents of the build set their temporary folders is not recorded; the opening of this subsection
+  says what their reports do record. A commit message cannot be changed without making the commit
+  again. The main session moved Joey's folder to 389f101 at 02:49:25 UTC and compared it byte for
+  byte (4,130 files, no problem found). In his folder it then ran `tests/test_round2.py` and
+  `tests/test_models.py` (02:49:33 to 02:49:55 UTC) and eleven short steps of `verify.sh` (02:49:55
+  to 02:50:22 UTC); each ended with exit status 0. The tests step as a whole, the two export steps,
+  passrates, check-study and fault-path were not run there.
+* **Joey's second run (16 December 2026 UTC).** Joey ran `verify.sh` with the command that
+  `README_RUN.md`, step 2, gives, on 389f101 in the package folder on the Seagate, in a terminal:
+  from 03:22:57 UTC (the start that the process list showed when the main session read it at
+  03:23:26 UTC). The names of the environment variables of the shell that started the run, read
+  at 09:47:13 UTC, held no TMPDIR; TEMP and TMP were not among the names looked for, and the lines
+  he copied show no temporary path. The lines he copied from
+  its end begin at `== test_z3.py: ok (65.3 s)` and show `run_all: 19 files, 0 failed`, `===
+  tests/run_all.py: ok (5304 s)`, all seventeen steps `ok` (their times add up to 6,357 s) and the
+  paragraph that begins `OK:` and ends `all pass`; no line begins `FAILED`. With the seconds set
+  aside they are the same, line for line, as run V's from its `== test_z3.py:` line on. The main
+  session did not see the lines of the other eighteen test files (among them `tests/test_round2.py`
+  and `tests/test_runner_guards.py`, with their times), the end time of the run, or what else ran on
+  the laptop during it. Read at 09:41:50 UTC, his folder stood at 389f101 with no file outside
+  `.git` changed since the run started; read at 09:42:02 UTC, the only entry under /tmp of this
+  user changed since then was `claude-1000`, a folder of the Claude session, not one of
+  `verify.sh`. The pre-registration's Section 13 gives the account of the build in short.
+* **Step 5 and the backend (16 December 2026 UTC).** Joey ran step 5 as written, `lines
+  --backend ibm_marrakesh`, in the package folder on 389f101, after 10:16:50 UTC (when step 4
+  wrote the session file) and before 10:21:14 UTC (when he pasted its output); the time of the
+  command itself is not recorded. It ended with the service library's traceback and the runner's
+  line that begins `ERROR: qiskit.providers.exceptions.QiskitBackendNotFoundError: 'No backend
+  matches the criteria.`, raised where the runner asks the service for the backend, before the
+  plan line, the ranking and the record of a look: no look was recorded and no job was sent. The
+  service's list of backends for the pinned instance held no `ibm_marrakesh`; why is not known.
+  The runner's code was not changed. The main session showed Joey IBM's figures of that moment
+  for `ibm_kingston` and `ibm_fez` and the Stage 1 pass rates of the stored snapshots,
+  recommended `ibm_kingston` if two looks on IBM's site (what his instance lists, and his job list)
+  came out clean, and offered the two names as answers. Joey chose the offered answer
+  `ibm_kingston` (10:29:45 UTC), before any look at a ranking had been recorded in the round 2
+  folder. `DECISIONS.md`, part D, gives the account.
+* **Steps 5 to 7 (16 December 2026 UTC).** Joey ran step 5 with `ibm_kingston` twice; the runner
+  recorded the looks at 10:33:11 and at 15:34:51 UTC. The export of the second look's six lines
+  was recorded at 15:46:15 UTC, and the separately written check of the export
+  (`checks/export_independent.py`) ended `export_independent ibm_kingston: PASS`. Step 7 wrote
+  `parameters_su3_round2.json`, sha256
+  ffcf5629f79c73d7efce9733b69b97bdc2d3cc97e060990846df129ccda33027. `DECISIONS.md`, part D ("The
+  looks before adoption"), gives the account; the pre-registration's Section 11 lists the looks.
+* **The changes to the documents after Joey's second run (16 December 2026 UTC).** AI agents
+  drafted and checked them in three passes, and the main session (a further AI agent) put them
+  together. The first pass (ten agents: three readers, a writer, three checkers, a fixer and two
+  re-checkers) corrected statements about how the package was built, checked and timed, continued
+  this account after 15 December 2026 and wrote the pre-registration's Section 13. The second pass
+  (seven agents: a writer, three checkers, a fixer and two re-checkers) carried the change of
+  backend through the documents and put Joey's answer to step 1 back into `DECISIONS.md`, part D.
+  The third pass came after step 7. A writer applied the points that the second pass had left
+  open, and two readers read the whole pre-registration for sentences that the change of backend
+  or the adoption made untrue. The main session changed those sentences as far as it accepted the
+  readers' points (the pre-registration's Section 13 names the places), and it filled Section 11
+  from the runner's records, Joey's copied screens and his answers. Four more agents then checked
+  the whole difference, the fills among them. They found the figures, hashes, times and the table
+  of Section 11 equal to their records and the runner's gate reading READY after a rehearsed
+  adoption in a copy, and they named faults, four of them rated major: three documents still said
+  that round 2 changes one thing; a sentence of this bullet on what the tests read was false; a
+  new entry in `README_RUN.md` was not recorded as new; and the account of the second look did not
+  say who proposed it. The main session corrected them. Two more agents read the text again after
+  those corrections and named further points, three of them rated major (both agents so rated the
+  same point), all in sentences that the main session had newly written (on when the account in
+  Section 13 was written, and on which quoted answers were offered ones). The main session
+  corrected those too, and one last agent read those last corrections against the records; the
+  main session then applied the replacements that agent proposed, word for word. Among the
+  changes, `README_RUN.md` gained one entry under "If something goes wrong", for the error met at
+  step 5. By the reading of a re-reader of the third pass, every command in `README_RUN.md`
+  differs from 389f101 only in the backend's name; its prose was also reworded in steps 1, 2, 5
+  and 6, in one paragraph under "If something goes wrong" and in its last section, to record what
+  happened and to name the backends. Three further
+  agents checked a draft of the main session's answer to Joey's question of 15:53:21 UTC
+  (`DECISIONS.md`, part D, "The looks before adoption"). `README_RUN.md`, step 8, asks Joey to
+  read the pre-registration before he adopts it; apart from that reading, no person reviewed any
+  of these changes. Nothing in `code/`, `tests/`, `checks/`, `predictions/` or the stored studies
+  was changed, and `verify.sh` was not run again in the round 2 folder after them. By the reading
+  of an agent of the second pass, no step of `verify.sh` reads `README.md`, `README_RUN.md`,
+  `SPEC.md` or `DECISIONS.md`. Once the text is adopted, the runner's gate reads these four
+  documents for the words that mark a place still to be filled, and `tests/test_runner_guards.py`
+  calls that gate in a package of its own making; a checker of the third pass counted none of
+  those words in the four documents.
 
 **Corrections to this specification made during the build** (they govern):
 

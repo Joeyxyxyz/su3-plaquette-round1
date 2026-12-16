@@ -1,0 +1,18 @@
+OPENQASM 3.0;
+include "stdgates.inc";
+bit[1] mid;
+bit[2] fin;
+bit[1] rec;
+rz(pi/2) $117;
+sx $117;
+rz(pi/2) $117;
+barrier $117, $105, $106;
+mid[0] = measure $105;
+barrier $117, $105, $106;
+rz(pi/2) $117;
+sx $117;
+rz(pi/2) $117;
+barrier $117, $105, $106;
+fin[0] = measure $117;
+fin[1] = measure $105;
+rec[0] = measure $106;

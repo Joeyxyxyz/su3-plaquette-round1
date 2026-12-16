@@ -6,7 +6,10 @@ sent. On round 1's line B, physical qubit 6 was put in state 1 and then read as 
 (measured in the job's own calibration circuits), against a limit of 5%. Round 1's folder,
 `su3_plaquette_round1`, is its record; round 1's files are also kept unchanged in this folder under
 `round1_record/`. Round 2 keeps round 1's circuits, predictions, scored numbers, tolerances and
-rules, and changes one thing: Stage 0 checks six candidate lines of three qubits in one job, and a
+rules, and changes two things. The backend: round 1 ran on `ibm_marrakesh`, and round 2 runs on
+`ibm_kingston`, which Joey chose on 16 December 2026 from two answers that Claude had worded and
+offered (`DECISIONS.md`, part D). And the lines:
+Stage 0 checks six candidate lines of three qubits in one job, and a
 rule fixed before any data says which two lines Stages 1 and 2 use (the first two, in rank order,
 that pass round 1's Stage 0 rule on their own). This makes Stages 1 and 2 far likelier to be sent,
 and a reported PASS likelier, without saying anything better about the device: the
@@ -27,13 +30,13 @@ by further agents of the same kind in two review rounds and six further passes (
 read "as pre-registered" after a single slip; section 17 repairs them. The eighth checked that
 repair. It found smaller problems, and for a user who follows `README_RUN.md` it found no way
 to a wrongly favourable label: none that needs one slip, and none that needs two among the
-cases it tried. It used a stand-in for IBM's service, not the real one. That was round 1's
-package and round 1's `README_RUN.md`; round 2's changes have not been through those passes, and
-their checks are listed in the pre-registration of round 2, Section 13. After it, the tests were
-changed in two places and the documents were corrected and checked again (`DECISIONS.md`, A25).
+cases it tried. It used a stand-in for IBM's service, not the real one. After the eighth pass, the
+tests were changed in two places and the documents were corrected and checked again (`DECISIONS.md`,
+A25). That was round 1's package and round 1's `README_RUN.md`; round 2's changes have not been
+through those passes, and their checks are listed in the pre-registration of round 2, Section 13.
 The limits that remain are in `DECISIONS.md`, part C. On 11 December Joey decided that Stage 2 is
-sent after a Stage 1 FAIL as well; that change (section 18 of `SPEC.md`) was built afterwards by
-a further agent of the same kind, and none of the earlier passes saw it.
+sent after a Stage 1 FAIL as well; that change (section 18 of `SPEC.md`) was built afterwards by a
+further agent of the same kind, and none of the earlier passes saw it.
 
 **One job has been run on a device: round 1's Stage 0** (12 December 2026, FAIL as pre-registered).
 Nothing has been run under round 2's text. The package is classical work: models, circuits, exact
@@ -107,16 +110,21 @@ end is said in `SPEC.md`, 19.6:
 bash "/run/media/joeyxyxyz/Seagate Portable Drive/math/quantum/su3_plaquette_round2/verify.sh"
 ```
 
-Before Joey's run of 15 December 2026, no full run had been made in the package folder on the
-Seagate. The main session's three full runs were made in clones in the home folder (ext4, a path
-without spaces), with TMPDIR set to a scratch folder beside the clone and with no terminal attached.
-The agents of the build worked in clones in the home folder too; how their temporary folders were
-set is not recorded, but a run in which `tests/test_round2.py` passed had its temporary folder on
-the clone's own drive. Three of the times measured on earlier commits: before the fixes of attack
-round 1, which added twelve cases to the longest test file, 97 minutes on 12 December 2026 on a
-quiet laptop, of which the test files took 78, and 190 minutes in one run on a busy laptop; on the
-commit before the fixes of check round 2, about 198 minutes (3 h 17 min 46 s, of which the test
-files took about 169 minutes) on 15 December 2026 (UTC), while other agent work ran on the laptop.
+Before Joey's first run, of 15 December 2026, no full run had been made in the package folder on
+the Seagate. The main session's three full runs before then were made in clones in the home
+folder (ext4, a path without spaces), with TMPDIR set to a scratch folder beside the clone and with
+no terminal attached. The agents of the build worked in clones in the home folder too; the reports
+of the build stages, and some later reports, say that TMPDIR named a scratch folder beside the
+clone, and the logs of the agents' full runs show the tests' folders there; the other reports do
+not say. Before the correction of 15 December 2026, any run in which the cases of
+`tests/test_round2.py` that used `git clone --local` passed must have had its temporary folder on
+the clone's own drive; for the runs whose logs were not found, this is inferred from the cause,
+not recorded. Three of the times measured on earlier commits: before the fixes of attack round 1,
+which added twelve cases to the longest test file, 97 minutes on 13 December 2026 (UTC; 12
+December in Pacific time), of which the test files took 78, and 190 minutes in one run on a busy
+laptop; on the commit before the fixes of check round 2, about 198 minutes (3 h 17 min 46 s, of
+which the test files took about 169 minutes) on 15 December 2026 (UTC), while other agent work ran
+on the laptop.
 The fixes of check round 2 added eleven more cases to the longest test file. The main session's two
 final runs, both on 15 December 2026 (UTC), with the output written to a file: one on a commit with
 the tree of 175d093, a commit of the build repository that is not in this folder's history (the same
@@ -124,15 +132,27 @@ code and tests as the package first handed over; only documents differ), from 15
 (2 h 24 min 10 s, of which the test files took 7,340 s), and one on 5c5a290, the package as first
 handed over, from 16:14:12 to 18:18:13 (2 h 04 min 01 s, of which the test files took 6,298 s; 19
 test files, 0 failed). Both ended OK. They overlapped from 16:14 to 17:33, and other agent work ran
-on the laptop during parts of both. Joey's run of 15 December 2026, started at 18:58 UTC with the
-command above typed in a terminal window, in the package folder on the Seagate and with TMPDIR not
-set, so that the temporary folders lay in /tmp (held in memory, on another drive), ended `FAILED:
-tests/run_all.py`; its test files took 5,298 s. Two cases of `tests/test_round2.py` stopped at `git
-clone -q --local`, because with an explicit `--local` git stops when it cannot make a hard link, and
-it cannot between two drives. The correction of 15 December 2026 changed those two lines to `git
-clone -q --no-hardlinks`, which copies the objects, and changed no file of the runner (`SPEC.md`,
-19.6). No full run of the corrected package had been timed in the package folder when this was
-written.
+on the laptop during parts of both. Joey's first run, of 15 December 2026, started at 18:58 UTC
+with the command above typed in a terminal window, in the package folder on the Seagate and with
+TMPDIR not set, so that the temporary folders lay in /tmp (held in memory, on another drive), ended
+`FAILED: tests/run_all.py`; its test files took 5,298 s. Two cases of `tests/test_round2.py` stopped
+at `git clone -q --local`, because with an explicit `--local` git stops when it cannot make a hard
+link, and it cannot between two drives. The correction of 15 December 2026 changed those two lines
+to `git clone -q --no-hardlinks`, which copies the objects, and changed no file of the runner
+(`SPEC.md`, 19.6). On 16 December 2026 the main session (a further AI agent) ran `verify.sh` in full
+on the corrected package (run V), from 00:32:17 to 02:19:43 UTC (6,446 s, of which the test files
+took 5,383 s), in a clone on the Seagate and not in this folder, with TMPDIR not set, started by a
+job script under `script` and not in a terminal window; it ended OK. The main session then made the
+third commit of this folder's history a second time (389f101), with the same files, the same parent
+and only its message changed; the new message rewords sentences that checks of the message by AI
+agents had found to say more than the records show. Joey's second run, on 389f101 in the package
+folder, started at 03:22:57 UTC on 16 December 2026, with the command above in a terminal. The
+names of the environment variables of the shell that started it, read at 09:47:13 UTC, held no
+TMPDIR (TEMP and TMP were not among the names looked for). The lines he copied from its end show
+no temporary path; they show `run_all: 19 files, 0 failed`, `=== tests/run_all.py: ok (5304 s)`,
+seventeen steps `ok` (their times add up to 6,357 s) and the paragraph that begins `OK:`. Its end
+time, the lines of the other eighteen test files and what else ran on the laptop during it are not
+recorded (`SPEC.md`, 19.6).
 
 Before its first step it stops, with one line that begins `FAILED` and no step run, when a
 `__pycache__` folder or a `*.pyc` file lies under `code/`, `checks/` or `tests/`: Python would
@@ -145,22 +165,24 @@ has written the parameter file with the export, and after adoption (read from th
 run has been made in that state).
 
 It runs every test file (each prints its own count, shown only when that file has finished; the
-longest, `tests/test_runner_guards.py`, shows nothing for 78 to 91 minutes in the four runs where it
-was timed) and the separately written predictions, regenerates the predictions and the export of
-each of the three stored snapshots and compares them with the stored files, checks the exported
-circuits of every stored snapshot with a second, separately written simulator, re-derives the pass
-rates of the pre-registration's table, the rehearsal summaries and the thrown-away check, and
-compares the pinned study files with the hashes in the parameter file. For round 2 it also compares,
-byte for byte with round 1's commit, round 1's record in `round1_record/`, the five frozen code
-files, `predictions/` and round 1's stored studies (these three comparisons also fail when git holds
-something that could hide a change: an attributes file, a skip-worktree or assume-unchanged flag on
-a file, or a replace ref); compares the parameter file's hashes of the code, the predictions and the
-launcher with the files; re-derives the study of the check (`rehearsal/checkstudy/`) and the Stage 0
-part of the whole-path rehearsal with planted faults (`rehearsal/faultpath/`); and prints `OK` or
-`FAILED`. It does not re-derive the Stage 1 and Stage 2 parts of that rehearsal: it checks that
-their stored fields agree with each other and with the Stage 0 part, and `code/su3faultpath.py
-verify --full`, which is not part of `verify.sh`, re-derives them. The Z3 searches are pinned by
-hash, not recomputed. Do not type in its window while it runs (`README_RUN.md`, step 2).
+longest, `tests/test_runner_guards.py`, shows nothing while it runs: with its present 130 cases it
+took from 66 min 38 s (3,997.7 s, the main session's run V) to 98 minutes (an AI agent's run of
+that file alone, by its own report), `SPEC.md`, 19.6) and the separately written predictions,
+regenerates the predictions and the export of each of the three stored snapshots and compares them
+with the stored files, checks the exported circuits of every stored snapshot with a second,
+separately written simulator, re-derives the pass rates of the pre-registration's table, the
+rehearsal summaries and the thrown-away check, and compares the pinned study files with the hashes
+in the parameter file. For round 2 it also compares, byte for byte with round 1's commit, round 1's
+record in `round1_record/`, the five frozen code files, `predictions/` and round 1's stored studies
+(these three comparisons also fail when git holds something that could hide a change: an attributes
+file, a skip-worktree or assume-unchanged flag on a file, or a replace ref); compares the parameter
+file's hashes of the code, the predictions and the launcher with the files; re-derives the study of
+the check (`rehearsal/checkstudy/`) and the Stage 0 part of the whole-path rehearsal with planted
+faults (`rehearsal/faultpath/`); and prints `OK` or `FAILED`. It does not re-derive the Stage 1 and
+Stage 2 parts of that rehearsal: it checks that their stored fields agree with each other and with
+the Stage 0 part, and `code/su3faultpath.py verify --full`, which is not part of `verify.sh`,
+re-derives them. The Z3 searches are pinned by hash, not recomputed. Do not type in its window while
+it runs (`README_RUN.md`, step 2).
 
 ## Layout
 

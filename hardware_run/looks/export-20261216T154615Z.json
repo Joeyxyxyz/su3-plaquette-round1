@@ -1,0 +1,49 @@
+{
+ "at": "2026-12-16T15:46:15Z",
+ "backend": "ibm_kingston",
+ "chosen_by": "ranking",
+ "export_folder": "isa/ibm_kingston",
+ "folder": "hardware_run",
+ "index_sha256": {
+  "0": "c221d326e7bd67664b714527949e04a65c02c38d896f0154ed7525363322e2f9",
+  "1": "00522eeb8b0e11c0ce49c7135eaea75376df335843eb9cf8ecd3e4ca69f06961",
+  "2": "06f42a54d97457909808ae67c32d9e4eb0819401ea146379bd75c10dce58dc15"
+ },
+ "lines": {
+  "A": [
+   48,
+   49,
+   50
+  ],
+  "B": [
+   106,
+   105,
+   117
+  ],
+  "C": [
+   57,
+   67,
+   68
+  ],
+  "D": [
+   75,
+   59,
+   55
+  ],
+  "E": [
+   118,
+   129,
+   128
+  ],
+  "F": [
+   69,
+   70,
+   71
+  ]
+ },
+ "lines_at": "2026-12-16T15:34:51Z",
+ "look": "export",
+ "note": "a look recorded by the runner (judgement B2 of attack round 1): never overwritten; the looks made before adoption are committed with the adopted pre-registration and copied into its Section 11",
+ "preregistration_status": "DRAFT",
+ "recorded_utc": "2026-12-16T15:46:15Z"
+}

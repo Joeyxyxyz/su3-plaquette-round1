@@ -43,9 +43,11 @@ times longer.
 
 **Step 1. Read and decide.** Read `preregistration/PREREGISTRATION_su3_round2.md` (the draft) and
 `DECISIONS.md`, part D (your three answers of 12 December, your note of 13 December, the main
-session's six choices, and what stayed open: one decision there is still yours before adoption).
-Anything you want changed in a rule must be changed in the code first (tell Claude), because the
-parameter file is written by the code.
+session's six choices, and what stayed open: one decision there was yours at step 1). On 15
+December 2026 you answered it by choosing the offered answer "Accept, no changes". The backend,
+also left to you, you chose at step 5 (`DECISIONS.md`, part D). Anything you want changed in a
+rule must be changed in the code first (tell Claude), because the parameter file is written by the
+code.
 
 *Before step 2:* you have told Claude either what you want changed, or that nothing changes.
 
@@ -64,8 +66,10 @@ tell Claude what it was.
 
 The screen stays still for long stretches. The tests show a file's lines only when that file has
 finished. After the line that begins `== test_round2.py:` nothing new appears for a long time while
-`tests/test_runner_guards.py` runs: 78 to 91 minutes in the four runs where that file was timed,
-each on a laptop that was doing other work. That is expected. It is not a stall.
+`tests/test_runner_guards.py` runs. With its present 130 cases that file took from 66 min 38 s
+(3,997.7 s, the main session's run V of 16 December 2026) to 98 minutes (an AI agent's run of that
+file alone on 15 December 2026, by its own report; `SPEC.md`, 19.6). The lines you copied from
+your runs do not show its time. This silence is expected. It is not a stall.
 
 The check writes its temporary files outside the package, under the folder that TMPDIR names, or
 else under /tmp. On this laptop /tmp is held in memory and lies on another drive than the
@@ -73,16 +77,20 @@ Seagate. It is built to write nothing into the package, and it removes its tempo
 when it ends. On 15 December 2026 this difference of drives made two cases of one test file
 fail (`SPEC.md`, 19.6); the correction of that day changed that test file.
 
-Before Joey's run of 15 December 2026, no full run had been made in the package folder on the
-Seagate. The main session's three full runs were made in clones in the home folder (ext4, a path
-without spaces), with TMPDIR set to a scratch folder beside the clone and with no terminal attached.
-The agents of the build worked in clones in the home folder too; how their temporary folders were
-set is not recorded, but a run in which `tests/test_round2.py` passed had its temporary folder on
-the clone's own drive. Three of the times measured on earlier commits: before the fixes of attack
-round 1, which added twelve cases to the longest test file, 97 minutes on 12 December 2026 on a
-quiet laptop, of which the test files took 78, and 190 minutes in one run on a busy laptop; on the
-commit before the fixes of check round 2, about 198 minutes (3 h 17 min 46 s, of which the test
-files took about 169 minutes) on 15 December 2026 (UTC), while other agent work ran on the laptop.
+Before your first run, of 15 December 2026, no full run had been made in the package folder on the
+Seagate. The main session's three full runs before then were made in clones in the home folder
+(ext4, a path without spaces), with TMPDIR set to a scratch folder beside the clone and with no
+terminal attached. The agents of the build worked in clones in the home folder too; the reports of
+the build stages, and some later reports, say that TMPDIR named a scratch folder beside the clone,
+and the logs of the agents' full runs show the tests' folders there; the other reports do not say.
+Before the correction of 15 December 2026, any run in which the cases of `tests/test_round2.py`
+that used `git clone --local` passed must have had its temporary folder on the clone's own drive;
+for the runs whose logs were not found, this is inferred from the cause, not recorded. Three of
+the times measured on earlier commits: before the fixes of attack round 1, which added twelve
+cases to the longest test file, 97 minutes on 13 December 2026 (UTC; 12 December in Pacific time),
+of which the test files took 78, and 190 minutes in one run on a busy laptop; on the commit before
+the fixes of check round 2, about 198 minutes (3 h 17 min 46 s, of which the test files took about
+169 minutes) on 15 December 2026 (UTC), while other agent work ran on the laptop.
 The fixes of check round 2 added eleven more cases to the longest test file. The main session's two
 final runs, both on 15 December 2026 (UTC), with the output written to a file: one on a commit with
 the tree of 175d093, a commit of the build repository that is not in this folder's history (the same
@@ -90,19 +98,38 @@ code and tests as the package first handed over; only documents differ), from 15
 (2 h 24 min 10 s, of which the test files took 7,340 s), and one on 5c5a290, the package as first
 handed over, from 16:14:12 to 18:18:13 (2 h 04 min 01 s, of which the test files took 6,298 s; 19
 test files, 0 failed). Both ended OK. They overlapped from 16:14 to 17:33, and other agent work ran
-on the laptop during parts of both. Joey's run of 15 December 2026, started at 18:58 UTC with the
-command above typed in a terminal window, in the package folder on the Seagate and with TMPDIR not
-set, so that the temporary folders lay in /tmp (held in memory, on another drive), ended `FAILED:
-tests/run_all.py`; its test files took 5,298 s. Two cases of `tests/test_round2.py` stopped at `git
-clone -q --local`, because with an explicit `--local` git stops when it cannot make a hard link, and
-it cannot between two drives. The correction of 15 December 2026 changed those two lines to `git
-clone -q --no-hardlinks`, which copies the objects, and changed no file of the runner (`SPEC.md`,
-19.6). No full run of the corrected package had been timed in the package folder when this was
-written.
+on the laptop during parts of both. Your first run, of 15 December 2026, started at 18:58 UTC
+with the command above typed in a terminal window, in the package folder on the Seagate and with
+TMPDIR not set, so that the temporary folders lay in /tmp (held in memory, on another drive), ended
+`FAILED: tests/run_all.py`; its test files took 5,298 s. Two cases of `tests/test_round2.py` stopped
+at `git clone -q --local`, because with an explicit `--local` git stops when it cannot make a hard
+link, and it cannot between two drives. The correction of 15 December 2026 changed those two lines
+to `git clone -q --no-hardlinks`, which copies the objects, and changed no file of the runner
+(`SPEC.md`, 19.6). On 16 December 2026 the main session (a further AI agent) ran `verify.sh` in full
+on the corrected package (run V), from 00:32:17 to 02:19:43 UTC (6,446 s, of which the test files
+took 5,383 s), in a clone on the Seagate and not in this folder, with TMPDIR not set, started by a
+job script under `script` and not in a terminal window; it ended OK. The main session then made the
+third commit of this folder's history a second time, with the same files and the same parent and
+only its message changed; the new message rewords sentences that checks of the message by AI
+agents had found to say more than the records show. The main session moved this folder to that
+commit (389f101) at 02:49:25 UTC. Your second run, on 389f101 in this folder, started at
+03:22:57 UTC on 16 December 2026, with the command above in a terminal. The names of the
+environment variables of the shell that started it, read at 09:47:13 UTC, held no TMPDIR (TEMP
+and TMP were not among the names looked for). The lines you copied from its end show no temporary
+path; they show `run_all: 19 files, 0 failed`, `=== tests/run_all.py: ok (5304 s)`, seventeen steps
+`ok` (their times add up to 6,357 s) and the paragraph that begins `OK:`. Its end time is not
+recorded. The main session saw its start in the laptop's process list and the lines you copied; it
+did not see the lines of the other eighteen test files, how long the screen stayed still, or what
+else ran on the laptop during the run (`SPEC.md`, 19.6).
 
-A run that is still going at 00:00 UTC (4 pm Pacific standard time) is best avoided: not every
-test has been tried across that hour (`DECISIONS.md`, part C, L15). A run has taken more than
-three hours on a busy laptop. Start it soon after 00:00 UTC, or early enough that it ends well
+A run that is still going at 00:00 UTC (4 pm Pacific standard time) is best avoided.
+`tests/test_runner_guards.py` takes the date when the file starts, and its second case
+(`test_a_gate_refusals`) expects that date in a message that the runner writes with the date of
+the moment it runs. So that case fails if 00:00 UTC falls in the seconds between the start of the
+file and that case; two more cases fail if 00:00 UTC falls between two readings of the date within
+the case. An AI agent found this on 16 December 2026 by reading the code, not by a run
+(`DECISIONS.md`, part C, L15). A run has taken more than three hours on a busy laptop. Start it
+soon after 00:00 UTC, or early enough that it ends well
 before 00:00 UTC. If it does not end with the paragraph that begins `OK:`, show Claude its last
 lines and the time (`date -u`) before anything else. A failure does not stop the check. The other
 steps still run, and the last line says what failed: `FAILED:` followed by the names of the failed
@@ -166,12 +193,17 @@ nothing was sent: save the key with the second command above, then run the same 
 
 *Before step 5:* the command ended without `REFUSED`.
 
-**Step 5 (IBM, no processor time). Lines.** The backend is `ibm_marrakesh`, as in round 1, unless
-you decide otherwise before this step (`DECISIONS.md`, part D; your note of 13 December names
-`ibm_fez` and `ibm_kingston` too; round 2 uses one backend, and another backend would be a round
-of its own). If you choose another backend, tell Claude first: its name replaces ibm_marrakesh in
-every command and folder name below. Each time you run this command before adoption, copy what
-it printed for Claude: every look at the ranking is recorded in Section 11 of the
+**Step 5 (IBM, no processor time). Lines.** The backend is `ibm_kingston`. These steps were
+written for `ibm_marrakesh`, round 1's backend. On 16 December 2026 the service's list of backends
+for your pinned instance held no `ibm_marrakesh`. This command, run with that name, ended with an
+error before anything was ranked or recorded. Why it is absent is not known. Claude (the main
+session) then showed you, for `ibm_kingston` and `ibm_fez`, IBM's figures of that moment and the
+stored snapshots' Stage 1 pass rates, recommended `ibm_kingston` if two looks on IBM's site (what
+your instance lists, and your job list) came out clean, and offered the two names as answers. You
+chose the offered answer `ibm_kingston` (`DECISIONS.md`, part D). Its name stands in every command
+and folder name below. Round 2 uses one backend, and another backend would be a round of its own;
+to change it before adoption, tell Claude first. Each time you run this command before adoption,
+copy what it printed for Claude: every look at the ranking is recorded in Section 11 of the
 pre-registration. The runner also records each run itself, before it shows anything of the
 ranking or of the day's calibration: it prints `this look is recorded in
 hardware_run/looks/lines-<time>.json (a new file; the record of the looks is never overwritten)`.
@@ -182,7 +214,7 @@ When a pinned export is in place (step 6), a refusal of this command can end
 the look counts and goes into Section 11. Copy both lines for Claude.
 
 ```bash
-bash "/run/media/joeyxyxyz/Seagate Portable Drive/math/quantum/su3_plaquette_round2/su3.sh" lines --backend ibm_marrakesh
+bash "/run/media/joeyxyxyz/Seagate Portable Drive/math/quantum/su3_plaquette_round2/su3.sh" lines --backend ibm_kingston
 ```
 
 It prints five things, in this order. Look at each before going on:
@@ -204,8 +236,8 @@ It prints five things, in this order. Look at each before going on:
   and show Claude.
 * **The predicted repeat agreement** of a look on each of the twelve model qubits of the six
   lines. Which two lines will be used is known only after Stage 0, so these numbers cannot tell
-  you in advance whether Stage 1 will run in its recorded form. In round 1, one qubit's predicted
-  0.996 came out as 0.7675 in the job.
+  you in advance whether Stage 1 will run in its recorded form. In round 1, on ibm_marrakesh, one
+  qubit's predicted 0.996 came out as 0.7675 in the job.
 
 *Before step 6:* the plan reads open; the time left is at least 368.1 s (or the screen says that
 the service gave no figure); six lines A to F are printed; you have copied the output for Claude.
@@ -217,7 +249,7 @@ FakeMarrakesh in a rehearsal; the three stored snapshots took 526 s together in 
 the real backend it has not been measured:
 
 ```bash
-bash "/run/media/joeyxyxyz/Seagate Portable Drive/math/quantum/su3_plaquette_round2/su3.sh" export-isa --backend ibm_marrakesh
+bash "/run/media/joeyxyxyz/Seagate Portable Drive/math/quantum/su3_plaquette_round2/su3.sh" export-isa --backend ibm_kingston
 ```
 
 If the command does not run to its end, stop and show Claude before anything else: an interrupted
@@ -226,10 +258,10 @@ it again after an interruption has not been tried.
 
 From here on the lines are fixed by the export: running `lines` again records the same lines and
 the day's calibration, and does not rank again. (To rank afresh on another day, before adoption,
-the folder `isa/ibm_marrakesh` must first be moved away; tell Claude. Every such look and export is
+the folder `isa/ibm_kingston` must first be moved away; tell Claude. Every such look and export is
 recorded in Section 11.) Once a folder records a submission, also one that the service refused,
 `lines --backend` is refused in that folder. From the moment Stage 0 is
-sent, `isa/ibm_marrakesh` must stay exactly as it is: never move it, change it or make the export
+sent, `isa/ibm_kingston` must stay exactly as it is: never move it, change it or make the export
 again. Every analysis of Stage 0 reads the six lines from that export and is refused when it cannot
 be read back as it was when Stage 0 was sent. The analyses of Stages 1 and 2 are refused in the
 same way while the export that one of the folder's jobs was sent from cannot be read back. Each
@@ -251,7 +283,7 @@ Then, offline, the second and separately written check of the exported files (it
 end with `PASS`):
 
 ```bash
-"/run/media/joeyxyxyz/Seagate Portable Drive/math/quantum/su2hq_round1/.venv/bin/python" -I -B "/run/media/joeyxyxyz/Seagate Portable Drive/math/quantum/su3_plaquette_round2/checks/export_independent.py" "/run/media/joeyxyxyz/Seagate Portable Drive/math/quantum/su3_plaquette_round2" ibm_marrakesh
+"/run/media/joeyxyxyz/Seagate Portable Drive/math/quantum/su2hq_round1/.venv/bin/python" -I -B "/run/media/joeyxyxyz/Seagate Portable Drive/math/quantum/su3_plaquette_round2/checks/export_independent.py" "/run/media/joeyxyxyz/Seagate Portable Drive/math/quantum/su3_plaquette_round2" ibm_kingston
 ```
 
 Then, offline, how often a device with exactly today's calibration numbers would pass each stage,
@@ -281,11 +313,11 @@ table belongs to the lines.json in place)`.
 
 The table is information only. No rule uses it, and you choose nothing by it: the pair that is
 used is fixed by Stage 0's rule, not by these figures. It is copied into Section 11 as it was
-printed. On FakeMarrakesh, a stored snapshot, the fifteen pairs came out between 0.920 and 0.979
-for Stage 1 and between 0.965 and 0.974 for Stage 2 (measured in the simulation by a run during the
-build; that table is not stored in the package). Figures well
-below those mean that a FAIL is likely even if the device behaves exactly as its calibration
-says; a real device also has errors this simulation leaves out. Show the table to Claude in any
+printed. On FakeMarrakesh, a stored snapshot of round 1's backend, the fifteen pairs came out
+between 0.920 and 0.979 for Stage 1 and between 0.965 and 0.974 for Stage 2 (measured in the
+simulation by a run during the build; that table is not stored in the package). Figures well below
+those mean that a FAIL is likely even if the device behaves exactly as its calibration says; a
+real device also has errors this simulation leaves out. Show the table to Claude in any
 case. The tolerances are round 1's and are not changed in round 2. If the command refuses because
 the calibration lacks a number, show Claude (a number that is not finite counts as missing).
 
@@ -306,7 +338,7 @@ table of fifteen pairs is printed and copied for Claude.
 **Step 7. The parameter file** that pins the export:
 
 ```bash
-bash "/run/media/joeyxyxyz/Seagate Portable Drive/math/quantum/su3_plaquette_round2/su3.sh" params --isa isa/ibm_marrakesh
+bash "/run/media/joeyxyxyz/Seagate Portable Drive/math/quantum/su3_plaquette_round2/su3.sh" params --isa isa/ibm_kingston
 ```
 
 It prints a block of lines from `BEGIN PARAMETER BLOCK` to `END PARAMETER BLOCK` (also saved as
@@ -376,7 +408,7 @@ cd "/run/media/joeyxyxyz/Seagate Portable Drive/math/quantum/su3_plaquette_round
 `git status --short` must print nothing (the commit itself first prints a long list of lines
 that begin `create mode`; what `git status --short` prints comes after them). `git add -A` also
 commits the records of the looks in `hardware_run/looks/` and the export in
-`isa/ibm_marrakesh`; once the text is adopted, the gate refuses every submission while a record of
+`isa/ibm_kingston`; once the text is adopted, the gate refuses every submission while a record of
 a look is not committed. Then check the gate (contacts nothing; must end with `READY`):
 
 ```bash
@@ -497,12 +529,12 @@ with a line that begins `ERROR:` instead. The way back is by hand, with Claude, 
 records in `stage<k>/job_record.json`, and the report then says that it was done.
 
 **Step 10 (IBM, about 36 s of processor time by the estimate). Stage 0 on six lines.** Before
-you type yes: from now on `isa/ibm_marrakesh` must stay exactly as it is (step 6). The
+you type yes: from now on `isa/ibm_kingston` must stay exactly as it is (step 6). The
 confirmation screen reads like this; what stands between < and > is the day's value, and a row
 not shown here (a WARNING or a NOTE) is explained under "The run" above:
 
     about to submit Stage 0 (one job, the 6 candidate lines A, B, C, D, E, F):
-      backend   ibm_marrakesh
+      backend   ibm_kingston
       line A    [<x>, <y>, <z>]
       (one row for each of the lines B to F)
       lines     chosen by <ranking>
@@ -516,7 +548,7 @@ not shown here (a WARNING or a NOTE) is explained under "The run" above:
       round     the whole round (R13): Stage 0 on the 6 candidate lines 35.6 s + Stage 1 in its recorded form on two lines 146.2 s + Stage 2 on two lines 63.6 s = 245.4 s; x1.5 = 368.1 s; the time left covers it
       age       <N> day(s) after the adoption date <date>, both UTC dates (not more than 14 days)
       calibration the calibration of the 18 qubits of lines A, B, C, D, E, F was taken now (calibration time <time>) and is stored with the job
-      job list  every job on ibm_marrakesh since 2026-12-13T00:00:00Z UTC in the account's job list is recorded by a folder under hardware_run/
+      job list  every job on ibm_kingston since 2026-12-13T00:00:00Z UTC in the account's job list is recorded by a folder under hardware_run/
       pre-flight the library's checks passed (<the checks>); the request body is <S> MB (<B> bytes)
     type yes to submit (this uses processor time on the pinned instance):
 
@@ -688,10 +720,13 @@ printed, after `cd` into the round 2 folder, and only after you have shown Claud
 page says that you run it yourself. K is the stage's number.
 
 Round 1's folder lies beside this one, and its `su3.sh` accepts the same command names. A printed
-`git checkout -- isa/ibm_marrakesh` run in round 1's folder ends without a word and restores nothing
-here. So type every printed `bash su3.sh` command with the full path to round 2's `su3.sh`, as this
-document does, and before a printed git command check with `pwd` that the window stands in the round
-2 folder.
+`git checkout -- isa/ibm_kingston` run in round 1's folder restores nothing here (on 16 December
+2026, between about 15:26 and 15:53 UTC, AI agents each ran it in a clone of round 1's commit
+2300201, which holds no such folder; each that reported it got `error: pathspec
+'isa/ibm_kingston' did not match any file(s) known to git`, with exit status 1). So type every
+printed `bash su3.sh` command with the full path to
+round 2's `su3.sh`, as this document does, and before a printed git command check with `pwd` that
+the window stands in the round 2 folder.
 
 * **`REFUSED` from a submit command**: nothing was sent. The message names the check that stopped
   it (the gate, the plan, the time left, a variable in the environment, a pre-flight check, a
@@ -702,6 +737,12 @@ document does, and before a printed git command check with `pwd` that the window
   --backend` was never run it means what it says. In a run folder where a job was sent before,
   it means that the folder's session file is lost or has lost its content: do not follow that advice; run no
   command in that folder and show Claude ("Run folders and backups", under "The run").
+* **A traceback from `lines --backend` whose last line begins `ERROR:
+  qiskit.providers.exceptions.QiskitBackendNotFoundError: 'No backend matches the criteria.`**:
+  the service's list of backends for your instance holds no backend of that name. The command
+  stopped before the plan line and the ranking: nothing was recorded and nothing was sent. This
+  happened on 16 December 2026 with `ibm_marrakesh` (step 5). Show it to Claude before anything
+  else.
 * **A qubit of a selected line reported faulty** at the checks before "yes" (Stages 1 and 2):
   nothing was sent, and no other line takes its place. Show Claude. If the stage cannot be sent
   within its 7 days, round 2 has ended (pre-registration, Section 3).
@@ -720,20 +761,20 @@ document does, and before a printed git command check with `pwd` that the window
   walk. `day2` stands for a new folder name of your choice, without spaces; do not create the
   folder yourself.
 
-  1. Move the folder `isa/ibm_marrakesh` out of the package (Claude gives you the command). This
+  1. Move the folder `isa/ibm_kingston` out of the package (Claude gives you the command). This
      comes first: while that folder is in place, `lines --backend` does not rank again, and
      `export-isa --backend` ends `REFUSED: ... already holds an export; a pinned export is never
      rewritten (move it away first if it was never pinned)`.
   2. `pin-instance --workdir hardware_run/day2` (one hidden prompt, the CRN), as in step 4.
-  3. `lines --backend ibm_marrakesh --workdir hardware_run/day2`: it ranks afresh. Because the
+  3. `lines --backend ibm_kingston --workdir hardware_run/day2`: it ranks afresh. Because the
      text is still adopted, it prints the two git commands for the record of this look (step 8,
      "A look after adoption"). Run it once. If it must be run again in that folder, tell Claude
      first or take another new folder: a second run keeps the folder's `lines.json` as it is and
      writes the new ranking to a dated file, and `predict-passrate --workdir` would read the
      older one.
-  4. `export-isa --backend ibm_marrakesh --workdir hardware_run/day2`, which prints two git
+  4. `export-isa --backend ibm_kingston --workdir hardware_run/day2`, which prints two git
      commands for its record as well; then the independent check of the export, as in step 6.
-  5. `predict-passrate --workdir hardware_run/day2`, then `params --isa isa/ibm_marrakesh`, as
+  5. `predict-passrate --workdir hardware_run/day2`, then `params --isa isa/ibm_kingston`, as
      in steps 6 and 7. The new table lies in `hardware_run/day2/`; the gate does not read a table
      there, so Claude compares it with the new export by hand.
   6. Claude sets line 3 of the pre-registration back to `Status: DRAFT` and renews Section 11:
@@ -873,7 +914,7 @@ document does, and before a printed git command check with `pwd` that the window
   Then the lines (IBM, no processor time; use your backend's name):
 
   ```bash
-  bash "/run/media/joeyxyxyz/Seagate Portable Drive/math/quantum/su3_plaquette_round2/su3.sh" lines --backend ibm_marrakesh --workdir hardware_run/attempt2
+  bash "/run/media/joeyxyxyz/Seagate Portable Drive/math/quantum/su3_plaquette_round2/su3.sh" lines --backend ibm_kingston --workdir hardware_run/attempt2
   ```
 
   Because the text is adopted, this `lines` command prints the two git commands for the record
@@ -923,13 +964,13 @@ document does, and before a printed git command check with `pwd` that the window
   `REFUSED: a Stage K analysis compares the pubs of its job with the export it was sent from
   (R12), and ...; nothing was analysed and nothing was written` (it may name the job of an
   earlier stage in place of "its job"); and `Stage K is locked: the pubs of the Stage J job
-  cannot be compared with the export it was sent from: ...`. A file in `isa/ibm_marrakesh` is
+  cannot be compared with the export it was sent from: ...`. A file in `isa/ibm_kingston` is
   missing or changed. Nothing was analysed, sent or written. Each of these messages goes on
-  `Restore it with git (git checkout -- isa/ibm_marrakesh; bash su3.sh check-prereg lists the
+  `Restore it with git (git checkout -- isa/ibm_kingston; bash su3.sh check-prereg lists the
   files that differ from their committed versions), then run this command again`. The git
   command works as printed. Whatever the message says, `check-prereg` does not list the export's
   files one by one: for the export it prints one problem line when the export does not read back
-  as pinned, and `git status -- isa/ibm_marrakesh` lists the files that differ from their
+  as pinned, and `git status -- isa/ibm_kingston` lists the files that differ from their
   committed versions. Show Claude before you run that git command, and change nothing else. Once
   the export is back as it was committed in step 8, the same command runs.
 * **`validate: this run computed Stage 0 ...; it is NOT recorded`** (and, when no file was
@@ -948,7 +989,7 @@ document does, and before a printed git command check with `pwd` that the window
   be read. The message words every such job as one "near a Stage 0 submission that was recorded
   as not sent", also when the submission near it was a refused one, a cleared marker or a job
   that ended; the refusal itself is right in each case. Nothing was exported. If
-  `isa/ibm_marrakesh` was moved or changed, the message names the git command that restores
+  `isa/ibm_kingston` was moved or changed, the message names the git command that restores
   it. Show Claude.
 * **`check-prereg` or a submit command names a record of a look** (a file in
   `hardware_run/looks/`). Nothing was sent. When the record is one that another folder's session
@@ -991,12 +1032,14 @@ document does, and before a printed git command check with `pwd` that the window
 
 ## What round 1's job showed, and what has never been tested
 
-Round 1's Stage 0 (12 December 2026) is the only job the runner has sent. It showed that the plan
-reads open, that the instance check passes, that the service accepted gate randomisation and idle
-pulses around a mid-run measurement and returned results, that it returned exactly the shots
-sent, and that a Stage 0 on two lines was charged 12 s against an estimate of 13.2 s. It also
-showed that a qubit can read far worse in a job than its calibration said.
+Round 1's Stage 0 (12 December 2026, on ibm_marrakesh) is the only job the runner has sent. It
+showed that the plan reads open, that the instance check passes, that the service accepted gate
+randomisation and idle pulses around a mid-run measurement and returned results, that it returned
+exactly the shots sent, and that a Stage 0 on two lines was charged 12 s against an estimate of
+13.2 s. It also showed that a qubit can read far worse in a job than its calibration said.
 
 What only a real job of round 2 can show: how the service charges a Stage 0 of 96 circuits, and
-Stages 1 and 2 (never sent in any round); how quickly a new job appears in the job list; how the
+Stages 1 and 2 (never sent in any round); whether the service accepts gate randomisation and idle
+pulses around a mid-run measurement on ibm_kingston, and returns the shots sent there (round 1's
+job showed both on ibm_marrakesh only); how quickly a new job appears in the job list; how the
 fallback sampler behaves at full size. See `DECISIONS.md`, part C.

@@ -1,14 +1,14 @@
 BEGIN PARAMETER BLOCK
 round: 2
 round 1: Stage 0 FAIL (as pre-registered), job dcemp4torb1c738u539g, 2026-12-12; Stages 1 and 2 not sent
-backend: none (draft)
-line A (x, y, z): none (draft)
-line B (x, y, z): none (draft)
-line C (x, y, z): none (draft)
-line D (x, y, z): none (draft)
-line E (x, y, z): none (draft)
-line F (x, y, z): none (draft)
-lines chosen by: none (draft)
+backend: ibm_kingston
+line A (x, y, z): 48, 49, 50
+line B (x, y, z): 106, 105, 117
+line C (x, y, z): 57, 67, 68
+line D (x, y, z): 75, 59, 55
+line E (x, y, z): 118, 129, 128
+line F (x, y, z): 69, 70, 71
+lines chosen by: ranking
 candidate lines checked at Stage 0: 6
 check of a line: round 1's Stage 0 rule on that line alone (a tie is not a most frequent outcome)
 Stage 0 passes when at least this many candidates pass the check: 2

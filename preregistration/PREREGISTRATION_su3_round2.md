@@ -1,17 +1,22 @@
 # Pre-registration, round 2: one SU(3) plaquette on an IBM Heron device (a device test)
 
-Status: DRAFT
+Status: ADOPTED 2026-12-16 by Joey Messina
 
 Drafted 2026-12-12 from `SPEC.md` (sections 1 to 19; section 19 is round 2) and `DECISIONS.md`
 (part D is round 2), starting from round 1's adopted text (`round1_record/preregistration/`).
+It was drafted for `ibm_marrakesh`, round 1's backend, and is adopted for `ibm_kingston` (Sections
+1 and 11): what round 1's job showed, it showed on `ibm_marrakesh`. Its last changes before
+adoption are of 16 December 2026 (Section 13).
 A draft has no force. It takes effect when it is adopted before any data of this round exist: line 3 above is replaced with
 the word ADOPTED, the date and the name (the exact form is in `README_RUN.md`, step 8), and this
 file is committed. The adoption date must be 2026-12-13 or later; the runner refuses an earlier
 one. The runner refuses a real submission until then, and it keeps this file's sha256
 and commit with every job. Joey decides what to change before adopting it (`DECISIONS.md`, parts B and D).
 
-Everything here was produced by AI agents (Section 13). Nothing has been run on a device under
-this text. Round 1 sent one job, its Stage 0, on 12 December 2026 (Section 1).
+Everything here was written by AI agents (Section 13), apart from the words that Joey typed, which
+are quoted as his, and the runner's output of his commands, which Section 11 copies as printed.
+Nothing has been run on a device under this text. Round 1 sent one job, its Stage 0, on 12 December
+2026 (Section 1).
 
 ## 1. What is tested, and what is not
 
@@ -27,7 +32,8 @@ Round 2 was written after round 1's Stage 0 data existed, in answer to round 1's
 those counts in view. It takes from them: that a qubit can read far worse in a job than the
 calibration data available at submission say; what a Stage 0 job was charged (12 s of processor
 time for 32,000 shots, read from the job record); and that the service accepted gate
-randomisation and idle pulses around a look. The tie rule of Section 4 and the decision not to
+randomisation and idle pulses around a look (all of this on `ibm_marrakesh`, round 1's backend).
+The tie rule of Section 4 and the decision not to
 add a threshold on the share of the certain outcome (`DECISIONS.md`, part D, M2 and M3) were
 also made with round 1's counts in view. One fact to keep straight: the calibration snapshot
 that round 1 fetched 19 minutes before its job carried a readout calibration measured at
@@ -35,11 +41,16 @@ that round 1 fetched 19 minutes before its job carried a readout calibration mea
 
 The circuits, the predictions (the files are byte for byte those of round 1), the scored
 numbers, the tolerances, the shots per line, the Stage 0 limits (final readout error below 0.05;
-repeat agreement at least 0.95) and the three consequences of Section 4 are round 1's. One thing
-changes: which two lines of three qubits Stages 1 and 2 run on. Round 1 fixed two lines at
+repeat agreement at least 0.95) and the three consequences of Section 4 are round 1's. Two things
+change. The first is the backend: round 1 ran on `ibm_marrakesh`, and round 2 runs on
+`ibm_kingston`. On 16 December 2026 the service's list of backends for Joey's pinned instance held
+no `ibm_marrakesh` (why is not known), and Joey then chose `ibm_kingston` from two answers that the
+main session had worded and offered (Section 11; `DECISIONS.md`, part D). The second is which two
+lines of three qubits Stages 1 and 2 run on. Round 1 fixed two lines at
 adoption. Round 2 fixes six candidate lines at adoption, checks every one of them in one Stage 0
 job, and a rule fixed here (Section 4) says which two the later stages use. No qubit is excluded
-for what it did in round 1, and no line is included because it passed in round 1. Any later round
+for what it did in round 1, and no line is included because it passed in round 1 (round 1's
+qubits are those of `ibm_marrakesh`; none of them is on round 2's backend). Any later round
 is reported with rounds 1 and 2 in the same place, with the count of attempts.
 
 Every verdict of round 2 is labelled as round 1's were ("as pre-registered" or "NOT as
@@ -804,8 +815,9 @@ the six candidates pass:
 The first figure of round 2's row is exact (199,989 in 200,000); the others are rounded to four
 decimals (exactly 624/625, 197,813/200,000, 2,997/3,125 and 57/64).
 
-The chance that a real line fails the check on this device is not known (round 1: one line of
-two). Stages 1 and 2 being sent more often says nothing better about the device (Section 1).
+The chance that a real line fails the check on `ibm_kingston`, round 2's backend, is not known
+(round 1, on `ibm_marrakesh`: one line of two). Stages 1 and 2 being sent more often says nothing
+better about the device (Section 1).
 
 **The study of the check** (`rehearsal/checkstudy/study.json` and `study.txt`, made by
 `code/su3checkstudy.py`, pinned by sha256 in the parameter file and re-derived byte for byte by
@@ -929,9 +941,10 @@ count the shots sent. Round 1's Stage 0 ran 16 randomised copies of 64 shots (1,
 and returned 1,000; if the service charges the shots it runs, the figures are about 2% higher,
 within the margin.
 
-What round 1 measured: its Stage 0 on two lines (32,000 shots) was estimated at 13.2 s and charged
-12 s (read from the job record). The time left on the instance read 462 s before that job (138 s
-of 600 s used), so 450 s were left after it (computed). How the service counts a Stage 0 job of 96
+What round 1 measured, on `ibm_marrakesh`: its Stage 0 on two lines (32,000 shots) was estimated
+at 13.2 s and charged 12 s (read from the job record). The time left on the instance read 462 s
+before that job (138 s of 600 s used), so 450 s were left after it (computed); the two looks of
+16 December 2026 (Section 11) read 450.0 s left of 600 s. How the service counts a Stage 0 job of 96
 circuits, and how it counts Stages 1 and 2, has not been measured. The free plan was recorded as
 600 s per 28 days; only the account shows what is left, and the runner reads it (Section 3).
 Stage 0's recorded usage is shown beside its estimate before Stage 1 and Stage 2 are confirmed.
@@ -1040,7 +1053,7 @@ not pin `verify.sh`, the tests (`tests/`), or `checks/thrown_away.py` with the d
 (`checks/thrown_away_data/`), nor `checks/reference_data/`, which a test reads; git holds them
 with the rest of the package.
 
-parameters_su3_round2.json sha256: a35170850eaaa001df39961c0f19d6ef11694f33ef71e0e4fe1f13786c000275
+parameters_su3_round2.json sha256: ffcf5629f79c73d7efce9733b69b97bdc2d3cc97e060990846df129ccda33027
 
 The block below is written by the runner (`params`) and read back by its gate: a submission is
 refused unless the block here equals the one the code writes for the parameter file quoted above.
@@ -1064,27 +1077,28 @@ their labels in order, the check, the selection, the minimum of two, the fixed s
 list, round 1's job and verdict) and by the block below. `layouts_per_stage: 2` still holds for
 Stages 1 and 2.
 
-The block below is what `params` writes for this draft, with no export. The lines of round 2
-stand where the runner writes them: `round: 2` and the line on round 1 right after
-`BEGIN PARAMETER BLOCK`, and the five lines from `candidate lines checked at Stage 0` to `the
-account's job list is read from` right after `lines chosen by`. In this draft the backend, the six
-lines and `lines chosen by` read "none (draft)", as round 1's draft did, and the sha256 line above
-quotes the draft's parameter file, written without an export. At adoption both are replaced by what
-`params --isa isa/<backend>` prints (`README_RUN.md`, steps 7 and 8); the gate refuses a text whose
-sha256 line and block are not those of the parameter file beside it.
+The block below is what `params --isa isa/ibm_kingston` wrote on 16 December 2026 (UTC) for the
+export named below (`README_RUN.md`, step 7). The lines of round 2 stand where the runner writes
+them: `round: 2` and the line on round 1 right after `BEGIN PARAMETER BLOCK`, and the five lines
+from `candidate lines checked at Stage 0` to `the account's job list is read from` right after
+`lines chosen by`. In the draft the backend, the six lines and `lines chosen by` read
+"none (draft)", as round 1's draft did, and the sha256 line above quoted the draft's parameter
+file, written without an export. For adoption both were replaced by what that command printed
+(`README_RUN.md`, steps 7 and 8); the gate refuses a text whose sha256 line and block are not
+those of the parameter file beside it.
 
 ```
 BEGIN PARAMETER BLOCK
 round: 2
 round 1: Stage 0 FAIL (as pre-registered), job dcemp4torb1c738u539g, 2026-12-12; Stages 1 and 2 not sent
-backend: none (draft)
-line A (x, y, z): none (draft)
-line B (x, y, z): none (draft)
-line C (x, y, z): none (draft)
-line D (x, y, z): none (draft)
-line E (x, y, z): none (draft)
-line F (x, y, z): none (draft)
-lines chosen by: none (draft)
+backend: ibm_kingston
+line A (x, y, z): 48, 49, 50
+line B (x, y, z): 106, 105, 117
+line C (x, y, z): 57, 67, 68
+line D (x, y, z): 75, 59, 55
+line E (x, y, z): 118, 129, 128
+line F (x, y, z): 69, 70, 71
+lines chosen by: ranking
 candidate lines checked at Stage 0: 6
 check of a line: round 1's Stage 0 rule on that line alone (a tie is not a most frequent outcome)
 Stage 0 passes when at least this many candidates pass the check: 2
@@ -1124,32 +1138,186 @@ software: qiskit 2.6.1, qiskit-aer 0.18.2, qiskit-ibm-runtime 0.51.0, numpy 2.5.
 END PARAMETER BLOCK
 ```
 
-The places below are filled by the main session at adoption, from what `lines`, `export-isa`,
-`predict-passrate` and `params` print (`README_RUN.md`, steps 5 to 8); Section 13 holds one more.
-A text that still holds any of them is not ready to adopt, and the runner's gate refuses an adopted
-text that still holds one. Once this text is adopted, the gate also reads `SPEC.md`,
+The paragraphs below were filled by the main session (an AI agent) on 16 December 2026, before
+adoption, from what `lines`, `export-isa`, `predict-passrate` and `params` printed
+(`README_RUN.md`, steps 5 to 7), from their records and from Joey's answers; one place of Section
+13 was filled the same day. The draft marked each such place, and the runner's gate refuses an
+adopted text that still holds one. Once this text is adopted, the gate also reads `SPEC.md`,
 `DECISIONS.md`, `README_RUN.md` and `README.md` for such a place, whatever the case of its words,
 and refuses while one of them holds one.
 
-Backend and lines: [[TO FILL BEFORE ADOPTION: the backend's name; the six candidate lines A to F
-in order, each with its qubits x, y, z and its rank; the calibration time the ranking used; the
-export folder and its number of files]].
+Backend and lines: the backend is `ibm_kingston`. The six candidate lines, in order, each with
+its qubits x, y, z and its rank in the ranking: A 48, 49, 50 (rank 1); B 106, 105, 117 (rank 4);
+C 57, 67, 68 (rank 5); D 75, 59, 55 (rank 6); E 118, 129, 128 (rank 9); F 69, 70, 71 (rank 10).
+They are the six separate lines that the ranking rule of Section 3 gave at the look of
+2026-12-16T15:34:51Z (look 2 below), on the calibration that the backend dates
+2026-12-16T06:44:55-08:00; the readout figures of that calibration carry the date
+2026-12-16T04:33:30-08:00. The export folder is `isa/ibm_kingston`: 1,146 circuit files, three
+index files and their three sha256 files, 1,152 files in all. The file quoted above pins this
+backend, these lines and the sha256 of every exported circuit.
+
+Why this backend. This text was drafted for `ibm_marrakesh`, round 1's backend. On 16 December
+2026 Joey ran `lines --backend ibm_marrakesh` (after 10:16:50 UTC, when step 4 wrote the session
+file, and before 10:21:14 UTC, when he pasted its output). It ended with an error of the service
+library before anything was ranked, shown or recorded: the service's list of backends for his
+pinned instance held no `ibm_marrakesh`. Why it is absent is not known. The main session then
+showed Joey, for `ibm_kingston` and `ibm_fez` (the two other backends that his note of 13 December
+2026 names): the number of jobs waiting (1 and 383), IBM's median readout error (0.98% and 1.12%)
+and IBM's layered two-qubit error (0.33% and 0.43%), all read on IBM's public page at that time,
+and the Stage 1 pass rates of the stored snapshots FakeKingston and FakeFez (0.955 and 0.836;
+0.958 for FakeMarrakesh; Section 8). It recommended `ibm_kingston`, if Joey's instance listed it
+and his job list showed no job on it since 2026-12-13T00:00:00Z, named waiting for `ibm_marrakesh`
+as a third way, and offered the two names as answers that it had worded. Joey chose the offered
+answer "ibm_kingston" (10:29:45 UTC) and typed (10:30:16 UTC): "appears no more marrkesh just fez
+and kingston now". That message speaks of what his instance lists; he said nothing then about the
+job list, and his answer on it came later (16:17:45 UTC, below). So the backend was chosen with
+those figures in view, and before any
+look at a ranking had been recorded for round 2 (the first record is of 10:33:11 UTC;
+`DECISIONS.md`, part D). No rule, tolerance or limit of this text was changed for it.
 
 Every look at the ranking before adoption, with its calibration time and the lines it gave, and
-every export and adoption made before a Stage 0 job was sent (Section 3):
-[[TO FILL BEFORE ADOPTION: every look at the ranking of round 2, every export and every adoption, each with its
-time, from the list of the looks that `check-prereg` prints, and for each look at the ranking its
-calibration time, read from its record in `hardware_run/looks/`; then, if Joey confirms it from
-his account's job list (`README_RUN.md`, step 8), the sentence "No job of round 2 had been sent
-at any of these looks."]]. The number
-six was fixed by Joey on 12 December 2026, before any look at a ranking for round 2.
+every export and adoption made before a Stage 0 job was sent (Section 3), from the list of the
+looks that `check-prereg` prints and from the records in `hardware_run/looks/`. Joey ran each of
+these commands in the round 2 package folder and copied his screens to the main session:
+
+1. 2026-12-16T10:33:11Z, `lines --backend ibm_kingston` (record
+   `hardware_run/looks/lines-20261216T103311Z.json`), calibration time 2026-12-16T02:15:02-08:00:
+   A 48, 49, 50 (rank 1); B 106, 105, 117 (rank 2); C 64, 65, 77 (rank 4); D 110, 109, 108
+   (rank 6); E 148, 149, 150 (rank 7); F 69, 70, 71 (rank 11). These six lines were not exported.
+2. 2026-12-16T15:34:51Z, `lines --backend ibm_kingston` (record
+   `hardware_run/looks/lines-20261216T153451Z.json`), calibration time 2026-12-16T06:44:55-08:00:
+   the six lines named above. `hardware_run/lines.json` holds this look.
+3. 2026-12-16T15:46:15Z, `export-isa --backend ibm_kingston` (record
+   `hardware_run/looks/export-20261216T154615Z.json`): the export of the six lines of look 2 into
+   `isa/ibm_kingston`. Its index files give 2026-12-16T15:34:51Z as the time of their lines. The
+   separately written check of the export (`checks/export_independent.py`), which Section 3
+   requires before adoption, was run by Joey after the export; his copied screen shows that it
+   ended `export_independent ibm_kingston: PASS`.
+
+This text is adopted once, on the date of its line 3; no adoption of round 2 was made before it.
+The command of 16 December 2026 that named `ibm_marrakesh` (above) left no record of a look: it
+ended before the runner had ranked or shown anything.
+
+Why two looks at the ranking. After look 1 (2:33 am Pacific time) the main session wrote to Joey
+(10:38:13 UTC) that the export fixes the six lines for the whole round, and offered two answers:
+"Stop here", which it recommended (he would run the lines step again the next day, and the lines
+would then come from that day's calibration and be used as they come), and "Go on now". Joey
+pressed neither. His next message (15:12:38 UTC), typed by him, was "its the next morning lets go
+on". At 15:27:15 UTC the main session gave him the lines step again and wrote that the day's
+ranking replaces the night's and that its six lines are used as they come. Joey ran it, and the
+six lines of look 2 were exported as they came. So the second look was the main session's
+proposal, made after look 1 had been seen; its reason, given at 10:38:13 UTC, was a rested reading
+before steps that cannot be taken back, "not a judgement about the device". The rule for its lines
+was stated before that look was made, and by the main session's record no choice was made between
+the two rankings after it. Lines A, B and F are
+on the same qubits in both looks; C, D and E differ. Both rankings and their predicted repeat
+agreements (0.9837 to 0.9951 at look 1, 0.9839 to 0.9954 at look 2) had been seen by Joey and by
+the main session when the export was made. The table below was computed after the export, for the
+lines of look 2 only. No tolerance or limit was changed.
+
+No job of round 2 had been sent at any of these looks. This sentence stands on Joey's word. Asked
+on 16 December 2026 (16:05:37 UTC) what his account's job list showed for `ibm_kingston` since
+2026-12-13T00:00:00Z, he chose "No jobs there" (16:17:45 UTC), the first of two answers that the
+main session had worded and offered (the other was "It shows jobs"); the main session did not see
+the list. At both looks at the ranking the service reported 150 s of the instance's
+600 s as used. The number six was fixed by Joey on 12 December 2026, before any look at a ranking
+for round 2.
 
 Predicted pass rates for every pair of the six candidates (`README_RUN.md`, step 6), for a
 simulated device with exactly the day's calibration numbers (two ways of modelling the readout
 errors; a real device has errors this simulation leaves out): Stage 1 in its looked form and in
-its recorded form, and Stage 2, for each of the fifteen pairs. [[TO FILL BEFORE ADOPTION: the
-table of predicted pass rates for the fifteen pairs, as `predict-passrate` printed it, with the
-calibration time and the number of trials]]. They are information only; no rule uses them, and
+its recorded form, and Stage 2, for each of the fifteen pairs. The table below is as
+`predict-passrate` printed it on 16 December 2026 and wrote it to
+`hardware_run/passrate_pairs.txt`: the calibration that the backend dates
+2026-12-16T06:44:55-08:00, the six lines above, 10,000 trials for each figure.
+
+```
+computed from hardware_run/lines.json (sha256 ccf0a5355491859d5d81df57a018d4f36c57a5abe6af9823e4c1ac5b0c88295d) and the export isa/ibm_kingston (index sha256: Stage 1 00522eeb8b0e11c0ce49c7135eaea75376df335843eb9cf8ecd3e4ca69f06961, Stage 2 06f42a54d97457909808ae67c32d9e4eb0819401ea146379bd75c10dce58dc15); 282 s
+Predicted pass rates of every pair of candidate lines (round 2, R19).  Information only: no rule of the pre-registration reads this table; the lines of Stages 1 and 2 are chosen by the check of Stage 0 alone.
+Simulation of a device with exactly the stored calibration numbers (the rehearsal's error model); a real device has errors the model leaves out.  Reported only: no rule uses these numbers.
+It draws 2,000 shots per line for each circuit, as the stored pass-rate study did; the service returns 2,048 (32 randomised copies of 64 shots), so these figures are very slightly pessimistic.
+backend ibm_kingston, calibration 2026-12-16T06:44:55-08:00; candidate lines A [48, 49, 50], B [106, 105, 117], C [57, 67, 68], D [75, 59, 55], E [118, 129, 128], F [69, 70, 71]; 10000 trials per figure.
+readout models: averaged = averaged readout error (the stored study's model); separate = the two kinds of readout error separately.
+shots per logical circuit: Stage 1 looked 4,000, Stage 1 recorded 4,000, Stage 2 4,000 (half on each line of the pair).
+
+  pair   readout   Stage 1 looked (tau 0.050)              Stage 1 recorded (tau 0.050)            Stage 2 (tau 0.040)
+                   pass +- sampling error D exact tau 95%  pass +- sampling error D exact tau 95%  pass +- sampling error D exact tau 95%
+  A, B   averaged  0.9168 +- 0.0028        0.0144   0.055  0.8973 +- 0.0030        0.0196   0.060  0.9710 +- 0.0017        0.0060   0.040
+         separate  0.9187 +- 0.0027        0.0144   0.055  0.9060 +- 0.0029        0.0196   0.055  0.9703 +- 0.0017        0.0060   0.040
+  A, C   averaged  0.9298 +- 0.0026        0.0136   0.055  0.9177 +- 0.0027        0.0181   0.055  0.9698 +- 0.0017        0.0061   0.040
+         separate  0.9406 +- 0.0024        0.0136   0.055  0.9289 +- 0.0026        0.0181   0.055  0.9707 +- 0.0017        0.0061   0.040
+  A, D   averaged  0.9477 +- 0.0022 ~      0.0114   0.055  0.9444 +- 0.0023        0.0156   0.055  0.9738 +- 0.0016        0.0053   0.040
+         separate  0.9537 +- 0.0021 ~      0.0114   0.050  0.9532 +- 0.0021 ~      0.0156   0.050  0.9736 +- 0.0016        0.0053   0.040
+  A, E   averaged  0.9189 +- 0.0027        0.0141   0.055  0.9106 +- 0.0029        0.0187   0.055  0.9692 +- 0.0017        0.0068   0.040
+         separate  0.9297 +- 0.0026        0.0141   0.055  0.9194 +- 0.0027        0.0187   0.055  0.9696 +- 0.0017        0.0068   0.040
+  A, F   averaged  0.9051 +- 0.0029        0.0158   0.055  0.8913 +- 0.0031        0.0175   0.060  0.9738 +- 0.0016        0.0058   0.040
+         separate  0.9089 +- 0.0029        0.0158   0.055  0.8972 +- 0.0030        0.0175   0.060  0.9730 +- 0.0016        0.0058   0.040
+  B, C   averaged  0.9317 +- 0.0025        0.0133   0.055  0.9322 +- 0.0025        0.0165   0.055  0.9689 +- 0.0017        0.0058   0.040
+         separate  0.9441 +- 0.0023        0.0133   0.055  0.9321 +- 0.0025        0.0165   0.055  0.9719 +- 0.0017        0.0058   0.040
+  B, D   averaged  0.9602 +- 0.0020        0.0112   0.050  0.9495 +- 0.0022 ~      0.0140   0.055  0.9692 +- 0.0017        0.0050   0.040
+         separate  0.9596 +- 0.0020        0.0112   0.050  0.9516 +- 0.0021 ~      0.0140   0.050  0.9693 +- 0.0017        0.0050   0.040
+  B, E   averaged  0.9284 +- 0.0026        0.0138   0.055  0.9158 +- 0.0028        0.0171   0.055  0.9696 +- 0.0017        0.0066   0.040
+         separate  0.9354 +- 0.0025        0.0138   0.055  0.9202 +- 0.0027        0.0171   0.055  0.9716 +- 0.0017        0.0066   0.040
+  B, F   averaged  0.9170 +- 0.0028        0.0146   0.055  0.9027 +- 0.0030        0.0175   0.055  0.9724 +- 0.0016        0.0056   0.040
+         separate  0.9210 +- 0.0027        0.0146   0.055  0.9055 +- 0.0029        0.0175   0.055  0.9722 +- 0.0016        0.0056   0.040
+  C, D   averaged  0.9637 +- 0.0019        0.0104   0.050  0.9612 +- 0.0019        0.0126   0.050  0.9704 +- 0.0017        0.0050   0.040
+         separate  0.9690 +- 0.0017        0.0104   0.050  0.9664 +- 0.0018        0.0126   0.050  0.9707 +- 0.0017        0.0050   0.040
+  C, E   averaged  0.9438 +- 0.0023        0.0131   0.055  0.9359 +- 0.0024        0.0156   0.055  0.9712 +- 0.0017        0.0066   0.040
+         separate  0.9461 +- 0.0023 ~      0.0131   0.055  0.9383 +- 0.0024        0.0156   0.055  0.9704 +- 0.0017        0.0066   0.040
+  C, F   averaged  0.9386 +- 0.0024        0.0124   0.055  0.9235 +- 0.0027        0.0141   0.055  0.9706 +- 0.0017        0.0056   0.040
+         separate  0.9404 +- 0.0024        0.0124   0.055  0.9269 +- 0.0026        0.0141   0.055  0.9731 +- 0.0016        0.0056   0.040
+  D, E   averaged  0.9616 +- 0.0019        0.0110   0.050  0.9557 +- 0.0021        0.0132   0.050  0.9696 +- 0.0017        0.0058   0.040
+         separate  0.9657 +- 0.0018        0.0110   0.050  0.9589 +- 0.0020        0.0132   0.050  0.9703 +- 0.0017        0.0058   0.040
+  D, F   averaged  0.9579 +- 0.0020        0.0106   0.050  0.9513 +- 0.0022 ~      0.0124   0.050  0.9705 +- 0.0017        0.0048   0.040
+         separate  0.9610 +- 0.0019        0.0106   0.050  0.9528 +- 0.0021 ~      0.0124   0.050  0.9730 +- 0.0016        0.0048   0.040
+  E, F   averaged  0.9260 +- 0.0026        0.0127   0.055  0.9199 +- 0.0027        0.0147   0.055  0.9687 +- 0.0017        0.0064   0.040
+         separate  0.9352 +- 0.0025        0.0127   0.055  0.9267 +- 0.0026        0.0147   0.055  0.9721 +- 0.0016        0.0064   0.040
+
+  "D exact" is the largest distance of the infinite-shot two-line average from the prediction; "tau 95%" is the smallest tolerance on the 0.005 grid at which 95 of 100 trials pass ("none": no finite one).  A pass probability marked "~" lies less than twice its sampling error from 0.95.
+  "+-" is the sampling error of this simulation (sqrt(p(1-p)/trials)), not an error of the device; where no trial or every trial passed, the 95% bound 3/trials is printed instead.
+  Each line's exact distributions are computed once per readout model and stage and shared by the pairs it is in (every exported file runs on its own line); every pair is drawn with the same seed, the seed a simulation of that pair alone uses (predict_passrate with pair=), so a row equals that simulation exactly.  The two lines of a pair are drawn one after the other in the order of their labels, so the draws of a common line are shared only where it is the first line of both pairs (A in (A, B) and in (A, C)); everywhere else they differ.
+  The two readout models differ only in the shot noise left after the in-job readout correction, which removes either model exactly ("D exact" is the same); hold the lower figure against your decision.
+
+  predicted repeat agreement of a look ((1-e0)^2 + e0^2 + (1-e1)^2 + e1^2)/2, marked * below 0.97:
+    layout A q1 (qubit  49): P(1|0) 0.0024  P(0|1) 0.0098  agreement 0.9879   (from the averaged error 0.9879)
+    layout A q0 (qubit  50): P(1|0) 0.0000  P(0|1) 0.0076  agreement 0.9925   (from the averaged error 0.9925)
+    layout B q1 (qubit 105): P(1|0) 0.0012  P(0|1) 0.0098  agreement 0.9891   (from the averaged error 0.9891)
+    layout B q0 (qubit 117): P(1|0) 0.0027  P(0|1) 0.0059  agreement 0.9915   (from the averaged error 0.9915)
+    layout C q1 (qubit  67): P(1|0) 0.0020  P(0|1) 0.0144  agreement 0.9839   (from the averaged error 0.9838)
+    layout C q0 (qubit  68): P(1|0) 0.0005  P(0|1) 0.0081  agreement 0.9915   (from the averaged error 0.9915)
+    layout D q1 (qubit  59): P(1|0) 0.0015  P(0|1) 0.0032  agreement 0.9954   (from the averaged error 0.9954)
+    layout D q0 (qubit  55): P(1|0) 0.0032  P(0|1) 0.0115  agreement 0.9855   (from the averaged error 0.9855)
+    layout E q1 (qubit 129): P(1|0) 0.0010  P(0|1) 0.0110  agreement 0.9882   (from the averaged error 0.9881)
+    layout E q0 (qubit 128): P(1|0) 0.0007  P(0|1) 0.0061  agreement 0.9932   (from the averaged error 0.9932)
+    layout F q1 (qubit  70): P(1|0) 0.0037  P(0|1) 0.0110  agreement 0.9855   (from the averaged error 0.9855)
+    layout F q0 (qubit  71): P(1|0) 0.0034  P(0|1) 0.0090  agreement 0.9876   (from the averaged error 0.9876)
+```
+
+For the pair A, B the table gives 0.9168 and 0.9187 for Stage 1 in its looked form, 0.8973 and
+0.9060 in its recorded form, and 0.9710 and 0.9703 for Stage 2 (averaged and separate readout
+model). Over the fifteen pairs Stage 1 lies between 0.9051 and 0.9690 in its looked form and
+between 0.8913 and 0.9664 in its recorded form, and Stage 2 between 0.9687 and 0.9738. For the pair
+A, B the column "tau 95%" reads 0.055 for Stage 1 in its looked form, 0.060 and 0.055 in its
+recorded form, and 0.040 for Stage 2. tau1 stays 0.050 and tau2 stays 0.040.
+
+The table's line that begins "It draws 2,000 shots" states the program's assumption that the
+service returns 2,048 shots per line; in round 1's Stage 0 the service returned exactly the 1,000
+shots sent on each line (Section 3).
+
+With this table on his screen Joey typed (15:53:21 UTC) the question: "does this check if our
+threshold makes a false auto fail because the qubit agreement?" The main session answered that the
+table simulates Stages 1 and 2 only, and that the threshold 0.95 of the repeat agreement is not
+part of the check of a line: below it, on a line that is used, the consequences of Section 4 apply
+(for q1, the recorded form of Stage 1; for q0 or q1, Stage 2 without a verdict). It also gave him
+its own estimate from the same calibration, which is not an output of the package: the largest
+final readout error of either kind among the eighteen
+qubits of the six lines is 0.0159, against the limit 0.050, and the lowest predicted repeat
+agreement is 0.9839, against 0.95. These are calibration figures, not a forecast: on round 1's
+line B the calibration predicted a repeat agreement of 0.996 for q1, and the job measured 0.7675
+(Section 4). Three AI agents checked a draft of that answer. No rule, tolerance or limit was
+changed.
+
+The figures of the table are information only; no rule uses them, and
 the pair used is fixed by the rule of Section 4, not by these figures. They are computed from
 `hardware_run/lines.json` as committed with this text; the runner leaves that file unchanged once
 the text is adopted. `predict-passrate` writes the table to `hardware_run/passrate_pairs.txt` and
@@ -1169,8 +1337,12 @@ folder, beside its own `lines.json`, and the gate does not read it.
 
 ## 12. Known limits
 
-**What round 1's job showed about the service.** The runner has contacted the service for one
-job: round 1's Stage 0, job dcemp4torb1c738u539g on ibm_marrakesh, 12 December 2026. Read from
+**What round 1's job showed about the service.** The runner has sent one job to the service:
+round 1's Stage 0, job dcemp4torb1c738u539g on ibm_marrakesh, 12 December 2026. (It also contacted
+the service without sending a job: in round 1, among other times, for its two looks and its two
+exports (round 1's Section 11) and to fetch its job's results, and on 16 December 2026 for the
+command that named `ibm_marrakesh`, for the two looks with `ibm_kingston` and for the export;
+Section 11.) Read from
 its job record and result: the plan read open (free); the runner's check of the instance passed;
 the library's own checks before "yes" passed (a request of 18,760 bytes); the job was created at
 15:47:31Z, ran from 15:47:32Z and finished at 15:47:50Z, and its results were fetched at
@@ -1181,13 +1353,16 @@ before it; the calibration snapshot at submission recorded no number as missing 
 qubit frequency); its result carries no deviation, so (judged from that) no look at the account's job list showed
 a job the package does not record, and no look failed. The verdict was FAIL (as pre-registered).
 
-**Still unknown.** How processor time is counted for a Stage 0 of 96 circuits, and for Stages 1
+**Still unknown.** Everything that round 1's job showed, it showed on `ibm_marrakesh`. The runner
+has sent no job to `ibm_kingston`, so whether the service accepts the options of Section 3 there
+and returns the shots sent has not been seen. Also unknown: how processor time is counted for a
+Stage 0 of 96 circuits, and for Stages 1
 and 2 (never sent); how soon a job just created shows in the account's job list; the fallback
 sampler, which was rehearsed only at 64 shots per circuit, because of a fault in the simulator's
 local mode (at 2,000 shots per line, Stage 1 took 209 s to prepare after the stage was marked as
 started and made a request of 50.5 MB: review, one measurement on a stored snapshot; Stages 0 and
-2 are smaller). The rate at which lines fail the check on this device is not known: in round 1,
-one line of two would have failed it.
+2 are smaller). The rate at which lines fail the check on `ibm_kingston` is not known: in round 1,
+on `ibm_marrakesh`, one line of two would have failed it.
 
 **What the check of a line cannot see.**
 
@@ -1231,16 +1406,83 @@ then checked those fixes and found no major fault (`SPEC.md`, 18.10). Every pass
 found something.
 
 Round 2 was designed on 12 December 2026, after round 1's Stage 0 FAIL of that day. Three Claude
-(Anthropic) AI agents each proposed a design independently, a fourth analysed round 1's counts,
-and three more reviewed the merged draft (the numbers of the check; an attack on the rules; a
-build plan checked against the code). Joey Messina decided on 12 December 2026 that six candidate
-lines are checked, that the check of a line is round 1's Stage 0 rule applied to that line alone
-and that round 1's consequences are kept on the two selected lines ("Keep round 1's fix-ups",
-against the recommendation of the session that merged the designs), and that the later stages are
-sent within 7 days. The code, tests, studies and texts of round 2 were then built
-and checked by further AI agents of the same kind; `SPEC.md`, 19.6, records the build stage by
-stage, what each check found and what was fixed. [[TO FILL BEFORE ADOPTION: the build and its
-checks: how many passes, when, what they found]].
+(Anthropic) AI agents each proposed a design independently, a fourth analysed round 1's counts, and
+three more reviewed the merged draft (the numbers of the check; an attack on the rules; a build
+plan checked against the code). Joey Messina decided on 12 December 2026 that six candidate lines
+are checked, that the check of a line is round 1's Stage 0 rule applied to that line alone and that
+round 1's consequences are kept on the two selected lines ("Keep round 1's fix-ups", against the
+recommendation of the session that merged the designs), and that the later stages are sent within 7
+days.
+
+The code, tests, studies and texts of round 2 were then built and checked by further AI agents of
+the same kind; `SPEC.md`, 19.6, records the build stage by stage, what each check found and what
+was fixed. The build ran from 12 to 15 December 2026 in stages, each written by one agent. Dates of
+the build are those of the laptop's clock (Pacific time) unless marked UTC. Of the eight stages
+before attack round 1, three had an independent check each (one found one major and four minor
+faults, and all five were fixed; one found one blocker, three major faults and smaller ones, and a
+fixer applied fourteen of its findings; one was cut short before its test runs ended and confirmed
+no test result, and by reading and probes it found six smaller points, all six fixed in the next
+stage); the other five had no independent check of their own. On 13 December seven agents attacked
+the whole build (41 findings: no blocker, 4 major, 24 minor, 13 notes); two earlier starts of that
+attack were stopped before any attacker reported. Two first checks of the fixes of that attack were
+stopped by a usage limit before they reported; they are not counted. On 15 December three agents
+checked the fixes of that attack (37 findings: no blocker, 3 major, 25 minor, 9 notes), and four
+agents took a last look at the fixes of that check (21 findings, no blocker and no major).
+`SPEC.md`, 19.6, says what was fixed after each pass and what was left as it is (`DECISIONS.md`,
+part C). Every pass found something. No total count of passes is given: `SPEC.md`, 19.6, records
+checks of different kinds (of one stage, of the whole build, of the documents, of the hand-over, of
+a commit message), some stopped before they reported, and does not count them.
+
+Joey's first run of `verify.sh`, on 15 December 2026 in the package folder on the Seagate with its
+temporary folders in /tmp, ended FAILED: two cases of `tests/test_round2.py` stopped at a `git
+clone --local`, which cannot make its hard links between two drives. No run before it had been made
+in the package folder as `README_RUN.md`, step 2, gives it. The main session's earlier full runs
+had their temporary folders beside their clones in the home folder. From the cause, any earlier run
+in which the cases of that test file that used `git clone --local` passed must have had its
+temporary folder on the drive of its clone. After Joey's first run, four agents read the package
+for faults of that kind, and a fifth tried to refute their one finding about the runner that was
+rated above a note and reproduced it; what they found and what was left as it is (among it
+`DECISIONS.md`, part C, L33 and L34) is in `SPEC.md`, 19.6. The correction changed those two lines
+of that test file and no file of the runner. Two more agents read the correction and named 17 and
+12 points in the documents; no agent checked the main session's last pass over those documents. AI
+agents also checked the hand-over and drafts of the third commit's message; they found sentences in
+the message that said more than the records show, and the main session reworded them and made the
+third commit a second time (389f101). On 16 December 2026 (UTC) the main session (a further AI
+agent) ran `verify.sh` in full on the corrected files (commit 1a48dc2, the same files as 389f101),
+in a clone on the Seagate and not in the package folder, with TMPDIR not set, started by a job
+script under `script` and not in a terminal window (run V, 00:32:17 to 02:19:43 UTC); it ended OK.
+Joey's second run, on the corrected package (commit 389f101) in the package folder, started at
+03:22:57 UTC on 16 December 2026; the lines he copied from its end show 19 test files with none
+failed, all seventeen steps `ok` and the paragraph that begins `OK:`. Its end time is not recorded.
+
+The account of round 2 above, from "The build ran from 12 to 15 December 2026" on, was written
+after Joey's second run; the sentences before it stand as at commit 389f101, but for their line
+breaks. The changes made to the documents after that run were drafted and checked by AI agents in
+three passes on 16 December 2026 (ten agents in the first, seven in the second, ten in the third;
+`SPEC.md`, 19.6) and put together by the main session (a further AI agent). In this text they are:
+its opening lines; the sentences of Sections 1, 8, 9 and 12 that name the backend or report what
+was seen on 16 December 2026; Section 11 from the sha256 line on; and, in this section, the account
+of round 2 from those words on, this paragraph and the next. In the other documents they are, among
+others: corrections to the account of the build, a reading of the tests around 00:00 UTC
+(`DECISIONS.md`, part C, L15), Joey's recorded answers, and the change of backend that Section 11
+and `DECISIONS.md`, part D, record. The main session filled Section 11 from the runner's records,
+Joey's copied screens and his answers. Four AI agents of the third pass then checked the filled
+text against those records; two more read it again after the main session's corrections; and one
+last agent read the corrections that the main session made after that, and the main session then
+applied the replacements that agent proposed, word for word. `README_RUN.md`, step 8, asks Joey to
+read this text before he adopts it; apart from that reading, no person reviewed these changes.
+`verify.sh` was not run again in the round 2 folder after them.
+
+These answers of Joey's that these documents quote were answers that Claude had worded and offered
+to him and that he chose: "Send it anyway" (11 December 2026; offered as "Send it anyway
+(Recommended)"), "Adopt it", "6 lines" (offered as "6 lines (Recommended)"), "Keep round 1's
+fix-ups" and "Within 7 days" (12 December 2026), "Accept, no changes" (15 December 2026), and
+"ibm_kingston" and "No jobs there" (16 December 2026). The messages of 16 December 2026 that
+Section 11 quotes ("appears no more marrkesh just fez and kingston now", "its the next morning lets
+go on", and his question on the table) he typed himself, as he did the words "shares same free qpu
+usage if thats your question" (10:34:29 UTC) that `DECISIONS.md`, part D, quotes; `DECISIONS.md`,
+part D, also gives his note of 13 December 2026 as typed. For his other quoted words in these
+documents, the records gathered for step 8 do not say which kind they were.
 
 The locks and labels are an aid for a careful user, not a guarantee
 (Section 10). No person has reviewed the code. No physicist has reviewed any of it.

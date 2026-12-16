@@ -1,0 +1,13 @@
+OPENQASM 3.0;
+include "stdgates.inc";
+bit[2] mid;
+bit[2] fin;
+x $67;
+x $68;
+barrier $68, $67;
+mid[0] = measure $68;
+mid[1] = measure $67;
+barrier $68, $67;
+barrier $68, $67;
+fin[0] = measure $68;
+fin[1] = measure $67;

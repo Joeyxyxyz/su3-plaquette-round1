@@ -606,8 +606,19 @@ reports and the check after them (A25).
   one run of that file alone (probe G, `SPEC.md`, 19.6), from 22:48:36 UTC on 15 December to
   00:13:23 UTC on 16 December, all 130 passed, and the two tests were reached, by the sum of the
   printed case times, about 42 and 49 minutes after the file started. It is one run, not a test of
-  every minute.* No other failure of this kind was found. Treat every failure of `verify.sh` as
-  real, and show Claude.
+  every minute.* No other failure of this kind was found then. *16 December 2026: an AI agent read the
+  tests and the runner again and found, by reading, cases that can fail in this way. In round 2 the
+  job list is read from a fixed time (`JOB_LIST_START`, 2026-12-01T00:00:00Z in the tests), not from
+  the adoption date, so the reason given above for the two tests no longer applies to them. By
+  reading, three other cases of `tests/test_runner_guards.py` depend on the date.
+  `test_a_gate_refusals`, the file's second case, expects in the gate's message the date taken when
+  the file started, and the gate writes the date of the moment it runs: it fails if 00:00 UTC falls
+  between the start of the file and that case, seconds after the start.
+  `test_zz_adoption_date_tomorrow` and `test_t_calibration_and_late_stages` fail if 00:00 UTC falls
+  between two readings of the date within the case. This was read, not run. In probes G and N, the
+  two runs of this file across 00:00 UTC whose logs were found, the sums of the printed case times
+  put all three cases before 00:00 UTC.* Treat every failure of `verify.sh` as real, and show
+  Claude.
 * **L16. The joint comparison reads a result file (12 December 2026).** When Stage 2 is analysed,
   the runner takes Stage 1's verdict for the joint comparison with Z3 from `stage1/result.json`,
   not from the session record that opened Stage 2. If that file is changed by hand to read PASS
@@ -645,14 +656,15 @@ From `SPEC.md`, section 19, R21. They are also in the pre-registration of round 
   1 showed a qubit that read far worse in a job than its calibration about 1 h 36 min earlier. The
   time from the "finished" of the earlier job to the "running" of the later one is reported with
   every Stage 1 and Stage 2 result (`SPEC.md`, 19, R14).
-* **L21. The rate at which lines fail the check on this device is not known.** Round 1: one line
-  of two would have failed it. The stored study of the check (`rehearsal/checkstudy/`) uses the
-  package's model: in it, every one of the 24 candidate lines of the four stored snapshots passed
-  the check in all 100,000 of its trials (measured in the model). That model is optimistic for the
-  look and known-answer circuits (round 1's healthy line A: smallest measured share of the
-  certain outcome 0.917, against 0.956 computed in the model for its own calibration), and a line
-  that reads worse than its calibration says is not in it at all, so its rates are most likely too
-  high for real lines (judged from one healthy line in one job; no bound has been shown).
+* **L21. The rate at which lines fail the check on this device is not known.** Round 1, on
+  ibm_marrakesh: one line of two would have failed it. The stored study of the check
+  (`rehearsal/checkstudy/`) uses the package's model: in it, every one of the 24 candidate lines of
+  the four stored snapshots passed the check in all 100,000 of its trials (measured in the model).
+  That model is optimistic for the look and known-answer circuits (round 1's healthy line A:
+  smallest measured share of the certain outcome 0.917, against 0.956 computed in the model for its
+  own calibration), and a line that reads worse than its calibration says is not in it at all, so
+  its rates are most likely too high for real lines (judged from one healthy line in one job; no
+  bound has been shown).
 * **L22. The processor-time charge of Stages 1 and 2 has not been measured.** Stage 0 on two
   lines: 12 s for 32,000 shots. Round 2's check of the whole round before Stage 0 uses the formula
   (`SPEC.md`, 19, R13).
@@ -729,7 +741,8 @@ From `SPEC.md`, section 19, R21. They are also in the pre-registration of round 
   `fetch` no longer name `resolve-pending --none`, which is refused then; they say that the stage
   is closed in that folder unless another job near the marker is the submission's. In the second
   case `usage --stage K` still records the usage and the service's timestamps of the job. The
-  decision itself is put before Joey in part D ("What stayed open").*
+  decision itself is put before Joey in part D ("What stayed open"). He answered it on 15 December
+  2026 (part D).*
 
 ### Known limits of round 2 added after check round 2 (15 December 2026)
 
@@ -821,17 +834,23 @@ with what it leaves open. The rules themselves stand in the pre-registration (Se
   the stored fault rehearsal: it holds them to each other and to the Stage 0 part, and a change
   of a stored D that stays on its side of the tolerance is seen only by `code/su3faultpath.py
   verify --full`, which is not part of `verify.sh`.
-* **L32. Where `verify.sh` has been run** (15 December 2026). Before Joey's run, no run had been
-  made in the package folder on the Seagate: the main session's three full runs were made in clones
-  in the home folder, with TMPDIR beside the clone and with no terminal, and the agents of the build
-  worked in clones in the home folder (how their temporary folders were set is not recorded). Joey's
-  first run in the package folder on the Seagate, with /tmp in memory and a terminal, ended `FAILED:
-  tests/run_all.py`: two cases of `tests/test_round2.py` stopped at `git clone -q --local`, because
-  with an explicit `--local` git stops when it cannot make a hard link, and it cannot between two
-  drives. The correction of 15 December 2026 changed those two lines to `git clone -q
-  --no-hardlinks`. Whether a full run has since ended OK in the package folder is to be written in
-  the pre-registration's Section 13 before adoption. What was tried on that drive after his run is
-  in `SPEC.md`, 19.6 (the last bullets). What is typed in the window of `verify.sh` is not meant to
+* **L32. Where `verify.sh` has been run** (15 December 2026; 16 December 2026 added). Before Joey's
+  first run, no run had been made in the package folder on the Seagate: the main session's three
+  full runs were made in clones in the home folder, with TMPDIR beside the clone and with no
+  terminal, and the agents of the build worked in clones in the home folder (the reports of the
+  build stages, and some later reports, say that TMPDIR named a scratch folder beside the clone,
+  and the logs of the agents' full runs show the tests' folders there; the other reports do not
+  say). Joey's first run in the package folder on the Seagate, with /tmp in memory and a terminal,
+  ended `FAILED: tests/run_all.py`: two cases of `tests/test_round2.py` stopped at `git clone -q
+  --local`, because with an explicit `--local` git stops when it cannot make a hard link, and it
+  cannot between two drives. The correction of 15 December 2026 changed those two lines to `git
+  clone -q --no-hardlinks`. On 16 December 2026 the main session ran `verify.sh` in full on the
+  corrected files in a clone on the Seagate, not in the package folder (run V); it ended OK. Joey's
+  second run in the package folder, on the corrected package (389f101), started at 03:22:57 UTC on
+  16 December 2026; the lines he copied from its end show 19 test files with none failed,
+  seventeen steps `ok` and the paragraph that begins `OK:` (`SPEC.md`, 19.6, and the
+  pre-registration's Section 13). What was tried on that drive after his first run is in
+  `SPEC.md`, 19.6 (the last bullets). What is typed in the window of `verify.sh` is not meant to
   be read by the check, and the shell runs it as a command when `verify.sh` ends.
 * **L33. What the self-check needs** (15 December 2026). `verify.sh` needs the package folder as the
   git repository with its history: three of its steps and `tests/test_round2.py` compare with round
@@ -857,20 +876,25 @@ with what it leaves open. The rules themselves stand in the pre-registration (Se
   -- ...`, `git checkout -- isa/<backend>`) and does not name that folder. Round 1's folder lies
   beside round 2's, and its `su3.sh` accepts the same command names. A printed `git checkout --
   isa/ibm_marrakesh` run in round 1's folder ends without a word (an agent reproduced that in
-  scratch clones) and leaves round 2's export unrestored. Left as it is, with no change of code: the
-  runner's messages do not name the package folder. `README_RUN.md`, "If something goes wrong", says
-  to type every printed `bash su3.sh` command with the full path to round 2's `su3.sh`, and before a
-  printed git command to check with `pwd` that the window stands in the round 2 folder. No printed
-  or documented command breaks because of the spaces in the folder's path, since none holds that
-  path (an agent checked every documented command line with `bash -n` in a copy on the Seagate and
-  ran those that do not contact the service).
+  scratch clones) and leaves round 2's export unrestored. With `ibm_kingston` as round 2's backend
+  the printed command names `isa/ibm_kingston`. On 16 December 2026 (between about 15:26 and
+  15:53 UTC) AI agents of the second pass ran it, each in a clone of round 1's commit 2300201,
+  which holds no such folder; each that reported it got `error:
+  pathspec 'isa/ibm_kingston' did not match any file(s) known to git`, with exit status 1. Left
+  as it is, with no change of code: the runner's messages do not name the package folder.
+  `README_RUN.md`, "If something goes wrong", says to type every printed `bash su3.sh` command with
+  the full path to round 2's `su3.sh`, and before a printed git command to check with `pwd` that the
+  window stands in the round 2 folder. No printed or documented command breaks because of the spaces
+  in the folder's path, since none holds that path (an agent checked every documented command line
+  with `bash -n` in a copy on the Seagate and ran those that do not contact the service).
 
 ## Part D. Round 2 (12 December 2026)
 
 Round 1 ended at Stage 0 on 12 December 2026: FAIL (as pre-registered), job dcemp4torb1c738u539g;
 Stages 1 and 2 were not sent. On line B, physical qubit 6 read unlike its calibration. Round 2 is
 the new attempt that round 1's Section 3 provides for, with its own pre-registration. It changes
-one thing: which two lines Stages 1 and 2 run on (six candidate lines are checked in one Stage 0
+two things: the backend (`ibm_kingston`; "The backend" under "What stayed open" below) and which
+two lines Stages 1 and 2 run on (six candidate lines are checked in one Stage 0
 job, and a rule fixed at adoption selects two). The binding specification is `SPEC.md`, section
 19. This is a device test; nothing in it bears on a Yang–Mills mass gap, on confinement or on SU(3)
 gauge theory.
@@ -883,7 +907,10 @@ reviews and from Joey's answers below.
 
 ### Joey's answers of 12 December 2026
 
-Given before any look at a ranking for round 2. His words are those the specification quotes.
+Given before any look at a ranking for round 2. The quoted words are those the specification
+quotes. Each was an answer that Claude had worded and offered and that Joey chose: he chose the
+options offered as "6 lines (Recommended)", "Keep round 1's fix-ups" (the other option was "Skip
+it (Recommended)") and "Within 7 days" (the other was "Within 1 day (Recommended)").
 
 **O1. How many candidate lines.** Joey: "6 lines". Six candidate lines are ranked and checked at
 Stage 0. Meaning: Stage 0 on six lines costs about 35.6 s by the formula, against 13.2 s for round
@@ -963,14 +990,82 @@ new code path, and a FAIL of round 2's Stage 0 ends round 2 under its own text.
 
 ### What stayed open
 
-* **The backend.** These documents carry over round 1's choice, `ibm_marrakesh` (B2). The parameter
-  block names the backend at adoption. The choice stays Joey's until the lines step; his note of
-  13 December 2026 (below) names two more backends he can use.
+* **The backend.** These documents were written with round 1's choice, `ibm_marrakesh` (B2), and
+  left the choice to Joey until the lines step; the parameter block names the backend at adoption.
+  On 16 December 2026 Joey ran step 5 as written, `lines --backend ibm_marrakesh`, in the round 2
+  folder (commit 389f101). It ran after 10:16:50 UTC, when step 4 wrote the session file, and
+  before 10:21:14 UTC, when he pasted its output; the time of the command itself is not recorded.
+  It ended with a traceback of
+  the service library and the runner's line that begins `ERROR:
+  qiskit.providers.exceptions.QiskitBackendNotFoundError: 'No backend matches the criteria.`. The
+  error was raised where the runner asks the service for the backend (`code/run_su3.py`,
+  `cmd_lines`), before the plan line, before any ranking and before any record of a look. Nothing
+  of a ranking or a calibration was worked out or shown, no look was recorded, and no job was
+  sent. The cause, read by the main session in the library's code (qiskit-ibm-runtime 0.51.0): the
+  service's list of backends for the pinned instance held no entry named `ibm_marrakesh`. IBM's
+  public pages, read by the main session signed out between about 10:23 and 10:31 UTC, listed nine
+  processors without `ibm_marrakesh`; the list of retired processors and the service's change log
+  did not name it. Why it is absent, and whether it comes back, is not known. At 10:27:50 UTC the
+  main session put the choice to Joey. It showed him, for `ibm_kingston` and `ibm_fez`, the two other
+  backends his note of 13 December 2026 names: the number of jobs waiting (1 and 383), IBM's median
+  readout error (0.98% and 1.12%) and IBM's layered two-qubit error (0.33% and 0.43%), all from
+  IBM's public page of that moment, and the Stage 1 pass rate of the package's stored snapshots
+  (0.955 for FakeKingston and 0.836 for FakeFez; 0.958 for FakeMarrakesh; the pre-registration's
+  table in Section 8). It said that none of these figures predicts the test's result. Before he
+  answered, it asked him for two looks on IBM's site, signed in: whether his instance lists the
+  backend he wants, and whether his job list shows any job on that backend since
+  2026-12-13T00:00:00Z. It recommended `ibm_kingston` if both looks came out clean, for one job
+  waiting against 383 and a stored snapshot whose pass rates were like those of FakeMarrakesh.
+  It named waiting for `ibm_marrakesh` as a third way, and offered two answers, "ibm_kingston" and
+  "ibm_fez". Joey chose the offered answer "ibm_kingston" (10:29:45 UTC); those words are the
+  offered answer's. In a second message (10:30:16 UTC) he typed, in his own words and spelling:
+  "appears no more marrkesh just fez and kingston now". That message speaks of the first look. At
+  10:32:06 UTC the main session asked again whether his job list was clear of `ibm_kingston` jobs
+  since 12 December, 4 pm Pacific. With his output of step 5 (10:34:29 UTC) Joey typed: "shares
+  same free qpu usage if thats your question". The main session read these words as speaking of
+  the usage, not of the job list, and said it would ask again at step 8. On 16 December 2026 at
+  16:05:37 UTC it asked what his IBM job list shows for `ibm_kingston` since 12 December, 4 pm
+  Pacific (2026-12-13T00:00:00Z), and offered two answers, "No jobs there" and "It shows jobs".
+  Joey chose the offered answer "No jobs there" (16:17:45 UTC); those words are the offered
+  answer's. The main session did not see the list. The choice of backend was
+  made with those figures in view, and before any look at a ranking had been recorded in the round
+  2 folder: the runner's first record of a look is of 10:33:11 UTC, with `ibm_kingston`. The rule
+  that no other job is sent to round 2's backend from this account from 2026-12-13T00:00:00Z on
+  (B9 above; the pre-registration, Section 3) now applies to `ibm_kingston`. Round 2 still uses
+  one backend, now `ibm_kingston`; `ibm_marrakesh` stays the
+  backend of round 1's record. The pre-registration's Section 11 lists the looks. A limit met in
+  use: the runner's code was not changed, so a backend name that the instance does not list ends
+  the command with the library's traceback, not with a line that begins `REFUSED`.
+* **The looks before adoption.** Step 5 was run twice with `ibm_kingston` on 16 December 2026; the
+  runner recorded the looks at 10:33:11 and at 15:34:51 UTC. After the first look the main session
+  wrote to Joey (10:38:13 UTC) that step 6 fixes the six lines for the whole round, and recommended
+  stopping for the night: he would then run step 5 again, and the lines would come from that day's
+  calibration and be used as they come. It offered two answers, "Stop here" and "Go on now", and
+  Joey pressed neither. Joey's next message (15:12:38 UTC), typed by him, was: "its
+  the next morning lets go on". At 15:27:15 UTC, before the second look, the main session gave him
+  step 5 again and wrote that the day's ranking replaces the night's and that its six lines are
+  used as they come. The second look gave lines A, B and F on the same qubits as the
+  first, and other lines C, D and E. Its six lines were exported at 15:46:15 UTC. By then Joey and
+  the main session had seen both rankings and their predicted repeat agreements. The table of
+  predicted pass rates was computed after the export, for the second look's lines only. With his
+  step 6 screens (15:53:21 UTC) Joey asked: "does this check if our threshold makes a false auto
+  fail because the qubit agreement?". The main session answered (16:01:05 and 16:05:52 UTC) that the
+  table simulates Stages 1 and 2 only and that the threshold 0.95 of the repeat agreement is not
+  part of the check of a line. It gave its own estimate from the second look's calibration, not an
+  output of the package: the largest final readout error of the eighteen qubits 0.0159 (limit
+  0.050), the lowest predicted repeat agreement 0.9839 (threshold 0.95). It told him that his
+  decision of 15 December 2026 to accept the plan with no changes stands unless he says otherwise.
+  No rule, tolerance or limit was
+  changed. The pre-registration's Section 11 lists the looks.
 * **The adoption.** Not before 13 December 2026 (UTC). Before it: Joey reads the pre-registration of
-  round 2 and this part; `verify.sh` ends OK in the round 2 folder (its run there on 15 December
-  2026 ended FAILED, `SPEC.md`, 19.6; the condition asks for a run that ends OK on the corrected
-  package); every place in the pre-registration marked as still to be filled before adoption is
-  filled (the runner's gate refuses an adopted text that still holds one).
+  round 2 and this part; `verify.sh` ends OK in the round 2 folder; every place in the
+  pre-registration marked as still to be filled before adoption is filled (the runner's gate
+  refuses an adopted text that still holds one). Joey's first run of `verify.sh` there, on 15
+  December 2026, ended FAILED (`SPEC.md`, 19.6). The condition asks for a run that ends OK on the
+  corrected package. Joey's second run there, on 389f101 on 16 December 2026, showed in the lines
+  he copied 19 test files with none failed and the paragraph that begins `OK:` (`SPEC.md`, 19.6).
+  These documents were edited after that run, and `verify.sh` was not run again in the round 2
+  folder after those changes.
 * **The public steps.** In round 1 the adopted text was pushed to GitHub 92 seconds before the
   job was created, and no record with a DOI was made before the job (B8 had planned an upload of
   the adopted package before any data). Source of the 92 seconds: GitHub's record of the push
@@ -985,13 +1080,17 @@ new code path, and a FAIL of round 2's Stage 0 ends round 2 under its own text.
   to be talked through first, as in round 1.
 * **Two honest paths closed by the fixes of attack round 1 (part C, L26).** A job of other work
   recorded by mistake with `resolve-pending --id` leaves its stage unsendable in that folder, and
-  a result that `fetch` refuses is never fetched again. Whether that is acceptable is Joey's
+  a result that `fetch` refuses is never fetched again. Whether that was acceptable was Joey's
   decision before adoption. The main session's own view, written here as its view and not as
   the decision: both closed paths are remote, and it accepts them. A job id of other work can
   be recorded by mistake only if another job was created in the window of the submission, which
   the round's own rule forbids (no other job on this backend from this account). And a result
   that `fetch` refuses once is not fetched again so that no result is ever fetched until it
-  suits. The decision stays Joey's before adoption.
+  suits. On 15 December 2026 (UTC) the main session asked him: "Do you accept the two closed
+  paths, with nothing else changed in the plan?", and offered two answers, "Accept, no changes"
+  and "Talk it through". Joey chose "Accept, no changes" (18:24:02 UTC); those words are the
+  offered answer's, and he added none of his own. So both closed paths stand as accepted by him,
+  and with this answer he asked for no change of a rule of round 2.
 * **The build of round 2 and its checks.** `SPEC.md`, 19.6, records the build stage by stage,
   attack round 1, its fixes and the checks of those fixes. The pre-registration's Section 13 gets
   the final account at adoption.
@@ -1005,7 +1104,8 @@ accepted), B9 (no other work on the backend during the run; for round 2 from
 
 Joey wrote, as typed: "we can use ibm_fez and Iibm_kingston servers also if we wan't to test
 multiple qpu's" (read here as ibm_fez and ibm_kingston). Recorded at his word. The backend of
-round 2 stays his choice until the lines step (`README_RUN.md`, step 5): it is the one backend that
+round 2 stayed his choice until the lines step (`README_RUN.md`, step 5; he chose `ibm_kingston` on
+16 December 2026, "What stayed open" above): it is the one backend that
 `lines --backend` and the export name, and the parameter block pins it at adoption. A run on
 another backend would be its own round, with its own pre-registration and its own adoption;
 nothing in round 2 runs on two backends (stages on different backends are a deviation, Section 10
