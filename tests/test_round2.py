@@ -170,7 +170,7 @@ def test_verify_round1_record():
     if _git(ROOT, 'rev-parse', '--verify', '--quiet', ROUND1_COMMIT + '^{commit}', check=False).returncode:
         raise AssertionError('the package\'s git history does not hold round 1\'s commit')
     pkg = os.path.join(TMP, 'clone')
-    _git(TMP, 'clone', '-q', '--local', ROOT, pkg)
+    _git(TMP, 'clone', '-q', '--no-hardlinks', ROOT, pkg)     # copies: TMP may be on another drive than ROOT
 
     def this_verify():                     # this package's verify.sh (the clone holds the committed one)
         shutil.copy2(os.path.join(ROOT, 'verify.sh'), os.path.join(pkg, 'verify.sh'))
@@ -236,7 +236,7 @@ def _worktree_clone(name):
     """A clone of the package as it stands in the worktree now (every tracked or new file that git does not ignore,
     copied over a local clone and committed there), with this package's verify.sh."""
     pkg = os.path.join(TMP, name)
-    _git(TMP, 'clone', '-q', '--local', ROOT, pkg)
+    _git(TMP, 'clone', '-q', '--no-hardlinks', ROOT, pkg)     # copies: TMP may be on another drive than ROOT
     for rel in _git(ROOT, 'ls-files', '-z', '-d').stdout.split('\0'):
         if rel and os.path.exists(os.path.join(pkg, rel)):
             os.remove(os.path.join(pkg, rel))

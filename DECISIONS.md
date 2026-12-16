@@ -140,9 +140,10 @@ predictions. What changed:
   calibration; `predict-passrate` gives the pass rate that calibration predicts.
 * *Before "yes".* The library's own checks run first; the time left must cover 1.5 times the
   estimate.
-* *Evidence.* The parameter file pins the stored studies the pre-registration quotes;
-  `verify.sh` re-derives them and passes from any location; a second program checks the exported
-  circuits.
+* *Evidence.* The parameter file pins the stored studies the pre-registration quotes; `verify.sh`
+  re-derives them and passes from any location; a second program checks the exported circuits. *15
+  December 2026, round 2: for the package as first handed over (5c5a290), not so: two cases of one
+  test file failed when the package and its temporary folder lay on different drives (part C, L32).*
 * *Secrecy.* More forms of the instance identifier are masked; variables that redirect the
   service are refused; a session file in git is refused.
 
@@ -585,25 +586,28 @@ reports and the check after them (A25).
 *The package's own check*
 
 * **L15. `verify.sh` and the time of day.** The runner's tests take as the adoption date the UTC
-  date on which their file is started, and they date some records and jobs back to simulate
-  waiting. One new test would for that reason fail whenever its file is started after 00:00 UTC
-  (4 pm Pacific standard time) and reaches it before 01:00 UTC; a run with the clock of the test
-  process moved to 00:20 UTC showed this, and the test was changed (`SPEC.md`, 17.6). With the
-  clock moved in the same way, all 88 runner tests pass when started at 00:01 UTC and when
-  started at 23:45 UTC and run across 00:00 UTC. Not every test was tried at every minute, and
-  the other test files were not tried with a moved clock. Two tests
-  (`test_z_hand_recorded_job_that_ended` and `test_zz_hand_recorded_job_that_ended_in_stage1`)
-  fail without any fault in the package when their file is started after 00:00 UTC and reaches
-  them within two minutes: their stray job, dated two minutes back, then lies before the
-  adoption date and is not in the job list. In a whole run they are reached roughly half an hour
-  after the file starts, so `verify.sh` does not meet this; the two tests were left as they are.
-  *12 December 2026: the runner tests now number 95 (`SPEC.md`, 18.7 and 18.9). The seven new
-  ones were not run with the clock of the test process moved. `test_zzz_between_a_stage1_fail_and_stage2`
-  dates records two hours back, as `test_zz_job_between_two_stages` does. The whole file, as it was
-  with 92 tests before the fixes of 18.9, was run across 00:00 UTC by one check of 12 December
-  with no failure; that is one run, not a test of every minute.*
-  No other failure of this kind was found. Treat every failure of `verify.sh` as real, and show
-  Claude.
+  date on which their file is started, and they date some records and jobs back to simulate waiting.
+  One new test would for that reason fail whenever its file is started after 00:00 UTC (4 pm Pacific
+  standard time) and reaches it before 01:00 UTC; a run with the clock of the test process moved to
+  00:20 UTC showed this, and the test was changed (`SPEC.md`, 17.6). With the clock moved in the
+  same way, all 88 runner tests pass when started at 00:01 UTC and when started at 23:45 UTC and run
+  across 00:00 UTC. Not every test was tried at every minute, and the other test files were not
+  tried with a moved clock. Two tests (`test_z_hand_recorded_job_that_ended` and
+  `test_zz_hand_recorded_job_that_ended_in_stage1`) fail without any fault in the package when their
+  file is started after 00:00 UTC and reaches them within two minutes: their stray job, dated two
+  minutes back, then lies before the adoption date and is not in the job list. In a whole run they
+  are reached roughly half an hour after the file starts, so `verify.sh` does not meet this; the two
+  tests were left as they are. *12 December 2026: the runner tests now number 95 (`SPEC.md`, 18.7
+  and 18.9). The seven new ones were not run with the clock of the test process moved.
+  `test_zzz_between_a_stage1_fail_and_stage2` dates records two hours back, as
+  `test_zz_job_between_two_stages` does. The whole file, as it was with 92 tests before the fixes of
+  18.9, was run across 00:00 UTC by one check of 12 December with no failure; that is one run, not a
+  test of every minute.* *15 December 2026: `tests/test_runner_guards.py` now holds 130 cases. In
+  one run of that file alone (probe G, `SPEC.md`, 19.6), from 22:48:36 UTC on 15 December to
+  00:13:23 UTC on 16 December, all 130 passed, and the two tests were reached, by the sum of the
+  printed case times, about 42 and 49 minutes after the file started. It is one run, not a test of
+  every minute.* No other failure of this kind was found. Treat every failure of `verify.sh` as
+  real, and show Claude.
 * **L16. The joint comparison reads a result file (12 December 2026).** When Stage 2 is analysed,
   the runner takes Stage 1's verdict for the joint comparison with Z3 from `stage1/result.json`,
   not from the session record that opened Stage 2. If that file is changed by hand to read PASS
@@ -817,6 +821,49 @@ with what it leaves open. The rules themselves stand in the pre-registration (Se
   the stored fault rehearsal: it holds them to each other and to the Stage 0 part, and a change
   of a stored D that stays on its side of the tolerance is seen only by `code/su3faultpath.py
   verify --full`, which is not part of `verify.sh`.
+* **L32. Where `verify.sh` has been run** (15 December 2026). Before Joey's run, no run had been
+  made in the package folder on the Seagate: the main session's three full runs were made in clones
+  in the home folder, with TMPDIR beside the clone and with no terminal, and the agents of the build
+  worked in clones in the home folder (how their temporary folders were set is not recorded). Joey's
+  first run in the package folder on the Seagate, with /tmp in memory and a terminal, ended `FAILED:
+  tests/run_all.py`: two cases of `tests/test_round2.py` stopped at `git clone -q --local`, because
+  with an explicit `--local` git stops when it cannot make a hard link, and it cannot between two
+  drives. The correction of 15 December 2026 changed those two lines to `git clone -q
+  --no-hardlinks`. Whether a full run has since ended OK in the package folder is to be written in
+  the pre-registration's Section 13 before adoption. What was tried on that drive after his run is
+  in `SPEC.md`, 19.6 (the last bullets). What is typed in the window of `verify.sh` is not meant to
+  be read by the check, and the shell runs it as a command when `verify.sh` ends.
+* **L33. What the self-check needs** (15 December 2026). `verify.sh` needs the package folder as the
+  git repository with its history: three of its steps and `tests/test_round2.py` compare with round
+  1's commit 2300201. A copy without the `.git` folder (a ZIP download, for example) cannot pass; an
+  agent tried one, and the pre-registration reader reported "the package folder is not a git
+  repository". `test_stored_draft` in `tests/test_round2.py` checks the package's own
+  pre-registration as a draft and the stored parameter file as the code writes it without an export.
+  So it fails once step 7 of `README_RUN.md` has written the parameter file with the export, and
+  after adoption; `verify.sh` then ends `FAILED: tests/run_all.py`. This is read from the test; no
+  full run of `verify.sh` has been made in that state. In the owner's folder, and only there because
+  of where it lies, `test_reference_copies` in `tests/test_models.py` also compares three
+  design-work files outside the package, under
+  `math/yang-mills/qpu-2026-12-01/work/stage-predictions/` on the Seagate, with hashes stored in the
+  package. In every builder's clone that comparison was skipped ("comparison with the originals
+  skipped: design work not present"). If one of those files changes, the self-check fails there with
+  "design work changed:" and the path. With XDG_CONFIG_HOME set and pointing at a git configuration
+  that sets `core.attributesFile`, the three byte-comparing steps of `verify.sh` fail by design of
+  their check (an agent reproduced it for one of them, `studies`; the other two were read from the
+  code). Where the agent ran, XDG_CONFIG_HOME was not set, and neither `~/.config/git` nor
+  `/etc/gitconfig` exists on this laptop.
+* **L34. A printed command run in round 1's folder** (15 December 2026). Every command the runner
+  prints is relative to the package folder (`bash su3.sh ...`, `git add -- ...`, `git commit -m ...
+  -- ...`, `git checkout -- isa/<backend>`) and does not name that folder. Round 1's folder lies
+  beside round 2's, and its `su3.sh` accepts the same command names. A printed `git checkout --
+  isa/ibm_marrakesh` run in round 1's folder ends without a word (an agent reproduced that in
+  scratch clones) and leaves round 2's export unrestored. Left as it is, with no change of code: the
+  runner's messages do not name the package folder. `README_RUN.md`, "If something goes wrong", says
+  to type every printed `bash su3.sh` command with the full path to round 2's `su3.sh`, and before a
+  printed git command to check with `pwd` that the window stands in the round 2 folder. No printed
+  or documented command breaks because of the spaces in the folder's path, since none holds that
+  path (an agent checked every documented command line with `bash -n` in a copy on the Seagate and
+  ran those that do not contact the service).
 
 ## Part D. Round 2 (12 December 2026)
 
@@ -919,10 +966,11 @@ new code path, and a FAIL of round 2's Stage 0 ends round 2 under its own text.
 * **The backend.** These documents carry over round 1's choice, `ibm_marrakesh` (B2). The parameter
   block names the backend at adoption. The choice stays Joey's until the lines step; his note of
   13 December 2026 (below) names two more backends he can use.
-* **The adoption.** Not before 13 December 2026 (UTC). Before it: Joey reads the pre-registration
-  of round 2 and this part; `verify.sh` ends OK in the round 2 folder; every
-  place in the pre-registration marked as still to be filled before adoption is filled (the
-  runner's gate refuses an adopted text that still holds one).
+* **The adoption.** Not before 13 December 2026 (UTC). Before it: Joey reads the pre-registration of
+  round 2 and this part; `verify.sh` ends OK in the round 2 folder (its run there on 15 December
+  2026 ended FAILED, `SPEC.md`, 19.6; the condition asks for a run that ends OK on the corrected
+  package); every place in the pre-registration marked as still to be filled before adoption is
+  filled (the runner's gate refuses an adopted text that still holds one).
 * **The public steps.** In round 1 the adopted text was pushed to GitHub 92 seconds before the
   job was created, and no record with a DOI was made before the job (B8 had planned an upload of
   the adopted package before any data). Source of the 92 seconds: GitHub's record of the push

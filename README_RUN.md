@@ -35,8 +35,9 @@ LD_LIBRARY_PATH); the runner refuses otherwise, for the analyses too, and says w
 the runner through `su3.sh`, as below: the locks and labels hold for commands started that way,
 with the launcher as committed, and not for a changed launcher or another program.
 
-Every time given below was measured on this laptop, on stored snapshots, when little else was
-running. With other work running, or for the real backend, a step can take several times longer.
+Every time given below was measured on this laptop, on stored snapshots. Where other work was
+running, that is said. With other work running, or for the real backend, a step can take several
+times longer.
 
 ## Before any data
 
@@ -55,19 +56,73 @@ nothing; its last lines must be the paragraph that begins `OK:`, described below
 bash "/run/media/joeyxyxyz/Seagate Portable Drive/math/quantum/su3_plaquette_round2/verify.sh"
 ```
 
-No time has been measured on the package as it is now. Three of the times measured on earlier
-commits: before the fixes of attack round 1, which added twelve cases to the longest test file,
-97 minutes on 12 December 2026 on a quiet laptop, of which the test files took 78, and 190
-minutes in one run on a busy laptop; on the commit before the fixes of check round 2, about 198
-minutes (3 h 17 min 46 s, of which the test files took about 169 minutes) on 15 December 2026
-(UTC), while other agent work ran on the laptop. The fixes of check round 2 added eleven more
-cases to the longest test file.
+Run it in a terminal window of its own and leave that window alone until the command has ended.
+Do not type in it and do not press a key there. Nothing in the check is meant to read what you
+type there. The window keeps what was typed, and the shell runs it as a command when `verify.sh`
+ends. To use the laptop meanwhile, open another window. If something was typed there by mistake,
+tell Claude what it was.
+
+The screen stays still for long stretches. The tests show a file's lines only when that file has
+finished. After the line that begins `== test_round2.py:` nothing new appears for a long time while
+`tests/test_runner_guards.py` runs: 78 to 91 minutes in the four runs where that file was timed,
+each on a laptop that was doing other work. That is expected. It is not a stall.
+
+The check writes its temporary files outside the package, under the folder that TMPDIR names, or
+else under /tmp. On this laptop /tmp is held in memory and lies on another drive than the
+Seagate. It is built to write nothing into the package, and it removes its temporary folders
+when it ends. On 15 December 2026 this difference of drives made two cases of one test file
+fail (`SPEC.md`, 19.6); the correction of that day changed that test file.
+
+Before Joey's run of 15 December 2026, no full run had been made in the package folder on the
+Seagate. The main session's three full runs were made in clones in the home folder (ext4, a path
+without spaces), with TMPDIR set to a scratch folder beside the clone and with no terminal attached.
+The agents of the build worked in clones in the home folder too; how their temporary folders were
+set is not recorded, but a run in which `tests/test_round2.py` passed had its temporary folder on
+the clone's own drive. Three of the times measured on earlier commits: before the fixes of attack
+round 1, which added twelve cases to the longest test file, 97 minutes on 12 December 2026 on a
+quiet laptop, of which the test files took 78, and 190 minutes in one run on a busy laptop; on the
+commit before the fixes of check round 2, about 198 minutes (3 h 17 min 46 s, of which the test
+files took about 169 minutes) on 15 December 2026 (UTC), while other agent work ran on the laptop.
+The fixes of check round 2 added eleven more cases to the longest test file. The main session's two
+final runs, both on 15 December 2026 (UTC), with the output written to a file: one on a commit with
+the tree of 175d093, a commit of the build repository that is not in this folder's history (the same
+code and tests as the package first handed over; only documents differ), from 15:09:23 to 17:33:33
+(2 h 24 min 10 s, of which the test files took 7,340 s), and one on 5c5a290, the package as first
+handed over, from 16:14:12 to 18:18:13 (2 h 04 min 01 s, of which the test files took 6,298 s; 19
+test files, 0 failed). Both ended OK. They overlapped from 16:14 to 17:33, and other agent work ran
+on the laptop during parts of both. Joey's run of 15 December 2026, started at 18:58 UTC with the
+command above typed in a terminal window, in the package folder on the Seagate and with TMPDIR not
+set, so that the temporary folders lay in /tmp (held in memory, on another drive), ended `FAILED:
+tests/run_all.py`; its test files took 5,298 s. Two cases of `tests/test_round2.py` stopped at `git
+clone -q --local`, because with an explicit `--local` git stops when it cannot make a hard link, and
+it cannot between two drives. The correction of 15 December 2026 changed those two lines to `git
+clone -q --no-hardlinks`, which copies the objects, and changed no file of the runner (`SPEC.md`,
+19.6). No full run of the corrected package had been timed in the package folder when this was
+written.
 
 A run that is still going at 00:00 UTC (4 pm Pacific standard time) is best avoided: not every
-test has been tried across that hour (`DECISIONS.md`, part C, L15). If it does not end with the
-paragraph that begins `OK:`, show Claude its last lines and the time (`date -u`) before anything
-else. If the only line it prints begins `FAILED: a __pycache__ folder or a *.pyc file lies under
-code/, checks/ or tests/`, no step was run: show Claude (what it names has to be removed first).
+test has been tried across that hour (`DECISIONS.md`, part C, L15). A run has taken more than
+three hours on a busy laptop. Start it soon after 00:00 UTC, or early enough that it ends well
+before 00:00 UTC. If it does not end with the paragraph that begins `OK:`, show Claude its last
+lines and the time (`date -u`) before anything else. A failure does not stop the check. The other
+steps still run, and the last line says what failed: `FAILED:` followed by the names of the failed
+steps, for example `FAILED: tests/run_all.py`. Above it, each step has a line
+`=== <step>: ok (N s)` or `=== <step>: FAILED (N s)`. When the tests failed, a line
+`run_all: N files, k failed: <file>` names the test file. That file's own lines, with the error,
+stand much higher up, just above the line `== <file>: FAILED (N s)`. Copy for Claude the lines
+from `run_all:` to the end, and the failed file's lines up to its `FAILED` line. If the only line
+it prints begins `FAILED: a __pycache__ folder or a *.pyc file lies under code/, checks/ or
+tests/`, no step was run: show Claude (what it names has to be removed first).
+
+What the check needs. `verify.sh` needs this folder as the git repository with its history:
+three of its steps and `tests/test_round2.py` compare with round 1's commit 2300201, so a copy
+without the `.git` folder (a ZIP download, for example) cannot pass. It checks the package as a
+draft (the stored parameter file as the code writes it without an export), so it fails once step
+7 has written the parameter file with the export, and after adoption; it is run here, at step 2,
+and not after step 7. No full run of it has been made in that later state. In this folder, and
+only here, `tests/test_models.py` also compares three design-work files outside the package,
+under `math/yang-mills/qpu-2026-12-01/work/stage-predictions/` on the Seagate, with hashes stored
+in the package; if one of them changes, the check fails with `design work changed:` and the path.
 
 *Before step 3:* the last lines printed are a paragraph that begins `OK:` and ends `all pass`. If
 a line begins `FAILED`, stop.
@@ -164,6 +219,10 @@ the real backend it has not been measured:
 ```bash
 bash "/run/media/joeyxyxyz/Seagate Portable Drive/math/quantum/su3_plaquette_round2/su3.sh" export-isa --backend ibm_marrakesh
 ```
+
+If the command does not run to its end, stop and show Claude before anything else: an interrupted
+export can leave the files of one stage newer than those of another, or a stage missing, and running
+it again after an interruption has not been tried.
 
 From here on the lines are fixed by the export: running `lines` again records the same lines and
 the day's calibration, and does not rank again. (To rank afresh on another day, before adoption,
@@ -627,6 +686,12 @@ after
 as in the examples above. A few messages name a command that begins `git`: it is typed as
 printed, after `cd` into the round 2 folder, and only after you have shown Claude, unless this
 page says that you run it yourself. K is the stage's number.
+
+Round 1's folder lies beside this one, and its `su3.sh` accepts the same command names. A printed
+`git checkout -- isa/ibm_marrakesh` run in round 1's folder ends without a word and restores nothing
+here. So type every printed `bash su3.sh` command with the full path to round 2's `su3.sh`, as this
+document does, and before a printed git command check with `pwd` that the window stands in the round
+2 folder.
 
 * **`REFUSED` from a submit command**: nothing was sent. The message names the check that stopped
   it (the gate, the plan, the time left, a variable in the environment, a pre-flight check, a
