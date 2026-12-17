@@ -398,7 +398,8 @@ IBM. What each unknown would look like, and what guards it:
 *(This was written before round 1's job. On 12 December 2026 the runner contacted the service for
 one job, round 1's Stage 0, job dcemp4torb1c738u539g on ibm_marrakesh. What that job showed is
 added under each item below, beside the earlier text, which is kept as the record of what was
-unknown before it. Nothing about Stages 1 and 2 has been learnt: they were never sent.)*
+unknown before it. Nothing about round 1's Stages 1 and 2 has been learnt: they were never sent.
+Round 2's three jobs, of 16 December 2026, are in `RESULTS.md`.)*
 
 1. **The plan and the time left.** Read at `lines --backend`, before adoption. If the plan reads
    anything but "open" (the library reports "unknown" when its catalogue lookup fails), the
@@ -1074,6 +1075,17 @@ new code path, and a FAIL of round 2's Stage 0 ends round 2 under its own text.
   itself holds only the job's time. For round 2, the push of the adopted text and, if Joey wants
   one, a public record of the adopted plan come after adoption and before Stage 0, each his
   decision at that moment (`README_RUN.md`); the runner does not check them.
+* **What was done (16 and 17 December 2026, UTC).** The main session (an AI agent) put the filled
+  pre-registration, with four other documents, into Joey's round 2 folder (17:01). Asked "Do you
+  adopt the pre-registration of round 2
+  as it stands in your folder?", with the offered answers "Adopt it" and "Not yet", Joey chose
+  "Adopt it" (17:10:37). On that word the main session replaced line 3 of the pre-registration
+  (17:11:46); Joey made the adoption commit d53a6e6 (17:39:56), and his `check-prereg` ended
+  `READY`. Asked whether and where to push, Joey chose the offered answer "Same repository
+  (Recommended)"; asked whether he wanted a record with a DOI before any job, he typed "we will
+  do zenodo after data." The main session pushed d53a6e6 (17:44:37 to 17:44:41). Joey then sent
+  Stage 0 (job created 17:47:28), Stage 1 and Stage 2, ran `look-again` and committed the results
+  as 364bd03 (17 December, 00:03:44). `RESULTS.md` gives the verdicts.
 * **Backups.** Where the backup copies of round 2's run folder are kept (outside the package's
   folder; round 1 used `math/quantum/su3_round1_backups`).
 * **A second attempt** after a result of round 2: a deviation, labelled "not the first attempt",

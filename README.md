@@ -38,13 +38,15 @@ The limits that remain are in `DECISIONS.md`, part C. On 11 December Joey decide
 sent after a Stage 1 FAIL as well; that change (section 18 of `SPEC.md`) was built afterwards by a
 further agent of the same kind, and none of the earlier passes saw it.
 
-**One job has been run on a device: round 1's Stage 0** (12 December 2026, FAIL as pre-registered).
-Nothing has been run under round 2's text. The package is classical work: models, circuits, exact
+**Four jobs have been run on devices.** Round 1's Stage 0 (12 December 2026) read FAIL, as
+pre-registered. Round 2's Stages 0, 1 and 2 (16 December 2026) read PASS, FAIL and PASS, each as
+pre-registered and each with its own verdict; `RESULTS.md` gives them, in plain words first.
+The package is classical work: models, circuits, exact
 predictions, a noisy rehearsal, the rules, and a runner whose every IBM step is Joey's own.
 
 **Every arm is a device test.** The outcome of every circuit on a perfect device is fixed by the
-circuit and was computed beforehand. A run would say how one device handles these circuits. It
-would say nothing about a Yang–Mills mass gap, confinement, SU(3) gauge theory, or the Lean library;
+circuit and was computed beforehand. A run says how one device handled these circuits. It
+says nothing about a Yang–Mills mass gap, confinement, SU(3) gauge theory, or the Lean library;
 no run of this size bears on those.
 
 ## What to read
@@ -55,6 +57,7 @@ no run of this size bears on those.
 | `README_RUN.md` | Joey's steps for round 2, one command per step |
 | `DECISIONS.md` | what was decided and why; part D is round 2; part C, what is untested and the known limits |
 | `SPEC.md` | the binding build specification (sections 1 to 9; amendments in sections 10 to 18; round 2 in section 19) |
+| `RESULTS.md` | the results of rounds 1 and 2, in plain words first |
 | `round1_record/` | round 1's adopted pre-registration, parameter file, export and Stage 0 results, unchanged |
 | `../../yang-mills/qpu-2026-12-01/SU3_QPU_DESIGN.md` | the design note: the physics, the reasons, the limits |
 
