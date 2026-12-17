@@ -1,0 +1,791 @@
+{
+ "format": "su3-counts-1",
+ "layouts": {
+  "A": {
+   "counts": {
+    "s0_all_zeros": {
+     "fin=00 rec=0": 992,
+     "fin=00 rec=1": 2,
+     "fin=01 rec=0": 3,
+     "fin=10 rec=0": 3
+    },
+    "s0_cal_fin0": {
+     "fin=00 rec=0": 994,
+     "fin=00 rec=1": 1,
+     "fin=01 rec=0": 1,
+     "fin=10 rec=0": 4
+    },
+    "s0_cal_fin1": {
+     "fin=01 rec=1": 9,
+     "fin=10 rec=1": 3,
+     "fin=11 rec=0": 6,
+     "fin=11 rec=1": 982
+    },
+    "s0_known_a": {
+     "mid=0 fin=00 rec=0": 4,
+     "mid=0 fin=10 rec=0": 23,
+     "mid=1 fin=01 rec=0": 29,
+     "mid=1 fin=01 rec=1": 4,
+     "mid=1 fin=10 rec=0": 14,
+     "mid=1 fin=10 rec=1": 1,
+     "mid=1 fin=11 rec=0": 905,
+     "mid=1 fin=11 rec=1": 20
+    },
+    "s0_known_b": {
+     "mid=0 fin=00 rec=0": 1,
+     "mid=0 fin=01 rec=0": 2,
+     "mid=1 fin=00 rec=0": 69,
+     "mid=1 fin=01 rec=0": 8,
+     "mid=1 fin=10 rec=0": 900,
+     "mid=1 fin=10 rec=1": 20
+    },
+    "s0_mcm_flip_0": {
+     "mid=0 fin=01 rec=0": 2,
+     "mid=0 fin=11 rec=0": 1,
+     "mid=1 fin=00 rec=0": 924,
+     "mid=1 fin=00 rec=1": 25,
+     "mid=1 fin=01 rec=0": 18,
+     "mid=1 fin=10 rec=0": 29,
+     "mid=1 fin=10 rec=1": 1
+    },
+    "s0_mcm_flip_1": {
+     "mid=0 fin=10 rec=0": 14,
+     "mid=1 fin=00 rec=0": 914,
+     "mid=1 fin=00 rec=1": 24,
+     "mid=1 fin=01 rec=0": 16,
+     "mid=1 fin=10 rec=0": 32
+    },
+    "s0_mcm_prep0_0": {
+     "mid=0 fin=00 rec=0": 939,
+     "mid=0 fin=00 rec=1": 28,
+     "mid=0 fin=01 rec=0": 1,
+     "mid=0 fin=10 rec=0": 29,
+     "mid=0 fin=10 rec=1": 1,
+     "mid=1 fin=00 rec=0": 2
+    },
+    "s0_mcm_prep0_1": {
+     "mid=0 fin=00 rec=0": 962,
+     "mid=0 fin=00 rec=1": 25,
+     "mid=0 fin=01 rec=0": 9,
+     "mid=0 fin=10 rec=0": 2,
+     "mid=1 fin=00 rec=0": 2
+    },
+    "s0_mcm_prep1_0": {
+     "mid=0 fin=00 rec=0": 4,
+     "mid=1 fin=00 rec=0": 7,
+     "mid=1 fin=01 rec=0": 920,
+     "mid=1 fin=01 rec=1": 27,
+     "mid=1 fin=10 rec=0": 2,
+     "mid=1 fin=11 rec=0": 37,
+     "mid=1 fin=11 rec=1": 3
+    },
+    "s0_mcm_prep1_1": {
+     "mid=0 fin=00 rec=0": 7,
+     "mid=0 fin=00 rec=1": 1,
+     "mid=1 fin=00 rec=0": 38,
+     "mid=1 fin=00 rec=1": 3,
+     "mid=1 fin=10 rec=0": 905,
+     "mid=1 fin=10 rec=1": 35,
+     "mid=1 fin=11 rec=0": 11
+    },
+    "s0_spect_0": {
+     "mid=0 fin=00 rec=0": 938,
+     "mid=0 fin=00 rec=1": 28,
+     "mid=0 fin=01 rec=0": 1,
+     "mid=0 fin=10 rec=0": 32,
+     "mid=0 fin=10 rec=1": 1
+    },
+    "s0_spect_1": {
+     "mid=0 fin=00 rec=0": 955,
+     "mid=0 fin=00 rec=1": 32,
+     "mid=0 fin=01 rec=0": 7,
+     "mid=0 fin=10 rec=0": 1,
+     "mid=1 fin=00 rec=0": 1,
+     "mid=1 fin=10 rec=0": 4
+    },
+    "s0_walk_0": {
+     "fin=00 rec=0": 4,
+     "fin=01 rec=0": 994,
+     "fin=01 rec=1": 1,
+     "fin=11 rec=0": 1
+    },
+    "s0_walk_1": {
+     "fin=00 rec=0": 12,
+     "fin=10 rec=0": 985,
+     "fin=10 rec=1": 2,
+     "fin=11 rec=0": 1
+    },
+    "s0_walk_2": {
+     "fin=00 rec=0": 11,
+     "fin=00 rec=1": 987,
+     "fin=01 rec=1": 2
+    }
+   },
+   "physical_qubits": [
+    48,
+    49,
+    50
+   ]
+  },
+  "B": {
+   "counts": {
+    "s0_all_zeros": {
+     "fin=00 rec=0": 993,
+     "fin=00 rec=1": 1,
+     "fin=10 rec=0": 6
+    },
+    "s0_cal_fin0": {
+     "fin=00 rec=0": 991,
+     "fin=00 rec=1": 4,
+     "fin=01 rec=0": 1,
+     "fin=10 rec=0": 4
+    },
+    "s0_cal_fin1": {
+     "fin=01 rec=1": 2,
+     "fin=10 rec=0": 1,
+     "fin=10 rec=1": 6,
+     "fin=11 rec=0": 8,
+     "fin=11 rec=1": 983
+    },
+    "s0_known_a": {
+     "mid=0 fin=00 rec=0": 12,
+     "mid=0 fin=10 rec=0": 12,
+     "mid=1 fin=01 rec=0": 14,
+     "mid=1 fin=01 rec=1": 1,
+     "mid=1 fin=10 rec=0": 11,
+     "mid=1 fin=11 rec=0": 929,
+     "mid=1 fin=11 rec=1": 21
+    },
+    "s0_known_b": {
+     "mid=0 fin=00 rec=0": 1,
+     "mid=0 fin=01 rec=0": 8,
+     "mid=0 fin=01 rec=1": 1,
+     "mid=1 fin=00 rec=0": 26,
+     "mid=1 fin=01 rec=0": 13,
+     "mid=1 fin=10 rec=0": 942,
+     "mid=1 fin=10 rec=1": 8,
+     "mid=1 fin=11 rec=0": 1
+    },
+    "s0_mcm_flip_0": {
+     "mid=0 fin=01 rec=0": 6,
+     "mid=1 fin=00 rec=0": 958,
+     "mid=1 fin=00 rec=1": 13,
+     "mid=1 fin=01 rec=0": 8,
+     "mid=1 fin=10 rec=0": 15
+    },
+    "s0_mcm_flip_1": {
+     "mid=0 fin=10 rec=0": 9,
+     "mid=0 fin=10 rec=1": 1,
+     "mid=1 fin=00 rec=0": 944,
+     "mid=1 fin=00 rec=1": 19,
+     "mid=1 fin=01 rec=0": 13,
+     "mid=1 fin=10 rec=0": 14
+    },
+    "s0_mcm_prep0_0": {
+     "mid=0 fin=00 rec=0": 960,
+     "mid=0 fin=00 rec=1": 17,
+     "mid=0 fin=01 rec=0": 2,
+     "mid=0 fin=10 rec=0": 20,
+     "mid=0 fin=10 rec=1": 1
+    },
+    "s0_mcm_prep0_1": {
+     "mid=0 fin=00 rec=0": 966,
+     "mid=0 fin=00 rec=1": 13,
+     "mid=0 fin=01 rec=0": 7,
+     "mid=0 fin=01 rec=1": 1,
+     "mid=0 fin=10 rec=0": 7,
+     "mid=1 fin=00 rec=0": 4,
+     "mid=1 fin=10 rec=0": 2
+    },
+    "s0_mcm_prep1_0": {
+     "mid=0 fin=00 rec=0": 10,
+     "mid=1 fin=00 rec=0": 18,
+     "mid=1 fin=01 rec=0": 951,
+     "mid=1 fin=01 rec=1": 7,
+     "mid=1 fin=10 rec=0": 1,
+     "mid=1 fin=11 rec=0": 13
+    },
+    "s0_mcm_prep1_1": {
+     "mid=0 fin=00 rec=0": 7,
+     "mid=1 fin=00 rec=0": 17,
+     "mid=1 fin=00 rec=1": 1,
+     "mid=1 fin=10 rec=0": 956,
+     "mid=1 fin=10 rec=1": 14,
+     "mid=1 fin=11 rec=0": 5
+    },
+    "s0_spect_0": {
+     "mid=0 fin=00 rec=0": 981,
+     "mid=0 fin=00 rec=1": 8,
+     "mid=0 fin=01 rec=0": 1,
+     "mid=0 fin=10 rec=0": 8,
+     "mid=0 fin=10 rec=1": 1,
+     "mid=1 fin=01 rec=0": 1
+    },
+    "s0_spect_1": {
+     "mid=0 fin=00 rec=0": 974,
+     "mid=0 fin=00 rec=1": 14,
+     "mid=0 fin=01 rec=0": 4,
+     "mid=0 fin=01 rec=1": 1,
+     "mid=0 fin=10 rec=0": 3,
+     "mid=1 fin=00 rec=0": 4
+    },
+    "s0_walk_0": {
+     "fin=00 rec=0": 8,
+     "fin=01 rec=0": 983,
+     "fin=01 rec=1": 1,
+     "fin=11 rec=0": 8
+    },
+    "s0_walk_1": {
+     "fin=00 rec=0": 11,
+     "fin=10 rec=0": 980,
+     "fin=10 rec=1": 6,
+     "fin=11 rec=0": 3
+    },
+    "s0_walk_2": {
+     "fin=00 rec=0": 13,
+     "fin=00 rec=1": 979,
+     "fin=01 rec=1": 1,
+     "fin=10 rec=1": 7
+    }
+   },
+   "physical_qubits": [
+    106,
+    105,
+    117
+   ]
+  },
+  "C": {
+   "counts": {
+    "s0_all_zeros": {
+     "fin=00 rec=0": 993,
+     "fin=00 rec=1": 2,
+     "fin=01 rec=0": 5
+    },
+    "s0_cal_fin0": {
+     "fin=00 rec=0": 995,
+     "fin=00 rec=1": 2,
+     "fin=01 rec=0": 2,
+     "fin=01 rec=1": 1
+    },
+    "s0_cal_fin1": {
+     "fin=01 rec=1": 20,
+     "fin=10 rec=1": 4,
+     "fin=11 rec=0": 11,
+     "fin=11 rec=1": 965
+    },
+    "s0_known_a": {
+     "mid=0 fin=00 rec=0": 2,
+     "mid=0 fin=10 rec=0": 11,
+     "mid=1 fin=01 rec=0": 26,
+     "mid=1 fin=10 rec=0": 15,
+     "mid=1 fin=11 rec=0": 924,
+     "mid=1 fin=11 rec=1": 22
+    },
+    "s0_known_b": {
+     "mid=0 fin=01 rec=0": 1,
+     "mid=1 fin=00 rec=0": 31,
+     "mid=1 fin=00 rec=1": 1,
+     "mid=1 fin=01 rec=0": 13,
+     "mid=1 fin=10 rec=0": 939,
+     "mid=1 fin=10 rec=1": 14,
+     "mid=1 fin=11 rec=0": 1
+    },
+    "s0_mcm_flip_0": {
+     "mid=0 fin=01 rec=0": 8,
+     "mid=1 fin=00 rec=0": 947,
+     "mid=1 fin=00 rec=1": 18,
+     "mid=1 fin=01 rec=0": 13,
+     "mid=1 fin=10 rec=0": 14
+    },
+    "s0_mcm_flip_1": {
+     "mid=0 fin=00 rec=0": 5,
+     "mid=0 fin=10 rec=0": 15,
+     "mid=1 fin=00 rec=0": 932,
+     "mid=1 fin=00 rec=1": 20,
+     "mid=1 fin=01 rec=0": 13,
+     "mid=1 fin=10 rec=0": 15
+    },
+    "s0_mcm_prep0_0": {
+     "mid=0 fin=00 rec=0": 958,
+     "mid=0 fin=00 rec=1": 25,
+     "mid=0 fin=01 rec=0": 1,
+     "mid=0 fin=10 rec=0": 13,
+     "mid=1 fin=00 rec=0": 2,
+     "mid=1 fin=01 rec=0": 1
+    },
+    "s0_mcm_prep0_1": {
+     "mid=0 fin=00 rec=0": 958,
+     "mid=0 fin=00 rec=1": 27,
+     "mid=0 fin=01 rec=0": 13,
+     "mid=0 fin=10 rec=0": 1,
+     "mid=1 fin=10 rec=0": 1
+    },
+    "s0_mcm_prep1_0": {
+     "mid=0 fin=00 rec=0": 7,
+     "mid=0 fin=00 rec=1": 1,
+     "mid=1 fin=00 rec=0": 23,
+     "mid=1 fin=00 rec=1": 1,
+     "mid=1 fin=01 rec=0": 939,
+     "mid=1 fin=01 rec=1": 15,
+     "mid=1 fin=11 rec=0": 14
+    },
+    "s0_mcm_prep1_1": {
+     "mid=0 fin=00 rec=0": 14,
+     "mid=0 fin=10 rec=0": 1,
+     "mid=1 fin=00 rec=0": 28,
+     "mid=1 fin=10 rec=0": 931,
+     "mid=1 fin=10 rec=1": 19,
+     "mid=1 fin=11 rec=0": 7
+    },
+    "s0_spect_0": {
+     "mid=0 fin=00 rec=0": 965,
+     "mid=0 fin=00 rec=1": 21,
+     "mid=0 fin=01 rec=0": 1,
+     "mid=0 fin=10 rec=0": 10,
+     "mid=1 fin=00 rec=0": 2,
+     "mid=1 fin=01 rec=0": 1
+    },
+    "s0_spect_1": {
+     "mid=0 fin=00 rec=0": 977,
+     "mid=0 fin=00 rec=1": 17,
+     "mid=0 fin=01 rec=0": 6
+    },
+    "s0_walk_0": {
+     "fin=00 rec=0": 6,
+     "fin=01 rec=0": 991,
+     "fin=01 rec=1": 3
+    },
+    "s0_walk_1": {
+     "fin=00 rec=0": 14,
+     "fin=00 rec=1": 1,
+     "fin=10 rec=0": 983,
+     "fin=10 rec=1": 2
+    },
+    "s0_walk_2": {
+     "fin=00 rec=0": 12,
+     "fin=00 rec=1": 986,
+     "fin=01 rec=1": 2
+    }
+   },
+   "physical_qubits": [
+    57,
+    67,
+    68
+   ]
+  },
+  "D": {
+   "counts": {
+    "s0_all_zeros": {
+     "fin=00 rec=0": 992,
+     "fin=00 rec=1": 1,
+     "fin=01 rec=0": 5,
+     "fin=10 rec=0": 2
+    },
+    "s0_cal_fin0": {
+     "fin=00 rec=0": 988,
+     "fin=00 rec=1": 5,
+     "fin=01 rec=0": 6,
+     "fin=10 rec=0": 1
+    },
+    "s0_cal_fin1": {
+     "fin=01 rec=1": 5,
+     "fin=10 rec=1": 8,
+     "fin=11 rec=0": 12,
+     "fin=11 rec=1": 975
+    },
+    "s0_known_a": {
+     "mid=0 fin=00 rec=0": 4,
+     "mid=0 fin=10 rec=0": 16,
+     "mid=0 fin=11 rec=0": 4,
+     "mid=1 fin=01 rec=0": 30,
+     "mid=1 fin=10 rec=0": 6,
+     "mid=1 fin=11 rec=0": 931,
+     "mid=1 fin=11 rec=1": 9
+    },
+    "s0_known_b": {
+     "mid=0 fin=01 rec=0": 9,
+     "mid=0 fin=10 rec=0": 1,
+     "mid=1 fin=00 rec=0": 27,
+     "mid=1 fin=01 rec=0": 8,
+     "mid=1 fin=10 rec=0": 946,
+     "mid=1 fin=10 rec=1": 4,
+     "mid=1 fin=11 rec=0": 5
+    },
+    "s0_mcm_flip_0": {
+     "mid=0 fin=00 rec=0": 1,
+     "mid=0 fin=01 rec=0": 7,
+     "mid=1 fin=00 rec=0": 960,
+     "mid=1 fin=00 rec=1": 12,
+     "mid=1 fin=01 rec=0": 6,
+     "mid=1 fin=10 rec=0": 14
+    },
+    "s0_mcm_flip_1": {
+     "mid=0 fin=10 rec=0": 4,
+     "mid=0 fin=10 rec=1": 1,
+     "mid=1 fin=00 rec=0": 940,
+     "mid=1 fin=00 rec=1": 6,
+     "mid=1 fin=01 rec=0": 19,
+     "mid=1 fin=10 rec=0": 30
+    },
+    "s0_mcm_prep0_0": {
+     "mid=0 fin=00 rec=0": 962,
+     "mid=0 fin=00 rec=1": 7,
+     "mid=0 fin=01 rec=0": 2,
+     "mid=0 fin=10 rec=0": 25,
+     "mid=1 fin=00 rec=0": 3,
+     "mid=1 fin=01 rec=0": 1
+    },
+    "s0_mcm_prep0_1": {
+     "mid=0 fin=00 rec=0": 972,
+     "mid=0 fin=00 rec=1": 8,
+     "mid=0 fin=01 rec=0": 12,
+     "mid=0 fin=01 rec=1": 1,
+     "mid=0 fin=10 rec=0": 1,
+     "mid=1 fin=00 rec=0": 3,
+     "mid=1 fin=10 rec=0": 3
+    },
+    "s0_mcm_prep1_0": {
+     "mid=0 fin=00 rec=0": 4,
+     "mid=0 fin=01 rec=0": 4,
+     "mid=1 fin=00 rec=0": 15,
+     "mid=1 fin=01 rec=0": 948,
+     "mid=1 fin=01 rec=1": 12,
+     "mid=1 fin=11 rec=0": 17
+    },
+    "s0_mcm_prep1_1": {
+     "mid=0 fin=00 rec=0": 7,
+     "mid=1 fin=00 rec=0": 34,
+     "mid=1 fin=00 rec=1": 1,
+     "mid=1 fin=10 rec=0": 930,
+     "mid=1 fin=10 rec=1": 17,
+     "mid=1 fin=11 rec=0": 11
+    },
+    "s0_spect_0": {
+     "mid=0 fin=00 rec=0": 967,
+     "mid=0 fin=00 rec=1": 11,
+     "mid=0 fin=01 rec=0": 2,
+     "mid=0 fin=10 rec=0": 14,
+     "mid=1 fin=00 rec=0": 2,
+     "mid=1 fin=01 rec=0": 4
+    },
+    "s0_spect_1": {
+     "mid=0 fin=00 rec=0": 979,
+     "mid=0 fin=00 rec=1": 8,
+     "mid=0 fin=01 rec=0": 9,
+     "mid=0 fin=10 rec=0": 2,
+     "mid=1 fin=10 rec=0": 2
+    },
+    "s0_walk_0": {
+     "fin=00 rec=0": 4,
+     "fin=01 rec=0": 991,
+     "fin=01 rec=1": 2,
+     "fin=11 rec=0": 3
+    },
+    "s0_walk_1": {
+     "fin=00 rec=0": 8,
+     "fin=10 rec=0": 988,
+     "fin=10 rec=1": 3,
+     "fin=11 rec=0": 1
+    },
+    "s0_walk_2": {
+     "fin=00 rec=0": 9,
+     "fin=00 rec=1": 985,
+     "fin=01 rec=1": 4,
+     "fin=10 rec=0": 1,
+     "fin=10 rec=1": 1
+    }
+   },
+   "physical_qubits": [
+    75,
+    59,
+    55
+   ]
+  },
+  "E": {
+   "counts": {
+    "s0_all_zeros": {
+     "fin=00 rec=0": 993,
+     "fin=00 rec=1": 4,
+     "fin=01 rec=0": 1,
+     "fin=10 rec=0": 2
+    },
+    "s0_cal_fin0": {
+     "fin=00 rec=0": 995,
+     "fin=00 rec=1": 1,
+     "fin=01 rec=0": 1,
+     "fin=10 rec=0": 3
+    },
+    "s0_cal_fin1": {
+     "fin=01 rec=1": 7,
+     "fin=10 rec=1": 5,
+     "fin=11 rec=0": 8,
+     "fin=11 rec=1": 980
+    },
+    "s0_known_a": {
+     "mid=0 fin=00 rec=0": 6,
+     "mid=0 fin=10 rec=0": 19,
+     "mid=0 fin=11 rec=0": 1,
+     "mid=1 fin=01 rec=0": 14,
+     "mid=1 fin=10 rec=0": 15,
+     "mid=1 fin=11 rec=0": 932,
+     "mid=1 fin=11 rec=1": 13
+    },
+    "s0_known_b": {
+     "mid=0 fin=01 rec=0": 7,
+     "mid=1 fin=00 rec=0": 30,
+     "mid=1 fin=00 rec=1": 1,
+     "mid=1 fin=01 rec=0": 10,
+     "mid=1 fin=01 rec=1": 1,
+     "mid=1 fin=10 rec=0": 941,
+     "mid=1 fin=10 rec=1": 9,
+     "mid=1 fin=11 rec=0": 1
+    },
+    "s0_mcm_flip_0": {
+     "mid=0 fin=01 rec=0": 6,
+     "mid=0 fin=01 rec=1": 1,
+     "mid=1 fin=00 rec=0": 936,
+     "mid=1 fin=00 rec=1": 22,
+     "mid=1 fin=01 rec=0": 10,
+     "mid=1 fin=10 rec=0": 25
+    },
+    "s0_mcm_flip_1": {
+     "mid=0 fin=00 rec=0": 2,
+     "mid=0 fin=10 rec=0": 7,
+     "mid=1 fin=00 rec=0": 951,
+     "mid=1 fin=00 rec=1": 18,
+     "mid=1 fin=01 rec=0": 9,
+     "mid=1 fin=10 rec=0": 13
+    },
+    "s0_mcm_prep0_0": {
+     "mid=0 fin=00 rec=0": 960,
+     "mid=0 fin=00 rec=1": 15,
+     "mid=0 fin=01 rec=0": 1,
+     "mid=0 fin=10 rec=0": 24
+    },
+    "s0_mcm_prep0_1": {
+     "mid=0 fin=00 rec=0": 980,
+     "mid=0 fin=00 rec=1": 9,
+     "mid=0 fin=01 rec=0": 9,
+     "mid=1 fin=10 rec=0": 2
+    },
+    "s0_mcm_prep1_0": {
+     "mid=0 fin=00 rec=0": 5,
+     "mid=0 fin=00 rec=1": 2,
+     "mid=0 fin=01 rec=0": 1,
+     "mid=1 fin=00 rec=0": 23,
+     "mid=1 fin=01 rec=0": 941,
+     "mid=1 fin=01 rec=1": 9,
+     "mid=1 fin=10 rec=0": 1,
+     "mid=1 fin=11 rec=0": 18
+    },
+    "s0_mcm_prep1_1": {
+     "mid=0 fin=00 rec=0": 4,
+     "mid=1 fin=00 rec=0": 16,
+     "mid=1 fin=10 rec=0": 954,
+     "mid=1 fin=10 rec=1": 16,
+     "mid=1 fin=11 rec=0": 10
+    },
+    "s0_spect_0": {
+     "mid=0 fin=00 rec=0": 955,
+     "mid=0 fin=00 rec=1": 18,
+     "mid=0 fin=10 rec=0": 23,
+     "mid=0 fin=10 rec=1": 2,
+     "mid=1 fin=01 rec=0": 2
+    },
+    "s0_spect_1": {
+     "mid=0 fin=00 rec=0": 979,
+     "mid=0 fin=00 rec=1": 8,
+     "mid=0 fin=01 rec=0": 10,
+     "mid=0 fin=10 rec=0": 1,
+     "mid=1 fin=00 rec=0": 1,
+     "mid=1 fin=10 rec=0": 1
+    },
+    "s0_walk_0": {
+     "fin=00 rec=0": 12,
+     "fin=01 rec=0": 983,
+     "fin=01 rec=1": 1,
+     "fin=11 rec=0": 4
+    },
+    "s0_walk_1": {
+     "fin=00 rec=0": 9,
+     "fin=10 rec=0": 987,
+     "fin=10 rec=1": 3,
+     "fin=11 rec=0": 1
+    },
+    "s0_walk_2": {
+     "fin=00 rec=0": 13,
+     "fin=00 rec=1": 985,
+     "fin=10 rec=1": 2
+    }
+   },
+   "physical_qubits": [
+    118,
+    129,
+    128
+   ]
+  },
+  "F": {
+   "counts": {
+    "s0_all_zeros": {
+     "fin=00 rec=0": 964,
+     "fin=00 rec=1": 11,
+     "fin=01 rec=0": 10,
+     "fin=10 rec=0": 14,
+     "fin=11 rec=0": 1
+    },
+    "s0_cal_fin0": {
+     "fin=00 rec=0": 973,
+     "fin=00 rec=1": 5,
+     "fin=01 rec=0": 17,
+     "fin=10 rec=0": 5
+    },
+    "s0_cal_fin1": {
+     "fin=01 rec=1": 13,
+     "fin=10 rec=0": 1,
+     "fin=10 rec=1": 55,
+     "fin=11 rec=0": 11,
+     "fin=11 rec=1": 920
+    },
+    "s0_known_a": {
+     "mid=0 fin=00 rec=0": 5,
+     "mid=0 fin=10 rec=0": 57,
+     "mid=0 fin=10 rec=1": 1,
+     "mid=0 fin=11 rec=0": 2,
+     "mid=1 fin=00 rec=0": 4,
+     "mid=1 fin=01 rec=0": 17,
+     "mid=1 fin=01 rec=1": 1,
+     "mid=1 fin=10 rec=0": 127,
+     "mid=1 fin=10 rec=1": 2,
+     "mid=1 fin=11 rec=0": 773,
+     "mid=1 fin=11 rec=1": 11
+    },
+    "s0_known_b": {
+     "mid=0 fin=00 rec=0": 3,
+     "mid=0 fin=01 rec=0": 44,
+     "mid=0 fin=10 rec=0": 1,
+     "mid=0 fin=11 rec=0": 4,
+     "mid=1 fin=00 rec=0": 11,
+     "mid=1 fin=01 rec=0": 82,
+     "mid=1 fin=10 rec=0": 831,
+     "mid=1 fin=10 rec=1": 14,
+     "mid=1 fin=11 rec=0": 10
+    },
+    "s0_mcm_flip_0": {
+     "mid=0 fin=00 rec=0": 2,
+     "mid=0 fin=01 rec=0": 46,
+     "mid=0 fin=01 rec=1": 1,
+     "mid=1 fin=00 rec=0": 814,
+     "mid=1 fin=00 rec=1": 11,
+     "mid=1 fin=01 rec=0": 102,
+     "mid=1 fin=01 rec=1": 1,
+     "mid=1 fin=10 rec=0": 21,
+     "mid=1 fin=11 rec=0": 2
+    },
+    "s0_mcm_flip_1": {
+     "mid=0 fin=10 rec=0": 8,
+     "mid=1 fin=00 rec=0": 921,
+     "mid=1 fin=00 rec=1": 15,
+     "mid=1 fin=01 rec=0": 28,
+     "mid=1 fin=10 rec=0": 26,
+     "mid=1 fin=10 rec=1": 1,
+     "mid=1 fin=11 rec=0": 1
+    },
+    "s0_mcm_prep0_0": {
+     "mid=0 fin=00 rec=0": 943,
+     "mid=0 fin=00 rec=1": 12,
+     "mid=0 fin=01 rec=0": 2,
+     "mid=0 fin=10 rec=0": 23,
+     "mid=0 fin=10 rec=1": 3,
+     "mid=1 fin=00 rec=0": 7,
+     "mid=1 fin=01 rec=0": 9,
+     "mid=1 fin=11 rec=0": 1
+    },
+    "s0_mcm_prep0_1": {
+     "mid=0 fin=00 rec=0": 947,
+     "mid=0 fin=00 rec=1": 16,
+     "mid=0 fin=01 rec=0": 17,
+     "mid=0 fin=10 rec=0": 9,
+     "mid=1 fin=00 rec=0": 4,
+     "mid=1 fin=10 rec=0": 7
+    },
+    "s0_mcm_prep1_0": {
+     "mid=0 fin=00 rec=0": 47,
+     "mid=0 fin=00 rec=1": 2,
+     "mid=0 fin=01 rec=0": 3,
+     "mid=1 fin=00 rec=0": 135,
+     "mid=1 fin=00 rec=1": 1,
+     "mid=1 fin=01 rec=0": 784,
+     "mid=1 fin=01 rec=1": 10,
+     "mid=1 fin=10 rec=0": 1,
+     "mid=1 fin=11 rec=0": 17
+    },
+    "s0_mcm_prep1_1": {
+     "mid=0 fin=00 rec=0": 14,
+     "mid=0 fin=00 rec=1": 1,
+     "mid=0 fin=10 rec=0": 2,
+     "mid=0 fin=10 rec=1": 1,
+     "mid=1 fin=00 rec=0": 18,
+     "mid=1 fin=01 rec=0": 1,
+     "mid=1 fin=10 rec=0": 934,
+     "mid=1 fin=10 rec=1": 8,
+     "mid=1 fin=11 rec=0": 21
+    },
+    "s0_spect_0": {
+     "mid=0 fin=00 rec=0": 937,
+     "mid=0 fin=00 rec=1": 20,
+     "mid=0 fin=01 rec=0": 6,
+     "mid=0 fin=10 rec=0": 21,
+     "mid=0 fin=10 rec=1": 4,
+     "mid=1 fin=00 rec=0": 4,
+     "mid=1 fin=01 rec=0": 7,
+     "mid=1 fin=11 rec=0": 1
+    },
+    "s0_spect_1": {
+     "mid=0 fin=00 rec=0": 951,
+     "mid=0 fin=00 rec=1": 8,
+     "mid=0 fin=01 rec=0": 17,
+     "mid=0 fin=01 rec=1": 1,
+     "mid=0 fin=10 rec=0": 6,
+     "mid=0 fin=10 rec=1": 1,
+     "mid=1 fin=00 rec=0": 3,
+     "mid=1 fin=01 rec=0": 2,
+     "mid=1 fin=01 rec=1": 1,
+     "mid=1 fin=10 rec=0": 9,
+     "mid=1 fin=11 rec=0": 1
+    },
+    "s0_walk_0": {
+     "fin=00 rec=0": 45,
+     "fin=01 rec=0": 934,
+     "fin=01 rec=1": 4,
+     "fin=11 rec=0": 17
+    },
+    "s0_walk_1": {
+     "fin=00 rec=0": 12,
+     "fin=01 rec=0": 1,
+     "fin=10 rec=0": 973,
+     "fin=10 rec=1": 4,
+     "fin=11 rec=0": 10
+    },
+    "s0_walk_2": {
+     "fin=00 rec=0": 11,
+     "fin=00 rec=1": 962,
+     "fin=01 rec=1": 15,
+     "fin=10 rec=0": 1,
+     "fin=10 rec=1": 11
+    }
+   },
+   "physical_qubits": [
+    69,
+    70,
+    71
+   ]
+  }
+ },
+ "returned_shots": {
+  "max": 1000,
+  "min": 1000,
+  "note": "more shots than sent are the sampler rounding up to whole randomisations",
+  "sent_per_pub": 1000
+ },
+ "stage": 0
+}

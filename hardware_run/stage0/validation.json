@@ -1,0 +1,157 @@
+{
+ "at": "2026-12-16T23:41:49Z",
+ "backend": "ibm_kingston",
+ "candidates": [
+  {
+   "label": "A",
+   "passes": true,
+   "physical_qubits": [
+    48,
+    49,
+    50
+   ],
+   "rank": 1,
+   "reasons": [],
+   "verdict_alone": "PASS"
+  },
+  {
+   "label": "B",
+   "passes": true,
+   "physical_qubits": [
+    106,
+    105,
+    117
+   ],
+   "rank": 4,
+   "reasons": [],
+   "verdict_alone": "PASS"
+  },
+  {
+   "label": "C",
+   "passes": true,
+   "physical_qubits": [
+    57,
+    67,
+    68
+   ],
+   "rank": 5,
+   "reasons": [],
+   "verdict_alone": "PASS"
+  },
+  {
+   "label": "D",
+   "passes": true,
+   "physical_qubits": [
+    75,
+    59,
+    55
+   ],
+   "rank": 6,
+   "reasons": [],
+   "verdict_alone": "PASS"
+  },
+  {
+   "label": "E",
+   "passes": true,
+   "physical_qubits": [
+    118,
+    129,
+    128
+   ],
+   "rank": 9,
+   "reasons": [],
+   "verdict_alone": "PASS"
+  },
+  {
+   "label": "F",
+   "passes": false,
+   "physical_qubits": [
+    69,
+    70,
+    71
+   ],
+   "rank": 10,
+   "reasons": [
+    "final readout error of fin0: e0 0.0170, e1 0.0560 (both must be below 0.050)"
+   ],
+   "verdict_alone": "FAIL"
+  }
+ ],
+ "code_sha256": {
+  "run_su3.py": "0a23d52fb6d6ee04de8c5b959df1a69863c2234408bbb1dd046f13a33458a555",
+  "su3analysis.py": "479676cd3c2fc32e54bc4a5443eb24d944195d670399f509c04bf7da61f5798f",
+  "su3checkstudy.py": "4f1b1eadf60277984cd8235725fd51c73aa0ab1df648e8aa632b1079a64cfd31",
+  "su3circuits.py": "70cbcbdaae9a7016bc06fe388dc65e0385e699cd7f73af78aade084b4b07af51",
+  "su3devicecheck.py": "0274dd48a88e2bd114a7fdad435bbd4369209a7cfbaed4477c75d677b971f09f",
+  "su3faultpath.py": "79a13fa51f11d61334c58b1b2f54b81e5c8b099f7c5d4eaa006def91836ea46a",
+  "su3isa.py": "2f4aaf128caddcc51438bce4a9f0eb056dd56b8796207a0a3c37d139f5327b2b",
+  "su3manifest.py": "2c7e723cf3995747145721afab587f2029709cae3376f6dfc0a170f06abb06a4",
+  "su3models.py": "d1503caaf092cfb669a9a4988d6e1db53db43dcb62f6ed69355e78aa2104f96f",
+  "su3passrates.py": "c3c594a7a156e1c6aca41bff38cab3385219cc27bfa5824e31d7e15347308ca5",
+  "su3predict.py": "553c6083eb2baad16d73c4d720df54756e5fb3c4a39827f95c5d80b3169131d4",
+  "su3quantities.py": "109777083dbc619e98296a3173285cc0bd8b2e92fda05ca0eda0c3fb19443c81",
+  "su3rehearse.py": "427297ed01b43d3b1c5d6ca533ab9c8e1584a76de77600bde25a2f153f3a0108",
+  "su3z3.py": "7a3fe95613bfd27b65346eb3c00fd8f434e5429240896526f5e60965e9b02876"
+ },
+ "consequences": {
+  "gate_randomisation": "on",
+  "selected_lines": [
+   "A",
+   "B"
+  ],
+  "stage1_variant": "look",
+  "stage2_looked_arms": "kept"
+ },
+ "data_set_ok": true,
+ "deviation_records": [],
+ "deviations": [],
+ "final": true,
+ "job_id": "dchctc63bgfs73dm042g",
+ "label": "PASS (as pre-registered), round 2, a new attempt after round 1's Stage 0 FAIL (job dcemp4torb1c738u539g, 12 December 2026)",
+ "lines": {
+  "A": [
+   48,
+   49,
+   50
+  ],
+  "B": [
+   106,
+   105,
+   117
+  ],
+  "C": [
+   57,
+   67,
+   68
+  ],
+  "D": [
+   75,
+   59,
+   55
+  ],
+  "E": [
+   118,
+   129,
+   128
+  ],
+  "F": [
+   69,
+   70,
+   71
+  ]
+ },
+ "local": false,
+ "n_candidates": 6,
+ "n_passed": 5,
+ "predictions_sha256": {
+  "circuit_list.json": "33c20f546a4812fa965c45a6ba1e19814b2ee039f36a0342053fa4b8f7147270",
+  "predictions_stage0.json": "1d6f0ac780db2718d8b1b7c26e553b4f0463ee9a82770ff4f6ac72d348def3fd",
+  "predictions_stage1.json": "1593c706ae6af2e181c864ef3affe7ed9aad6ac78f103029b905ba1c076d2d62",
+  "predictions_stage2.json": "8fffcaae69d08f99ad2efeadbdeea670b89ee41e05b1542833b56e9160b1a031"
+ },
+ "selected_lines": [
+  "A",
+  "B"
+ ],
+ "verdict": "PASS"
+}
